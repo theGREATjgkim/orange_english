@@ -319,6 +319,11 @@
     .step-line { flex: 1; height: 3px; margin-top: calc(1.6rem - 1.5px); background: #F0A868; }
     .step-line.is-done { background: #6FB52C; }
     /* 문장: 상자 사이 선과 점 */
+    /* 문장: 단어와 같은 동그라미 모양, 색만 보라 */
+    .sent .step-circle { background: #EEE8FB; border-color: #CDBFF2; color: #4F34A8; }
+    .sent .step-circle.is-done { background: #7C5CD6; border-color: #7C5CD6; color: #FFFFFF; }
+    .sent .step-line { background: #C9B8F0; }
+    .sent .step-line.is-done { background: #7C5CD6; }
     .step-link { flex: none; width: 11px; align-self: center; height: 7px; position: relative; color: #F0A868; }
     .step-link::before { content: ""; position: absolute; left: 0; right: 0; top: 2.5px; border-top: 2px solid currentColor; }
     .step-link::after { content: ""; position: absolute; left: 2px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -507,7 +512,7 @@ window.FB = (function () {
     const appT = M.initializeApp(CFG, 'teacher');
     // 로그인 정보 저장소: 아이폰 홈 화면 앱에서 IndexedDB가 느리거나 멈추는 경우를 피하려고 localStorage/sessionStorage를 직접 지정
     try { authS = M.initializeAuth(appS, { persistence: [M.browserLocalPersistence] }); } catch (e) { authS = M.getAuth(appS); }
-    try { authT = M.initializeAuth(appT, { persistence: [M.browserSessionPersistence] }); } catch (e) { authT = M.getAuth(appT); }
+    try { authT = M.initializeAuth(appT, { persistence: [M.browserLocalPersistence] }); } catch (e) { authT = M.getAuth(appT); }
     const mkDb = (a2) => { try { return M.initializeFirestore(a2, { experimentalAutoDetectLongPolling: true }); } catch (e) { return M.getFirestore(a2); } };
     dbS = mkDb(appS); dbT = mkDb(appT);
   })();
@@ -899,6 +904,22 @@ window.FB = (function () {
     teacherCache = null;
     return { ok: true, info: Object.assign({}, tInfo) };
   }
+  // 저장된 로그인 복원: 앱을 닫았다 열어도 관리 콘솔 로그인이 유지됨
+  async function restoreTeacher() {
+    try {
+      await ready; await authReady;
+      if (tInfo) return Object.assign({}, tInfo);
+      const cu = authT && authT.currentUser;
+      if (!cu) return null;
+      const snap = await withTimeout(M.getDoc(M.doc(dbT, 'teachers', cu.uid)), 15000, '교사 정보 읽기');
+      if (!snap.exists()) return null;
+      const d = snap.data();
+      if (d.active === false) { try { await M.signOut(authT); } catch (_) {} return null; }
+      tInfo = { uid: cu.uid, name: d.name || '', email: d.email || cu.email || '', role: d.role === 'admin' ? 'admin' : 'teacher', classIds: Array.isArray(d.classIds) ? d.classIds : [] };
+      teacherCache = null;
+      return Object.assign({}, tInfo);
+    } catch (e) { return null; }
+  }
   async function teacherLogout() {
     try { await ready; await authReady; teacherCache = null; tInfo = null; if (authT && authT.currentUser) await M.signOut(authT); } catch (e) { tInfo = null; }
   }
@@ -948,7 +969,7 @@ window.FB = (function () {
     return null;
   }
 
-  return { ready, bundleBytes, setInfo, BUNDLE_WARN, readStudentDoc, listTeachers, saveTeacher, createTeacher, sendReset, teacherInfo, allowsGrade, filterClassList, firstAllowedClass, classCode, teacherAllows, scopedTeacher, fetchSync, post, registerStudent, signInStudent, signOutStudent, writeStudentDoc, teacherLogin, teacherLogout, sidOf, emailOf, encKey, decKey, _meta: meta };
+  return { ready, bundleBytes, setInfo, BUNDLE_WARN, readStudentDoc, listTeachers, saveTeacher, createTeacher, sendReset, teacherInfo, allowsGrade, filterClassList, firstAllowedClass, classCode, teacherAllows, scopedTeacher, fetchSync, post, registerStudent, signInStudent, signOutStudent, writeStudentDoc, teacherLogin, teacherLogout, restoreTeacher, sidOf, emailOf, encKey, decKey, _meta: meta };
 })();
 
 </script>
@@ -1234,13 +1255,12 @@ window.FB = (function () {
     const SENTENCE_STAGES = [
       { id: 'learn',  label: '학습',   kind: 'learn', chunkKey: 'learn', stageLabel: '문장 학습', info: '문장을 읽고 듣고 익히기' },
       { id: 'blank',  label: '빈칸',   kind: 'write', diff: '하', chunkKey: 'write_하', stageLabel: '문장 영작(하)', info: '빈칸에 단어 끌어넣기' },
-      { id: 'order',  label: '재배열', kind: 'order', chunkKey: 'order',    stageLabel: '문장 재배열',   info: '단어를 끌어 순서대로 배열하기' },
-      { id: 'write1', label: '영작1',  kind: 'write', diff: '중', chunkKey: 'write_중', stageLabel: '문장 영작(중)', info: '첫 글자 힌트를 보고 입력' },
-      { id: 'write2', label: '영작2',  kind: 'write', diff: '상', chunkKey: 'write_상', stageLabel: '문장 영작(상)', info: '모든 단어를 직접 입력', optional: true }
+      { id: 'order',  label: '배열',   kind: 'order', chunkKey: 'order',    stageLabel: '문장 재배열',   info: '단어를 끌어 순서대로 배열하기' },
+      { id: 'write1', label: '영작',   kind: 'write', diff: '중', chunkKey: 'write_중', stageLabel: '문장 영작(중)', info: '첫 글자 힌트를 보고 입력' }
     ];
-    // 영작2는 선택 단계: 영작1까지 완료하면 100%로 계산
+    // 영작2 단계는 삭제됨(학습-빈칸-배열-영작 4단계). 이전 기록 호환을 위해 내부 저장 이름(stageLabel)은 그대로 둠
     const SENTENCE_REQUIRED_STAGES = SENTENCE_STAGES.filter(st => !st.optional);
-    const STAGE_DISPLAY_NAME = { '문장 영작(하)': '문장 빈칸', '문장 영작(중)': '문장 영작1', '문장 영작(상)': '문장 영작2', '리콜학습': '선택학습', '스펠학습': '쓰기학습', '테스트': '퀴즈' };
+    const STAGE_DISPLAY_NAME = { '문장 영작(하)': '문장 빈칸', '문장 재배열': '문장 배열', '문장 영작(중)': '문장 영작', '문장 영작(상)': '문장 영작2', '리콜학습': '선택학습', '스펠학습': '쓰기학습', '테스트': '퀴즈' };
     function stageDisplay(label) { return STAGE_DISPLAY_NAME[label] || label; }
     function getSentenceStageDef(id) { return SENTENCE_STAGES.find(x => x.id === id) || null; }
 
@@ -1280,20 +1300,23 @@ window.FB = (function () {
       saveData(STORAGE_KEYS.SET_SORT, state.setSort);
       render();
     }
-    function renderSetSortBar() {
+    function renderSetSortBar(small) {
       const cur = state.setSort || { key: 'time', dir: 'asc' };
       const arrow = cur.dir === 'asc' ? '↑' : '↓';
+      // small: 학생 화면용 80% 축소판
+      const btnCls = small ? 'px-2 py-[3px] rounded-[8px] text-[8.8px]' : 'px-2.5 py-1 rounded-lg text-[11px]';
+      const lblCls = small ? 'text-[8px]' : 'text-[10px]';
       const btn = (key, label) => {
         const on = cur.key === key;
-        return `<button type="button" onclick="setSetSort('${key}')" class="btn-tap px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#78675E] border-[#F5DEC8]'}">${label}${on ? ' ' + arrow : ''}</button>`;
+        return `<button type="button" onclick="setSetSort('${key}')" class="btn-tap ${btnCls} font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#78675E] border-[#F5DEC8]'}">${label}${on ? ' ' + arrow : ''}</button>`;
       };
       const hint = cur.key === 'title'
         ? (cur.dir === 'asc' ? '가나다·숫자 순' : '역순')
         : (cur.dir === 'asc' ? '오래된 순' : '최신 순');
-      return `<div class="flex items-center gap-1.5">
-        <span class="text-[10px] font-extrabold text-[#78675E]">정렬</span>
+      return `<div class="flex items-center ${small ? 'gap-1' : 'gap-1.5'}">
+        <span class="${lblCls} font-extrabold text-[#78675E]">정렬</span>
         ${btn('title', '제목순')}${btn('time', '시간순')}
-        <span class="text-[10px] text-[#A8978C]">${hint} · 다시 누르면 방향 전환</span>
+        <span class="${lblCls} text-[#A8978C]">${hint} · 다시 누르면 방향 전환</span>
       </div>`;
     }
     // 할당 화면: 모든 세트를 보여 주되, 선택한 학년(가정 포함)이 대상인 세트를 먼저 정렬
@@ -2351,7 +2374,7 @@ window.FB = (function () {
       if (!user || !set) return;
       openModal({
         title: '학습 현황 초기화',
-        bodyHtml: `<b>${escapeHtml(set.title)}</b> 문장 세트의 학습·빈칸·재배열·영작1·영작2 진행 현황(구간별 진행 포함)과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. (선생님께 전송된 학습 기록은 유지됩니다.)<br/>정말 초기화할까요?`,
+        bodyHtml: `<b>${escapeHtml(set.title)}</b> 문장 세트의 학습·빈칸·배열·영작 진행 현황(구간별 진행 포함)과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. (선생님께 전송된 학습 기록은 유지됩니다.)<br/>정말 초기화할까요?`,
         confirmText: '초기화',
         danger: true,
         onConfirm: () => {
@@ -2370,7 +2393,7 @@ window.FB = (function () {
       const sets = getSentenceSetsForStudent(user);
       openModal({
         title: '문장 학습 현황 전체 초기화',
-        bodyHtml: `<b>문장 세트 ${sets.length}개</b>의 학습·빈칸·재배열·영작1·영작2 진행 현황(구간별 진행 포함)과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. 정말 초기화할까요?`,
+        bodyHtml: `<b>문장 세트 ${sets.length}개</b>의 학습·빈칸·배열·영작 진행 현황(구간별 진행 포함)과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. 정말 초기화할까요?`,
         confirmText: '전체 초기화',
         danger: true,
         onConfirm: () => {
@@ -2780,10 +2803,34 @@ window.FB = (function () {
       return Boolean(res && res.ok);
     }
 
+    // 관리 콘솔 로그아웃: 저장 후 로그인 정보까지 삭제
+    function logoutTeacher() {
+      openModal({
+        title: '로그아웃',
+        bodyHtml: '관리 콘솔에서 로그아웃할까요?<br/>변경한 내용은 먼저 서버에 저장하고, 이 기기의 로그인 정보는 삭제됩니다.',
+        confirmText: '로그아웃',
+        cancelText: '취소',
+        onConfirm: async () => {
+          let ok = false;
+          try { ok = await saveTeacherConfigToServer(false); } catch (e) { ok = false; }
+          if (ok) { leaveTeacherScreen(true); return; }
+          openModal({
+            title: '저장하지 못했어요',
+            bodyHtml: '교사 설정을 서버에 저장하지 못했습니다.<br/>저장하지 않고 로그아웃하면 이 기기의 변경 내용이 서버에 반영되지 않을 수 있습니다.',
+            confirmText: '저장 없이 로그아웃',
+            cancelText: '머무르기',
+            danger: true,
+            onConfirm: () => leaveTeacherScreen(true)
+          });
+        }
+      });
+    }
+
     let _teacherExiting = false;
-    function leaveTeacherScreen() {
+    // logout=true: 로그아웃(저장된 로그인 삭제), false: 콘솔만 나가고 로그인은 유지
+    function leaveTeacherScreen(logout) {
       state.teacherUnlocked = false;
-      fbEndTeacherSession();
+      fbEndTeacherSession(logout === true);
       state.screen = 'login';
       render();
     }
@@ -2795,7 +2842,7 @@ window.FB = (function () {
       let ok = false;
       try { ok = await saveTeacherConfigToServer(false); } catch (e) { ok = false; }
       _teacherExiting = false;
-      if (ok) { leaveTeacherScreen(); return; }
+      if (ok) { leaveTeacherScreen(false); return; }
       if (btn) { btn.disabled = false; btn.textContent = '저장 후 나가기'; }
       openModal({
         title: '저장하지 못했어요',
@@ -2803,7 +2850,7 @@ window.FB = (function () {
         confirmText: '저장 없이 나가기',
         cancelText: '머무르기',
         danger: true,
-        onConfirm: leaveTeacherScreen
+        onConfirm: () => leaveTeacherScreen(false)
       });
     }
 
@@ -5336,7 +5383,7 @@ window.FB = (function () {
     }
 
     function finishSentenceStage(ss, stageLabel) {
-      if (ss.review) { finishSentenceReview(ss, stageLabel === '문장 재배열' ? '재배열' : '영작'); return; }
+      if (ss.review) { finishSentenceReview(ss, stageLabel === '문장 재배열' ? '배열' : '영작'); return; }
       finishSentenceSession(
         stageLabel,
         ss.correctCount,
@@ -5850,12 +5897,12 @@ window.FB = (function () {
           <p class="text-xs text-[#78675E] mb-3">틀렸던 문장만 모아서 다시 풀어요. 맞힌 문장은 오답 노트에서 사라집니다.</p>
           <div class="space-y-2">
             <button type="button" onclick="closeModal(); startSentenceReview(${arg}, 'order')" class="btn-tap w-full p-3 rounded-2xl border border-[#F5DEC8] bg-[#FFF6EE] hover:border-[#FF8A3D] text-left">
-              <div class="text-sm font-extrabold text-[#2A221E]">재배열로 복습</div>
+              <div class="text-sm font-extrabold text-[#2A221E]">배열로 복습</div>
               <div class="text-[11px] font-bold text-[#78675E]">단어를 끌어 순서대로 배열하기</div>
             </button>
             <button type="button" onclick="closeModal(); startSentenceReview(${arg}, 'write')" class="btn-tap w-full p-3 rounded-2xl border border-[#F5DEC8] bg-[#FFF6EE] hover:border-[#FF8A3D] text-left">
               <div class="text-sm font-extrabold text-[#2A221E]">영작으로 복습</div>
-              <div class="text-[11px] font-bold text-[#78675E]">첫 글자 힌트를 보고 직접 입력 (영작1)</div>
+              <div class="text-[11px] font-bold text-[#78675E]">첫 글자 힌트를 보고 직접 입력</div>
             </button>
           </div>
         `,
@@ -6074,7 +6121,7 @@ window.FB = (function () {
             const nextStage = SENTENCE_STAGES[si + 1];
             if (nextStage) {
               nextAction = {
-                label: `다음 단계: ${nextStage.label}${nextStage.optional ? ' (선택)' : ''}`,
+                label: `다음 단계: ${nextStage.label}`,
                 action: `openSentenceChunkModal('${sentenceSetId}', '${nextStage.id}')`
               };
             }
@@ -6140,9 +6187,25 @@ window.FB = (function () {
     /***************************************************************************
      * 6. TEACHER MODE (SYNCED TO SHEET [교사설정])
      ***************************************************************************/
-    function goToTeacher() {
+    // 관리 콘솔 열림 처리(로그인 직후·저장된 로그인 복원 공통)
+    function onTeacherUnlocked(info, announce) {
+      state.teacherUnlocked = true;
+      state.adminTeachers = null; state.adminDraft = {};
+      // 담당 학급이 정해진 교사는 첫 화면의 학급 선택을 담당 학급으로 맞춤
+      const first = FB.firstAllowedClass(ALL_GRADE_LIST, CLASS_LIST.concat([FAMILY_CLASS]));
+      if (FB.scopedTeacher() && first) { state.assignGrade = first.grade; state.assignClass = String(first.cls); state.assignAll = false; }
+      if (announce) showToast((info && info.name ? info.name + ' 선생님, ' : '') + '관리 콘솔이 열렸습니다.');
+      render();
+      syncFromServer(true, { background: true });   // 담당 학생 진행 현황·최근 결과 읽기
+    }
+
+    async function goToTeacher() {
       clearTimers();
       state.screen = 'teacher';
+      if (!state.teacherUnlocked) {
+        const saved = await FB.restoreTeacher();      // 저장된 로그인이 있으면 비밀번호 없이 바로 입장
+        if (saved && state.screen === 'teacher') { onTeacherUnlocked(saved, false); return; }
+      }
       render();
       // 터치 기기에서는 키보드가 저절로 뜨며 화면이 움직이지 않도록 자동 포커스를 하지 않음
       const finePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches;
@@ -6160,19 +6223,16 @@ window.FB = (function () {
       const r = await FB.teacherLogin(email, pw);
       if (r.ok) {
         try { localStorage.setItem('oefb_teacher_email', email); } catch (e) {}
-        state.teacherUnlocked = true;
-        state.adminTeachers = null; state.adminDraft = {};
-        // 담당 학급이 정해진 교사는 첫 화면의 학급 선택을 담당 학급으로 맞춤
-        const first = FB.firstAllowedClass(ALL_GRADE_LIST, CLASS_LIST.concat([FAMILY_CLASS]));
-        if (FB.scopedTeacher() && first) { state.assignGrade = first.grade; state.assignClass = String(first.cls); state.assignAll = false; }
-        showToast((r.info.name ? r.info.name + ' 선생님, ' : '') + '관리 콘솔이 열렸습니다.');
-        render();
-        syncFromServer(true, { background: true });   // 담당 학생 진행 현황·최근 결과 읽기
+        onTeacherUnlocked(r.info, true);
       } else {
         const msg = r.code === 'auth/network-request-failed' ? '인터넷 연결을 확인해 주세요.'
           : r.code === 'no-permission' ? '이 계정은 교사 권한이 없습니다. 관리자에게 문의해 주세요.'
           : r.code === 'inactive' ? '사용이 중지된 교사 계정입니다. 관리자에게 문의해 주세요.'
-          : '이메일 또는 비밀번호가 올바르지 않습니다.';
+          : ['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email', 'auth/missing-password'].includes(r.code) ? '이메일 또는 비밀번호가 올바르지 않습니다.'
+          : r.code === 'auth/too-many-requests' ? '시도가 너무 많아 잠시 막혔어요. 잠시 후 다시 시도해 주세요.'
+          : r.code === 'permission-denied' ? '교사 권한 정보를 읽지 못했습니다. 관리자에게 문의해 주세요. (permission-denied)'
+          : `로그인하지 못했어요. (${r.code || 'unknown'})`;
+        console.warn('teacher login failed:', r.code);
         showToast(msg);
         if (inp) { inp.value = ''; if (document.activeElement !== inp) inp.focus(); }
       }
@@ -6180,8 +6240,8 @@ window.FB = (function () {
 
 
     // 교사 로그아웃 후: 다른 학생의 기록이 이 기기에 남지 않게 정리하고 학생용 명단으로 되돌림
-    function fbEndTeacherSession() {
-      FB.teacherLogout().then(() => {
+    function fbEndTeacherSession(logout) {
+      (logout ? FB.teacherLogout() : Promise.resolve()).then(() => {
         try {
           const u = state.currentUser;
           state.results = state.results.filter(r => r && u && resultMatchesStudent(r, u));
@@ -6826,7 +6886,7 @@ window.FB = (function () {
     }
 
     // ---------- 학생별 학습 결과 리포트 ----------
-    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '문장 학습', '문장 빈칸', '문장 재배열', '문장 영작1', '문장 영작2'];
+    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2'];
 
     function resultMatchesStudent(r, stu) {
       if (!stu) return false;
@@ -7586,7 +7646,7 @@ window.FB = (function () {
               <div class="hidden md:grid grid-cols-2 gap-2.5 pt-2">
                 <div class="bg-white/85 border border-[#F5DEC8] rounded-2xl p-3.5">
                   <div class="text-xs font-extrabold text-[#FF7014]">단어 &amp; 문장 학습</div>
-                  <div class="text-[11px] text-[#78675E] mt-0.5">암기·선택·쓰기·퀴즈 + 문장 학습·재배열·영작</div>
+                  <div class="text-[11px] text-[#78675E] mt-0.5">암기·선택·쓰기·퀴즈 + 문장 학습·배열·영작</div>
                 </div>
                 <div class="bg-white/85 border border-[#F5DEC8] rounded-2xl p-3.5">
                   <div class="text-xs font-extrabold text-[#FF7014]">전체 단어 보기</div>
@@ -8061,13 +8121,15 @@ window.FB = (function () {
                         </div>
                       </div>
 
-                      <div class="flex items-stretch">
+                      <div class="flex items-start px-1 sent">
                         ${SENTENCE_STAGES.map((st, i) => {
                           const done = stageDone(st.id);
-                          const onclick = `openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')`;
-                          const cnt = `<span class="seg-count block font-mono opacity-70 leading-none mt-0.5">${st.optional ? '선택 ' : ''}${done ? chunkTotal : countChunksDone(spFull, st.chunkKey, chunkTotal)}/${chunkTotal}</span>`;
-                          const link = i > 0 ? `<div class="step-link ${stageDone(SENTENCE_STAGES[i - 1].id) ? 'is-done' : ''} ${st.optional ? 'is-optional' : ''}"></div>` : '';
-                          return `${link}<button type="button" onclick="${onclick}" class="btn-tap flex-1 min-w-0 py-2 px-0.5 rounded-xl border text-[11px] sm:text-xs font-extrabold leading-tight ${stepCls(done)}">${done ? '✓ ' : ''}${st.label}${cnt}</button>`;
+                          const n = done ? chunkTotal : countChunksDone(spFull, st.chunkKey, chunkTotal);
+                          const link = i > 0 ? `<div class="step-line ${stageDone(SENTENCE_STAGES[i - 1].id) ? 'is-done' : ''}"></div>` : '';
+                          return `${link}<button type="button" onclick="openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')" class="btn-tap step-circle-btn">
+                            <span class="step-circle ${done ? 'is-done' : ''}">${st.label}</span>
+                            ${!done && chunkTotal > 1 && n > 0 ? `<span class="font-mono text-[8px] opacity-70 leading-none">${n}/${chunkTotal}</span>` : ''}
+                          </button>`;
                         }).join('')}
                       </div>
 
@@ -8140,10 +8202,7 @@ window.FB = (function () {
             <div class="px-5 md:px-7 pt-4 space-y-4 dash-col">
               <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
                 <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-[11px] font-extrabold tracking-wide text-white/90">${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반 · WORD LEARNING</div>
-                    <h2 class="text-base sm:text-lg font-extrabold mt-0.5">학습현황</h2>
-                  </div>
+                  <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
                   <div class="flex items-center gap-1.5 text-right">
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
                       <div class="text-[10px] font-bold text-[#78675E]">완료 세트</div>
@@ -8168,7 +8227,7 @@ window.FB = (function () {
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
                   <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">
-                    ${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반 <span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트
                   </h2>
                   <div class="flex items-center gap-2">
                     <span class="text-xs font-bold text-[#78675E]">${assignedSets.length}개 세트</span>
@@ -8177,7 +8236,7 @@ window.FB = (function () {
                     ` : ''}
                   </div>
                 </div>
-                ${assignedSets.length > 1 ? renderSetSortBar() : ''}
+                ${assignedSets.length > 1 ? renderSetSortBar(true) : ''}
 
                 ${assignedSets.length === 0 ? `
                   <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
@@ -8199,10 +8258,7 @@ window.FB = (function () {
             <div class="px-5 md:px-7 pt-4 dash-col space-y-4">
               <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
                 <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-[11px] font-extrabold tracking-wide text-white/90">${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반 · SENTENCE LEARNING</div>
-                    <h2 class="text-base sm:text-lg font-extrabold mt-0.5">학습현황</h2>
-                  </div>
+                  <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
                   <div class="flex items-center gap-1.5 text-right">
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
                       <div class="text-[10px] font-bold text-[#78675E]">완료 세트</div>
@@ -8219,16 +8275,16 @@ window.FB = (function () {
                   </div>
                 </div>
                 <div class="flex items-center justify-between gap-3 rounded-xl bg-white border border-white px-3 py-2">
-                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>단계별 연습을 통해 문장을 정복해 보세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>도 활용해 보세요.</p>
+                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>단계별 연습으로 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리를 들으며 할 수도 있어요.</p>
                   <button type="button" onclick="toggleSpeechSpeed()" title="발음 속도 조절" class="btn-tap shrink-0 px-3 py-2 rounded-lg bg-[#FFE8D4] hover:bg-[#FFDCC0] text-[#FF7014] text-xs font-extrabold">${state.ttsRate}x</button>
                 </div>
               </div>
 
               <div class="flex items-center justify-between">
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반 <span class="px-1.5 py-0.5 rounded-md bg-[#7C5CD6] text-white">문장</span> 세트</h2>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#7C5CD6] text-white">문장</span> 세트</h2>
                 <button type="button" onclick="confirmResetAllSentenceProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button>
               </div>
-              ${orderedSentenceSets.length > 1 ? renderSetSortBar() : ''}
+              ${orderedSentenceSets.length > 1 ? renderSetSortBar(true) : ''}
 
               ${orderedSentenceSets.length === 0 ? `
                 <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
@@ -8473,7 +8529,7 @@ window.FB = (function () {
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
               <div class="text-center">
-                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'}">${s.review ? `오답복습 · 재배열 (${escapeHtml(s.setTitle || '오답 노트')})` : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `문장 재배열 · ${escapeHtml(s.setTitle || '문장 목록')} (${s.chunkIndex + 1}/${s.chunkCount}구간)`)}</div>
+                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'}">${s.review ? `오답복습 · 배열 (${escapeHtml(s.setTitle || '오답 노트')})` : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `문장 배열 · ${escapeHtml(s.setTitle || '문장 목록')} (${s.chunkIndex + 1}/${s.chunkCount}구간)`)}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">문항 ${s.index + 1} / ${s.items.length}</div>
               </div>
               <button type="button" onclick="speakEnglish(state.session.items[state.session.index].sentence)" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#FF7014]">
@@ -8559,7 +8615,7 @@ window.FB = (function () {
       const diff = s.difficulty;
       const pct = Math.round(((s.index + (s.checked ? 1 : 0)) / s.items.length) * 100);
       const diffLabelMap = { '상': '모든 단어 입력', '중': '첫 글자 힌트', '하': '단어 끌어넣기' };
-      const diffStageName = { '하': '빈칸', '중': '영작1', '상': '영작2' };
+      const diffStageName = { '하': '빈칸', '중': '영작', '상': '영작' };
 
       const wordsHtml = cur.words.map((origWord, idx) => {
         if (!cur.targetSet.has(idx)) {
@@ -8621,7 +8677,7 @@ window.FB = (function () {
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
               <div class="text-center min-w-0">
-                <div class="text-[13px] font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'} truncate">${s.review ? '오답복습 · 영작1' : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `${escapeHtml(diffStageName[diff] || '문장 영작')} · ${escapeHtml(diffLabelMap[diff] || diff)}`)}</div>
+                <div class="text-[13px] font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'} truncate">${s.review ? '오답복습 · 영작' : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `${escapeHtml(diffStageName[diff] || '문장 영작')} · ${escapeHtml(diffLabelMap[diff] || diff)}`)}</div>
                 <div class="text-[13px] font-mono font-bold text-[#78675E]">${s.review ? '' : `${s.chunkIndex + 1}/${s.chunkCount}구간 · `}문항 ${s.index + 1} / ${s.items.length}</div>
               </div>
               <button type="button" onclick="speakEnglish(state.session.items[state.session.index].sentence)" class="btn-tap p-2.5 rounded-xl bg-white border border-[#F5DEC8] text-[#FF7014]">
@@ -8796,7 +8852,7 @@ window.FB = (function () {
               </div>
               <div>
                 <h2 class="text-lg font-extrabold text-[#2A221E]">관리 기능 로그인</h2>
-                <p class="text-xs text-[#78675E] mt-1">비밀번호를 입력하세요.</p>
+                <p class="text-xs text-[#78675E] mt-1">비밀번호를 입력하세요.<br/><span class="text-[11px] text-[#A8978C]">한 번 로그인하면 이 기기에서 로그인이 유지됩니다.</span></p>
               </div>
               <div class="text-sm sm:text-base font-bold text-[#78675E]">${promoRotator('', 'center')}</div>
               <form onsubmit="handlePinSubmit(event)" class="space-y-3">
@@ -8869,6 +8925,10 @@ window.FB = (function () {
                   <i data-lucide="refresh-cw" class="w-3.5 h-3.5 ${state.syncing ? 'animate-spin' : ''}"></i>
                   <span class="hidden sm:inline">${state.syncing ? '새로고침 중...' : '데이터 새로고침'}</span>
                 </button>
+              <button type="button" onclick="logoutTeacher()" title="로그아웃" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-[#78675E] text-xs font-extrabold flex items-center gap-1">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>로그아웃</span>
+              </button>
               <button type="button" id="teacher-save-exit-btn" onclick="saveAndExitTeacher()" class="btn-tap px-3 py-2 rounded-xl bg-[#FF8A3D] hover:bg-[#FF7014] text-white text-xs font-extrabold shadow-sm">저장 후 나가기</button>
             </div>
           </header>
@@ -9559,7 +9619,7 @@ window.FB = (function () {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-[#2A221E]">문장 세트 기준 점수 관리</h3>
-              <p class="text-xs text-[#78675E] mt-0.5">재배열·영작은 구간(5문장)마다 기준 점수 이상일 때만 구간이 완료됩니다. "기준 없음"은 한 번 풀면 완료입니다.</p>
+              <p class="text-xs text-[#78675E] mt-0.5">배열·영작은 구간(5문장)마다 기준 점수 이상일 때만 구간이 완료됩니다. "기준 없음"은 한 번 풀면 완료입니다.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <select id="sp-bulk" class="px-2 py-1.5 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-mono font-extrabold">${passScoreOptions(80, true)}</select>
@@ -9622,7 +9682,7 @@ window.FB = (function () {
           <div>
             <h3 class="text-sm font-extrabold text-[#2A221E]">빈칸 제외 단어</h3>
             <p class="text-xs text-[#78675E] mt-0.5 leading-relaxed">
-              여기에 등록한 단어는 문장 연습(빈칸·영작1·영작2)에서 <b>빈칸으로 만들지 않고 그대로 보여 줍니다.</b>
+              여기에 등록한 단어는 문장 연습(빈칸·영작)에서 <b>빈칸으로 만들지 않고 그대로 보여 줍니다.</b>
               모든 문장 세트와 학급에 적용되며, 대소문자·문장 속 위치와 관계없이 적용됩니다.
               문장 중간의 이름·지명은 자동으로 제외되므로, <b>문장 맨 앞에 오는 이름</b>(예: Jiho)처럼 자동 판단이 어려운 단어를 등록하세요.
             </p>
@@ -9960,9 +10020,8 @@ window.FB = (function () {
               <option value="퀴즈" ${state.reportStageFilter === '퀴즈' ? 'selected' : ''}>퀴즈</option>
               <option value="문장 학습" ${state.reportStageFilter === '문장 학습' ? 'selected' : ''}>문장 학습</option>
               <option value="문장 빈칸" ${state.reportStageFilter === '문장 빈칸' ? 'selected' : ''}>문장 빈칸</option>
-              <option value="문장 재배열" ${state.reportStageFilter === '문장 재배열' ? 'selected' : ''}>문장 재배열</option>
-              <option value="문장 영작1" ${state.reportStageFilter === '문장 영작1' ? 'selected' : ''}>문장 영작1</option>
-              <option value="문장 영작2" ${state.reportStageFilter === '문장 영작2' ? 'selected' : ''}>문장 영작2</option>
+              <option value="문장 배열" ${state.reportStageFilter === '문장 배열' ? 'selected' : ''}>문장 배열</option>
+              <option value="문장 영작" ${state.reportStageFilter === '문장 영작' ? 'selected' : ''}>문장 영작</option>
             </select>
 
             <input
