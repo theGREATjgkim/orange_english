@@ -319,11 +319,15 @@
     .step-line { flex: 1; height: 3px; margin-top: calc(1.6rem - 1.5px); background: #F0A868; }
     .step-line.is-done { background: #6FB52C; }
     /* 문장: 상자 사이 선과 점 */
-    /* 문장: 단어와 같은 동그라미 모양, 색만 보라 */
-    .sent .step-circle { background: #EEE8FB; border-color: #CDBFF2; color: #4F34A8; }
-    .sent .step-circle.is-done { background: #7C5CD6; border-color: #7C5CD6; color: #FFFFFF; }
-    .sent .step-line { background: #C9B8F0; }
-    .sent .step-line.is-done { background: #7C5CD6; }
+    /* 문장: 주사위 모양(둥근 사각형), 색은 단어와 같은 오렌지 */
+    .sent .step-circle { border-radius: .8rem; box-shadow: 0 4px 0 #F7C9A0; }
+    .sent .step-circle.is-done { box-shadow: 0 4px 0 #4F8A16; }
+    .sent .step-circle-btn { gap: 6px; }
+    /* 오답 노트: 오른쪽 아래 모서리가 살짝 들린 노란 메모지 */
+    .memo-note { position: relative; isolation: isolate; margin-top: 10px; margin-bottom: 14px; }
+    .memo-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(315deg, #E3C558 0, #FFEA9A 20px, #FFF3C4 64px); border-radius: 3px 3px 46px 3px / 3px 3px 24px 3px; }
+    .memo-note::after { content: ""; position: absolute; z-index: -2; right: 14px; bottom: 12px; width: 55%; height: 22px; box-shadow: 0 14px 12px rgba(120, 85, 0, .38); transform: rotate(4deg); }
+    .memo-tape { position: absolute; top: -9px; left: 50%; width: 84px; height: 20px; transform: translateX(-50%) rotate(-2deg); background: rgba(240, 168, 104, .55); }
     .step-link { flex: none; width: 11px; align-self: center; height: 7px; position: relative; color: #F0A868; }
     .step-link::before { content: ""; position: absolute; left: 0; right: 0; top: 2.5px; border-top: 2px solid currentColor; }
     .step-link::after { content: ""; position: absolute; left: 2px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -5963,31 +5967,31 @@ window.FB = (function () {
       const total = items.length;
       const shown = items.slice(0, 10);
       const chips = isWord
-        ? shown.map(n => `<span class="px-2.5 py-1 rounded-lg bg-white/10 border border-rose-300/40 text-rose-100 text-[11px] font-bold">${escapeHtml(n.word)}</span>`).join('')
-        : shown.map(n => `<div class="px-3 py-2 rounded-xl bg-white/10 border border-rose-300/40 text-[11px] font-bold text-rose-100 leading-snug">${escapeHtml(n.translation || n.sentence)}</div>`).join('');
+        ? shown.map(n => `<span class="px-2.5 py-1 rounded-lg bg-[#FFFBE8] border border-[#EBD584] text-[#2A221E] text-[11px] font-bold">${escapeHtml(n.word)}</span>`).join('')
+        : shown.map(n => `<div class="px-3 py-2 rounded-xl bg-[#FFFBE8] border border-[#EBD584] text-[11px] font-bold text-[#2A221E] leading-snug">${escapeHtml(n.translation || n.sentence)}</div>`).join('');
       const startFn = isWord ? 'startWordReview(null)' : 'openSentenceReviewModal(null)';
       return `
-        <div class="relative overflow-hidden rounded-[22px] p-4 bg-gradient-to-br from-[#4A2B33] to-[#2A1A20] border-2 border-dashed border-rose-300/60 shadow-warm space-y-3">
-          <div class="absolute -right-4 -top-4 text-7xl opacity-10 select-none pointer-events-none">📕</div>
+        <div class="memo-note p-4 pt-5 space-y-3">
+          <div class="memo-tape" aria-hidden="true"></div>
           <div class="relative flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-[11px] font-extrabold text-rose-300 tracking-wide">wrong answer notes</div>
-              <h3 class="text-sm sm:text-base font-extrabold text-white">오답 노트 <span class="text-[11px] font-bold text-amber-200">모든 세트</span></h3>
+              <div class="text-[11px] font-extrabold text-[#8A5A00] tracking-wide">wrong answer notes</div>
+              <h3 class="text-sm sm:text-base font-extrabold text-[#4A3A00]">오답 노트 <span class="text-[11px] font-bold text-[#8A5A00]">모든 세트</span></h3>
             </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 text-white font-mono text-xs font-extrabold">${total}${isWord ? '단어' : '문장'}</span>
+            <span class="shrink-0 px-2.5 py-1 rounded-lg bg-[#4A3A00] text-white font-mono text-xs font-extrabold">${total}${isWord ? '단어' : '문장'}</span>
           </div>
           ${total === 0 ? `
-            <div class="relative p-3 rounded-2xl bg-white/10 border border-emerald-300/40 text-emerald-200 text-xs font-bold text-center">
+            <div class="relative p-3 rounded-2xl bg-[#FFFBE8] border border-[#A9D672] text-[#44780F] text-xs font-bold text-center">
               모아 둔 오답이 없어요. 학습 중 틀린 ${isWord ? '단어가' : '문장이'} 여기에 자동으로 모입니다.
             </div>
           ` : `
             <div class="relative ${isWord ? 'flex flex-wrap gap-1.5' : 'space-y-1.5'}">${chips}</div>
-            ${total > shown.length ? `<div class="relative text-[11px] font-bold text-rose-200">외 ${total - shown.length}개 더 있어요</div>` : ''}
+            ${total > shown.length ? `<div class="relative text-[11px] font-bold text-[#6B5500]">외 ${total - shown.length}개 더 있어요</div>` : ''}
           `}
-          <p class="relative text-[11px] font-bold text-rose-200/80">오답 노트는 기기별 저장소를 사용하며 선생님께는 전달되지 않아요.</p>
+          <p class="relative text-[11px] font-bold text-[#6B5500]">오답 노트는 기기별 저장소를 사용하며 선생님께는 전달되지 않아요.</p>
           <div class="relative grid grid-cols-2 gap-2">
-            <button type="button" onclick="openWrongNotebookList('${kind}')" class="btn-tap py-2.5 rounded-xl bg-white/10 border border-white/30 text-xs font-extrabold text-white">전체 보기</button>
-            <button type="button" onclick="${startFn}" class="btn-tap py-2.5 rounded-xl text-xs font-extrabold text-white ${total > 0 ? 'bg-rose-500 hover:bg-rose-600' : 'bg-white/20'}">오답만 모아 풀어보기</button>
+            <button type="button" onclick="openWrongNotebookList('${kind}')" class="btn-tap py-2.5 rounded-xl bg-[#FFFBE8] border border-[#D9B93C] text-xs font-extrabold text-[#4A3A00]">전체 보기</button>
+            <button type="button" onclick="${startFn}" class="btn-tap py-2.5 rounded-xl text-xs font-extrabold text-white ${total > 0 ? 'bg-[#C25200] hover:bg-[#A84700]' : 'bg-[#B5A77A]'}">오답만 모아 풀어보기</button>
           </div>
         </div>
       `;
@@ -8101,7 +8105,7 @@ window.FB = (function () {
                       </div>
 
                       <div class="flex items-center justify-between gap-2">
-                        <p class="min-w-0 truncate text-[11px] font-bold text-[#78675E]">${escapeHtml(setLevelsLabel(ss))} · <span class="font-mono">${ss.sentences.length}</span>문장${reqS > 0 ? ` · 기준 ${reqS}점` : ''} · 단계 <span class="font-mono">${doneStageCnt}/${SENTENCE_REQUIRED_STAGES.length}</span></p>
+                        <p class="min-w-0 truncate text-[11px] font-bold text-[#78675E]"><span class="font-mono">${ss.sentences.length}</span>문장</p>
                         <div class="flex items-center gap-1 shrink-0">
                           <button type="button" onclick="openSentenceReviewModal('${escapeHtml(ss.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wcS > 0 ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답복습 <span class="font-mono">${wcS}</span></button>
                           <button
@@ -8128,7 +8132,7 @@ window.FB = (function () {
                           const link = i > 0 ? `<div class="step-line ${stageDone(SENTENCE_STAGES[i - 1].id) ? 'is-done' : ''}"></div>` : '';
                           return `${link}<button type="button" onclick="openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')" class="btn-tap step-circle-btn">
                             <span class="step-circle ${done ? 'is-done' : ''}">${st.label}</span>
-                            ${!done && chunkTotal > 1 && n > 0 ? `<span class="font-mono text-[8px] opacity-70 leading-none">${n}/${chunkTotal}</span>` : ''}
+                            ${!done && chunkTotal > 1 && n > 0 ? `<span class="font-mono text-[10px] opacity-70 leading-none">${n}/${chunkTotal}</span>` : ''}
                           </button>`;
                         }).join('')}
                       </div>
@@ -8281,8 +8285,8 @@ window.FB = (function () {
               </div>
 
               <div class="flex items-center justify-between">
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#7C5CD6] text-white">문장</span> 세트</h2>
-                <button type="button" onclick="confirmResetAllSentenceProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트</h2>
+                <div class="flex items-center gap-2"><span class="text-xs font-bold text-[#78675E]">${orderedSentenceSets.length}개 세트</span><button type="button" onclick="confirmResetAllSentenceProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button></div>
               </div>
               ${orderedSentenceSets.length > 1 ? renderSetSortBar(true) : ''}
 
