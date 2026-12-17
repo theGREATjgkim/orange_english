@@ -48,6 +48,8 @@
 
   <script>
     tailwind.config = {
+      // 터치 기기에서 직전에 누른 위치의 hover 색이 남아 '미리 선택된 것처럼' 보이는 현상 방지
+      future: { hoverOnlyWhenSupported: true },
       theme: {
         extend: {
           fontFamily: {
@@ -319,10 +321,12 @@
     .step-line { flex: 1; height: 3px; margin-top: calc(1.6rem - 1.5px); background: #F0A868; }
     .step-line.is-done { background: #6FB52C; }
     /* 문장: 상자 사이 선과 점 */
-    /* 문장: 주사위 모양(둥근 사각형), 색은 단어와 같은 오렌지 */
-    .sent .step-circle { border-radius: .8rem; box-shadow: 0 4px 0 #F7C9A0; }
-    .sent .step-circle.is-done { box-shadow: 0 4px 0 #4F8A16; }
-    .sent .step-circle-btn { gap: 6px; }
+    /* 문장: 화살표 띠 단계 */
+    .sent-step { flex: 1; min-width: 0; height: 3.9rem; margin-left: -6px; padding-left: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: #FFEBD9; color: #2A221E; font-size: .875rem; font-weight: 800; line-height: 1.2; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%); }
+    .sent-step:first-child { margin-left: 0; padding-left: 0; border-radius: 14px 0 0 14px; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); }
+    .sent-step.is-now { background: #FF9F5C; }
+    .sent-step.is-done { background: #3F7A12; color: #FFFFFF; }
+    .sent-step:focus-visible { outline: 3px solid #C25200; outline-offset: -6px; }
     /* 오답 노트: 오른쪽 아래 모서리가 살짝 들린 노란 메모지 */
     .memo-note { position: relative; isolation: isolate; margin-top: 10px; margin-bottom: 14px; }
     .memo-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(315deg, #E3C558 0, #FFEA9A 20px, #FFF3C4 64px); border-radius: 3px 3px 46px 3px / 3px 3px 24px 3px; }
@@ -8125,14 +8129,13 @@ window.FB = (function () {
                         </div>
                       </div>
 
-                      <div class="flex items-start px-1 sent">
-                        ${SENTENCE_STAGES.map((st, i) => {
+                      <div class="flex">
+                        ${SENTENCE_STAGES.map(st => {
                           const done = stageDone(st.id);
                           const n = done ? chunkTotal : countChunksDone(spFull, st.chunkKey, chunkTotal);
-                          const link = i > 0 ? `<div class="step-line ${stageDone(SENTENCE_STAGES[i - 1].id) ? 'is-done' : ''}"></div>` : '';
-                          return `${link}<button type="button" onclick="openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')" class="btn-tap step-circle-btn">
-                            <span class="step-circle ${done ? 'is-done' : ''}">${st.label}</span>
-                            ${!done && chunkTotal > 1 && n > 0 ? `<span class="font-mono text-[10px] opacity-70 leading-none">${n}/${chunkTotal}</span>` : ''}
+                          return `<button type="button" onclick="openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')" class="btn-tap sent-step ${done ? 'is-done' : (n > 0 ? 'is-now' : '')}">
+                            <span>${st.label}</span>
+                            <span class="font-mono text-[10px] leading-none">${done ? '완료' : `${n}/${chunkTotal}`}</span>
                           </button>`;
                         }).join('')}
                       </div>
