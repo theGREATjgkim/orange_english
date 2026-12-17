@@ -353,7 +353,8 @@
     #modal-card .overflow-y-auto, #modal-card .overflow-auto, #modal-card .overflow-x-auto { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
     #modal-card .no-scrollbar { touch-action: pan-x pan-y; max-width: 100%; min-width: 0; }
     @supports (-webkit-touch-callout: none) {
-      #modal-card .chunk-bar { touch-action: none; }
+      /* 아이폰·아이패드: 옆으로 밀지 않아도 모든 구간이 보이도록 줄바꿈 */
+      #modal-card .chunk-bar { flex-wrap: wrap; overflow: visible; white-space: normal; row-gap: 6px; }
     }
     /* ===== 홍보 문구(3종 순환) ===== */
     .brand-grad { display: inline-block; background: linear-gradient(90deg, #E96D91, #F28A45, #8B72D9); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -5966,6 +5967,11 @@ window.FB = (function () {
     }
 
     // ---------- 오답 연습장 (세트 목록 하단) ----------
+    function goToWrongNote() {
+      const el = document.getElementById('wrong-note');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function renderWrongNotebook(kind, items) {
       const isWord = kind === 'words';
       const total = items.length;
@@ -5975,7 +5981,7 @@ window.FB = (function () {
         : shown.map(n => `<div class="px-3 py-2 rounded-xl bg-[#FFFBE8] border border-[#EBD584] text-[11px] font-bold text-[#2A221E] leading-snug">${escapeHtml(n.translation || n.sentence)}</div>`).join('');
       const startFn = isWord ? 'startWordReview(null)' : 'openSentenceReviewModal(null)';
       return `
-        <div class="memo-note p-4 pt-5 space-y-3">
+        <div id="wrong-note" class="memo-note p-4 pt-5 space-y-3">
           <div class="memo-tape" aria-hidden="true"></div>
           <div class="relative flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -8234,10 +8240,10 @@ window.FB = (function () {
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
                   <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">
-                    <span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${assignedSets.length}개 세트</span>
                   </h2>
                   <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-[#78675E]">${assignedSets.length}개 세트</span>
+                    <button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button>
                     ${assignedSets.length > 0 ? `
                       <button type="button" onclick="confirmResetAllWordProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button>
                     ` : ''}
@@ -8288,8 +8294,8 @@ window.FB = (function () {
               </div>
 
               <div class="flex items-center justify-between">
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트</h2>
-                <div class="flex items-center gap-2"><span class="text-xs font-bold text-[#78675E]">${orderedSentenceSets.length}개 세트</span><button type="button" onclick="confirmResetAllSentenceProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button></div>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${orderedSentenceSets.length}개 세트</span></h2>
+                <div class="flex items-center gap-2"><button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button><button type="button" onclick="confirmResetAllSentenceProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button></div>
               </div>
               ${orderedSentenceSets.length > 1 ? renderSetSortBar(true) : ''}
 
@@ -10407,29 +10413,6 @@ window.FB = (function () {
       }
       if (e.cancelable) e.preventDefault();
     }
-    // ---- 아이폰·아이패드: 구간 버튼 줄은 손가락 움직임대로 직접 좌우 이동(사파리 기본 가로 스크롤이 안 먹는 문제 대응) ----
-    (function setupIosChunkBarSwipe() {
-      const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const bd = document.getElementById('modal-backdrop');
-      if (!isIOS || !bd) return;
-      let bar = null, x0 = 0, y0 = 0, left0 = 0, axis = '';
-      bd.addEventListener('touchstart', e => {
-        bar = e.touches.length === 1 ? e.target.closest('.chunk-bar') : null;
-        if (!bar) return;
-        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; left0 = bar.scrollLeft; axis = '';
-      }, { passive: true });
-      bd.addEventListener('touchmove', e => {
-        if (!bar) return;
-        const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
-        if (!axis && Math.max(Math.abs(dx), Math.abs(dy)) > 6) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-        if (e.cancelable) e.preventDefault();
-        if (axis === 'x') bar.scrollLeft = left0 - dx;
-      }, { passive: false });
-      const end = () => { bar = null; };
-      bd.addEventListener('touchend', end);
-      bd.addEventListener('touchcancel', end);
-    })();
-
     (function setupModalScrollLock() {
       const bd = document.getElementById('modal-backdrop');
       if (!bd) return;
