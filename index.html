@@ -272,11 +272,14 @@
     #modal-card .modal-btn-confirm { background-color: #FF8A3D !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; min-width: 4.5rem; opacity: 1 !important; visibility: visible !important; }
     #modal-card .modal-btn-confirm.is-danger { background-color: #E11D48 !important; border-color: #BE123C !important; }
     /* 구간 목록의 완료 항목: 아이폰에서 흰색으로 보이지 않도록 연한 초록을 직접 지정 */
-    #modal-card .chunk-row-done { background-color: #DDF3C8 !important; background-image: none !important; border: 1.5px solid #A9D672 !important; -webkit-appearance: none; appearance: none; }
+    #modal-card .chunk-row-done { background-color: #E9F7EF !important; background-image: none !important; border: 1px solid #C3E6D2 !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
     /* 홈 화면의 '관리기능' 버튼: 학생 눈에 덜 띄도록 테두리·배경·그림자를 없애고 작고 흐리게 */
     button[onclick="goToTeacher()"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; padding: 0.4rem 0.5rem !important; font-size: 10px !important; font-weight: 600 !important; color: #78675E !important; opacity: 0.4; }
     button[onclick="goToTeacher()"] svg { width: 11px !important; height: 11px !important; }
     button[onclick="goToTeacher()"]:hover, button[onclick="goToTeacher()"]:active { opacity: 0.8; }
+    /* 단어 칩 영역: 줄바꿈 금지 후에도 칩이 한 줄로 옆으로 퍼지지 않고, 화면 폭 안에서 여러 줄로 쌓이도록 */
+    #order-pool-zone, #sc-pool-zone, #order-answer-zone { display: flex; flex-wrap: wrap; width: 100%; min-width: 0; max-width: min(100%, calc(100vw - 2.5rem)); box-sizing: border-box; overflow-x: hidden; }
+    #order-pool-zone, #sc-pool-zone { justify-content: center; }
     #modal-card.modal-wide {
       max-width: 672px;
     }
