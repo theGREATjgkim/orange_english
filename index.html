@@ -7722,7 +7722,8 @@ window.FB = (function () {
               <span class="text-[#D97706]">시작하세요.</span>
             </h1>
             <p class="text-sm text-[#78675E] mb-7">${escapeHtml(u.name)} 학생, 다시 오신 것을 환영합니다.</p>
-            <button type="button" onclick="state.screen='dashboard'; render();" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#FF8A3D] text-white font-extrabold shadow-warm mb-3">학습 이어하기 <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button>
+            <button type="button" onclick="__exam.student()" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#FFB57D] text-white font-extrabold shadow-warm mb-3">단어시험 <i data-lucide="pencil-line" class="inline w-4 h-4 ml-1"></i></button>
+<button type="button" onclick="state.screen='dashboard'; render();" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#FF8A3D] text-white font-extrabold shadow-warm mb-3">학습 이어하기 <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button>
             <button type="button" onclick="logoutStudent()" class="btn-tap px-5 py-2.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">로그아웃</button>
           </div>
           </div>`;
@@ -9083,7 +9084,8 @@ window.FB = (function () {
 
       const tabs = [
         { id: 'students', label: '학생·비번 관리', icon: 'users' },
-        { id: 'words', label: '단어장 관리', icon: 'book-open' },
+        { id: 'exam', label: '단어시험', icon: 'pencil-line' },
+{ id: 'words', label: '단어장 관리', icon: 'book-open' },
         { id: 'sentences', label: '문장 관리', icon: 'align-left' },
         { id: 'results', label: '학습 결과 리포트', icon: 'clipboard-list' }
       ];
@@ -9123,7 +9125,7 @@ window.FB = (function () {
           </header>
 
           <div class="px-5 md:px-7 pt-3.5 max-w-5xl w-full mx-auto">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 bg-[#FFE8D4]/75 p-1.5 rounded-2xl">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 bg-[#FFE8D4]/75 p-1.5 rounded-2xl">
               ${tabs.map(t => {
                 const active = state.teacherTab === t.id;
                 return `
@@ -9142,7 +9144,8 @@ window.FB = (function () {
           </div>
 
           <div class="px-5 md:px-7 pt-4 max-w-5xl w-full mx-auto space-y-4">
-            ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
+            ${state.teacherTab === 'exam' ? '<div id="exam-tab"></div>' : ''}
+${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             ${state.teacherTab === 'words' ? renderTeacherWordsTab() : ''}
             ${state.teacherTab === 'sentences' ? renderTeacherSentencesTab() : ''}
             ${state.teacherTab === 'results' ? renderTeacherResultsTab() : ''}
@@ -10644,21 +10647,21 @@ window.FB = (function () {
   </script>
 <script>
 (() => {
-const $ = (s) => box.querySelector(s), all = (s) => [...box.querySelectorAll(s)];
+const $ = (s) => root.querySelector(s), all = (s) => [...root.querySelectorAll(s)];
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num = (v) => String(v ?? '').replace(/\D/g, '');
 const mix = (a) => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
 const TYPES = { ek: '영→한 객관식', ke: '한→영 객관식', sp: '철자 쓰기', bl: '예문 빈칸' };
-let F, box, btn, unsub, timer, run = 0;
+let F, box, panel, root, unsub, timer, run = 0;
 const sidNow = () => String(F?.authS.currentUser?.email || '').split('@')[0].split('-v')[0];
 const isT = () => !!F?.authT.currentUser;
 
-const CSS = 'position:fixed;inset:0;z-index:9999;background:#fff;color:#222;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 40px';
-function close() { run++; clearInterval(timer); unsub && unsub(); unsub = null; box.style.display = 'none'; }
+function close() { run++; clearInterval(timer); unsub && unsub(); unsub = null; box.style.display = 'none'; document.body.style.overflow = ''; }
 function show(html) {
-  box.style.display = 'block';
-  box.innerHTML = `<div style="max-width:640px;margin:auto"><button id="x" class="ex-b">닫기</button>${html}</div>`;
+  if (root === panel) { panel.innerHTML = html; return; }
+  box.style.display = 'flex'; document.body.style.overflow = 'hidden';
+  box.innerHTML = `<div class="ex-m"><header><span>단어시험</span><button id="x" class="ex-b">닫기</button></header><main>${html}</main></div>`;
   $('#x').onclick = close;
 }
 const fail = (e) => alert('처리하지 못했습니다. 연결과 권한을 확인해 주세요. (' + (e.code || e.message) + ')');
@@ -10687,6 +10690,7 @@ function make(words, counts) {
 }
 
 function teacher() {
+  close(); root = panel;
   const sets = state.wordSets;
   show(`<h2>단어시험 출제</h2>
   <p>학년 <input id="g" type="number" value="1" class="ex-i"> 반 <input id="c" type="number" value="1" class="ex-i"> <button id="old" class="ex-b">진행·결과 보기</button></p>
@@ -10756,9 +10760,10 @@ async function monitor(k) {
 }
 
 async function student() {
+  close(); root = box;
   const { M, dbS } = F, sid = sidNow(), k = sid.split('-n')[0], me = ++run;
   show('<h2>단어시험 대기 중</h2><p>선생님이 시작하면 문제가 자동으로 열립니다.</p>');
-  let cur = '', offset = 0;
+  let cur = '', offset = 0, ended = false;
   unsub = M.onSnapshot(M.doc(dbS, 'live', k), { includeMetadataChanges: true }, async snap => {
     const L = snap.data();
     if (!L || snap.metadata.fromCache || me !== run) return;
@@ -10770,9 +10775,9 @@ async function student() {
         return;
       }
       const sent = 'exsent_' + L.id + sid, draft = 'exans_' + L.id + sid;
-      if (cur === L.id) { if (L.end && $('#send')) $('#send').dataset.force = 1; return; }
+      if (cur === L.id) { ended = !!L.end; return; }
       if (L.end || localStorage.getItem(sent)) { if (localStorage.getItem(sent)) show('<h2>제출했습니다</h2><p>결과 공개를 기다려 주세요.</p>'); return; }
-      cur = L.id;
+      cur = L.id; ended = false;
       const ping = M.doc(dbS, ...base, 'ping', sid);
       await M.setDoc(ping, { t: M.serverTimestamp() });
       offset = (await M.getDocFromServer(ping)).data().t.toMillis() - Date.now();
@@ -10780,9 +10785,29 @@ async function student() {
       if (Date.now() + offset >= until) return show('<h2>시험 시간이 끝났습니다</h2>');
       let a = L.q.map(() => '');
       try { a = JSON.parse(localStorage.getItem(draft)) || a; } catch (e) {}
-      show(`<h2 id="t" style="position:sticky;top:0;background:#fff"></h2>` + L.q.map((q, i) => `<p><b>${i + 1}. ${esc(q.p)}</b></p>` +
-        (q.o ? q.o.map(o => `<label style="display:block;padding:8px"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')
-             : `<input data-i="${i}" value="${esc(a[i])}" class="ex-b" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자">`)).join('') + '<p><button id="send" class="ex-b ex-p">제출하기</button></p>');
+      const N = L.q.length;
+      show(`<div class="ex-top"><b id="p"></b><b id="t"></b></div><div class="ex-view"><div id="tr">` + L.q.map((q, i) =>
+        `<section><small>${TYPES[q.t]}</small><h2>${esc(q.p)}</h2>` +
+        (q.o ? q.o.map(o => `<label class="ex-o"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')
+             : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자 입력">`) + '</section>').join('') +
+        `<section><h2>답안 확인</h2><p id="left"></p><div class="ex-g">${L.q.map((q, i) => `<button class="ex-b" data-go="${i}">${i + 1}</button>`).join('')}</div><button id="send" class="ex-b ex-p ex-w">답안 제출</button></section></div></div>
+        <div class="ex-nav"><button id="pr" class="ex-b">이전</button><button id="nx" class="ex-b ex-p">다음</button></div>`);
+      let at = 0, sx = 0;
+      const go = (n) => {
+        at = Math.max(0, Math.min(N, n));
+        if (document.activeElement) document.activeElement.blur();
+        $('#tr').style.transform = `translateX(-${at * 100}%)`;
+        all('section').forEach((e, i) => e.inert = i !== at);
+        $('#p').textContent = at < N ? `${at + 1} / ${N}` : '제출';
+        $('#pr').disabled = !at; $('#nx').style.visibility = at < N ? '' : 'hidden';
+        $('#left').textContent = `안 푼 문제 ${a.filter(v => !v).length}개. 번호를 누르면 돌아가서 고칠 수 있어요.`;
+        all('[data-go]').forEach(b => b.classList.toggle('ex-done', !!a[b.dataset.go]));
+      };
+      $('#pr').onclick = () => go(at - 1); $('#nx').onclick = () => go(at + 1);
+      all('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+      $('.ex-view').ontouchstart = (e) => { sx = e.touches[0].clientX; };
+      $('.ex-view').ontouchend = (e) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); };
+      go(0);
       all('[data-i]').forEach(e => e.oninput = () => { a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); });
       let busy = false;
       const submit = async () => {
@@ -10799,7 +10824,7 @@ async function student() {
         if (!$('#t')) return;
         const left = Math.max(0, Math.ceil((until - Date.now() - offset) / 1000));
         $('#t').textContent = `남은 시간 ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-        if (!left || $('#send').dataset.force) submit();
+        if (!left || ended) submit();
       }, 500);
     } catch (e) { cur = ''; fail(e); }
   }, fail);
@@ -10807,14 +10832,39 @@ async function student() {
 
 (async () => {
   F = await window.__oeFb();
-  document.head.insertAdjacentHTML('beforeend', '<style>.ex-b{border:1px solid #f97316;border-radius:10px;padding:8px 12px;margin:4px 0;background:#fff;color:#222}.ex-p{background:#ea580c;color:#fff}.ex-i{border:1px solid #ccc;border-radius:8px;width:64px;padding:4px}</style>');
-  box = document.createElement('div'); box.style.cssText = CSS; box.style.display = 'none';
-  btn = document.createElement('button'); btn.className = 'ex-b ex-p'; btn.textContent = '단어시험';
-  btn.style.cssText = 'position:fixed;left:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:40;display:none';
-  document.body.append(btn, box);
-  const asT = () => isT() && state.screen === 'teacher';
-  btn.onclick = () => asT() ? teacher() : student();
-  setInterval(() => { btn.style.display = asT() || (state.screen === 'dashboard' && sidNow()) ? 'block' : 'none'; }, 700);
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.ex-bg{position:fixed;inset:0;z-index:9999;background:rgba(42,34,30,.55);align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.ex-m{width:100%;max-width:720px;height:100%;display:flex;flex-direction:column;background:#FFF9F3;color:#2A221E;border-radius:24px;overflow:hidden}
+.ex-m header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#FF8A3D;color:#fff;font-weight:800;font-size:18px}
+.ex-m main{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column}.ex-m main>*{flex-shrink:0}
+.ex-m h2{font-size:22px;font-weight:800;margin:8px 0 16px}.ex-m h3{font-weight:800;margin:12px 0}
+.ex-tab h2{font-size:16px;font-weight:800;margin:0 0 10px}.ex-tab h3{font-weight:800;margin:12px 0}.ex-tab p{margin:8px 0}
+.ex-b{border:1px solid #F5DEC8;border-radius:14px;padding:9px 14px;margin:4px 2px;background:#fff;color:#2A221E;font-weight:700}
+.ex-b:disabled{opacity:.4}.ex-p,.ex-done{background:#FF8A3D;border-color:#FF8A3D;color:#fff}.ex-w{width:100%;padding:15px;margin-top:16px}
+.ex-i{border:1px solid #F5DEC8;border-radius:10px;width:64px;padding:6px;background:#fff}
+.ex-top{display:flex;justify-content:space-between;color:#FF7014;font-size:17px}
+.ex-m main>.ex-view{flex:1 0 0;min-height:0;overflow:hidden}#tr{display:flex;height:100%;transition:transform .25s}
+#tr section{flex:0 0 100%;overflow:auto;padding:8px 4px;text-align:center}
+.ex-o{display:block;margin:10px 0}.ex-o input{position:absolute;opacity:0}
+.ex-o span{display:block;padding:14px;border-radius:16px;background:#fff;border:2px solid #F5DEC8;font-weight:700}
+.ex-o input:checked+span{background:#FFEBD9;border-color:#FF8A3D}.ex-o input:focus-visible+span{outline:2px solid #2A221E}
+.ex-t{width:100%;padding:16px;font-size:20px;text-align:center;border:2px solid #F5DEC8;border-radius:16px;background:#fff}
+.ex-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ex-nav{display:flex;justify-content:space-between;padding-top:8px}.ex-nav button{min-width:110px}
+</style>`);
+  box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
+  document.body.append(box);
+  window.__exam = { student };
+  // 관리 콘솔 탭: 화면이 다시 그려져도 입력 중이던 내용을 유지
+  panel = document.createElement('div'); panel.className = 'ex-tab bg-white border border-[#F5DEC8] rounded-2xl p-4';
+  const mount = () => {
+    if (state.screen !== 'teacher' || !isT()) { if (panel.innerHTML) { if (root === panel) close(); panel.innerHTML = ''; } return; }
+    const host = document.getElementById('exam-tab');
+    if (!host || host.firstChild === panel) return;
+    host.append(panel);
+    if (!panel.innerHTML) teacher();
+  };
+  new MutationObserver(mount).observe(document.getElementById('app'), { childList: true, subtree: true });
+  mount();
 })();
 })();
 </script>
