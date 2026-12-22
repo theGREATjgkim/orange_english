@@ -10699,31 +10699,39 @@ const indexRef = () => F.M.doc(F.dbT, 'exams', K + '_index');
 
 async function teacher() {
   close(); root = panel;
-  const me = ++tok, [g, c] = K.match(/\d+/g);
-  panel.innerHTML = `<div class="ex-sub">${['출제', '결과', '통계'].map(t => `<button class="ex-b ${t === tab ? 'ex-p' : ''}" data-t="${t}">${t}</button>`).join('')}</div>
-    <p>학년 <input id="g" type="number" value="${g}" class="ex-i"> 반 <input id="c" type="number" value="${c}" class="ex-i"></p><div id="body">불러오는 중</div>`;
+  const me = ++tok, info = FB.teacherInfo();
+  let classes = [...new Set((state.students || []).filter(s => num(s.grade)).map(s => `g${num(s.grade)}-c${num(s.classNum)}`))];
+  if (info && info.role !== 'admin' && info.classIds?.length) classes = info.classIds.slice();
+  classes.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  if (classes.length && !classes.includes(K)) K = classes[0];
+  const label = (k) => { const [g, c] = k.match(/\d+/g); return `${g}학년 ${c}반`; };
+  panel.innerHTML = `<div class="ex-head"><div><b>단어시험</b><small>세트별로 출제하고 결과를 확인해요</small></div><select id="cls" aria-label="학급 선택">${classes.map(k => `<option value="${k}" ${k === K ? 'selected' : ''}>${label(k)}</option>`).join('')}</select></div>
+    <div class="ex-sub">${['출제', '결과', '통계'].map(t => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div><div id="body"><div class="ex-sec">불러오는 중</div></div>`;
+  $('#cls').onchange = (e) => { K = e.target.value; teacher(); };
   all('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; teacher(); });
-  $('#g').onchange = $('#c').onchange = () => { K = `g${num($('#g').value)}-c${num($('#c').value)}`; teacher(); };
   try {
     const list = (await F.M.getDoc(indexRef())).data()?.list || {};
     if (me !== tok) return;
     const exams = Object.entries(list).map(([id, e]) => ({ id, ...e })).sort((a, b) => b.at - a.at);
+    F.M.updateDoc(F.M.doc(F.dbT, 'live', K), { history: exams.filter(e => e.rows).map(e => ({ id: e.id, title: e.title, at: e.at })) }).catch(() => {});
     ({ 출제: compose, 결과: results, 통계: stats })[tab](exams);
   } catch (e) { fail(e); }
 }
 
 function compose(exams) {
   const sets = state.wordSets;
-  $('#body').innerHTML = `<h3>1. 세트 선택</h3>${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-row"><input type="radio" name="set" value="${i}"> ${esc(s.title)} <small>${s.words.length}단어, ${e ? `${day(e.at)} 실시${e.rows ? `, 평균 ${avg(e.rows)}점` : ', 채점 전'}` : '미실시'}</small></label>`; }).join('')}
-    <h3>2. 유형별 문항 수</h3>${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-row">${v} <input id="${k}" type="number" min="0" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}
-    <h3>3. 시간</h3><p><input id="m" type="number" min="1" value="10" class="ex-i">분</p><button id="mk" class="ex-b ex-p">문제 미리보기</button><div id="pv"></div>`;
+  $('#body').innerHTML = `<div class="ex-sec"><h3>1. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
+    <div class="ex-sec"><h3>2. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}</div></div>
+    <div class="ex-sec"><h3>3. 전체 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기</button><div id="pv"></div>`;
+  const sum = () => { $('#sum').textContent = `총 ${Object.keys(TYPES).reduce((n, k) => n + (+$('#' + k).value || 0), 0)}문항`; };
+  Object.keys(TYPES).forEach(k => $('#' + k).oninput = sum); sum();
   $('#mk').onclick = () => {
     const set = sets[$('[name=set]:checked')?.value];
     if (!set) return alert('세트를 선택해 주세요.');
     const counts = Object.fromEntries(Object.keys(TYPES).map(k => [k, +$('#' + k).value || 0]));
     const list = make(set.words, counts), want = Object.values(counts).reduce((a, b) => a + b, 0);
     const draw = () => {
-      $('#pv').innerHTML = `<p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '<button id="go" class="ex-b ex-p">시험 시작</button>';
+      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
       all('[data-del]').forEach(b => b.onclick = () => { list.splice(+b.dataset.del, 1); draw(); });
       $('#go').onclick = async () => {
         const { M, dbT } = F, at = Date.now(), id = K + '_' + at;
@@ -10756,7 +10764,7 @@ function results(exams) {
       const items = (ex.q || []).map((q, i) => [i + 1, TYPES[q.t], q.w, ex.miss ? Math.round((1 - ex.miss[i] / (rows.length || 1)) * 100) + '%' : '-']);
       const absent = people.filter(p => !rows.some(r => r.sid === p.sid)).map(p => p.name);
       $('#d').innerHTML = `<h3>진행</h3><p id="n"></p><button id="end" class="ex-b">시험 종료</button> <button id="gr" class="ex-b ex-p">${ex.rows ? '다시 채점' : '채점하고 결과 공개'}</button> <button id="del" class="ex-b">기록 삭제</button>` + (ex.rows ? `
-        <h3>요약</h3><p>응시 ${rows.length}명, 평균 ${avg(rows) ?? '-'}점, 최고 ${rows.length ? Math.max(...rows.map(r => r.score)) : '-'}개, 최저 ${rows.length ? Math.min(...rows.map(r => r.score)) : '-'}개</p><p>미응시: ${esc(absent.join(', ') || '없음')}</p>
+        <div class="ex-grid ex-stats">${[['응시', rows.length + '명'], ['평균', (avg(rows) ?? '-') + '점'], ['최고', rows.length ? Math.max(...rows.map(r => r.score)) + '개' : '-'], ['최저', rows.length ? Math.min(...rows.map(r => r.score)) + '개' : '-']].map(([a, b]) => `<div class="ex-tile">${a}<b>${b}</b></div>`).join('')}</div><p><b>미응시</b> ${esc(absent.join(', ') || '없음')}</p>
         <h3>학생별 점수</h3><button id="so" class="ex-b">${byScore ? '번호순' : '점수순'}</button>${table(['번호', '이름', '점수'], scoreRows)}
         <h3>문항별 정답률</h3>${table(['문항', '유형', '단어', '정답률'], items)}<button id="csv" class="ex-b">엑셀용 저장</button>` : '');
       unsub && unsub();
@@ -10802,13 +10810,35 @@ function stats(exams) {
   const words = {};
   done.forEach(e => e.q.forEach((q, i) => { const x = words[q.w] || (words[q.w] = [0, 0]); x[0] += e.miss[i]; x[1] += e.rows.length; }));
   const hard = Object.entries(words).filter(([, x]) => x[0]).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).slice(0, 15);
-  $('#body').innerHTML = `<h3>세트별 평균</h3>${done.map(e => `<p>${esc(e.title)} <b>${avg(e.rows) ?? '-'}점</b><span class="ex-bar"><i style="width:${avg(e.rows) || 0}%"></i></span></p>`).join('')}
-    <h3>학생별 점수 추이</h3>${table(head, matrix)}<button id="csv" class="ex-b">엑셀용 저장</button>
-    <h3>자주 틀린 단어</h3>${table(['단어', '오답률'], hard.map(([w, x]) => [w, Math.round(x[0] / x[1] * 100) + '%']))}`;
+  $('#body').innerHTML = `<div class="ex-sec"><h3>세트별 평균</h3>${done.map(e => `<p>${esc(e.title)} <b>${avg(e.rows) ?? '-'}점</b><span class="ex-bar"><i style="width:${avg(e.rows) || 0}%"></i></span></p>`).join('')}
+    </div><div class="ex-sec"><h3>학생별 점수 추이</h3>${table(head, matrix)}<button id="csv" class="ex-b">엑셀용 저장</button>
+    </div><div class="ex-sec"><h3>자주 틀린 단어</h3>${table(['단어', '오답률'], hard.map(([w, x]) => [w, Math.round(x[0] / x[1] * 100) + '%']))}</div>`;
   $('#csv').onclick = () => csv(K + '_통계', [head, ...matrix]);
 }
 
 async function student() {
+  close(); root = box;
+  const { M, dbS } = F, sid = sidNow(), k = sid.split('-n')[0], me = ++run;
+  show('<p>불러오는 중</p>');
+  let seq = 0;
+  unsub = M.onSnapshot(M.doc(dbS, 'live', k), async snap => {
+    const n = ++seq, L = snap.data() || {};
+    try {
+      const got = await Promise.all((L.history || []).map(async h => ({ ...h, s: (await M.getDoc(M.doc(dbS, 'exams', h.id, 'scores', sid))).data() })));
+      if (me !== run || n !== seq) return;
+      const bySet = {};
+      got.sort((a, b) => a.at - b.at).forEach(h => bySet[h.title] = h);
+      const cards = Object.values(bySet).reverse().map(h => {
+        const p = h.s ? Math.round(h.s.score / h.s.total * 100) : null;
+        return `<div class="ex-card"><div><b>${esc(h.title)}</b><small>${new Date(h.at).toLocaleDateString('ko-KR')}${h.s ? `, ${h.s.total}문항 중 ${h.s.score}개` : ''}</small></div><strong>${p === null ? '미응시' : p + '점'}</strong></div>`;
+      }).join('');
+      show(`<h2>내 점수</h2>${cards || '<div class="ex-card">아직 공개된 점수가 없어요.</div>'}<button id="join" class="ex-b ex-p ex-w">단어시험 참여</button>`);
+      $('#join').onclick = join;
+    } catch (e) { fail(e); }
+  }, fail);
+}
+
+async function join() {
   close(); root = box;
   const { M, dbS } = F, sid = sidNow(), k = sid.split('-n')[0], me = ++run;
   show('<h2>단어시험 대기 중</h2><p>선생님이 시작하면 문제가 자동으로 열립니다.</p>');
@@ -10820,7 +10850,15 @@ async function student() {
       const base = ['exams', L.id];
       if (L.open) {
         const s = (await M.getDoc(M.doc(dbS, ...base, 'scores', sid))).data();
-        if (s && me === run) { clearInterval(timer); show(`<h2>내 점수 ${s.score} / ${s.total}</h2>`); }
+        if (s && me === run) {
+          clearInterval(timer);
+          const p = Math.round(s.score / s.total * 100);
+          show(`<div class="ex-res"><h2>${p === 100 ? 'Perfect! 만점이에요' : p >= 80 ? 'Great job! 아주 잘했어요' : p >= 60 ? 'Good! 잘하고 있어요' : 'Keep going! 다시 도전해요'}</h2>
+            <div class="ex-ring" style="--p:${p}%"><div><b>${p}</b>점</div></div>
+            <div class="ex-two"><span class="ex-ok">맞음<b>${s.score}</b></span><span class="ex-no">틀림<b>${s.total - s.score}</b></span></div>
+            <button id="back" class="ex-b ex-p ex-w">내 점수 모두 보기</button></div>`);
+          $('#back').onclick = student;
+        }
         return;
       }
       const sent = 'exsent_' + L.id + sid, draft = 'exans_' + L.id + sid;
@@ -10888,9 +10926,21 @@ async function student() {
 .ex-m main{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column}.ex-m main>*{flex-shrink:0}
 .ex-m h2{font-size:22px;font-weight:800;margin:8px 0 16px}.ex-m h3{font-weight:800;margin:12px 0}
 .ex-tab h2{font-size:16px;font-weight:800;margin:0 0 10px}.ex-tab h3{font-weight:800;margin:12px 0}.ex-tab p{margin:8px 0}
-.ex-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.ex-row{display:block;padding:6px 0}
-.ex-tb{width:100%;border-collapse:collapse;margin:6px 0}.ex-tb th,.ex-tb td{border-bottom:1px solid #F5DEC8;padding:6px;text-align:left;white-space:nowrap}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FF8A3D;color:#fff;border-radius:20px;padding:14px 16px}.ex-head b{font-size:18px;display:block}.ex-head small{font-size:12px}
+.ex-head select{background:#fff;color:#2A221E;border:0;border-radius:12px;padding:9px 12px;font-weight:800}
+.ex-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#FFE8D4;padding:5px;border-radius:16px;margin:10px 0}.ex-sub button{padding:9px;border-radius:12px;font-weight:800;color:#78675E}.ex-sub button.on{background:#fff;color:#FF7014}
+.ex-sec,#d,.ex-tab #body>h3~*{min-width:0}.ex-sec,#d{background:#fff;border:1px solid #F5DEC8;border-radius:20px;padding:16px;margin:10px 0}
+.ex-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ex-set{display:flex;align-items:center;gap:10px;border:2px solid #F5DEC8;border-radius:14px;padding:10px 12px;cursor:pointer}.ex-set:has(:checked){border-color:#FF8A3D;background:#FFF3E8}.ex-set input{accent-color:#FF8A3D}.ex-set span{flex:1}.ex-set small{display:block;color:#78675E}
+.ex-set em,.ex-pill{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F3EFEC;color:#78675E;white-space:nowrap}.ex-set em.done{background:#E7F6EC;color:#15803D}.ex-set em.wait,.ex-pill{background:#FFEBD9;color:#C2540A}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.ex-tile{background:#FFF9F3;border:1px solid #F5DEC8;border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:13px}.ex-tile input{display:block;margin:6px auto 0;font-size:18px;text-align:center}.ex-tile b{display:block;font-size:24px;color:#FF7014}
+.ex-row{display:block;padding:6px 0}
+.ex-tb{width:100%;border-collapse:collapse;margin:6px 0}.ex-tb th{background:#FFEBD9}.ex-tb th,.ex-tb td{border-bottom:1px solid #F5DEC8;padding:6px;text-align:left;white-space:nowrap}
 .ex-bar{display:block;height:8px;background:#FFEBD9;border-radius:8px}.ex-bar i{display:block;height:8px;background:#FF8A3D;border-radius:8px}
+.ex-card{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:2px solid #F5DEC8;border-radius:18px;padding:14px;margin:8px 0}.ex-card small{display:block;color:#78675E}.ex-card strong{font-size:22px;color:#FF7014;white-space:nowrap}
+.ex-res{margin:auto;width:100%;max-width:340px;text-align:center}
+.ex-ring{width:210px;height:210px;margin:8px auto 20px;border-radius:50%;background:conic-gradient(#FF8A3D var(--p),#FFEBD9 0);display:grid;place-items:center}.ex-ring>div{width:166px;height:166px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;align-items:baseline;align-content:center;flex-wrap:wrap;color:#FF7014;font-weight:800;font-size:22px}.ex-ring b{font-size:68px}
+.ex-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ex-two span{border-radius:16px;padding:10px;font-weight:700}.ex-two b{display:block;font-size:30px}.ex-ok{background:#E7F6EC;color:#15803D}.ex-no{background:#FFE9E5;color:#C2410C}
 .ex-b{border:1px solid #F5DEC8;border-radius:14px;padding:9px 14px;margin:4px 2px;background:#fff;color:#2A221E;font-weight:700}
 .ex-b:disabled{opacity:.4}.ex-p,.ex-done{background:#FF8A3D;border-color:#FF8A3D;color:#fff}.ex-w{width:100%;padding:15px;margin-top:16px}
 .ex-i{border:1px solid #F5DEC8;border-radius:10px;width:64px;padding:6px;background:#fff}
@@ -10907,7 +10957,7 @@ async function student() {
   document.body.append(box);
   window.__exam = { student };
   // 관리 콘솔 탭: 화면이 다시 그려져도 입력 중이던 내용을 유지
-  panel = document.createElement('div'); panel.className = 'ex-tab bg-white border border-[#F5DEC8] rounded-2xl p-4';
+  panel = document.createElement('div'); panel.className = 'ex-tab';
   const mount = () => {
     if (state.screen !== 'teacher' || !isT()) { if (panel.innerHTML) { if (root === panel) close(); panel.innerHTML = ''; } return; }
     const host = document.getElementById('exam-tab');
