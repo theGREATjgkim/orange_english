@@ -10683,42 +10683,58 @@ function make(words, counts) {
         q.o = mix([ans, ...wrong]);
       }
       const ok = t === 'sp' ? words.filter(x => x.meaning === w.meaning).map(x => x.word) : [ans];
-      used.add(w.word); out.push({ q, ok }); n++;
+      used.add(w.word); out.push({ q, ok, w: w.word }); n++;
     }
   }
   return mix(out);
 }
 
-function teacher() {
+let tab = '출제', K = 'g1-c1', tok = 0;
+const day = (t) => new Date(t).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
+const avg = (r) => r && r.length ? Math.round(r.reduce((s, x) => s + x.score / x.total * 100, 0) / r.length) : null;
+const table = (head, rows) => `<div style="overflow-x:auto"><table class="ex-tb"><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const csv = (name, rows) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' })); a.download = name + '.csv'; a.click(); };
+const roster = () => (state.students || []).filter(s => `g${num(s.grade)}-c${num(s.classNum)}` === K).map(s => ({ sid: `${K}-n${num(s.number)}`, n: +num(s.number), name: s.name })).sort((a, b) => a.n - b.n);
+const indexRef = () => F.M.doc(F.dbT, 'exams', K + '_index');
+
+async function teacher() {
   close(); root = panel;
+  const me = ++tok, [g, c] = K.match(/\d+/g);
+  panel.innerHTML = `<div class="ex-sub">${['출제', '결과', '통계'].map(t => `<button class="ex-b ${t === tab ? 'ex-p' : ''}" data-t="${t}">${t}</button>`).join('')}</div>
+    <p>학년 <input id="g" type="number" value="${g}" class="ex-i"> 반 <input id="c" type="number" value="${c}" class="ex-i"></p><div id="body">불러오는 중</div>`;
+  all('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; teacher(); });
+  $('#g').onchange = $('#c').onchange = () => { K = `g${num($('#g').value)}-c${num($('#c').value)}`; teacher(); };
+  try {
+    const list = (await F.M.getDoc(indexRef())).data()?.list || {};
+    if (me !== tok) return;
+    const exams = Object.entries(list).map(([id, e]) => ({ id, ...e })).sort((a, b) => b.at - a.at);
+    ({ 출제: compose, 결과: results, 통계: stats })[tab](exams);
+  } catch (e) { fail(e); }
+}
+
+function compose(exams) {
   const sets = state.wordSets;
-  show(`<h2>단어시험 출제</h2>
-  <p>학년 <input id="g" type="number" value="1" class="ex-i"> 반 <input id="c" type="number" value="1" class="ex-i"> <button id="old" class="ex-b">진행·결과 보기</button></p>
-  ${sets.map((s, i) => `<label style="display:block"><input type="checkbox" class="s" value="${i}"> ${esc(s.title)}</label>`).join('')}
-  <p>${Object.entries(TYPES).map(([k, v], i) => `${v} <input id="${k}" type="number" min="0" value="${[8,6,6,0][i]}" class="ex-i">문항`).join('<br>')}</p>
-  <p>전체 시간 <input id="m" type="number" min="1" value="10" class="ex-i">분</p>
-  <button id="mk" class="ex-b ex-p">문제 미리보기</button><div id="pv"></div>`);
-  const key = () => `g${num($('#g').value)}-c${num($('#c').value)}`;
-  $('#old').onclick = () => monitor(key()).catch(fail);
+  $('#body').innerHTML = `<h3>1. 세트 선택</h3>${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-row"><input type="radio" name="set" value="${i}"> ${esc(s.title)} <small>${s.words.length}단어, ${e ? `${day(e.at)} 실시${e.rows ? `, 평균 ${avg(e.rows)}점` : ', 채점 전'}` : '미실시'}</small></label>`; }).join('')}
+    <h3>2. 유형별 문항 수</h3>${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-row">${v} <input id="${k}" type="number" min="0" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}
+    <h3>3. 시간</h3><p><input id="m" type="number" min="1" value="10" class="ex-i">분</p><button id="mk" class="ex-b ex-p">문제 미리보기</button><div id="pv"></div>`;
   $('#mk').onclick = () => {
-    const words = all('.s:checked').flatMap(e => sets[e.value].words);
+    const set = sets[$('[name=set]:checked')?.value];
+    if (!set) return alert('세트를 선택해 주세요.');
     const counts = Object.fromEntries(Object.keys(TYPES).map(k => [k, +$('#' + k).value || 0]));
-    const want = Object.values(counts).reduce((a, b) => a + b, 0);
-    let list = make(words, counts);
-    if (!list.length) return alert('세트와 문항 수를 확인해 주세요.');
+    const list = make(set.words, counts), want = Object.values(counts).reduce((a, b) => a + b, 0);
     const draw = () => {
-      $('#pv').innerHTML = `<p>${list.length}문항 생성${list.length < want ? ` (요청 ${want}문항, 단어나 예문이 부족합니다)` : ''}</p>` +
-        list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b del" data-i="${i}">빼기</button></p>`).join('') +
-        '<button id="go" class="ex-b ex-p">지금 시험 시작</button>';
-      all('.del').forEach(b => b.onclick = () => { list.splice(+b.dataset.i, 1); draw(); });
+      $('#pv').innerHTML = `<p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '<button id="go" class="ex-b ex-p">시험 시작</button>';
+      all('[data-del]').forEach(b => b.onclick = () => { list.splice(+b.dataset.del, 1); draw(); });
       $('#go').onclick = async () => {
-        const k = key(), id = k + '_' + Date.now(), { M, dbT } = F;
-        if (!list.length || !confirm(k + ' 학급의 시험을 시작할까요?')) return;
+        const { M, dbT } = F, at = Date.now(), id = K + '_' + at;
+        const warn = (exams.some(e => e.set === set.id) ? '이미 시험을 본 세트입니다.\n' : '') + (exams.some(e => !e.rows) ? '채점 전인 시험이 있습니다. 새로 시작하면 그 시험은 마감됩니다.\n' : '');
+        if (!list.length || !confirm(warn + `${K} 학급의 시험을 시작할까요?`)) return;
         try {
           const w = M.writeBatch(dbT);
-          w.set(M.doc(dbT, 'exams', id), { classKey: k, key: list.map(x => ({ ok: x.ok })) });
-          w.set(M.doc(dbT, 'live', k), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false });
-          await w.commit(); await monitor(k);
+          w.set(M.doc(dbT, 'exams', id), { classKey: K, key: list.map(x => ({ ok: x.ok })) });
+          w.set(M.doc(dbT, 'live', K), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false });
+          w.set(indexRef(), { list: { [id]: { set: set.id, title: set.title, at, q: list.map(x => ({ p: x.q.p, t: x.q.t, w: x.w })) } } }, { merge: true });
+          await w.commit(); tab = '결과'; teacher();
         } catch (e) { fail(e); }
       };
     };
@@ -10726,37 +10742,70 @@ function teacher() {
   };
 }
 
-async function monitor(k) {
-  const { M, dbT } = F, live = (await M.getDoc(M.doc(dbT, 'live', k))).data();
-  if (!live) return alert('이 학급의 시험이 없습니다.');
-  const col = M.collection(dbT, 'exams', live.id, 'answers');
-  show(`<h2>${k} 시험 현황</h2><p id="n"></p><button id="end" class="ex-b">시험 종료</button> <button id="gr" class="ex-b ex-p">채점하고 결과 공개</button><div id="r"></div>`);
-  unsub && unsub();
-  unsub = M.onSnapshot(col, s => { if ($('#n')) $('#n').textContent = `제출 ${s.size}명`; });
-  $('#end').onclick = () => M.updateDoc(M.doc(dbT, 'live', k), { end: true }).catch(fail);
-  $('#gr').onclick = async () => {
-    try {
-      const keys = (await M.getDoc(M.doc(dbT, 'exams', live.id))).data().key;
-      const miss = keys.map(() => 0), w = M.writeBatch(dbT), rows = [];
-      (await M.getDocs(col)).forEach(d => {
-        const a = d.data().a; let score = 0;
-        keys.forEach((x, i) => x.ok.some(v => norm(v) === norm(a[i])) ? score++ : miss[i]++);
-        const st = (state.students || []).find(s => `g${num(s.grade)}-c${num(s.classNum)}-n${num(s.number)}` === d.id);
-        rows.push([+d.id.split('-n')[1], st?.name || d.id, score, keys.length]);
-        w.set(M.doc(dbT, 'exams', live.id, 'scores', d.id), { score, total: keys.length });
-      });
-      w.update(M.doc(dbT, 'live', k), { end: true, open: true });
-      await w.commit();
-      rows.sort((a, b) => a[0] - b[0]);
-      $('#r').innerHTML = rows.map(r => `<p>${r[0]}번 ${esc(r[1])}: ${r[2]}/${r[3]}</p>`).join('') +
-        '<h3>문항별 오답 수</h3>' + miss.map((n, i) => `<p>${i + 1}. ${esc(live.q[i].p)}: ${n}명</p>`).join('') + '<button id="csv" class="ex-b">엑셀용 저장</button>';
-      $('#csv').onclick = () => {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob(['\ufeff번호,이름,점수,문항\n' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' }));
-        a.download = live.id + '.csv'; a.click();
+function results(exams) {
+  if (!exams.length) return void ($('#body').textContent = '이 학급의 시험 기록이 없습니다.');
+  $('#body').innerHTML = `<select id="sel" class="ex-b ex-w">${exams.map((e, i) => `<option value="${i}">${day(e.at)} ${esc(e.title)}${e.rows ? '' : ' (채점 전)'}</option>`).join('')}</select><div id="d"></div>`;
+  const open = (ex) => {
+    const { M, dbT } = F, rows = ex.rows || [], people = roster();
+    const nameOf = (sid) => people.find(p => p.sid === sid)?.name || sid;
+    const col = M.collection(dbT, 'exams', ex.id, 'answers');
+    let byScore = false;
+    const draw = () => {
+      const sorted = [...rows].sort((a, b) => byScore ? b.score - a.score : a.sid.split('-n')[1] - b.sid.split('-n')[1]);
+      const scoreRows = sorted.map(r => [r.sid.split('-n')[1], nameOf(r.sid), `${r.score}/${r.total}`]);
+      const items = (ex.q || []).map((q, i) => [i + 1, TYPES[q.t], q.w, ex.miss ? Math.round((1 - ex.miss[i] / (rows.length || 1)) * 100) + '%' : '-']);
+      const absent = people.filter(p => !rows.some(r => r.sid === p.sid)).map(p => p.name);
+      $('#d').innerHTML = `<h3>진행</h3><p id="n"></p><button id="end" class="ex-b">시험 종료</button> <button id="gr" class="ex-b ex-p">${ex.rows ? '다시 채점' : '채점하고 결과 공개'}</button> <button id="del" class="ex-b">기록 삭제</button>` + (ex.rows ? `
+        <h3>요약</h3><p>응시 ${rows.length}명, 평균 ${avg(rows) ?? '-'}점, 최고 ${rows.length ? Math.max(...rows.map(r => r.score)) : '-'}개, 최저 ${rows.length ? Math.min(...rows.map(r => r.score)) : '-'}개</p><p>미응시: ${esc(absent.join(', ') || '없음')}</p>
+        <h3>학생별 점수</h3><button id="so" class="ex-b">${byScore ? '번호순' : '점수순'}</button>${table(['번호', '이름', '점수'], scoreRows)}
+        <h3>문항별 정답률</h3>${table(['문항', '유형', '단어', '정답률'], items)}<button id="csv" class="ex-b">엑셀용 저장</button>` : '');
+      unsub && unsub();
+      unsub = M.onSnapshot(col, s => { if ($('#n')) $('#n').textContent = `제출 ${s.size} / ${people.length}명`; });
+      const current = async () => (await M.getDoc(M.doc(dbT, 'live', K))).data()?.id === ex.id;
+      $('#end').onclick = async () => { try { if (!await current()) return alert('이미 마감된 시험입니다.'); await M.updateDoc(M.doc(dbT, 'live', K), { end: true }); alert('종료했습니다.'); } catch (e) { fail(e); } };
+      $('#gr').onclick = async () => {
+        if (!confirm('채점하면 시험이 마감됩니다. 계속할까요?')) return;
+        try {
+          const keys = (await M.getDoc(M.doc(dbT, 'exams', ex.id))).data().key;
+          const miss = keys.map(() => 0), out = [], w = M.writeBatch(dbT);
+          (await M.getDocs(col)).forEach(d => {
+            const a = d.data().a; let score = 0;
+            keys.forEach((x, i) => x.ok.some(v => norm(v) === norm(a[i])) ? score++ : miss[i]++);
+            out.push({ sid: d.id, score, total: keys.length });
+            w.set(M.doc(dbT, 'exams', ex.id, 'scores', d.id), { score, total: keys.length });
+          });
+          if (await current()) w.update(M.doc(dbT, 'live', K), { end: true, open: true });
+          w.set(indexRef(), { list: { [ex.id]: { rows: out, miss } } }, { merge: true });
+          await w.commit(); teacher();
+        } catch (e) { fail(e); }
       };
-    } catch (e) { fail(e); }
+      $('#del').onclick = async () => {
+        if (!confirm('결과와 통계에서 이 시험을 삭제할까요?')) return;
+        try { if (await current()) await M.updateDoc(M.doc(dbT, 'live', K), { end: true }); await M.updateDoc(indexRef(), { ['list.' + ex.id]: M.deleteField() }); teacher(); } catch (e) { fail(e); }
+      };
+      if (ex.rows) {
+        $('#so').onclick = () => { byScore = !byScore; draw(); };
+        $('#csv').onclick = () => csv(`${K}_${ex.title}`, [['번호', '이름', '점수'], ...scoreRows, [], ['문항', '유형', '단어', '정답률'], ...items]);
+      }
+    };
+    draw();
   };
+  $('#sel').onchange = (e) => open(exams[e.target.value]);
+  open(exams[0]);
+}
+
+function stats(exams) {
+  const done = exams.filter(e => e.rows).reverse();
+  if (!done.length) return void ($('#body').textContent = '채점한 시험이 생기면 통계가 표시됩니다.');
+  const head = ['번호', '이름', ...done.map(e => e.title), '평균'];
+  const matrix = roster().map(p => { const mine = done.map(e => e.rows.find(r => r.sid === p.sid)); return [p.n, p.name, ...mine.map(r => r ? Math.round(r.score / r.total * 100) : '-'), avg(mine.filter(Boolean)) ?? '-']; });
+  const words = {};
+  done.forEach(e => e.q.forEach((q, i) => { const x = words[q.w] || (words[q.w] = [0, 0]); x[0] += e.miss[i]; x[1] += e.rows.length; }));
+  const hard = Object.entries(words).filter(([, x]) => x[0]).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1]).slice(0, 15);
+  $('#body').innerHTML = `<h3>세트별 평균</h3>${done.map(e => `<p>${esc(e.title)} <b>${avg(e.rows) ?? '-'}점</b><span class="ex-bar"><i style="width:${avg(e.rows) || 0}%"></i></span></p>`).join('')}
+    <h3>학생별 점수 추이</h3>${table(head, matrix)}<button id="csv" class="ex-b">엑셀용 저장</button>
+    <h3>자주 틀린 단어</h3>${table(['단어', '오답률'], hard.map(([w, x]) => [w, Math.round(x[0] / x[1] * 100) + '%']))}`;
+  $('#csv').onclick = () => csv(K + '_통계', [head, ...matrix]);
 }
 
 async function student() {
@@ -10839,6 +10888,9 @@ async function student() {
 .ex-m main{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column}.ex-m main>*{flex-shrink:0}
 .ex-m h2{font-size:22px;font-weight:800;margin:8px 0 16px}.ex-m h3{font-weight:800;margin:12px 0}
 .ex-tab h2{font-size:16px;font-weight:800;margin:0 0 10px}.ex-tab h3{font-weight:800;margin:12px 0}.ex-tab p{margin:8px 0}
+.ex-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.ex-row{display:block;padding:6px 0}
+.ex-tb{width:100%;border-collapse:collapse;margin:6px 0}.ex-tb th,.ex-tb td{border-bottom:1px solid #F5DEC8;padding:6px;text-align:left;white-space:nowrap}
+.ex-bar{display:block;height:8px;background:#FFEBD9;border-radius:8px}.ex-bar i{display:block;height:8px;background:#FF8A3D;border-radius:8px}
 .ex-b{border:1px solid #F5DEC8;border-radius:14px;padding:9px 14px;margin:4px 2px;background:#fff;color:#2A221E;font-weight:700}
 .ex-b:disabled{opacity:.4}.ex-p,.ex-done{background:#FF8A3D;border-color:#FF8A3D;color:#fff}.ex-w{width:100%;padding:15px;margin-top:16px}
 .ex-i{border:1px solid #F5DEC8;border-radius:10px;width:64px;padding:6px;background:#fff}
