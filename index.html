@@ -3654,6 +3654,33 @@ window.FB = (function () {
       ci = Math.min(Math.max(0, ci), count - 1);
       return { words: getWordChunkWords(set, stage, ci), chunk: { stage, index: ci, count } };
     }
+    const lastStudyKey = () => 'oe_last_' + getStudentKey(state.currentUser);
+    const STUDY_NAMES = { memorize: '암기', recall: '선택', spell: '쓰기', test: '퀴즈', learn: '문장 학습', order: '배열', write: '빈칸·영작' };
+    function noteStudy(kind, id, chunk, diff) {
+      if (id && state.currentUser) try { localStorage.setItem(lastStudyKey(), JSON.stringify({ kind, id, chunk, diff })); } catch (e) {}
+    }
+    function lastStudy() {
+      try {
+        const d = JSON.parse(localStorage.getItem(lastStudyKey()));
+        const isWord = ['memorize', 'recall', 'spell', 'test'].includes(d.kind);
+        const set = (isWord ? state.wordSets : getSentenceSetsForStudent(state.currentUser)).find(x => x.id === d.id);
+        return set ? { ...d, isWord, set } : null;
+      } catch (e) { return null; }
+    }
+    function resumeStudy() {
+      const d = lastStudy();
+      if (!d) { state.screen = 'dashboard'; render(); return; }
+      if (d.isWord) startWordStage(d.id, d.kind, d.chunk);
+      else if (d.kind === 'learn') startSentenceLearn(d.id, d.chunk);
+      else if (d.kind === 'order') startSentenceRearrange(d.id, d.chunk);
+      else startSentenceComplete(d.id, d.chunk, d.diff);
+    }
+    function homeStudyButtons() {
+      const d = lastStudy();
+      const base = 'btn-tap w-full max-w-xs py-4 rounded-2xl font-extrabold mb-3 ';
+      const resume = d ? `<button type="button" onclick="resumeStudy()" class="${base}bg-[#FF8A3D] text-white shadow-warm">이어서 학습하기<span class="block text-xs font-semibold opacity-90 mt-1 px-3 truncate">${escapeHtml(d.set.title || d.set.name || '')} · ${d.kind === 'write' ? (d.diff === '하' ? '빈칸' : '영작') : STUDY_NAMES[d.kind]}</span></button>` : '';
+      return resume + `<button type="button" onclick="state.screen='dashboard'; render();" class="${base}${d ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF8A3D] text-white shadow-warm'}">학습 세트 고르기</button>`;
+    }
     function startWordStage(setId, stage, chunkIdx = null) {
       if (stage === 'memorize') startMemorize(setId, chunkIdx);
       else if (stage === 'recall') startRecall(setId, chunkIdx);
@@ -3924,6 +3951,7 @@ window.FB = (function () {
 
     // --- STAGE 1: 암기학습 ---
     function startMemorize(setId, chunkIdx = null) {
+      noteStudy('memorize', setId, chunkIdx);
       const set = state.wordSets.find(s => s.id === setId);
       if (!set || set.words.length === 0) return;
       const rc = resolveWordChunk(set, 'memorize', chunkIdx);
@@ -4125,6 +4153,7 @@ window.FB = (function () {
 
     // --- STAGE 2: 리콜학습 (Pleasant chime on correct answer) ---
     function startRecall(setId, chunkIdx = null) {
+      noteStudy('recall', setId, chunkIdx);
       const set = state.wordSets.find(s => s.id === setId);
       if (!set || set.words.length === 0) return;
       const rc = resolveWordChunk(set, 'recall', chunkIdx);
@@ -4300,6 +4329,7 @@ window.FB = (function () {
     }
 
     function startSpell(setId, chunkIdx = null) {
+      noteStudy('spell', setId, chunkIdx);
       const set = state.wordSets.find(s => s.id === setId);
       if (!set || set.words.length === 0) return;
       const rc = resolveWordChunk(set, 'spell', chunkIdx);
@@ -4647,6 +4677,7 @@ window.FB = (function () {
     }
 
     function startTest(setId, chunkIdx = null) {
+      noteStudy('test', setId, chunkIdx);
       const set = state.wordSets.find(s => s.id === setId);
       if (!set || set.words.length === 0) return;
       const rc = resolveWordChunk(set, 'test', chunkIdx);
@@ -5038,6 +5069,7 @@ window.FB = (function () {
     }
 
     function startSentenceLearn(sentenceSetId, chunkIdx = null) {
+      noteStudy('learn', sentenceSetId, chunkIdx);
       const chosenSet = state.sentenceSets.find(s => s.id === sentenceSetId);
       if (!chosenSet || !chosenSet.sentences || chosenSet.sentences.length === 0) {
         showToast('선택된 문장 목록에 문장이 없습니다.');
@@ -5184,6 +5216,7 @@ window.FB = (function () {
     }
 
     function startSentenceRearrange(sentenceSetId = null, chunkIdx = null, opts = {}) {
+      if (!opts.review) noteStudy('order', sentenceSetId, chunkIdx);
       const rv = opts.review || null;
       let chosenSet = null;
       let list;
@@ -5610,6 +5643,7 @@ window.FB = (function () {
     }
 
     function startSentenceComplete(sentenceSetId = null, chunkIdx = null, diffArg = null, opts = {}) {
+      if (!opts.review) noteStudy('write', sentenceSetId, chunkIdx, diffArg || state.sentenceDifficulty || '하');
       const rv = opts.review || null;
       const diff = diffArg || state.sentenceDifficulty || '하';
       let chosenSet = null;
@@ -7723,7 +7757,7 @@ window.FB = (function () {
             </h1>
             <p class="text-sm text-[#78675E] mb-7">${escapeHtml(u.name)} 학생, 다시 오신 것을 환영합니다.</p>
             <button type="button" onclick="__exam.student()" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#BFE38A] text-[#2F4A12] font-extrabold shadow-warm mb-3">단어시험 <i data-lucide="pencil-line" class="inline w-4 h-4 ml-1"></i></button>
-<button type="button" onclick="state.screen='dashboard'; render();" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#FF8A3D] text-white font-extrabold shadow-warm mb-3">학습 이어하기 <i data-lucide="arrow-right" class="inline w-4 h-4 ml-1"></i></button>
+${homeStudyButtons()}
             <button type="button" onclick="logoutStudent()" class="btn-tap px-5 py-2.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">로그아웃</button>
           </div>
           </div>`;
@@ -11038,11 +11072,33 @@ async function join() {
 .ex-now{text-align:center;font-weight:800;color:#E8590C;min-height:24px;margin-top:6px}
 .ex-beat{animation:ex-beat 1.1s ease-in-out infinite}@keyframes ex-beat{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,138,61,.5)}15%{transform:scale(1.04)}30%{transform:scale(.99)}60%{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
 @media (prefers-reduced-motion:reduce){.ex-beat{animation:none;outline:4px solid #FFC999}}
-.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
+.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
   window.__exam = { student };
+
+  // 시험 알림: 로그인한 학생의 홈·학습 화면에 표시
+  const bell = document.createElement('button');
+  bell.type = 'button'; bell.className = 'ex-bell ex-beat'; bell.hidden = true;
+  bell.innerHTML = '<span>지금 단어시험이 진행 중이에요</span><b>참여하기</b>';
+  bell.onclick = () => { bell.hidden = true; join(); };
+  document.body.append(bell);
+  let who = '', live = {}, off = null;
+  setInterval(() => {
+    const sid = F.authS.currentUser ? sidNow() : '';
+    if (sid !== who) {
+      off && off(); off = null; who = sid; live = {};
+      if (sid) off = F.M.onSnapshot(F.M.doc(F.dbS, 'live', sid.split('-n')[0]), s => { live = s.data() || {}; }, () => { who = ''; });
+    }
+    const L = live;
+    bell.hidden = !(sid && !['login', 'teacher'].includes(state.screen) && box.style.display === 'none'
+      && L.id && L.start && !L.end && !L.open && !L.void
+      && Date.now() < L.start.toMillis() + L.min * 60000 && !localStorage.getItem('exsent_' + L.id + sid));
+    if (bell.hidden) return;
+    const h = [...document.querySelectorAll('header')].find(e => !e.closest('.ex-bg') && e.offsetParent);
+    bell.style.top = `calc(${Math.max(0, h ? h.getBoundingClientRect().bottom : 0)}px + ${h ? '8px' : 'env(safe-area-inset-top) + 60px'})`;
+  }, 1000);
   // 관리 콘솔 탭: 화면이 다시 그려져도 입력 중이던 내용을 유지
   panel = document.createElement('div'); panel.className = 'ex-tab';
   const mount = () => {
