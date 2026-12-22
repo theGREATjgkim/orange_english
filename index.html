@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-14.7" />
+  <meta name="app-build" content="2026-12-23.1" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -3657,7 +3657,7 @@ window.FB = (function () {
     const lastStudyKey = () => 'oe_last_' + getStudentKey(state.currentUser);
     const STUDY_NAMES = { memorize: '암기', recall: '선택', spell: '쓰기', test: '퀴즈', learn: '문장 학습', order: '배열', write: '빈칸·영작' };
     function noteStudy(kind, id, chunk, diff) {
-      if (id && state.currentUser) try { localStorage.setItem(lastStudyKey(), JSON.stringify({ kind, id, chunk, diff })); } catch (e) {}
+      if (id && state.currentUser) try { localStorage.setItem(lastStudyKey(), JSON.stringify({ kind, id, chunk, diff, at: Date.now() })); } catch (e) {}
     }
     function lastStudy() {
       try {
@@ -3674,6 +3674,14 @@ window.FB = (function () {
       else if (d.kind === 'learn') startSentenceLearn(d.id, d.chunk);
       else if (d.kind === 'order') startSentenceRearrange(d.id, d.chunk);
       else startSentenceComplete(d.id, d.chunk, d.diff);
+    }
+    function cheerMessage() {
+      let at = 0;
+      try { at = JSON.parse(localStorage.getItem(lastStudyKey())).at || 0; } catch (e) {}
+      const days = at ? Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86400000) : null;
+      if (days === 0) return '오늘도 잘하고 있어요! 조금만 더 해 볼까요? 💪';
+      if (days >= 3) return '다시 만나 반가워요! 가볍게 하나부터 시작해요. 🌱';
+      return '오늘도 상큼하게 한 걸음 나아가요! 🍊';
     }
     function homeStudyButtons() {
       const d = lastStudy();
@@ -7751,11 +7759,7 @@ window.FB = (function () {
           </div>
           <div class="flex-1 flex flex-col items-center justify-center text-center">
             <div class="mb-8 text-lg sm:text-xl font-bold text-[#78675E] max-w-full">${promoRotator('', 'center')}</div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">
-              <span class="text-[#FF8A3D]">즐거운</span> <span class="text-[#FF7014]">영어공부를</span><br/>
-              <span class="text-[#D97706]">시작하세요.</span>
-            </h1>
-            <p class="text-sm text-[#78675E] mb-7">${escapeHtml(u.name)} 학생, 다시 오신 것을 환영합니다.</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-7 text-[#2A221E]" style="word-break:keep-all"><span class="text-[#FF7014]">${escapeHtml(u.name)} 학생,</span><br>${cheerMessage()}</h1>
             <button type="button" onclick="__exam.student()" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#BFE38A] text-[#2F4A12] font-extrabold shadow-warm mb-3">단어시험 <i data-lucide="pencil-line" class="inline w-4 h-4 ml-1"></i></button>
 ${homeStudyButtons()}
             <button type="button" onclick="logoutStudent()" class="btn-tap px-5 py-2.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">로그아웃</button>
@@ -10482,7 +10486,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-14.7';
+    const APP_BUILD = '2026-12-23.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -10765,18 +10769,18 @@ async function teacher() {
     const L = (await F.M.getDoc(liveRef())).data();
     if (me !== tok) return;
     const now = L && !L.void && exams.find(e => e.id === L.id && !e.rows);
-    now ? progress(now, L) : compose(exams);
+    if (now) progress(now, L); else { compose(exams); savedBox(exams, classes, me); }
   } catch (e) { fail(e); }
 }
 
 function compose(exams) {
   const sets = [...state.wordSets].sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
-  $('#body').innerHTML = `<div class="ex-sec"><h3>1. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
-    <div class="ex-sec"><h3>2. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="40" value="20" aria-label="총 문항 수">40</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="40" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}</div></div>
+  $('#body').innerHTML = `<div id="saved"></div><div class="ex-sec"><h3>1. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
+    <div class="ex-sec"><h3>2. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}</div></div>
     <div class="ex-sec"><h3>3. 전체 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기</button><div id="pv"></div>`;
   const ids = Object.keys(TYPES), total = () => ids.reduce((n, k) => n + (+$('#' + k).value || 0), 0);
   let ratio = [8, 6, 6, 0];
-  const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문항${n < 20 || n > 40 ? ' (20~40문항으로 맞춰 주세요)' : ''}`; };
+  const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문항${n < 20 || n > 50 ? ' (20~50문항으로 맞춰 주세요)' : ''}`; };
   ids.forEach(k => $('#' + k).oninput = () => { if (total()) ratio = ids.map(x => +$('#' + x).value || 0); $('#tot').value = total(); sum(); });
   $('#tot').oninput = () => {
     const n = +$('#tot').value, all4 = ratio.reduce((a, b) => a + b, 0);
@@ -10789,12 +10793,25 @@ function compose(exams) {
   $('#mk').onclick = () => {
     const set = sets[$('[name=set]:checked')?.value];
     if (!set) return askBox('세트를 선택해 주세요.');
-    if (total() < 20 || total() > 40) return askBox('총 문항 수를 20~40으로 맞춰 주세요.');
+    if (total() < 20 || total() > 50) return askBox('총 문항 수를 20~50으로 맞춰 주세요.');
     const counts = Object.fromEntries(Object.keys(TYPES).map(k => [k, +$('#' + k).value || 0]));
     const list = make(set.words, counts), want = Object.values(counts).reduce((a, b) => a + b, 0);
+    preview(exams, set, list, want);
+  };
+}
+
+function preview(exams, set, list, want) {
     const draw = () => {
-      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
+      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
       all('[data-del]').forEach(b => b.onclick = () => { list.splice(+b.dataset.del, 1); draw(); });
+      $('#save').onclick = async () => {
+        if (!list.length) return askBox('저장할 문제가 없어요.');
+        const at = Date.now();
+        try {
+          await F.M.setDoc(indexRef(), { saved: { ['s' + at]: { set: set.id, title: set.title, at, min: +$('#m').value || 10, list } } }, { merge: true });
+          await askBox('문제를 저장했어요. 위의 저장한 문제에서 불러올 수 있어요.'); teacher();
+        } catch (e) { fail(e); }
+      };
       $('#go').onclick = async () => {
         const { M, dbT } = F, at = Date.now(), id = K + '_' + at;
         const warn = (exams.some(e => e.set === set.id) ? '이미 시험을 본 세트입니다.\n' : '') + (exams.some(e => !e.rows) ? '채점 전인 시험이 있습니다. 새로 시작하면 그 시험은 마감됩니다.\n' : '');
@@ -10809,6 +10826,23 @@ function compose(exams) {
       };
     };
     draw();
+}
+
+async function savedBox(exams, classes, me) {
+  const docs = await Promise.all(classes.map(k => F.M.getDoc(F.M.doc(F.dbT, 'exams', k + '_index')).then(d => [k, d.data()?.saved || {}]).catch(() => [k, {}])));
+  const rows = docs.flatMap(([k, v]) => Object.entries(v).map(([id, e]) => ({ k, id, ...e }))).sort((a, b) => b.at - a.at);
+  if (me !== tok || !$('#saved') || !rows.length) return;
+  $('#saved').innerHTML = `<div class="ex-sec"><h3>저장한 문제</h3><select id="sv" class="ex-b ex-w">${rows.map((e, i) => `<option value="${i}">${day(e.at)} ${esc(e.title)} (${e.list.length}문항, ${klabel(e.k)} 저장)</option>`).join('')}</select><button id="load" class="ex-b ex-p">불러오기</button> <button id="drop" class="ex-b">삭제</button></div>`;
+  $('#load').onclick = () => {
+    const e = rows[$('#sv').value];
+    $('#m').value = e.min;
+    preview(exams, { id: e.set, title: e.title }, e.list.slice(), e.list.length);
+    $('#pv').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('#drop').onclick = async () => {
+    const e = rows[$('#sv').value];
+    if (!await askBox('저장한 문제를 삭제할까요?', true)) return;
+    try { await F.M.updateDoc(F.M.doc(F.dbT, 'exams', e.k + '_index'), { ['saved.' + e.id]: F.M.deleteField() }); teacher(); } catch (x) { fail(x); }
   };
 }
 
@@ -11023,15 +11057,15 @@ async function join() {
 .ex-m header button{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:15px;font-weight:700}
 .ex-m main{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column}.ex-m main>*{flex-shrink:0}
 .ex-m h2{font-size:22px;font-weight:800;margin:8px 0 16px}.ex-m h3{font-weight:800;margin:12px 0}
-.ex-tab h2{font-size:16px;font-weight:800;margin:0 0 10px}.ex-tab h3{font-weight:800;margin:12px 0}.ex-tab p{margin:8px 0}
-.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FF8A3D;color:#fff;border-radius:20px;padding:14px 16px}.ex-head b{font-size:18px;display:block}.ex-head small{font-size:12px}
+.ex-tab h2{font-size:1.125rem;font-weight:800;margin:0 0 10px}.ex-tab h3{font-weight:800;margin:12px 0}.ex-tab p{margin:8px 0}
+.ex-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FF8A3D;color:#fff;border-radius:20px;padding:14px 16px}.ex-head b{font-size:1.25rem;display:block}.ex-head small{font-size:.8125rem}
 .ex-head select{background:#fff;color:#2A221E;border:0;border-radius:12px;padding:9px 12px;font-weight:800}
 .ex-sub{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:#FFE8D4;padding:5px;border-radius:16px;margin:10px 0}.ex-sub button{padding:9px;border-radius:12px;font-weight:800;color:#78675E}.ex-sub button.on{background:#fff;color:#FF7014}
 .ex-sec,#d,.ex-tab #body>h3~*{min-width:0}.ex-sec,#d{background:#fff;border:1px solid #F5DEC8;border-radius:20px;padding:16px;margin:10px 0}
 .ex-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .ex-set{display:flex;align-items:center;gap:10px;border:2px solid #F5DEC8;border-radius:14px;padding:10px 12px;cursor:pointer}.ex-set:has(:checked){border-color:#FF8A3D;background:#FFF3E8}.ex-set input{accent-color:#FF8A3D}.ex-set span{flex:1}.ex-set small{display:block;color:#78675E}
-.ex-set em,.ex-pill{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;background:#F3EFEC;color:#78675E;white-space:nowrap}.ex-set em.done{background:#E7F6EC;color:#15803D}.ex-set em.wait,.ex-pill{background:#FFEBD9;color:#C2540A}
-.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.ex-tile{background:#FFF9F3;border:1px solid #F5DEC8;border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:13px}.ex-tile input{display:block;margin:6px auto 0;font-size:18px;text-align:center}.ex-tile b{display:block;font-size:24px;color:#FF7014}
+.ex-set em,.ex-pill{font-style:normal;font-size:.8125rem;font-weight:800;border-radius:99px;padding:3px 9px;background:#F3EFEC;color:#78675E;white-space:nowrap}.ex-set em.done{background:#E7F6EC;color:#15803D}.ex-set em.wait,.ex-pill{background:#FFEBD9;color:#C2540A}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.ex-tile{background:#FFF9F3;border:1px solid #F5DEC8;border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:.875rem}.ex-tile input{display:block;margin:6px auto 0;font-size:1.25rem;text-align:center}.ex-tile b{display:block;font-size:24px;color:#FF7014}
 .ex-row{display:block;padding:6px 0}
 .ex-tb{width:100%;border-collapse:collapse;margin:6px 0}.ex-tb th{background:#FFEBD9}.ex-tb th,.ex-tb td{border-bottom:1px solid #F5DEC8;padding:6px;text-align:left;white-space:nowrap}
 .ex-bar{display:block;height:8px;background:#FFEBD9;border-radius:8px}.ex-bar i{display:block;height:8px;background:#FF8A3D;border-radius:8px}
@@ -11051,15 +11085,15 @@ async function join() {
 .ex-t{width:100%;padding:16px;font-size:20px;text-align:center;border:2px solid #F5DEC8;border-radius:16px;background:#fff}
 .ex-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ex-nav{display:flex;justify-content:space-between;padding-top:8px}.ex-nav button{min-width:110px}
 
-.ex-tab{font-size:13px;line-height:1.45}.ex-tab h3{font-size:14px;margin:0 0 8px}
-.ex-tab .ex-head{padding:11px 14px;border-radius:16px}.ex-tab .ex-head b{font-size:15px}.ex-tab .ex-head small{font-size:11px}
-.ex-pick{display:flex;gap:6px}.ex-tab .ex-head select{font-size:13px;padding:6px 8px;border-radius:10px}
-.ex-tab .ex-sub{margin:8px 0;padding:4px;border-radius:14px}.ex-tab .ex-sub button{font-size:13px;padding:7px}
+.ex-tab{font-size:.875rem;line-height:1.45}.ex-tab h3{font-size:1rem;margin:0 0 8px}
+.ex-tab .ex-head{padding:11px 14px;border-radius:16px}.ex-tab .ex-head b{font-size:1.0625rem}.ex-tab .ex-head small{font-size:.75rem}
+.ex-pick{display:flex;gap:6px}.ex-tab .ex-head select{font-size:.875rem;padding:6px 8px;border-radius:10px}
+.ex-tab .ex-sub{margin:8px 0;padding:4px;border-radius:14px}.ex-tab .ex-sub button{font-size:.875rem;padding:7px}
 .ex-tab .ex-sec,.ex-tab #d{padding:12px 14px;border-radius:16px;margin:8px 0}
 .ex-tab .ex-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
-.ex-tab .ex-set{padding:8px 10px;gap:8px;border-width:1.5px}.ex-tab .ex-set b{display:block;font-size:13px;line-height:1.35}.ex-tab .ex-set small{font-size:11px}.ex-tab .ex-set em,.ex-tab .ex-pill{font-size:11px;padding:2px 7px}
-.ex-tab .ex-tile{padding:8px;font-size:12px}.ex-tab .ex-tile b{font-size:18px}.ex-tab .ex-i{font-size:14px;padding:4px 6px;width:60px}.ex-tab .ex-tile input{margin-top:4px}
-.ex-tab .ex-b{font-size:13px;padding:7px 12px;border-radius:11px}.ex-tab .ex-w{padding:11px}
+.ex-tab .ex-set{padding:8px 10px;gap:8px;border-width:1.5px}.ex-tab .ex-set b{display:block;font-size:.875rem;line-height:1.35}.ex-tab .ex-set small{font-size:.75rem}.ex-tab .ex-set em,.ex-tab .ex-pill{font-size:.75rem;padding:2px 7px}
+.ex-tab .ex-tile{padding:8px;font-size:.8125rem}.ex-tab .ex-tile b{font-size:1.25rem}.ex-tab .ex-i{font-size:1rem;padding:4px 6px;width:60px}.ex-tab .ex-tile input{margin-top:4px}
+.ex-tab .ex-b{font-size:.875rem;padding:7px 12px;border-radius:11px}.ex-tab .ex-w{padding:11px}
 .ex-range{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:700}.ex-range input{flex:1;accent-color:#FF8A3D}
 .ex-stu{border:1px solid #F5DEC8;border-radius:12px;padding:8px;text-align:center;font-weight:700}.ex-stu small{display:block;color:#78675E}.ex-stu.ing{background:#FFEBD9}.ex-stu.ok{background:#E7F6EC}
 .ex-dlg{border:0;border-radius:20px;padding:20px;width:min(340px,90vw);background:#FFF9F3;color:#2A221E;box-shadow:0 20px 50px rgba(0,0,0,.25)}.ex-dlg::backdrop{background:rgba(42,34,30,.45)}
@@ -11072,7 +11106,7 @@ async function join() {
 .ex-now{text-align:center;font-weight:800;color:#E8590C;min-height:24px;margin-top:6px}
 .ex-beat{animation:ex-beat 1.1s ease-in-out infinite}@keyframes ex-beat{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,138,61,.5)}15%{transform:scale(1.04)}30%{transform:scale(.99)}60%{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
 @media (prefers-reduced-motion:reduce){.ex-beat{animation:none;outline:4px solid #FFC999}}
-.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
+.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
@@ -11092,9 +11126,9 @@ async function join() {
       if (sid) off = F.M.onSnapshot(F.M.doc(F.dbS, 'live', sid.split('-n')[0]), s => { live = s.data() || {}; }, () => { who = ''; });
     }
     const L = live;
-    bell.hidden = !(sid && !['login', 'teacher'].includes(state.screen) && box.style.display === 'none'
+    bell.hidden = !(sid && state.currentUser && state.screen !== 'teacher' && box.style.display === 'none'
       && L.id && L.start && !L.end && !L.open && !L.void
-      && Date.now() < L.start.toMillis() + L.min * 60000 && !localStorage.getItem('exsent_' + L.id + sid));
+      && Date.now() < L.start.toMillis() + (L.min + 10) * 60000 && !localStorage.getItem('exsent_' + L.id + sid));
     if (bell.hidden) return;
     const h = [...document.querySelectorAll('header')].find(e => !e.closest('.ex-bg') && e.offsetParent);
     bell.style.top = `calc(${Math.max(0, h ? h.getBoundingClientRect().bottom : 0)}px + ${h ? '8px' : 'env(safe-area-inset-top) + 60px'})`;
