@@ -10704,10 +10704,14 @@ async function teacher() {
   if (info && info.role !== 'admin' && info.classIds?.length) classes = info.classIds.slice();
   classes.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   if (classes.length && !classes.includes(K)) K = classes[0];
-  const label = (k) => { const [g, c] = k.match(/\d+/g); return `${g}학년 ${c}반`; };
-  panel.innerHTML = `<div class="ex-head"><div><b>단어시험</b><small>세트별로 출제하고 결과를 확인해요</small></div><select id="cls" aria-label="학급 선택">${classes.map(k => `<option value="${k}" ${k === K ? 'selected' : ''}>${label(k)}</option>`).join('')}</select></div>
+  const [G, C] = K.match(/\d+/g);
+  const grades = [...new Set(classes.map(k => k.match(/\d+/g)[0]))];
+  const bans = classes.filter(k => k.startsWith(`g${G}-`)).map(k => k.match(/\d+/g)[1]);
+  const opts = (list, on, unit) => list.map(v => `<option value="${v}" ${v === on ? 'selected' : ''}>${v}${unit}</option>`).join('');
+  panel.innerHTML = `<div class="ex-head"><div><b>단어시험</b><small>세트별로 출제하고 결과를 확인해요</small></div><span class="ex-pick"><select id="gr1" aria-label="학년 선택">${opts(grades, G, '학년')}</select><select id="cl1" aria-label="반 선택">${opts(bans, C, '반')}</select></span></div>
     <div class="ex-sub">${['출제', '결과', '통계'].map(t => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div><div id="body"><div class="ex-sec">불러오는 중</div></div>`;
-  $('#cls').onchange = (e) => { K = e.target.value; teacher(); };
+  $('#gr1').onchange = (e) => { K = classes.find(k => k.startsWith(`g${e.target.value}-`)); teacher(); };
+  $('#cl1').onchange = (e) => { K = `g${G}-c${e.target.value}`; teacher(); };
   all('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; teacher(); });
   try {
     const list = (await F.M.getDoc(indexRef())).data()?.list || {};
@@ -10719,15 +10723,26 @@ async function teacher() {
 }
 
 function compose(exams) {
-  const sets = state.wordSets;
+  const sets = [...state.wordSets].sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
   $('#body').innerHTML = `<div class="ex-sec"><h3>1. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
-    <div class="ex-sec"><h3>2. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}</div></div>
+    <div class="ex-sec"><h3>2. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="40" value="20" aria-label="총 문항 수">40</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="40" value="${[8, 6, 6, 0][i]}" class="ex-i"></label>`).join('')}</div></div>
     <div class="ex-sec"><h3>3. 전체 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기</button><div id="pv"></div>`;
-  const sum = () => { $('#sum').textContent = `총 ${Object.keys(TYPES).reduce((n, k) => n + (+$('#' + k).value || 0), 0)}문항`; };
-  Object.keys(TYPES).forEach(k => $('#' + k).oninput = sum); sum();
+  const ids = Object.keys(TYPES), total = () => ids.reduce((n, k) => n + (+$('#' + k).value || 0), 0);
+  let ratio = [8, 6, 6, 0];
+  const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문항${n < 20 || n > 40 ? ' (20~40문항으로 맞춰 주세요)' : ''}`; };
+  ids.forEach(k => $('#' + k).oninput = () => { if (total()) ratio = ids.map(x => +$('#' + x).value || 0); $('#tot').value = total(); sum(); });
+  $('#tot').oninput = () => {
+    const n = +$('#tot').value, all4 = ratio.reduce((a, b) => a + b, 0);
+    const raw = ratio.map(v => v * n / all4), out = raw.map(Math.floor);
+    let rest = n - out.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest-- > 0) out[i]++; });
+    ids.forEach((k, i) => $('#' + k).value = out[i]); sum();
+  };
+  sum();
   $('#mk').onclick = () => {
     const set = sets[$('[name=set]:checked')?.value];
     if (!set) return alert('세트를 선택해 주세요.');
+    if (total() < 20 || total() > 40) return alert('총 문항 수를 20~40으로 맞춰 주세요.');
     const counts = Object.fromEntries(Object.keys(TYPES).map(k => [k, +$('#' + k).value || 0]));
     const list = make(set.words, counts), want = Object.values(counts).reduce((a, b) => a + b, 0);
     const draw = () => {
@@ -10952,6 +10967,17 @@ async function join() {
 .ex-o input:checked+span{background:#FFEBD9;border-color:#FF8A3D}.ex-o input:focus-visible+span{outline:2px solid #2A221E}
 .ex-t{width:100%;padding:16px;font-size:20px;text-align:center;border:2px solid #F5DEC8;border-radius:16px;background:#fff}
 .ex-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ex-nav{display:flex;justify-content:space-between;padding-top:8px}.ex-nav button{min-width:110px}
+
+.ex-tab{font-size:13px;line-height:1.45}.ex-tab h3{font-size:14px;margin:0 0 8px}
+.ex-tab .ex-head{padding:11px 14px;border-radius:16px}.ex-tab .ex-head b{font-size:15px}.ex-tab .ex-head small{font-size:11px}
+.ex-pick{display:flex;gap:6px}.ex-tab .ex-head select{font-size:13px;padding:6px 8px;border-radius:10px}
+.ex-tab .ex-sub{margin:8px 0;padding:4px;border-radius:14px}.ex-tab .ex-sub button{font-size:13px;padding:7px}
+.ex-tab .ex-sec,.ex-tab #d{padding:12px 14px;border-radius:16px;margin:8px 0}
+.ex-tab .ex-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.ex-tab .ex-set{padding:8px 10px;gap:8px;border-width:1.5px}.ex-tab .ex-set b{display:block;font-size:13px;line-height:1.35}.ex-tab .ex-set small{font-size:11px}.ex-tab .ex-set em,.ex-tab .ex-pill{font-size:11px;padding:2px 7px}
+.ex-tab .ex-tile{padding:8px;font-size:12px}.ex-tab .ex-tile b{font-size:18px}.ex-tab .ex-i{font-size:14px;padding:4px 6px;width:60px}.ex-tab .ex-tile input{margin-top:4px}
+.ex-tab .ex-b{font-size:13px;padding:7px 12px;border-radius:11px}.ex-tab .ex-w{padding:11px}
+.ex-range{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:700}.ex-range input{flex:1;accent-color:#FF8A3D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
