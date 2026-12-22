@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-23.2" />
+  <meta name="app-build" content="2026-12-23.3" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -8204,9 +8204,18 @@ ${homeStudyButtons()}
       state.screen = 'login';
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = '체험 중 · 콘솔로 돌아가기'; b.onclick = exitPreview;
-      b.style.cssText = 'position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 84px);z-index:9500;padding:9px 14px;border-radius:99px;background:#2A221E;color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)';
-      document.body.append(b);
+      b.style.cssText = 'display:block;flex:none;width:100%;position:sticky;z-index:15;padding:12px 14px;background:#2A221E;color:#fff;font-size:1.0625rem;font-weight:800;text-align:center';
+      // 화면이 다시 그려질 때마다 헤더 바로 아래에 배치(헤더가 없는 화면은 맨 위)
+      const app = document.getElementById('app');
+      const place = () => {
+        const h = app.querySelector('header');
+        if (h ? h.nextElementSibling !== b : app.firstElementChild !== b) h ? h.after(b) : app.prepend(b);
+        const top = (h ? h.offsetHeight : 0) + 'px';
+        if (b.style.top !== top) b.style.top = top;
+      };
+      new MutationObserver(place).observe(app, { childList: true, subtree: true });
       render();
+      place();
     }
     let _backToConsole = null;
     function exitPreview() {
@@ -10539,7 +10548,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-23.2';
+    const APP_BUILD = '2026-12-23.3';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
