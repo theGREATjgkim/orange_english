@@ -552,6 +552,7 @@ window.FB = (function () {
     dbS = mkDb(appS); dbT = mkDb(appT);
   })();
   // 로그인 상태 복원 완료(본인 문서 읽기·저장 전에만 기다림)
+  window.__oeFb = () => ready.then(() => ({ M, dbS, dbT, authS, authT }));
   const authReady = ready.then(async () => {
     try { if (authS.authStateReady) await authS.authStateReady(); } catch (e) { /* ignore */ }
     try { if (authT.authStateReady) await authT.authStateReady(); } catch (e) { /* ignore */ }
@@ -10641,5 +10642,181 @@ window.FB = (function () {
       });
     })();
   </script>
+<script>
+(() => {
+const $ = (s) => box.querySelector(s), all = (s) => [...box.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = (v) => String(v ?? '').replace(/\D/g, '');
+const mix = (a) => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
+const TYPES = { ek: '영→한 객관식', ke: '한→영 객관식', sp: '철자 쓰기', bl: '예문 빈칸' };
+let F, box, btn, unsub, timer, run = 0;
+const sidNow = () => String(F?.authS.currentUser?.email || '').split('@')[0].split('-v')[0];
+const isT = () => !!F?.authT.currentUser;
+
+const CSS = 'position:fixed;inset:0;z-index:9999;background:#fff;color:#222;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 40px';
+function close() { run++; clearInterval(timer); unsub && unsub(); unsub = null; box.style.display = 'none'; }
+function show(html) {
+  box.style.display = 'block';
+  box.innerHTML = `<div style="max-width:640px;margin:auto"><button id="x" class="ex-b">닫기</button>${html}</div>`;
+  $('#x').onclick = close;
+}
+const fail = (e) => alert('처리하지 못했습니다. 연결과 권한을 확인해 주세요. (' + (e.code || e.message) + ')');
+
+function make(words, counts) {
+  const used = new Set(), out = [];
+  for (const t of ['bl', 'ek', 'ke', 'sp']) {
+    let n = 0;
+    for (const w of mix(words)) {
+      if (n >= counts[t]) break;
+      if (used.has(w.word)) continue;
+      const re = new RegExp('\\b' + w.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+      if (t === 'bl' && !re.test(w.example || '')) continue;
+      const q = { t, p: t === 'ek' ? w.word : t === 'bl' ? w.example.replace(re, '_____') : w.meaning };
+      let ans = t === 'ek' ? w.meaning : w.word;
+      if (t === 'ek' || t === 'ke') {
+        const f = t === 'ek' ? 'meaning' : 'word';
+        const wrong = [...new Set(mix(words).filter(x => x.word !== w.word && x.meaning !== w.meaning).map(x => x[f]))].slice(0, 3);
+        q.o = mix([ans, ...wrong]);
+      }
+      const ok = t === 'sp' ? words.filter(x => x.meaning === w.meaning).map(x => x.word) : [ans];
+      used.add(w.word); out.push({ q, ok }); n++;
+    }
+  }
+  return mix(out);
+}
+
+function teacher() {
+  const sets = state.wordSets;
+  show(`<h2>단어시험 출제</h2>
+  <p>학년 <input id="g" type="number" value="1" class="ex-i"> 반 <input id="c" type="number" value="1" class="ex-i"> <button id="old" class="ex-b">진행·결과 보기</button></p>
+  ${sets.map((s, i) => `<label style="display:block"><input type="checkbox" class="s" value="${i}"> ${esc(s.title)}</label>`).join('')}
+  <p>${Object.entries(TYPES).map(([k, v], i) => `${v} <input id="${k}" type="number" min="0" value="${[8,6,6,0][i]}" class="ex-i">문항`).join('<br>')}</p>
+  <p>전체 시간 <input id="m" type="number" min="1" value="10" class="ex-i">분</p>
+  <button id="mk" class="ex-b ex-p">문제 미리보기</button><div id="pv"></div>`);
+  const key = () => `g${num($('#g').value)}-c${num($('#c').value)}`;
+  $('#old').onclick = () => monitor(key()).catch(fail);
+  $('#mk').onclick = () => {
+    const words = all('.s:checked').flatMap(e => sets[e.value].words);
+    const counts = Object.fromEntries(Object.keys(TYPES).map(k => [k, +$('#' + k).value || 0]));
+    const want = Object.values(counts).reduce((a, b) => a + b, 0);
+    let list = make(words, counts);
+    if (!list.length) return alert('세트와 문항 수를 확인해 주세요.');
+    const draw = () => {
+      $('#pv').innerHTML = `<p>${list.length}문항 생성${list.length < want ? ` (요청 ${want}문항, 단어나 예문이 부족합니다)` : ''}</p>` +
+        list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b del" data-i="${i}">빼기</button></p>`).join('') +
+        '<button id="go" class="ex-b ex-p">지금 시험 시작</button>';
+      all('.del').forEach(b => b.onclick = () => { list.splice(+b.dataset.i, 1); draw(); });
+      $('#go').onclick = async () => {
+        const k = key(), id = k + '_' + Date.now(), { M, dbT } = F;
+        if (!list.length || !confirm(k + ' 학급의 시험을 시작할까요?')) return;
+        try {
+          const w = M.writeBatch(dbT);
+          w.set(M.doc(dbT, 'exams', id), { classKey: k, key: list.map(x => ({ ok: x.ok })) });
+          w.set(M.doc(dbT, 'live', k), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false });
+          await w.commit(); await monitor(k);
+        } catch (e) { fail(e); }
+      };
+    };
+    draw();
+  };
+}
+
+async function monitor(k) {
+  const { M, dbT } = F, live = (await M.getDoc(M.doc(dbT, 'live', k))).data();
+  if (!live) return alert('이 학급의 시험이 없습니다.');
+  const col = M.collection(dbT, 'exams', live.id, 'answers');
+  show(`<h2>${k} 시험 현황</h2><p id="n"></p><button id="end" class="ex-b">시험 종료</button> <button id="gr" class="ex-b ex-p">채점하고 결과 공개</button><div id="r"></div>`);
+  unsub && unsub();
+  unsub = M.onSnapshot(col, s => { if ($('#n')) $('#n').textContent = `제출 ${s.size}명`; });
+  $('#end').onclick = () => M.updateDoc(M.doc(dbT, 'live', k), { end: true }).catch(fail);
+  $('#gr').onclick = async () => {
+    try {
+      const keys = (await M.getDoc(M.doc(dbT, 'exams', live.id))).data().key;
+      const miss = keys.map(() => 0), w = M.writeBatch(dbT), rows = [];
+      (await M.getDocs(col)).forEach(d => {
+        const a = d.data().a; let score = 0;
+        keys.forEach((x, i) => x.ok.some(v => norm(v) === norm(a[i])) ? score++ : miss[i]++);
+        const st = (state.students || []).find(s => `g${num(s.grade)}-c${num(s.classNum)}-n${num(s.number)}` === d.id);
+        rows.push([+d.id.split('-n')[1], st?.name || d.id, score, keys.length]);
+        w.set(M.doc(dbT, 'exams', live.id, 'scores', d.id), { score, total: keys.length });
+      });
+      w.update(M.doc(dbT, 'live', k), { end: true, open: true });
+      await w.commit();
+      rows.sort((a, b) => a[0] - b[0]);
+      $('#r').innerHTML = rows.map(r => `<p>${r[0]}번 ${esc(r[1])}: ${r[2]}/${r[3]}</p>`).join('') +
+        '<h3>문항별 오답 수</h3>' + miss.map((n, i) => `<p>${i + 1}. ${esc(live.q[i].p)}: ${n}명</p>`).join('') + '<button id="csv" class="ex-b">엑셀용 저장</button>';
+      $('#csv').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff번호,이름,점수,문항\n' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' }));
+        a.download = live.id + '.csv'; a.click();
+      };
+    } catch (e) { fail(e); }
+  };
+}
+
+async function student() {
+  const { M, dbS } = F, sid = sidNow(), k = sid.split('-n')[0], me = ++run;
+  show('<h2>단어시험 대기 중</h2><p>선생님이 시작하면 문제가 자동으로 열립니다.</p>');
+  let cur = '', offset = 0;
+  unsub = M.onSnapshot(M.doc(dbS, 'live', k), { includeMetadataChanges: true }, async snap => {
+    const L = snap.data();
+    if (!L || snap.metadata.fromCache || me !== run) return;
+    try {
+      const base = ['exams', L.id];
+      if (L.open) {
+        const s = (await M.getDoc(M.doc(dbS, ...base, 'scores', sid))).data();
+        if (s && me === run) { clearInterval(timer); show(`<h2>내 점수 ${s.score} / ${s.total}</h2>`); }
+        return;
+      }
+      const sent = 'exsent_' + L.id + sid, draft = 'exans_' + L.id + sid;
+      if (cur === L.id) { if (L.end && $('#send')) $('#send').dataset.force = 1; return; }
+      if (L.end || localStorage.getItem(sent)) { if (localStorage.getItem(sent)) show('<h2>제출했습니다</h2><p>결과 공개를 기다려 주세요.</p>'); return; }
+      cur = L.id;
+      const ping = M.doc(dbS, ...base, 'ping', sid);
+      await M.setDoc(ping, { t: M.serverTimestamp() });
+      offset = (await M.getDocFromServer(ping)).data().t.toMillis() - Date.now();
+      const until = L.start.toMillis() + L.min * 60000;
+      if (Date.now() + offset >= until) return show('<h2>시험 시간이 끝났습니다</h2>');
+      let a = L.q.map(() => '');
+      try { a = JSON.parse(localStorage.getItem(draft)) || a; } catch (e) {}
+      show(`<h2 id="t" style="position:sticky;top:0;background:#fff"></h2>` + L.q.map((q, i) => `<p><b>${i + 1}. ${esc(q.p)}</b></p>` +
+        (q.o ? q.o.map(o => `<label style="display:block;padding:8px"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}> ${esc(o)}</label>`).join('')
+             : `<input data-i="${i}" value="${esc(a[i])}" class="ex-b" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자">`)).join('') + '<p><button id="send" class="ex-b ex-p">제출하기</button></p>');
+      all('[data-i]').forEach(e => e.oninput = () => { a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); });
+      let busy = false;
+      const submit = async () => {
+        if (busy) return; busy = true;
+        try {
+          await M.setDoc(M.doc(dbS, ...base, 'answers', sid), { a, at: M.serverTimestamp() });
+          localStorage.setItem(sent, 1); clearInterval(timer); show('<h2>제출했습니다</h2><p>결과 공개를 기다려 주세요.</p>');
+        } catch (e) { clearInterval(timer); fail(e); }
+        busy = false;
+      };
+      $('#send').onclick = () => confirm(`안 푼 문제 ${a.filter(v => !v).length}개. 제출할까요?`) && submit();
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (!$('#t')) return;
+        const left = Math.max(0, Math.ceil((until - Date.now() - offset) / 1000));
+        $('#t').textContent = `남은 시간 ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+        if (!left || $('#send').dataset.force) submit();
+      }, 500);
+    } catch (e) { cur = ''; fail(e); }
+  }, fail);
+}
+
+(async () => {
+  F = await window.__oeFb();
+  document.head.insertAdjacentHTML('beforeend', '<style>.ex-b{border:1px solid #f97316;border-radius:10px;padding:8px 12px;margin:4px 0;background:#fff;color:#222}.ex-p{background:#ea580c;color:#fff}.ex-i{border:1px solid #ccc;border-radius:8px;width:64px;padding:4px}</style>');
+  box = document.createElement('div'); box.style.cssText = CSS; box.style.display = 'none';
+  btn = document.createElement('button'); btn.className = 'ex-b ex-p'; btn.textContent = '단어시험';
+  btn.style.cssText = 'position:fixed;left:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:40;display:none';
+  document.body.append(btn, box);
+  const asT = () => isT() && state.screen === 'teacher';
+  btn.onclick = () => asT() ? teacher() : student();
+  setInterval(() => { btn.style.display = asT() || (state.screen === 'dashboard' && sidNow()) ? 'block' : 'none'; }, 700);
+})();
+})();
+</script>
 </body>
 </html>
