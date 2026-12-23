@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-23.9" />
+  <meta name="app-build" content="2026-12-23.10" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -10549,7 +10549,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-23.9';
+    const APP_BUILD = '2026-12-23.10';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -10840,9 +10840,12 @@ async function teacher() {
 
 function compose(exams) {
   const sets = [...state.wordSets].sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
-  $('#body').innerHTML = `<div id="saved"></div><div class="ex-sec"><h3>1. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
-    <div class="ex-sec"><h3>2. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="5" class="ex-i"></label>`).join('')}</div></div>
-    <div class="ex-sec"><h3>3. 전체 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기 (재출제)</button><div id="pv"></div>`;
+  $('#body').innerHTML = `<div class="ex-sec"><h3>1. 학년/반 선택</h3><div id="clsbox"></div></div><div id="saved"></div><div class="ex-sec"><h3>2. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
+    <div class="ex-sec"><h3>3. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="5" class="ex-i"></label>`).join('')}</div></div>
+    <div class="ex-sec"><h3>4. 시험 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기 (재출제)</button><div id="pv"></div>`;
+  // 학년/반 선택을 헤더에서 1번 항목으로 이동(결과 조회·진행 화면은 헤더 유지)
+  const pick = panel.querySelector('.ex-pick');
+  if (pick) $('#clsbox').append(pick);
   const ids = Object.keys(TYPES), total = () => ids.reduce((n, k) => n + (+$('#' + k).value || 0), 0);
   let ratio = [5, 5, 5, 5];
   const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문항${n < 20 || n > 50 ? ' (20~50문항으로 맞춰 주세요)' : ''}`; };
@@ -11185,7 +11188,7 @@ async function join() {
 @keyframes exThump{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.18)}28%{transform:scale(1.05)}}@keyframes exDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
 @media (max-height:500px){.ex-done-card{padding:10px 16px}.ex-done-card .ex-heart{font-size:36px}.ex-done-card h2{margin:4px 0 0;font-size:18px}.ex-wait{margin:8px 0 4px;padding:5px 14px}}
 @media (prefers-reduced-motion:reduce){.ex-done-card .ex-heart,.ex-wait i{animation:none}}
-.ex-none{margin-top:12px;font-weight:800;color:#15803D}
+#clsbox .ex-pick{display:flex;gap:8px;width:100%}#clsbox select{flex:1;min-width:0;background:#fff;color:#2A221E;border:2px solid #F5DEC8;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.875rem}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
