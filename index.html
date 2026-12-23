@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-23.7" />
+  <meta name="app-build" content="2026-12-23.8" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -10549,7 +10549,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-23.7';
+    const APP_BUILD = '2026-12-23.8';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11177,8 +11177,8 @@ async function join() {
 @media (prefers-reduced-motion:reduce){.ex-beat{animation:none;outline:4px solid #FFC999}}
 .ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-bg{box-sizing:border-box}.ex-view section>small{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:99px;background:#FFEBD9;color:#E8630A;border:1px solid #FFD2AC;font-size:13px;font-weight:800}.ex-q-bl h2{line-height:1.4;margin:8px 0}.ex-q-bl .ex-h{font-size:16px;line-height:1.4;color:#78675E;margin:0 0 8px;word-break:keep-all}.ex-q-bl .ex-t{margin:0}
 .ex-kb.ex-bg{padding:0}.ex-kb .ex-m{border-radius:0}.ex-kb .ex-m:focus-within header{display:none}.ex-kb .ex-m header{padding:6px 12px;border-radius:0}.ex-kb .ex-m header small{display:none}
-.ex-kb .ex-m main{position:relative;padding:6px 10px}.ex-kb .ex-top{font-size:13px;justify-content:flex-start;gap:12px;min-height:30px;align-items:center}.ex-kb .ex-nav{position:absolute;top:5px;right:8px;display:flex;gap:6px;margin:0;padding:0}.ex-kb .ex-nav button{flex:none;width:auto;min-height:0;margin:0;padding:5px 14px;font-size:13px}
-.ex-kb .ex-view section{overflow-y:auto}.ex-kb .ex-view small{display:none}.ex-kb .ex-view h2{font-size:18px;line-height:1.3;margin:2px 0}.ex-kb .ex-q-bl .ex-h{font-size:14px;line-height:1.3;margin:0 0 4px}.ex-kb .ex-view .ex-t{padding-top:5px;padding-bottom:5px;font-size:18px}
+.ex-kb .ex-m main{position:relative;padding:6px 10px}.ex-kb .ex-top{justify-content:flex-start;gap:12px;min-height:30px;align-items:center}.ex-kb .ex-nav{position:absolute;top:5px;right:8px;display:flex;gap:6px;margin:0;padding:0}.ex-kb .ex-nav button{flex:none;width:auto;min-height:0;margin:0;padding:5px 14px;font-size:15px}
+.ex-kb .ex-view section{overflow-y:auto}.ex-kb .ex-view small{display:none}.ex-kb .ex-view h2{line-height:1.3;margin:2px 0}.ex-kb .ex-q-bl .ex-h{line-height:1.3;margin:0 0 4px}.ex-kb .ex-view .ex-t{padding-top:5px;padding-bottom:5px}
 .ex-done-card{margin:auto;width:100%;max-width:360px;text-align:center;padding:28px 20px;border-radius:28px;background:linear-gradient(160deg,#FFF1E3,#FFE1D2);border:1px solid #FFD2AC;box-shadow:0 10px 26px rgba(255,122,31,.16)}
 .ex-done-card .ex-heart{font-size:64px;line-height:1.2;animation:exThump 1.2s ease-in-out infinite}.ex-done-card h2{margin:10px 0 2px;color:#2A221E}.ex-done-card p{color:#78675E;font-weight:700}
 .ex-wait{display:inline-block;margin:16px 0 8px;padding:8px 18px;border-radius:99px;background:#FF8A3D;color:#fff;font-weight:800}.ex-wait i{font-style:normal;animation:exDot 1.2s infinite}.ex-wait i:nth-child(2){animation-delay:.2s}.ex-wait i:nth-child(3){animation-delay:.4s}.ex-done-card small{display:block;color:#A0785F;font-weight:700}
