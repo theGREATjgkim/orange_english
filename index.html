@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-23.4" />
+  <meta name="app-build" content="2026-12-23.5" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -10549,7 +10549,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-23.4';
+    const APP_BUILD = '2026-12-23.5';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -10787,6 +10787,7 @@ function make(words, counts) {
       const re = new RegExp('\\b' + w.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
       if (t === 'bl' && !re.test(w.example || '')) continue;
       const q = { t, p: t === 'ek' ? w.word : t === 'bl' ? w.example.replace(re, '_____') : w.meaning };
+      if (t === 'bl' && w.exampleKo) q.h = w.exampleKo;
       let ans = t === 'ek' ? w.meaning : w.word;
       if (t === 'ek' || t === 'ke') {
         const f = t === 'ek' ? 'meaning' : 'word';
@@ -10866,7 +10867,7 @@ function compose(exams) {
 
 function preview(exams, set, list, want) {
     const draw = () => {
-      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
+      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)}${x.q.h ? ` (${esc(x.q.h)})` : ''} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
       all('[data-del]').forEach(b => b.onclick = () => { list.splice(+b.dataset.del, 1); draw(); });
       $('#save').onclick = async () => {
         if (!list.length) return askBox('저장할 문제가 없어요.');
@@ -11070,7 +11071,7 @@ async function join() {
       try { a = JSON.parse(localStorage.getItem(draft)) || a; } catch (e) {}
       const N = L.q.length;
       show(`<div class="ex-top"><b id="p"></b><b id="t"></b></div><div class="ex-view"><div id="tr">` + L.q.map((q, i) =>
-        `<section><small>${TYPES[q.t]}</small><h2>${esc(q.p)}</h2>` +
+        `<section class="ex-q-${q.t}"><small>${TYPES[q.t]}</small><h2>${esc(q.p)}</h2>` + (q.h ? `<p class="ex-h">${esc(q.h)}</p>` : '') +
         (q.o ? q.o.map(o => `<label class="ex-o"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')
              : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자 입력">`) + '</section>').join('') +
         `<section><h2>답안 확인</h2><p id="left"></p><div class="ex-g">${L.q.map((q, i) => `<button class="ex-b" data-go="${i}">${i + 1}</button>`).join('')}</div><button id="send" class="ex-b ex-p ex-w">답안 제출</button></section></div></div>
@@ -11172,7 +11173,11 @@ async function join() {
 .ex-now{text-align:center;font-weight:800;color:#E8590C;min-height:24px;margin-top:6px}
 .ex-beat{animation:ex-beat 1.1s ease-in-out infinite}@keyframes ex-beat{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,138,61,.5)}15%{transform:scale(1.04)}30%{transform:scale(.99)}60%{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
 @media (prefers-reduced-motion:reduce){.ex-beat{animation:none;outline:4px solid #FFC999}}
-.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
+.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-bg{box-sizing:border-box}.ex-q-bl h2{font-size:18px;line-height:1.4;margin:4px 0}.ex-q-bl .ex-h{font-size:14px;line-height:1.4;color:#78675E;margin:0 0 8px;word-break:keep-all}.ex-q-bl .ex-t{padding-top:9px;padding-bottom:9px;margin:0;font-size:16px}
+.ex-kb.ex-bg{padding:0}.ex-kb .ex-m{border-radius:0}.ex-kb .ex-m:focus-within header{display:none}.ex-kb .ex-m header{padding:6px 12px;border-radius:0}.ex-kb .ex-m header small{display:none}
+.ex-kb .ex-m main{position:relative;padding:6px 10px}.ex-kb .ex-top{font-size:13px;justify-content:flex-start;gap:12px;min-height:30px;align-items:center}.ex-kb .ex-nav{position:absolute;top:5px;right:8px;display:flex;gap:6px;margin:0;padding:0}.ex-kb .ex-nav button{flex:none;width:auto;min-height:0;margin:0;padding:5px 14px;font-size:13px}
+.ex-kb .ex-view section{overflow-y:auto}.ex-kb .ex-view small{display:none}.ex-kb .ex-q-bl h2{font-size:16px;line-height:1.3;margin:2px 0}.ex-kb .ex-q-bl .ex-h{font-size:12.5px;line-height:1.3;margin:0 0 4px}.ex-kb .ex-q-bl .ex-t{padding-top:5px;padding-bottom:5px}
+.ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
@@ -11184,6 +11189,14 @@ async function join() {
   bell.innerHTML = '<span>지금 단어시험이 진행 중이에요</span><b>참여하기</b>';
   bell.onclick = () => { bell.hidden = true; join(); };
   document.body.append(bell);
+  const vv = window.visualViewport;
+  if (vv) {
+    const fit = () => {
+      Object.assign(box.style, { top: vv.offsetTop + 'px', bottom: 'auto', height: vv.height + 'px' });
+      box.classList.toggle('ex-kb', vv.height < 500);
+    };
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+  }
   let who = '', live = {}, off = null;
   setInterval(() => {
     const sid = F.authS.currentUser ? sidNow() : '';
