@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-23.5" />
+  <meta name="app-build" content="2026-12-23.7" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -10549,7 +10549,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-23.5';
+    const APP_BUILD = '2026-12-23.7';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -10994,6 +10994,8 @@ function records(exams) {
 
 const wrongBox = (s) => !s?.wrong ? '' : !s.wrong.length ? '<p class="ex-none">틀린 문제가 없어요! 🎉</p>' : `<details class="ex-wr"><summary>오답 확인 (${s.wrong.length}문제)</summary>${s.wrong.map(x => `<div><b>${x.n}. ${esc(x.p)}</b><p class="ex-no">내 답: ${esc(x.my || '안 풀었음')}</p><p class="ex-ok">정답: ${esc(x.ok)}</p></div>`).join('')}</details>`;
 
+const DONE = '<div class="ex-done-card"><div class="ex-heart" aria-hidden="true">💓</div><h2>답안 제출 완료!</h2><p>수고했어요. 🍊</p><div class="ex-wait">점수 공개 대기 중<span><i>.</i><i>.</i><i>.</i></span></div><small>두근두근, 조금만 기다려 주세요</small></div>';
+
 async function student() {
       if (state.previewMode) return askBox('체험 중에는 단어시험에 참여할 수 없어요.');
   close(); root = box;
@@ -11060,7 +11062,7 @@ async function join() {
       const sent = 'exsent_' + L.id + sid, draft = 'exans_' + L.id + sid;
       if (L.void) { if (cur === L.id) { clearInterval(timer); show('<h2>선생님이 시험을 취소했어요</h2>'); cur = ''; } return; }
       if (cur === L.id) { ended = !!L.end; return; }
-      if (L.end || localStorage.getItem(sent)) { if (localStorage.getItem(sent)) show('<h2>제출했습니다</h2><p>결과 공개를 기다려 주세요.</p>'); return; }
+      if (L.end || localStorage.getItem(sent)) { if (localStorage.getItem(sent)) show(DONE); return; }
       cur = L.id; ended = false;
       const ping = M.doc(dbS, ...base, 'ping', sid);
       await M.setDoc(ping, { t: M.serverTimestamp() });
@@ -11098,7 +11100,7 @@ async function join() {
         if (busy) return; busy = true;
         try {
           await M.setDoc(M.doc(dbS, ...base, 'answers', sid), { a, at: M.serverTimestamp() });
-          localStorage.setItem(sent, 1); clearInterval(timer); show('<h2>제출했습니다</h2><p>결과 공개를 기다려 주세요.</p>');
+          localStorage.setItem(sent, 1); clearInterval(timer); show(DONE);
         } catch (e) { clearInterval(timer); fail(e); }
         busy = false;
       };
@@ -11173,10 +11175,16 @@ async function join() {
 .ex-now{text-align:center;font-weight:800;color:#E8590C;min-height:24px;margin-top:6px}
 .ex-beat{animation:ex-beat 1.1s ease-in-out infinite}@keyframes ex-beat{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,138,61,.5)}15%{transform:scale(1.04)}30%{transform:scale(.99)}60%{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
 @media (prefers-reduced-motion:reduce){.ex-beat{animation:none;outline:4px solid #FFC999}}
-.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-bg{box-sizing:border-box}.ex-q-bl h2{font-size:18px;line-height:1.4;margin:4px 0}.ex-q-bl .ex-h{font-size:14px;line-height:1.4;color:#78675E;margin:0 0 8px;word-break:keep-all}.ex-q-bl .ex-t{padding-top:9px;padding-bottom:9px;margin:0;font-size:16px}
+.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-sc+.ex-wr{margin:-2px 0 12px}.ex-sc+.ex-none{margin:0 0 12px;text-align:center}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-bg{box-sizing:border-box}.ex-view section>small{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:99px;background:#FFEBD9;color:#E8630A;border:1px solid #FFD2AC;font-size:13px;font-weight:800}.ex-q-bl h2{line-height:1.4;margin:8px 0}.ex-q-bl .ex-h{font-size:16px;line-height:1.4;color:#78675E;margin:0 0 8px;word-break:keep-all}.ex-q-bl .ex-t{margin:0}
 .ex-kb.ex-bg{padding:0}.ex-kb .ex-m{border-radius:0}.ex-kb .ex-m:focus-within header{display:none}.ex-kb .ex-m header{padding:6px 12px;border-radius:0}.ex-kb .ex-m header small{display:none}
 .ex-kb .ex-m main{position:relative;padding:6px 10px}.ex-kb .ex-top{font-size:13px;justify-content:flex-start;gap:12px;min-height:30px;align-items:center}.ex-kb .ex-nav{position:absolute;top:5px;right:8px;display:flex;gap:6px;margin:0;padding:0}.ex-kb .ex-nav button{flex:none;width:auto;min-height:0;margin:0;padding:5px 14px;font-size:13px}
-.ex-kb .ex-view section{overflow-y:auto}.ex-kb .ex-view small{display:none}.ex-kb .ex-q-bl h2{font-size:16px;line-height:1.3;margin:2px 0}.ex-kb .ex-q-bl .ex-h{font-size:12.5px;line-height:1.3;margin:0 0 4px}.ex-kb .ex-q-bl .ex-t{padding-top:5px;padding-bottom:5px}
+.ex-kb .ex-view section{overflow-y:auto}.ex-kb .ex-view small{display:none}.ex-kb .ex-view h2{font-size:18px;line-height:1.3;margin:2px 0}.ex-kb .ex-q-bl .ex-h{font-size:14px;line-height:1.3;margin:0 0 4px}.ex-kb .ex-view .ex-t{padding-top:5px;padding-bottom:5px;font-size:18px}
+.ex-done-card{margin:auto;width:100%;max-width:360px;text-align:center;padding:28px 20px;border-radius:28px;background:linear-gradient(160deg,#FFF1E3,#FFE1D2);border:1px solid #FFD2AC;box-shadow:0 10px 26px rgba(255,122,31,.16)}
+.ex-done-card .ex-heart{font-size:64px;line-height:1.2;animation:exThump 1.2s ease-in-out infinite}.ex-done-card h2{margin:10px 0 2px;color:#2A221E}.ex-done-card p{color:#78675E;font-weight:700}
+.ex-wait{display:inline-block;margin:16px 0 8px;padding:8px 18px;border-radius:99px;background:#FF8A3D;color:#fff;font-weight:800}.ex-wait i{font-style:normal;animation:exDot 1.2s infinite}.ex-wait i:nth-child(2){animation-delay:.2s}.ex-wait i:nth-child(3){animation-delay:.4s}.ex-done-card small{display:block;color:#A0785F;font-weight:700}
+@keyframes exThump{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.18)}28%{transform:scale(1.05)}}@keyframes exDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media (max-height:500px){.ex-done-card{padding:10px 16px}.ex-done-card .ex-heart{font-size:36px}.ex-done-card h2{margin:4px 0 0;font-size:18px}.ex-wait{margin:8px 0 4px;padding:5px 14px}}
+@media (prefers-reduced-motion:reduce){.ex-done-card .ex-heart,.ex-wait i{animation:none}}
 .ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
