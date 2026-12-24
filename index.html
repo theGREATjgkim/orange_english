@@ -8304,13 +8304,14 @@ ${homeStudyButtons()}
                           <div class="flex items-center justify-between gap-2">
                             <p class="min-w-0 truncate text-[11px] font-bold text-[#78675E]"><span class="font-mono">${set.words.length}</span>단어 · 기준 ${reqScore}점 · 달성 ${pct}%</p>
                             <div class="flex items-center gap-1 shrink-0">
-                              ${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wrongWordList.some(n => n.setId === set.id) ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답복습 <span class="font-mono">${wrongWordList.filter(n => n.setId === set.id).length}</span></button>`}
+                              <button type="button" onclick="openSlides('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg bg-[#FF8A3D] border border-[#FF8A3D] text-[10px] font-extrabold text-white">▶ 슬라이드</button>
+${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wrongWordList.some(n => n.setId === set.id) ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답 <span class="font-mono">${wrongWordList.filter(n => n.setId === set.id).length}</span></button>`}
                               <button
                                 type="button"
                                 onclick="openFullWordListModal('${escapeHtml(set.id)}')"
                                 class="btn-tap px-2 py-1 rounded-lg bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-[10px] font-extrabold text-[#FF7014] flex items-center gap-1">
                                 <i data-lucide="list-ordered" class="w-3 h-3"></i>
-                                <span>전체 단어 보기</span>
+                                <span>전체보기</span>
                               </button>
                               ${readonly ? '' : `<button
                                 type="button"
@@ -10607,7 +10608,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       _lastUpdateCheckAt = Date.now();
       const r = await checkForAppUpdate();
       if (r.status !== 'new') return;
-      if (RELOAD_SAFE_SCREENS.includes(state.screen)) reloadForUpdate(r.build);
+      if (RELOAD_SAFE_SCREENS.includes(state.screen) && !window.__slideOpen) reloadForUpdate(r.build);
       else showToast('새 버전이 있습니다. 학습을 마친 뒤 새로고침 버튼을 눌러 주세요.');
     }
     // 앱으로 돌아왔을 때(설치형 웹앱 포함) 학습 중이 아니면 데이터를 조용히 갱신
@@ -11235,6 +11236,110 @@ async function join() {
   new MutationObserver(mount).observe(document.getElementById('app'), { childList: true, subtree: true });
   mount();
 })();
+})();
+</script>
+<script>
+/* ===== 단어 슬라이드 ===== */
+(function () {
+  let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock;
+  const later = (fn, ms) => { const r = run; timer = setTimeout(() => { if (r === run) fn(); }, ms); };
+  function stop() {
+    run++; clearTimeout(timer); _ttsToken++;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  // 읽고, 끝날 때까지 기다린 뒤 done 실행
+  function say(text, done) {
+    speakEnglish(text);
+    const r = run, limit = Date.now() + speechHoldMs(text, state.ttsRate) + 2000;
+    const wait = () => {
+      const s = window.speechSynthesis;
+      if (s && (s.speaking || s.pending) && Date.now() < limit) later(wait, 150);
+      else if (r === run && done) done();
+    };
+    later(wait, 500);
+  }
+  // step 0: 단어(2번 발음) / 1: 뜻 / 2: 예문
+  function play() {
+    stop(); draw();
+    const w = words[i], next = () => auto && later(forward, dwell);
+    if (step === 0) say(w.word, () => later(() => say(w.word, next), 2000));
+    else if (step === 1) next();
+    else say(getEffectiveWordExample(w).example, next);
+  }
+  function forward() {
+    if (step < 2) step++;
+    else if (i < words.length - 1) { i++; step = 0; }
+    else { stop(); auto = false; step = 3; return draw(); }
+    play();
+  }
+  function back() {
+    if (step === 3) step = 2;
+    else if (step > 0) step--;
+    else if (i > 0) { i--; step = 2; }
+    play();
+  }
+  async function wake(on) {
+    try {
+      if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null; }; }
+      else if (!on && lock) await lock.release();
+    } catch (e) {}
+  }
+  const btn = (act, label, on) => `<button type="button" data-a="${act}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF7014' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
+  function draw() {
+    const w = words[i], ex = getEffectiveWordExample(w);
+    const show = (n) => step >= n ? '' : 'visibility:hidden;';
+    const body = step === 3
+      ? `<div style="font-size:clamp(24px,5vw,44px);font-weight:900">${words.length}단어를 모두 봤어요 👏</div><div style="margin-top:24px">${btn('restart', '처음부터 다시', true)}</div>`
+      : `<div style="font-size:clamp(40px,10vw,120px);font-weight:900;overflow-wrap:anywhere">${escapeHtml(w.word)}</div>
+         <div style="${show(1)}font-size:clamp(24px,5vw,56px);font-weight:800;color:#FF7014;margin-top:2vh">${w.pos ? `<small style="font-size:.5em;color:#78675E">${escapeHtml(w.pos)}</small> ` : ''}${escapeHtml(w.meaning)}</div>
+         <div style="${show(2)}margin-top:4vh;max-width:900px"><div style="font-size:clamp(20px,3.6vw,42px);font-weight:700">${escapeHtml(ex.example)}</div>
+         <div style="font-size:clamp(15px,2.4vw,28px);color:#78675E;margin-top:8px">${escapeHtml(ex.exampleKo)}</div></div>`;
+    box.innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center">
+        <b style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(title)}</b>
+        <span style="font-weight:800;color:#78675E">${i + 1} / ${words.length}</span>
+        ${document.fullscreenEnabled ? btn('full', '⛶') : ''}${btn('close', '✕')}
+      </div>
+      <div data-a="next" style="flex:1;min-height:0;overflow:auto;display:flex;cursor:pointer"><div style="margin:auto;text-align:center;padding:12px">${body}</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+        ${btn('prev', '◀ 이전')}${btn('say', '🔊 다시 듣기')}${btn('auto', auto ? '⏸ 멈춤' : '▶ 자동', auto)}
+        ${btn('speed', '속도: ' + ({ 4000: '느림', 2500: '보통', 1500: '빠름' })[dwell])}${btn('next', '다음 ▶')}
+      </div>`;
+  }
+  function act(a) {
+    if (a === 'close') return close();
+    if (a === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen(); return; }
+    if (a === 'speed') { dwell = dwell === 2500 ? 1500 : dwell === 1500 ? 4000 : 2500; return draw(); }
+    if (a === 'restart') { i = 0; step = 0; return play(); }
+    if (a === 'next') { if (step < 3) forward(); return; }
+    if (a === 'prev') return back();
+    if (a === 'auto') { auto = !auto; wake(auto); if (step === 3) { i = 0; step = 0; } return play(); }
+    if (a === 'say' && step < 3) play();
+  }
+  function onKey(e) {
+    const a = { ArrowRight: 'next', PageDown: 'next', ' ': 'next', Enter: 'next', ArrowLeft: 'prev', PageUp: 'prev', Escape: 'close' }[e.key];
+    if (a) { e.preventDefault(); act(a); }
+  }
+  const onShow = () => { if (document.visibilityState === 'visible') { if (auto) { wake(true); play(); } } else stop(); };
+  function close() {
+    stop(); auto = false; wake(false); window.__slideOpen = false;
+    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', onShow);
+    if (document.fullscreenElement) document.exitFullscreen();
+    box.remove(); document.body.style.overflow = '';
+  }
+  window.openSlides = function (setId) {
+    const set = state.wordSets.find(s => s.id === setId);
+    if (!set || !set.words || !set.words.length) return showToast('표시할 단어가 없습니다.');
+    words = set.words; title = set.title; i = 0; step = 0; auto = false; window.__slideOpen = true;
+    box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#FFF9F3;color:#2A221E;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)';
+    box.onclick = (e) => { const t = e.target.closest('[data-a]'); if (t) { e.stopPropagation(); act(t.dataset.a); } };
+    document.body.appendChild(box); document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('visibilitychange', onShow);
+    play();
+  };
 })();
 </script>
 </body>
