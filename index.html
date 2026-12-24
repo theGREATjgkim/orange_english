@@ -9174,14 +9174,14 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
       const tabs = [
         { id: 'students', label: '학생·비번 관리', icon: 'users' },
-        { id: 'exam', label: '단어시험', icon: 'pencil-line' },
-{ id: 'words', label: '단어 세트 관리', icon: 'book-open' },
-        { id: 'sentences', label: '문장 관리', icon: 'align-left' },
         { id: 'slides', label: '슬라이드', icon: 'presentation' },
+        { id: 'exam', label: '단어시험', icon: 'pencil-line' },
+        { id: 'words', label: '단어 관리', icon: 'book-open' },
+        { id: 'sentences', label: '문장 관리', icon: 'align-left' },
         { id: 'results', label: '학습 결과 리포트', icon: 'clipboard-list' }
       ];
       const _ti = FB.teacherInfo();
-      if (_ti && _ti.role === 'admin') tabs.push({ id: 'admin', label: '학급 배정 관리', icon: 'settings' });
+      if (_ti && _ti.role === 'admin') tabs.push({ id: 'admin', label: '학급배정/교사계정', icon: 'settings' });
 
       return `
         <div class="flex-1 flex flex-col pb-8 animate-pop">
@@ -9252,12 +9252,12 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const chip = (label, on, click) => `<button type="button" onclick="${click}" class="btn-tap px-4 py-2.5 rounded-xl border text-sm font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#2A221E]'}">${label}</button>`;
       const box = (title, body) => `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold text-[#2A221E]">${title}</h3>${body}</div>`;
       const rows = [...GRADE_LIST, FAMILY_GRADE].map(g => {
-        const classes = classListForGrade(g).filter(c => teacherAllows(g, c));
+        const classes = classListForGrade(g);
         if (!classes.length) return '';
         return `<div class="flex flex-wrap items-center gap-1.5"><span class="w-16 text-xs font-extrabold text-[#78675E]">${gradeLabelForDisplay(g)}</span>${classes.map(c =>
           chip(g === FAMILY_GRADE ? '가정' : `${c}반`, state.slideGrade === g && String(state.slideClassNum) === String(c), `state.slideGrade='${g}'; state.slideClassNum='${c}'; render();`)).join('')}</div>`;
       }).join('');
-      const picked = Boolean(state.slideGrade && teacherAllows(state.slideGrade, state.slideClassNum));
+      const picked = Boolean(state.slideGrade && classListForGrade(state.slideGrade).map(String).includes(String(state.slideClassNum)));
       const kind = state.slideKind;
       let html = box('1. 학급 선택', rows);
       if (picked) {
@@ -10569,7 +10569,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-23.10';
+    const APP_BUILD = '2026-12-24.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
