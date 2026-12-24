@@ -10567,7 +10567,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-24.3';
+    const APP_BUILD = '2026-12-24.4';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11263,12 +11263,12 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .sl-ring{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;font-size:clamp(80px,18vw,220px);border-radius:50%;border:4px solid #FF8A3D;opacity:0;pointer-events:none}
 .sl-msg{visibility:hidden;margin-top:12px;font-size:clamp(18px,3vw,36px);font-weight:800;color:#FF7014}
 .sl-say .sl-word{animation:sl-zoom 1.1s ease-in-out}
-.sl-follow .sl-word{color:#FF7014;animation:sl-beat 1.3s ease-in-out infinite}
-.sl-follow .sl-ring{animation:sl-ring 1.5s ease-out infinite}
+.sl-follow .sl-word{color:#FF7014;animation:sl-hold var(--sl-f,2.5s) ease-in-out 1}
+.sl-follow .sl-ring{animation:sl-ring var(--sl-f,2.5s) ease-out 1}
 .sl-follow .sl-msg{visibility:visible}
 @keyframes sl-zoom{50%{transform:scale(1.3)}}
-@keyframes sl-beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
-@keyframes sl-ring{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes sl-hold{20%,80%{transform:scale(1.3)}}
+@keyframes sl-ring{0%{transform:scale(.6);opacity:0}20%{opacity:.9}100%{transform:scale(1.6);opacity:0}}
 </style>`);
 (function () {
   let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock, isSent = false;
@@ -11299,7 +11299,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
       const follow = () => ({ 4000: 3500, 2500: 2500, 1500: 1800 })[dwell];
       const round = (n) => {
         phase('sl-say');
-        say(w.word, () => { phase('sl-follow'); later(() => n < 2 ? round(n + 1) : forward(), follow()); });
+        say(w.word, () => { box.style.setProperty('--sl-f', follow() + 'ms'); phase('sl-follow'); later(() => n < 2 ? round(n + 1) : forward(), follow()); });
       };
       round(1);
     }
