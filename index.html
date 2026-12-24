@@ -8338,32 +8338,27 @@ ${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(
                   return `
                     <div class="bg-white rounded-[18px] p-3 border border-[#F5DEC8] shadow-card space-y-2 transition-opacity ${isSentenceSetCompleted ? 'opacity-70' : ''}">
                       <div class="flex items-center justify-between gap-2">
-                        <h3 class="min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(ss.title)}</h3>
+                        <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(ss.title)}</h3>
                         ${isSentenceSetCompleted ? `
                           <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">학습완료</span>
                         ` : (spFull.bestScore !== null && spFull.bestScore !== undefined ? `
                           <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#FFE8D4] text-[#FF7014] font-mono text-[11px] font-extrabold">최고 ${spFull.bestScore}점</span>
                         ` : '')}
+${readonly ? '' : `<button type="button" onclick="confirmResetSentenceSet('${escapeHtml(ss.id)}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C] hover:text-rose-600 hover:bg-rose-50"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
                       </div>
 
                       <div class="flex items-center justify-between gap-2">
                         <p class="min-w-0 truncate text-[11px] font-bold text-[#78675E]"><span class="font-mono">${ss.sentences.length}</span>문장</p>
                         <div class="flex items-center gap-1 shrink-0">
-                          ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${escapeHtml(ss.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wcS > 0 ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답복습 <span class="font-mono">${wcS}</span></button>`}
+                          <button type="button" onclick="openSlides('${escapeHtml(ss.id)}', true)" class="btn-tap px-2 py-1 rounded-lg bg-[#FF8A3D] border border-[#FF8A3D] text-[10px] font-extrabold text-white">▶ 슬라이드</button>
+${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${escapeHtml(ss.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wcS > 0 ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답 <span class="font-mono">${wcS}</span></button>`}
                           <button
                             type="button"
                             onclick="openFullSentenceListModal('${escapeHtml(ss.id)}')"
                             class="btn-tap px-2 py-1 rounded-lg bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-[10px] font-extrabold text-[#FF7014] flex items-center gap-1">
                             <i data-lucide="list-ordered" class="w-3 h-3"></i>
-                            <span>전체 문장 보기</span>
+                            <span>전체보기</span>
                           </button>
-                          ${readonly ? '' : `<button
-                            type="button"
-                            onclick="confirmResetSentenceSet('${escapeHtml(ss.id)}')"
-                            title="이 세트 학습 현황 초기화"
-                            class="btn-tap px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-[#F5DEC8] text-rose-600 text-[10px] font-extrabold">
-                            초기화
-                          </button>`}
                         </div>
                       </div>
 
@@ -11233,9 +11228,10 @@ async function join() {
 })();
 </script>
 <script>
-/* ===== 단어 슬라이드 ===== */
+/* ===== 단어·문장 슬라이드 ===== */
 (function () {
-  let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock;
+  let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock, isSent = false;
+  const last = () => isSent ? 1 : 2;
   const later = (fn, ms) => { const r = run; timer = setTimeout(() => { if (r === run) fn(); }, ms); };
   function stop() {
     run++; clearTimeout(timer); _ttsToken++;
@@ -11256,20 +11252,21 @@ async function join() {
   function play() {
     stop(); draw();
     const w = words[i], next = () => auto && later(forward, dwell);
-    if (step === 0) say(w.word, () => later(() => say(w.word, next), 2000));
+    if (isSent) { if (step === 0) say(w.sentence, next); else next(); }
+    else if (step === 0) say(w.word, () => later(() => say(w.word, next), 2000));
     else if (step === 1) next();
     else say(getEffectiveWordExample(w).example, next);
   }
   function forward() {
-    if (step < 2) step++;
+    if (step < last()) step++;
     else if (i < words.length - 1) { i++; step = 0; }
     else { stop(); auto = false; step = 3; return draw(); }
     play();
   }
   function back() {
-    if (step === 3) step = 2;
+    if (step === 3) step = last();
     else if (step > 0) step--;
-    else if (i > 0) { i--; step = 2; }
+    else if (i > 0) { i--; step = last(); }
     play();
   }
   async function wake(on) {
@@ -11280,10 +11277,13 @@ async function join() {
   }
   const btn = (act, label, on) => `<button type="button" data-a="${act}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF7014' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
   function draw() {
-    const w = words[i], ex = getEffectiveWordExample(w);
+    const w = words[i], ex = isSent ? null : getEffectiveWordExample(w);
     const show = (n) => step >= n ? '' : 'visibility:hidden;';
     const body = step === 3
-      ? `<div style="font-size:clamp(24px,5vw,44px);font-weight:900">${words.length}단어를 모두 봤어요 👏</div><div style="margin-top:24px">${btn('restart', '처음부터 다시', true)}</div>`
+      ? `<div style="font-size:clamp(24px,5vw,44px);font-weight:900">${words.length}${isSent ? '문장을' : '단어를'} 모두 봤어요 👏</div><div style="margin-top:24px">${btn('restart', '처음부터 다시', true)}</div>`
+      : isSent
+      ? `<div style="font-size:clamp(28px,5.5vw,68px);font-weight:900;line-height:1.35;max-width:1100px;overflow-wrap:anywhere">${escapeHtml(w.sentence)}</div>
+         <div style="${show(1)}font-size:clamp(20px,3.6vw,44px);font-weight:800;color:#FF7014;margin-top:4vh">${escapeHtml(w.translation || '')}</div>`
       : `<div style="font-size:clamp(40px,10vw,120px);font-weight:900;overflow-wrap:anywhere">${escapeHtml(w.word)}</div>
          <div style="${show(1)}font-size:clamp(24px,5vw,56px);font-weight:800;color:#FF7014;margin-top:2vh">${w.pos ? `<small style="font-size:.5em;color:#78675E">${escapeHtml(w.pos)}</small> ` : ''}${escapeHtml(w.meaning)}</div>
          <div style="${show(2)}margin-top:4vh;max-width:900px"><div style="font-size:clamp(20px,3.6vw,42px);font-weight:700">${escapeHtml(ex.example)}</div>
@@ -11322,10 +11322,11 @@ async function join() {
     if (document.fullscreenElement) document.exitFullscreen();
     box.remove(); document.body.style.overflow = '';
   }
-  window.openSlides = function (setId) {
-    const set = state.wordSets.find(s => s.id === setId);
-    if (!set || !set.words || !set.words.length) return showToast('표시할 단어가 없습니다.');
-    words = set.words; title = set.title; i = 0; step = 0; auto = false; window.__slideOpen = true;
+  window.openSlides = function (setId, sentence) {
+    const set = (sentence ? state.sentenceSets : state.wordSets).find(s => s.id === setId);
+    const list = set && (sentence ? set.sentences : set.words);
+    if (!list || !list.length) return showToast(sentence ? '표시할 문장이 없습니다.' : '표시할 단어가 없습니다.');
+    isSent = Boolean(sentence); words = list; title = set.title; i = 0; step = 0; auto = false; window.__slideOpen = true;
     box = document.createElement('div');
     box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#FFF9F3;color:#2A221E;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)';
     box.onclick = (e) => { const t = e.target.closest('[data-a]'); if (t) { e.stopPropagation(); act(t.dataset.a); } };
