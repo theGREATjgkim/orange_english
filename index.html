@@ -8293,12 +8293,13 @@ ${homeStudyButtons()}
                       return `
                         <div class="bg-white rounded-[18px] p-3 border border-[#F5DEC8] shadow-card space-y-2 transition-opacity ${isCompleted ? 'opacity-70' : ''}">
                           <div class="flex items-center justify-between gap-2">
-                            <h3 class="min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(set.title)}</h3>
+                            <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(set.title)}</h3>
                             ${isCompleted ? `
                               <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">학습완료</span>
                             ` : (p.bestScore !== null ? `
                               <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#FFE8D4] text-[#FF7014] font-mono text-[11px] font-extrabold">최고 ${p.bestScore}점</span>
                             ` : '')}
+${readonly ? '' : `<button type="button" onclick="confirmResetWordSet('${escapeHtml(set.id)}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C] hover:text-rose-600 hover:bg-rose-50"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
                           </div>
 
                           <div class="flex items-center justify-between gap-2">
@@ -8313,13 +8314,6 @@ ${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(
                                 <i data-lucide="list-ordered" class="w-3 h-3"></i>
                                 <span>전체보기</span>
                               </button>
-                              ${readonly ? '' : `<button
-                                type="button"
-                                onclick="confirmResetWordSet('${escapeHtml(set.id)}')"
-                                title="이 세트 학습 현황 초기화"
-                                class="btn-tap px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-[#F5DEC8] text-rose-600 text-[10px] font-extrabold">
-                                초기화
-                              </button>`}
                             </div>
                           </div>
 
