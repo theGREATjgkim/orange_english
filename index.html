@@ -10587,7 +10587,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.10';
+    const APP_BUILD = '2026-12-25.11';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11278,6 +11278,8 @@ async function join() {
 <script>
 /* ===== 단어·문장 슬라이드 ===== */
 document.head.insertAdjacentHTML('beforeend', `<style>
+.sl-cta{animation:sl-cta 1.6s ease-out infinite}
+@keyframes sl-cta{0%{box-shadow:0 0 0 0 rgba(255,112,20,.55)}100%{box-shadow:0 0 0 12px rgba(255,112,20,0)}}
 .sl-stage{position:relative}
 .sl-word{position:relative;transition:color .3s}
 .sl-ring{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;font-size:clamp(80px,18vw,220px);border-radius:50%;border:4px solid #FF8A3D;opacity:0;pointer-events:none}
@@ -11345,7 +11347,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
       else if (!on && lock) await lock.release();
     } catch (e) {}
   }
-  const btn = (act, label, on) => `<button type="button" data-a="${act}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF7014' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
+  const btn = (act, label, on, cls = '') => `<button type="button" data-a="${act}" class="${cls}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF7014' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
   function draw() {
     const w = words[i], ex = isSent ? null : getEffectiveWordExample(w);
     const show = (n) => step >= n ? '' : 'visibility:hidden;';
@@ -11367,7 +11369,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
       </div>
       <div data-a="next" style="flex:1;min-height:0;overflow:auto;display:flex;cursor:pointer"><div style="margin:auto;text-align:center;padding:12px">${body}</div></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-        ${btn('prev', '◀ 이전')}${btn('say', '🔊 다시 듣기')}${btn('auto', auto ? '⏸ 멈춤' : '▶ 자동', auto)}
+        ${btn('prev', '◀ 이전')}${btn('say', '🔊 다시 듣기')}${btn('auto', auto ? '⏸ 멈춤' : '▶ 자동', auto || (i === 0 && step === 0), !auto && i === 0 && step === 0 ? 'sl-cta' : '')}
         ${btn('speed', '속도: ' + ({ 4000: '느림', 2500: '보통', 1500: '빠름' })[dwell])}${btn('next', '다음 ▶')}
       </div>`;
   }
