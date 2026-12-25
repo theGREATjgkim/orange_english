@@ -477,7 +477,9 @@
     .ws-ring { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: conic-gradient(#FF7014 var(--p), #F3E6DA 0); }
     .ws-ring > span { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; }
     .ws-line { flex: 1; height: 4px; margin: 24px 7px 0; border-radius: 2px; background: #F3E6DA; }
-    .ws-line.is-done { background: #FF7014; }
+    .ws-line.is-done { background: #6FB52C; }
+    .ws-ring.is-done { background: #6FB52C; }
+    .ws-ring.is-done > span { background: #EFF8DF; color: #44780F; }
 </style>
 </head>
 <body>
@@ -3760,7 +3762,7 @@ window.FB = (function () {
         const inner = done ? '✓' : (n > 0 ? `${n}/${total}` : (stage === 'test' ? '★' : i + 1));
         const pct = done ? 100 : Math.round(n / total * 100);
         return `${link}<button type="button" onclick="openWordChunkModal('${escapeHtml(set.id)}', '${stage}')" class="btn-tap ws-btn">
-          <span class="ws-ring" style="--p:${pct}%"><span>${inner}</span></span>
+          <span class="ws-ring ${done ? 'is-done' : ''}" style="--p:${pct}%"><span>${inner}</span></span>
           <span>${name}</span>
         </button>`;
       }).join('');
@@ -10574,7 +10576,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.1';
+    const APP_BUILD = '2026-12-25.2';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
