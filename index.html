@@ -2059,7 +2059,7 @@ window.FB = (function () {
       }, 2800);
     }
 
-    function openModal({ title, bodyHtml, confirmText = '확인', cancelText = '취소', danger = false, onConfirm = null }) {
+    function openModal({ title, bodyHtml, confirmText = '확인', cancelText = '취소', danger = false, onConfirm = null, headerHtml = '' }) {
       const backdrop = document.getElementById('modal-backdrop');
       const card = document.getElementById('modal-card');
       if (!backdrop || !card) return;
@@ -2068,6 +2068,7 @@ window.FB = (function () {
       card.innerHTML = `
         <div class="space-y-2 shrink-0">
           <h3 class="text-lg font-extrabold text-[#2A221E]">${escapeHtml(title)}</h3>
+          ${headerHtml}
         </div>
         <div class="text-xs sm:text-sm text-[#78675E] leading-relaxed overflow-y-auto flex-1 min-h-0">${bodyHtml}</div>
         <div class="modal-footer flex flex-wrap items-center justify-end gap-2 pt-2 shrink-0 border-t border-[#FFF6EE]">
@@ -3708,6 +3709,15 @@ window.FB = (function () {
       else if (stage === 'spell') startSpell(setId, chunkIdx);
       else if (stage === 'test') startTest(setId, chunkIdx);
     }
+    // 구간 선택 모달 헤더: 학습 유형 배지 + 완료 구간 수
+    function chunkHeaderHtml(label, doneCnt, total, passScore) {
+      const all = doneCnt >= total;
+      return `<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F5DEC8]">
+        <span class="px-3 py-1 rounded-full bg-[#FFE8D4] text-[#C2540A] text-base font-extrabold">${escapeHtml(label)}</span>
+        <span class="text-base font-extrabold ${all ? 'text-emerald-700' : 'text-[#78675E]'}">${passScore ? `<span class="mr-2 text-xs font-bold text-[#A8978C]">기준 ${passScore}점</span>` : ''}완료 : ${doneCnt} / ${total}</span>
+      </div>`;
+    }
+
     function openWordChunkModal(setId, stage) {
       const set = state.wordSets.find(x => x.id === setId);
       const def = WORD_STAGES[stage];
@@ -3738,11 +3748,9 @@ window.FB = (function () {
           </button>`;
       }).join('');
       openModal({
-        title: `${set.title} · ${def.label}`,
+        title: set.title,
+        headerHtml: chunkHeaderHtml(def.label, doneCnt, total, stage === 'test' ? reqScore : 0),
         bodyHtml: `
-          <p class="text-xs text-[#78675E] mb-1.5">${wordChunkSize(stage)}개 단어씩 나누어 진행하며, 구간을 끝낼 때마다 진행 상황이 저장됩니다.${stage === 'test' ? ` 구간 완료 기준은 <b>${reqScore}점 이상</b>입니다.` : ''}</p>
-          <p class="text-[11px] font-bold text-[#FF7014] mb-2.5">${def.info}</p>
-          <div class="mb-2.5 text-xs font-extrabold text-[#FF7014]">진행 ${doneCnt} / ${total} 구간 완료</div>
           <div class="space-y-2">${rows}</div>`,
         confirmText: '',
         cancelText: '닫기'
@@ -5077,11 +5085,9 @@ window.FB = (function () {
       }).join('');
 
       openModal({
-        title: `${set.title} · ${def.label}`,
+        title: set.title,
+        headerHtml: chunkHeaderHtml(def.label, doneCnt, total, isLearnStage ? 0 : reqScoreForModal),
         bodyHtml: `
-          <p class="text-xs text-[#78675E] mb-1.5">${SENTENCE_CHUNK_SIZE}문장씩 나누어 진행하며, 구간을 끝낼 때마다 진행 상황이 저장됩니다.${(!isLearnStage && Number(set.passScore) > 0) ? ` 구간 완료 기준은 <b>${Number(set.passScore)}점 이상</b>입니다.` : ''}</p>
-          <p class="text-[11px] font-bold text-[#FF7014] mb-2.5">${def.info || ''}${isLearnStage ? '' : ' · 틀린 문장은 구간 끝에서 한 번 더 풀 수 있어요.'}</p>
-          <div class="mb-2.5 text-xs font-extrabold text-[#FF7014]">진행 ${doneCnt} / ${total} 구간 완료</div>
           <div class="space-y-2">${rows}</div>
         `,
         confirmText: '',
@@ -10576,7 +10582,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.6';
+    const APP_BUILD = '2026-12-25.8';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
