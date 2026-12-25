@@ -7105,7 +7105,7 @@ window.FB = (function () {
               <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
               <div class="flex items-center gap-1.5 text-right">
                 <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                  <div class="text-[10px] font-bold text-[#78675E]">완료 세트</div>
+                  <div class="text-[10px] font-bold text-[#78675E]">완료</div>
                   <div class="font-mono text-sm font-extrabold text-[#2A221E]">${done}<span class="text-[10px] font-bold text-[#78675E]">/${total}</span></div>
                 </div>
                 <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
@@ -7113,7 +7113,7 @@ window.FB = (function () {
                   <div class="font-mono text-sm font-extrabold text-[#FF7014]">${pct}%</div>
                 </div>
                 <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                  <div class="text-[10px] font-bold text-[#78675E]">평균 점수</div>
+                  <div class="text-[10px] font-bold text-[#78675E]">평균</div>
                   <div class="font-mono text-sm font-extrabold text-[#2A221E]">${avg}점</div>
                 </div>
               </div>
@@ -7128,7 +7128,7 @@ window.FB = (function () {
           const done = wSets.filter(x => isDone(x));
           const pct = wSets.length ? Math.round(wSets.reduce((sum, set) => sum + getWordSetPct(set, getWordProg(set.id)), 0) / wSets.length) : 0;
           body = `
-            ${statBox(done.length, wSets.length, pct, avgScore, '퀴즈는 설정된 완료 기준 점수(기본 100점)를 달성하면 완료됩니다. 언제든 다시 도전할 수 있어요.')}
+            ${statBox(done.length, wSets.length, pct, avgScore, '퀴즈는 점수(기본 100점)를 달성하면 완료됩니다.')}
             <div class="space-y-3">
               <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${wSets.length}개 세트</span></h2>
               ${wSets.length === 0
@@ -7141,7 +7141,7 @@ window.FB = (function () {
           const activeS = sSets.filter(x => !isSentenceSetFullyDone(x, getSentenceProg(x.id)));
           const pct = sSets.length ? Math.round(sSets.reduce((sum, ss) => { const pg = getSentenceProg(ss.id); return sum + SENTENCE_REQUIRED_STAGES.filter(st => isSentenceStageDone(ss, pg, st.id)).length; }, 0) / (sSets.length * SENTENCE_REQUIRED_STAGES.length) * 100) : 0;
           body = `
-            ${statBox(doneS.length, sSets.length, pct, avgSentenceScore, '단계별 연습으로 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리를 들으며 할 수도 있어요.')}
+            ${statBox(doneS.length, sSets.length, pct, avgSentenceScore, '단계별로 연습하며 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리도 들어보세요.')}
             <div class="space-y-3">
               <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${sSets.length}개 세트</span></h2>
               ${sSets.length === 0
@@ -8493,7 +8493,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                   <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
                   <div class="flex items-center gap-1.5 text-right">
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">완료 세트</div>
+                      <div class="text-[10px] font-bold text-[#78675E]">완료</div>
                       <div class="font-mono text-sm font-extrabold text-[#2A221E]">${completedWordSetCount}<span class="text-[10px] font-bold text-[#78675E]">/${assignedSets.length}</span></div>
                     </div>
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
@@ -8501,13 +8501,13 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                       <div class="font-mono text-sm font-extrabold text-[#FF7014]">${assignedSets.length ? Math.round(assignedSets.reduce((sum, set) => { return sum + getWordSetPct(set, getWordProg(set.id)); }, 0) / assignedSets.length) : 0}%</div>
                     </div>
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">평균 점수</div>
+                      <div class="text-[10px] font-bold text-[#78675E]">평균</div>
                       <div class="font-mono text-sm font-extrabold text-[#2A221E]">${avgScore}점</div>
                     </div>
                   </div>
                 </div>
                 <div class="flex items-center justify-between gap-3 rounded-xl bg-white border border-white px-3 py-2">
-                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>퀴즈는 설정된 완료 기준 점수(기본 100점)를 달성하면 완료됩니다. 언제든 다시 도전할 수 있어요.</p>
+                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>퀴즈는 점수(기본 100점)를 달성하면 완료됩니다.</p>
                   <button type="button" onclick="toggleSpeechSpeed()" title="발음 속도 조절" class="btn-tap shrink-0 px-3 py-2 rounded-lg bg-[#FFE8D4] hover:bg-[#FFDCC0] text-[#FF7014] text-xs font-extrabold">${state.ttsRate}x</button>
                 </div>
               </div>
@@ -8549,7 +8549,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                   <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
                   <div class="flex items-center gap-1.5 text-right">
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">완료 세트</div>
+                      <div class="text-[10px] font-bold text-[#78675E]">완료</div>
                       <div class="font-mono text-sm font-extrabold text-[#2A221E]">${completedSetCount}<span class="text-[10px] font-bold text-[#78675E]">/${sSets.length}</span></div>
                     </div>
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
@@ -8557,13 +8557,13 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                       <div class="font-mono text-sm font-extrabold text-[#FF7014]">${sSets.length ? Math.round(sSets.reduce((sum, ss) => { const pg = getSentenceProg(ss.id); return sum + SENTENCE_REQUIRED_STAGES.filter(st => isSentenceStageDone(ss, pg, st.id)).length; }, 0) / (sSets.length * SENTENCE_REQUIRED_STAGES.length) * 100) : 0}%</div>
                     </div>
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">평균 점수</div>
+                      <div class="text-[10px] font-bold text-[#78675E]">평균</div>
                       <div class="font-mono text-sm font-extrabold text-[#2A221E]">${avgSentenceScore}점</div>
                     </div>
                   </div>
                 </div>
                 <div class="flex items-center justify-between gap-3 rounded-xl bg-white border border-white px-3 py-2">
-                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>단계별 연습으로 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리를 들으며 할 수도 있어요.</p>
+                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>단계별로 연습하며 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리도 들어보세요.</p>
                   <button type="button" onclick="toggleSpeechSpeed()" title="발음 속도 조절" class="btn-tap shrink-0 px-3 py-2 rounded-lg bg-[#FFE8D4] hover:bg-[#FFDCC0] text-[#FF7014] text-xs font-extrabold">${state.ttsRate}x</button>
                 </div>
               </div>
@@ -10576,7 +10576,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.4';
+    const APP_BUILD = '2026-12-25.6';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
