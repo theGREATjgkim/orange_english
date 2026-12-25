@@ -256,6 +256,11 @@
       white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important; flex-shrink: 0; max-width: none;
     }
 
+    /* 빈칸·영작 문장 칸: 아이폰에서 단어가 세로로 쪼개지거나 화면 밖으로 밀리지 않도록 직접 지정 */
+    #sc-sentence-zone { display: flex !important; flex-wrap: wrap !important; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+    #sc-sentence-zone > * { flex: 0 0 auto !important; max-width: 100%; }
+    #app #sc-sentence-zone span { white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important; }
+
     #order-answer-zone {
       min-height: 72px;
     }
@@ -10582,7 +10587,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.9';
+    const APP_BUILD = '2026-12-25.10';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
