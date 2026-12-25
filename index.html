@@ -3713,8 +3713,8 @@ window.FB = (function () {
     function chunkHeaderHtml(label, doneCnt, total, passScore) {
       const all = doneCnt >= total;
       return `<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F5DEC8]">
-        <span class="px-3 py-1 rounded-full bg-[#FFE8D4] text-[#C2540A] text-base font-extrabold">${escapeHtml(label)}</span>
-        <span class="text-base font-extrabold ${all ? 'text-emerald-700' : 'text-[#78675E]'}">${passScore ? `<span class="mr-2 text-xs font-bold text-[#A8978C]">기준 ${passScore}점</span>` : ''}완료 : ${doneCnt} / ${total}</span>
+        <span class="flex items-center gap-2"><span class="px-3 py-1 rounded-full bg-[#FFE8D4] text-[#C2540A] text-base font-extrabold">${escapeHtml(label)}</span>${passScore ? `<span class="text-xs font-bold text-[#78675E]">기준 ${passScore}점</span>` : ''}</span>
+        <span class="text-base font-extrabold ${all ? 'text-emerald-700' : 'text-[#78675E]'}">완료 : ${doneCnt} / ${total}</span>
       </div>`;
     }
 
@@ -10582,7 +10582,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.8';
+    const APP_BUILD = '2026-12-25.9';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
