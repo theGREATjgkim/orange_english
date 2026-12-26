@@ -485,6 +485,13 @@
     .ws-line.is-done { background: #6FB52C; }
     .ws-ring.is-done { background: #6FB52C; }
     .ws-ring.is-done > span { background: #EFF8DF; color: #44780F; }
+
+    .kb-slots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; caret-color: transparent; }
+    .kb-slots .spell-slot { border-color: #E3C7AE; color: #2A221E; }
+    .kb-slots .spell-slot.on { border-color: #FF7014; }
+    .kb-slots .spell-slot.cur { border-color: #FF7014; background: #FFE8D4; border-radius: 6px 6px 0 0; }
+    .kb-slots .spell-slot.ok { border-color: #10B981; color: #047857; }
+    .kb-slots .spell-slot.no { border-color: #FB7185; color: #BE123C; }
 </style>
 </head>
 <body>
@@ -4636,7 +4643,7 @@ window.FB = (function () {
                     `;
                   }).join('')}</div>
                 </div>
-              ` : ''}
+              ` : renderTypedSlots(cur.word, s.inputValue, s.feedback === null ? '' : (s.feedback === 'correct' ? 'ok' : 'no'), 'spell-input', 'spell-form', 'state.session.inputValue = this.value;')}
             </div>
 
             ${isChoice4 ? `
@@ -4660,28 +4667,8 @@ window.FB = (function () {
                 }).join('')}
               </div>
             ` : `
-              <form onsubmit="submitSpell(event)" class="space-y-3">
-                <div class="float-field">
-                <input
-                  id="spell-input"
-                  type="text"
-                  autocomplete="off"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  value="${escapeHtml(s.inputValue)}"
-                  oninput="state.session.inputValue = this.value;"
-                  ${s.feedback !== null ? 'readonly' : ''}
-                  placeholder="영어 철자 직접 입력"
-                  class="w-full text-center font-en text-2xl font-extrabold py-4 px-4 rounded-2xl border-2 bg-white focus:outline-none ${
-                    s.feedback === 'correct'
-                      ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                      : s.feedback === 'wrong'
-                      ? 'border-rose-500 bg-rose-50 text-rose-700 animate-shake'
-                      : 'border-[#FFB27D] focus:border-[#FF8A3D] text-[#2A221E]'
-                  }"
-                />
-                  <label for="spell-input">철자</label>
-                </div>
+              <form id="spell-form" onsubmit="submitSpell(event)" class="space-y-3">
+
                 ${s.feedback === 'wrong' ? `
                   <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-center text-xs font-bold text-rose-700">
                     정답: <span class="font-en text-base font-extrabold">${escapeHtml(cur.word)}</span>
@@ -4704,6 +4691,33 @@ window.FB = (function () {
     // --- STAGE 4: 테스트 ---
     const TEST_MC_TIME = 12.0;
     const TEST_SPELL_TIME = 20.0;
+
+    // 키보드 철자 입력: 뜻 아래 밑줄에 글자가 바로 채워짐 (입력창은 투명하게 밑줄 위에 겹침)
+    function renderTypedSlots(word, typed, result, inputId, formId, onInput) {
+      const letters = String(typed || '').replace(/[^a-z]/gi, '');
+      let k = 0;
+      const words = String(word).split(' ').map(part => `<div class="spell-word">${part.split('').map(ch => {
+        if (!/[a-z]/i.test(ch)) return `<span class="font-en text-base font-extrabold text-[#78675E]">${escapeHtml(ch)}</span>`;
+        const c = letters[k] || '';
+        const cls = result || (c ? 'on' : (k === letters.length ? 'cur' : ''));
+        k++;
+        return `<span class="spell-slot font-en font-extrabold flex items-end justify-center ${cls}">${escapeHtml(c)}</span>`;
+      }).join('')}</div>`).join('');
+      return `<div class="kb-slots" style="position:relative;padding:6px 0">
+        <div class="spell-slots" style="--len:${Math.max(1, ...String(word).split(' ').map(x => x.length))}">${words}</div>
+        <input id="${inputId}" form="${formId}" type="text" aria-label="영어 철자 입력" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+          maxlength="${String(word).length}" value="${escapeHtml(typed || '')}" ${result ? 'readonly' : ''} oninput="${onInput} paintTypedSlots(this);" />
+      </div>`;
+    }
+
+    function paintTypedSlots(input) {
+      const letters = input.value.replace(/[^a-z]/gi, '');
+      input.parentNode.querySelectorAll('.spell-slot').forEach((el, k) => {
+        el.textContent = letters[k] || '';
+        el.classList.toggle('on', Boolean(letters[k]));
+        el.classList.toggle('cur', k === letters.length);
+      });
+    }
 
     function applyTestQuestionTime(sess) {
       const q = sess.questions[sess.index];
@@ -8724,26 +8738,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               </button>
             ` : `
               <h2 class="text-2xl sm:text-3xl font-extrabold text-[#2A221E] mt-3">${escapeHtml(q.wordObj.meaning)}</h2>
-              <div class="spell-slots mt-3" style="--len:${Math.max(1, ...q.wordObj.word.split(' ').map(x => x.length))}">
-              <div class="spell-word">
-                ${q.wordObj.word.split('').map(ch => {
-                  if (ch === ' ') return `</div><div class="spell-word">`;
-                if (!/[a-z]/i.test(ch)) {
-                    return `<span class="font-en text-base font-extrabold text-[#78675E] px-1">${escapeHtml(ch)}</span>`;
-                  }
-                  const reveal = s.locked;
-                  const okColor = s.outcome === 'correct'
-                    ? 'border-emerald-500 text-emerald-700'
-                    : 'border-rose-400 text-rose-700';
-                  return `
-                    <span class="spell-slot font-en font-extrabold flex items-end justify-center ${
-                      reveal ? okColor : 'border-[#E3C7AE] text-transparent'
-                    }">
-                      ${reveal ? escapeHtml(ch) : ''}
-                    </span>
-                  `;
-                }).join('')}
-              </div></div>
+              ${renderTypedSlots(q.wordObj.word, s.spellInput, s.locked ? (s.outcome === 'correct' ? 'ok' : 'no') : '', 'test-spell-input', 'test-spell-form', 'state.session.spellInput = this.value;')}
               ${s.locked && s.outcome !== 'correct' ? `
                 <div class="mt-2.5 text-xs font-bold text-rose-600">
                   ${s.outcome === 'timeout' ? '시간 초과! ' : ''}정답: <span class="font-en text-sm font-extrabold">${escapeHtml(q.wordObj.word)}</span>
@@ -8774,29 +8769,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               }).join('')}
             </div>
           ` : `
-            <form onsubmit="submitTestSpell(event)" class="space-y-3 max-w-2xl w-full mx-auto">
-              <div class="float-field">
-              <input
-                id="test-spell-input"
-                type="text"
-                autocomplete="off"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-                value="${escapeHtml(s.spellInput || '')}"
-                oninput="state.session.spellInput = this.value;"
-                ${s.locked ? 'readonly' : ''}
-                placeholder="영어 철자 직접 입력"
-                class="w-full text-center font-en text-2xl font-extrabold py-4 px-4 rounded-2xl border-2 bg-white focus:outline-none ${
-                  s.locked
-                    ? (s.outcome === 'correct'
-                      ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                      : 'border-rose-500 bg-rose-50 text-rose-700 animate-shake')
-                    : 'border-[#FFB27D] focus:border-[#FF8A3D] text-[#2A221E]'
-                }"
-              />
-                <label for="test-spell-input">철자</label>
-              </div>
+            <form id="test-spell-form" onsubmit="submitTestSpell(event)" class="space-y-3 max-w-2xl w-full mx-auto">
+
               <button
                 type="submit"
                 ${s.locked ? 'disabled' : ''}
@@ -10589,7 +10563,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-26.4';
+    const APP_BUILD = '2026-12-26.5';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
