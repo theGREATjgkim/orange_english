@@ -10587,7 +10587,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-25.14';
+    const APP_BUILD = '2026-12-26.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11286,20 +11286,24 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .sl-tg span::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#fff,#EFE7E0);box-shadow:0 2px 4px rgba(0,0,0,.35);transition:left .2s}
 .sl-tg.on span{background:linear-gradient(180deg,#F46300,#FF8A3D)}
 .sl-tg.on span::after{left:23px}
-.sl-stage{position:relative}
-.sl-word{position:relative;transition:color .3s}
-.sl-ring{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;font-size:clamp(80px,18vw,220px);border-radius:50%;border:4px solid #FF8A3D;opacity:0;pointer-events:none}
+.sl-stage{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,70px)}
+.sl-word{position:relative;min-width:0;transition:color .3s}
+.sl-wave{display:flex;flex:none;align-items:center;gap:clamp(4px,.7vw,9px);height:clamp(46px,9vw,110px)}
+.sl-wave.r{transform:scaleX(-1)}
+.sl-wave i{width:clamp(4px,.8vw,10px);height:18%;border-radius:6px;background:#FFC299;opacity:0;transition:opacity .2s}
+.sl-follow .sl-wave i{opacity:1;animation:sl-eq .6s ease-in-out infinite alternate}
+.sl-follow .sl-wave i:nth-child(2){animation-delay:.2s}
+.sl-follow .sl-wave i:nth-child(3){animation-delay:.1s}
+@keyframes sl-eq{to{height:100%}}
 .sl-msg{visibility:hidden;margin-top:12px;font-size:clamp(18px,3vw,36px);font-weight:800;color:#FF7014}
 .sl-say .sl-word{animation:sl-zoom 1.1s ease-in-out}
 .sl-follow .sl-word{color:#FF7014;animation:sl-hold var(--sl-f,2.5s) ease-in-out 1}
-.sl-follow .sl-ring{animation:sl-ring var(--sl-f,2.5s) ease-out 1}
 .sl-follow .sl-msg{visibility:visible}
 @keyframes sl-zoom{50%{transform:scale(1.3)}}
-@keyframes sl-hold{20%,80%{transform:scale(1.3)}}
-@keyframes sl-ring{0%{transform:scale(.6);opacity:0}20%{opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes sl-hold{20%,80%{transform:scale(1.2)}}
 </style>`);
 (function () {
-  let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock, isSent = false;
+  let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock, isSent = false, ask = false;
   const opt = { follow: true, example: true };
   try { Object.assign(opt, JSON.parse(localStorage.getItem('slideOpt') || '{}')); } catch (e) {}
   const toggle = (k, label) => `<button type="button" data-a="opt-${k}" aria-pressed="${opt[k]}" class="sl-tg ${opt[k] ? 'on' : ''}">${label}<span></span></button>`;
@@ -11365,15 +11369,16 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     } catch (e) {}
   }
   const btn = (act, label, on, cls = '') => `<button type="button" data-a="${act}" class="${cls}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF7014' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
+  const icon = (act, symbol, name) => `<button type="button" data-a="${act}" aria-label="${name}" title="${name}" style="width:48px;height:44px;border-radius:14px;border:1px solid #F5DEC8;background:#fff;color:#2A221E;font-size:${act === 'say' ? 18 : 28}px;font-weight:800;line-height:1">${symbol}</button>`;
   function draw() {
     const w = words[i], ex = isSent ? null : getEffectiveWordExample(w);
     const show = (n) => step >= n ? '' : 'visibility:hidden;';
     const body = step === 3
       ? `<div style="font-size:clamp(24px,5vw,44px);font-weight:900">${words.length}${isSent ? '문장을' : '단어를'} 모두 봤어요 👏</div><div style="margin-top:24px">${btn('restart', '처음부터 다시', true)}</div>`
       : isSent
-      ? `<div style="font-size:clamp(28px,5.5vw,68px);font-weight:900;line-height:1.35;max-width:1100px;overflow-wrap:anywhere">${escapeHtml(w.sentence)}</div>
-         <div style="${show(1)}font-size:clamp(20px,3.6vw,44px);font-weight:800;color:#FF7014;margin-top:4vh">${escapeHtml(w.translation || '')}</div>`
-      : `<div class="sl-stage"><i class="sl-ring"></i><div class="sl-word" style="font-size:clamp(40px,10vw,120px);font-weight:900;overflow-wrap:anywhere">${escapeHtml(w.word)}</div></div>
+      ? `<div style="font-size:clamp(20px,5.4vw,68px);font-weight:900;line-height:1.4;max-width:1100px;overflow-wrap:anywhere">${escapeHtml(w.sentence)}</div>
+         <div style="${show(1)}font-size:clamp(16px,4vw,44px);font-weight:800;color:#FF7014;margin-top:4vh;word-break:keep-all">${escapeHtml(w.translation || '')}</div>`
+      : `<div class="sl-stage"><span class="sl-wave"><i></i><i></i><i></i></span><div class="sl-word" style="font-size:min(clamp(40px,10vw,120px), calc((100vw - 130px) / ${(Math.max(...String(w.word).split(/\s+/).map(t => t.length), 1) * 0.72).toFixed(2)}));font-weight:900;overflow-wrap:anywhere">${escapeHtml(w.word)}</div><span class="sl-wave r"><i></i><i></i><i></i></span></div>
          <div class="sl-msg">큰 소리로 따라 해요.</div>
          <div style="${show(1)}font-size:clamp(24px,5vw,56px);font-weight:800;color:#FF7014;margin-top:2vh">${w.pos ? `<small style="font-size:.5em;color:#78675E">${escapeHtml(w.pos)}</small> ` : ''}${escapeHtml(w.meaning)}</div>
          <div style="${show(2)}margin-top:4vh;max-width:900px"><div style="font-size:clamp(20px,3.6vw,42px);font-weight:700">${escapeHtml(ex.example)}</div>
@@ -11385,14 +11390,24 @@ document.head.insertAdjacentHTML('beforeend', `<style>
         ${document.fullscreenEnabled ? btn('full', '⛶') : ''}${btn('close', '✕')}
       </div>
       <div data-a="next" style="flex:1;min-height:0;overflow:auto;display:flex;cursor:pointer"><div style="margin:auto;text-align:center;padding:12px">${body}</div></div>
-      ${!isSent && !auto && step < 3 ? `<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px">${toggle('follow', '따라하기')}${toggle('example', '예문')}</div>` : ''}
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-        ${btn('prev', '◀ 이전')}${btn('say', '🔊 다시 듣기')}${btn('auto', auto ? '⏸ 멈춤' : '▶ 자동', auto || (i === 0 && step === 0), !auto && i === 0 && step === 0 ? 'sl-cta' : '')}
-        ${btn('speed', '속도: ' + ({ 4000: '느림', 2500: '보통', 1500: '빠름' })[dwell])}${btn('next', '다음 ▶')}
-      </div>`;
+        ${icon('prev', '‹', '이전')}${icon('say', '🔊', '다시 듣기')}${btn('auto', auto ? '⏸ 멈춤' : '▶ 자동', auto || (i === 0 && step === 0), !auto && i === 0 && step === 0 ? 'sl-cta' : '')}
+        ${btn('speed', ({ 4000: '느림', 2500: '보통', 1500: '빠름' })[dwell])}${icon('next', '›', '다음')}
+      </div>
+      ${ask ? `<div data-a="cancel" style="position:absolute;inset:0;background:rgba(42,34,30,.45);display:flex;align-items:center;justify-content:center;padding:20px">
+        <div data-a="none" role="dialog" aria-label="자동 재생 설정" style="width:100%;max-width:340px;background:#FFF9F3;border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:16px">
+          <b style="font-size:17px">자동 재생</b>${toggle('follow', '따라하기')}${toggle('example', '예문')}
+          <div style="display:flex;gap:8px;margin-top:4px">${btn('cancel', '취소')}${btn('go', '▶ 시작', true)}</div>
+        </div></div>` : ''}`;
   }
   function act(a) {
     if (a === 'close') return close();
+    if (ask) {
+      if (a === 'cancel') { ask = false; return draw(); }
+      if (a === 'go') { ask = false; auto = true; wake(true); if (step === 3) { i = 0; step = 0; } return play(); }
+      if (!a.startsWith('opt-')) return;
+    }
+    if (a === 'auto' && !auto && !isSent) { stop(); ask = true; return draw(); }
     if (a.startsWith('opt-')) {
       const k = a.slice(4); opt[k] = !opt[k];
       try { localStorage.setItem('slideOpt', JSON.stringify(opt)); } catch (e) {}
@@ -11408,7 +11423,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   }
   function onKey(e) {
     const a = { ArrowRight: 'next', PageDown: 'next', ' ': 'next', Enter: 'next', ArrowLeft: 'prev', PageUp: 'prev', Escape: 'close' }[e.key];
-    if (a) { e.preventDefault(); act(a); }
+    if (a) { e.preventDefault(); act(ask && a === 'close' ? 'cancel' : a); }
   }
   const onShow = () => { if (document.visibilityState === 'visible') { if (auto) { wake(true); play(); } } else stop(); };
   function close() {
@@ -11422,7 +11437,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     const set = (sentence ? state.sentenceSets : state.wordSets).find(s => s.id === setId);
     const list = set && (sentence ? set.sentences : set.words);
     if (!list || !list.length) return showToast(sentence ? '표시할 문장이 없습니다.' : '표시할 단어가 없습니다.');
-    isSent = Boolean(sentence); words = list; title = set.title; i = 0; step = 0; auto = false; window.__slideOpen = true;
+    isSent = Boolean(sentence); words = list; ask = false; title = set.title; i = 0; step = 0; auto = false; window.__slideOpen = true;
     box = document.createElement('div');
     box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#FFF9F3;color:#2A221E;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)';
     box.onclick = (e) => { const t = e.target.closest('[data-a]'); if (t) { e.stopPropagation(); act(t.dataset.a); } };
