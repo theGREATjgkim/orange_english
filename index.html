@@ -4754,6 +4754,7 @@ window.FB = (function () {
         el.classList.toggle('cur', k === letters.length);
         if (input.id === 'spell-input') el.classList.toggle('ok', Boolean(letters[k]) && letters[k].toLowerCase() === target[k]);
       });
+      if (!input.form) return; // 단어시험은 정답 표시·자동 채점 없음
       // 정답을 다 쓰면 녹색으로 바뀌고 확인을 누르지 않아도 채점
       if (!input.readOnly && spellingMatches(input.value, input.dataset.word)) {
         input.parentNode.querySelectorAll('.spell-slot').forEach(el => el.classList.add('ok'));
@@ -10612,7 +10613,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-26.7';
+    const APP_BUILD = '2026-12-26.9';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -10858,7 +10859,8 @@ function make(words, counts) {
         q.o = mix([ans, ...wrong]);
       }
       const ok = t === 'sp' ? words.filter(x => x.meaning === w.meaning).map(x => x.word) : [ans];
-      used.add(w.word); out.push({ q, ok, w: w.word }); n++;
+      if ((t === 'sp' || t === 'bl') && ok.length === 1) q.m = ans.replace(/[a-z]/gi, '_');
+          used.add(w.word); out.push({ q, ok, w: w.word }); n++;
     }
   }
   return mix(out);
@@ -10984,7 +10986,8 @@ async function grade(ex) {
   (await M.getDocs(M.collection(dbT, 'exams', ex.id, 'answers'))).forEach(d => {
     const a = d.data().a, wrong = []; let score = 0;
     keys.forEach((x, i) => {
-      if (x.ok.some(v => norm(v) === norm(a[i]))) return score++;
+      const key = v => norm(v).replace(/[^\p{L}\p{N}]/gu, '');
+          if (x.ok.some(v => key(v) === key(a[i]))) return score++;
       miss[i]++; wrong.push({ n: i + 1, p: ex.q?.[i]?.p || '', my: a[i] || '', ok: x.ok.join(', ') });
     });
     out.push({ sid: d.id, score, total: keys.length });
@@ -11141,15 +11144,21 @@ async function join() {
       show(`<div class="ex-top"><b id="p"></b><b id="t"></b></div><div class="ex-view"><div id="tr">` + L.q.map((q, i) =>
         `<section class="ex-q-${q.t}"><small>${TYPES[q.t]}</small><h2>${esc(q.p)}</h2>` + (q.h ? `<p class="ex-h">${esc(q.h)}</p>` : '') +
         (q.o ? q.o.map(o => `<label class="ex-o"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')
-             : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자 입력">`) + '</section>').join('') +
+             : q.m ? renderTypedSlots(q.m.replace(/_/g, 'x'), a[i], '', 'ex-sp' + i, '', '').replace('<input ', `<input data-i="${i}" `)
+          : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자 입력">`)+ '</section>').join('') +
         `<section><h2>답안 확인</h2><p id="left"></p><div class="ex-g">${L.q.map((q, i) => `<button class="ex-b" data-go="${i}">${i + 1}</button>`).join('')}</div><button id="send" class="ex-b ex-p ex-w">답안 제출</button></section></div></div>
         <div class="ex-nav"><button id="pr" class="ex-b">이전</button><button id="nx" class="ex-b ex-p">다음</button></div>`);
       let at = 0, sx = 0;
       const go = (n) => {
         at = Math.max(0, Math.min(N, n));
-        if (document.activeElement) document.activeElement.blur();
+        
         $('#tr').style.transform = `translateX(-${at * 100}%)`;
         all('section').forEach((e, i) => e.inert = i !== at);
+          // 철자 문제면 키보드를 바로 열고, 아니면 닫기 (누른 순간에 포커스해야 아이폰에서 열림)
+          const field = all('section')[at].querySelector('input[data-i]:not([type=radio])');
+          if (field) field.focus({ preventScroll: true });
+          else if (document.activeElement) document.activeElement.blur();
+          $('.ex-view').scrollLeft = 0;
         $('#p').textContent = at < N ? `${at + 1} / ${N}` : '제출';
         $('#pr').disabled = !at; $('#nx').style.visibility = at < N ? '' : 'hidden';
         $('#left').textContent = `안 푼 문제 ${a.filter(v => !v).length}개. 번호를 누르면 돌아가서 고칠 수 있어요.`;
@@ -11160,7 +11169,7 @@ async function join() {
       $('.ex-view').ontouchstart = (e) => { sx = e.touches[0].clientX; };
       $('.ex-view').ontouchend = (e) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); };
       go(0);
-      all('[data-i]').forEach(e => e.oninput = () => { a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); });
+      all('[data-i]').forEach(e => e.oninput = () => { a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); if (e.closest('.kb-slots')) paintTypedSlots(e); });
       let busy = false;
       const submit = async () => {
         if (busy) return; busy = true;
@@ -11217,7 +11226,7 @@ async function join() {
 .ex-o{display:block;margin:10px 0}.ex-o input{position:absolute;opacity:0}
 .ex-o span{display:block;padding:14px;border-radius:16px;background:#fff;border:2px solid #F5DEC8;font-weight:700}
 .ex-o input:checked+span{background:#FFEBD9;border-color:#FF8A3D}.ex-o input:focus-visible+span{outline:2px solid #2A221E}
-.ex-t{width:100%;padding:16px;font-size:20px;text-align:center;border:2px solid #F5DEC8;border-radius:16px;background:#fff}
+.ex-t{width:100%;padding:12px 4px;font-size:20px;text-align:center;border:0;border-bottom:3px solid #E3C7AE;border-radius:0;background:transparent}
 .ex-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ex-nav{display:flex;justify-content:space-between;padding-top:8px}.ex-nav button{min-width:110px}
 
 .ex-tab{font-size:.875rem;line-height:1.45}.ex-tab h3{font-size:1rem;margin:0 0 8px}
