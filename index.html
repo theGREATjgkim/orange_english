@@ -2620,6 +2620,12 @@ window.FB = (function () {
       return copy;
     }
 
+    // 철자 채점: 밑줄 칸에는 띄어쓰기가 없으므로 글자(영문·숫자)만 비교
+    function spellingMatches(typed, word) {
+      const key = v => normalizeSpelling(v).replace(/[^a-z0-9]/g, '');
+      return key(typed) !== '' && key(typed) === key(word);
+    }
+
     function normalizeSpelling(str) {
       return String(str || '')
         .trim()
@@ -2816,7 +2822,32 @@ window.FB = (function () {
       closePracticeScreen(isSentenceMode ? 'sentences' : 'words');
     }
 
+    // 화면이 다시 그려지는 동안 키보드가 닫히지 않도록 잠시 잡아 두는 숨은 입력칸
+    let _kbKeeper = null;
+    function holdKeyboard() {
+      if (!_kbKeeper) {
+        _kbKeeper = document.createElement('input');
+        _kbKeeper.setAttribute('aria-hidden', 'true');
+        _kbKeeper.tabIndex = -1;
+        _kbKeeper.autocapitalize = 'none';
+        _kbKeeper.style.cssText = 'position:fixed;top:40%;left:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none';
+        document.body.appendChild(_kbKeeper);
+        // 더 입력할 문제가 없는 화면으로 가면 키보드를 닫는다
+        new MutationObserver(() => {
+          if (document.activeElement !== _kbKeeper) return;
+          const x = state.session;
+          const typing = x && ((state.screen === 'spell' && x.spellInputMode === 'keyboard') ||
+            (state.screen === 'test' && [x.index, x.index + 1].some(n => x.questions[n] && x.questions[n].type === 'spell')));
+          if (!typing) _kbKeeper.blur();
+        }).observe(document.getElementById('app'), { childList: true, subtree: true });
+      }
+      _kbKeeper.value = '';
+      _kbKeeper.focus({ preventScroll: true });
+    }
+
     function focusInputById(id) {
+      const now = document.getElementById(id);
+      if (now && !now.readOnly && !now.disabled) now.focus();
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el && !el.readOnly && !el.disabled) el.focus();
@@ -4399,6 +4430,7 @@ window.FB = (function () {
       };
       state.screen = 'spell';
       render();
+      if (state.session.spellInputMode === 'keyboard') focusInputById('spell-input');
     }
 
     function switchSpellInputMode(nextMode) {
@@ -4524,7 +4556,8 @@ window.FB = (function () {
       }
 
       const target = s.queue[0];
-      const isMatch = normalizeSpelling(typed) === normalizeSpelling(target.word);
+      const isMatch = spellingMatches(typed, target.word);
+      holdKeyboard();
 
       if (isMatch) {
         s.feedback = 'correct';
@@ -4696,27 +4729,41 @@ window.FB = (function () {
     function renderTypedSlots(word, typed, result, inputId, formId, onInput) {
       const letters = String(typed || '').replace(/[^a-z]/gi, '');
       let k = 0;
+      const target = String(word).replace(/[^a-z]/gi, '').toLowerCase();
+      const live = inputId === 'spell-input'; // 연습 단계만 한 칸씩 확인 (퀴즈는 제외)
       const words = String(word).split(' ').map(part => `<div class="spell-word">${part.split('').map(ch => {
         if (!/[a-z]/i.test(ch)) return `<span class="font-en text-base font-extrabold text-[#78675E]">${escapeHtml(ch)}</span>`;
         const c = letters[k] || '';
-        const cls = result || (c ? 'on' : (k === letters.length ? 'cur' : ''));
+        const cls = result || (c ? (live && c.toLowerCase() === target[k] ? 'on ok' : 'on') : (k === letters.length ? 'cur' : ''));
         k++;
         return `<span class="spell-slot font-en font-extrabold flex items-end justify-center ${cls}">${escapeHtml(c)}</span>`;
       }).join('')}</div>`).join('');
       return `<div class="kb-slots" style="position:relative;padding:6px 0">
         <div class="spell-slots" style="--len:${Math.max(1, ...String(word).split(' ').map(x => x.length))}">${words}</div>
-        <input id="${inputId}" form="${formId}" type="text" aria-label="영어 철자 입력" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+        <input id="${inputId}" form="${formId}" data-word="${escapeHtml(word)}" type="text" aria-label="영어 철자 입력" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
           maxlength="${String(word).length}" value="${escapeHtml(typed || '')}" ${result ? 'readonly' : ''} oninput="${onInput} paintTypedSlots(this);" />
       </div>`;
     }
 
     function paintTypedSlots(input) {
       const letters = input.value.replace(/[^a-z]/gi, '');
+      const target = String(input.dataset.word).replace(/[^a-z]/gi, '').toLowerCase();
       input.parentNode.querySelectorAll('.spell-slot').forEach((el, k) => {
         el.textContent = letters[k] || '';
         el.classList.toggle('on', Boolean(letters[k]));
         el.classList.toggle('cur', k === letters.length);
+        if (input.id === 'spell-input') el.classList.toggle('ok', Boolean(letters[k]) && letters[k].toLowerCase() === target[k]);
       });
+      // 정답을 다 쓰면 녹색으로 바뀌고 확인을 누르지 않아도 채점
+      if (!input.readOnly && spellingMatches(input.value, input.dataset.word)) {
+        input.parentNode.querySelectorAll('.spell-slot').forEach(el => el.classList.add('ok'));
+        clearTimeout(input._auto);
+        input._auto = setTimeout(() => {
+          if (input.isConnected && !input.readOnly && spellingMatches(input.value, input.dataset.word)) input.form.requestSubmit();
+        }, 250);
+      } else if (input.id !== 'spell-input') {
+        input.parentNode.querySelectorAll('.spell-slot.ok').forEach(el => el.classList.remove('ok'));
+      }
     }
 
     function applyTestQuestionTime(sess) {
@@ -4817,7 +4864,7 @@ window.FB = (function () {
         focusInputById('test-spell-input');
         return;
       }
-      const ok = normalizeSpelling(typed) === normalizeSpelling(q.wordObj.word);
+      const ok = spellingMatches(typed, q.wordObj.word);
       resolveTestQuestion(ok ? 'correct' : 'wrong');
     }
 
@@ -4826,6 +4873,8 @@ window.FB = (function () {
       const set = getActiveSet();
       if (!s || (!set && !s.review) || s.locked) return;
 
+      const upNext = s.questions[s.index + 1];
+      if (s.questions[s.index].type === 'spell' || (upNext && upNext.type === 'spell')) holdKeyboard();
       s.locked = true;
       clearTimers();
       const q = s.questions[s.index];
@@ -10563,7 +10612,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-26.5';
+    const APP_BUILD = '2026-12-26.7';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
