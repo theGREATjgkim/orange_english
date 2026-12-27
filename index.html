@@ -1452,7 +1452,7 @@ window.FB = (function () {
       sentenceProgress: {},
 
       teacherUnlocked: false,
-      teacherTab: 'students',
+      teacherTab: 'status',
       rosterGradeFilter: '전체',
       rosterClassFilter: '전체',
       assignGrade: '1학년',
@@ -3647,6 +3647,19 @@ window.FB = (function () {
       } catch (err) {
         console.warn('학습 결과 불러오기 실패:', err);
       }
+    }
+
+    // 콘솔 메뉴: 수업 / 설정 두 묶음
+    const LESSON_TABS = ['status', 'slides', 'exam', 'battle'];
+    function renderTeacherNav(tabs) {
+      const lesson = LESSON_TABS.includes(state.teacherTab);
+      const shown = lesson ? LESSON_TABS.map(id => tabs.find(t => t.id === id)).filter(Boolean) : tabs.filter(t => !LESSON_TABS.includes(t.id));
+      const names = { students: '학생·비번', words: '단어 관리', sentences: '문장 관리', results: '결과 리포트', admin: '배정·계정' };
+      const group = (on, label, icon, first) => `<button type="button" aria-pressed="${on}" onclick="${on ? '' : `selectTeacherTab('${first}')`}" class="btn-tap py-2.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 ${on ? 'bg-[#FF7014] text-white shadow-sm' : 'text-[#78675E]'}"><i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span></button>`;
+      return `<div class="space-y-2">
+        <div class="grid grid-cols-2 gap-1.5 bg-white border border-[#F5DEC8] p-1 rounded-2xl">${group(lesson, '수업', 'presentation', 'status')}${group(!lesson, '설정', 'settings', 'students')}</div>
+        <div class="grid ${shown.length > 4 ? 'grid-cols-5' : 'grid-cols-4'} gap-1 bg-[#FFE8D4]/75 p-1.5 rounded-2xl">${shown.map(t => `<button type="button" onclick="selectTeacherTab('${t.id}')" class="btn-tap min-w-0 py-2 px-0.5 rounded-xl text-[11px] sm:text-xs font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1 ${state.teacherTab === t.id ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E]'}"><i data-lucide="${t.icon}" class="w-4 h-4 shrink-0"></i><span class="max-w-full truncate">${names[t.id] || t.label}</span></button>`).join('')}</div>
+      </div>`;
     }
 
     function selectTeacherTab(id) {
@@ -9307,22 +9320,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           </header>
 
           <div class="px-5 md:px-7 pt-3.5 max-w-5xl w-full mx-auto">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-${tabs.length} gap-1.5 bg-[#FFE8D4]/75 p-1.5 rounded-2xl">
-              ${tabs.map(t => {
-                const active = state.teacherTab === t.id;
-                return `
-                  <button
-                    type="button"
-                    onclick="selectTeacherTab('${t.id}')"
-                    class="btn-tap py-2.5 px-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 ${
-                      active ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E] hover:text-[#2A221E]'
-                    }">
-                    <i data-lucide="${t.icon}" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span class="truncate">${t.label}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
+            ${renderTeacherNav(tabs)}
           </div>
 
           <div class="px-5 md:px-7 pt-4 max-w-5xl w-full mx-auto space-y-4">
@@ -10726,7 +10724,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.12';
+    const APP_BUILD = '2026-12-27.13';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
