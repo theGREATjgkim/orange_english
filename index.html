@@ -2837,7 +2837,7 @@ window.FB = (function () {
           if (document.activeElement !== _kbKeeper) return;
           const x = state.session;
           const typing = x && ((state.screen === 'spell' && x.spellInputMode === 'keyboard') ||
-            (state.screen === 'test' && [x.index, x.index + 1].some(n => x.questions[n] && x.questions[n].type === 'spell')));
+            (state.screen === 'test' && Boolean(x.questions[x.index] && x.questions[x.index].type === 'spell')));
           if (!typing) _kbKeeper.blur();
         }).observe(document.getElementById('app'), { childList: true, subtree: true });
       }
@@ -3448,7 +3448,7 @@ window.FB = (function () {
       try {
         getAssignedSetsForStudent(u).forEach(set => {
           const p = state.progress[`${progressPrefix(u)}${set.id}`];
-          if (p && p.testCompleted) ids.add('w:' + set.id);
+          if (isWordSetAllDone(set, p)) ids.add('w:' + set.id);
         });
         getSentenceSetsForStudent(u).forEach(ss => { if (isSentenceSetFullyDone(ss, getSentenceProg(ss.id))) ids.add('s:' + ss.id); });
       } catch (e) { /* ignore */ }
@@ -3801,6 +3801,12 @@ window.FB = (function () {
       const confirmBtn = document.getElementById('modal-confirm-btn');
       if (confirmBtn) confirmBtn.style.display = 'none';
     }
+    // 암기·선택·쓰기·퀴즈를 모두 마쳐야 '학습완료'
+    function isWordSetAllDone(set, progress) {
+      const p = { ...(progress || {}), wchunks: (progress && progress.wchunks) || {} };
+      return ['memorize', 'recall', 'spell', 'test'].every(st => countWordChunksDone(p, set, st) >= getWordChunkCount(set, st));
+    }
+
     function renderWordStageButtons(set, p) {
       const stages = ['memorize', 'recall', 'spell', 'test'];
       return stages.map((stage, i) => {
@@ -4875,7 +4881,10 @@ window.FB = (function () {
       if (!s || (!set && !s.review) || s.locked) return;
 
       const upNext = s.questions[s.index + 1];
-      if (s.questions[s.index].type === 'spell' || (upNext && upNext.type === 'spell')) holdKeyboard();
+      const nowSpell = s.questions[s.index].type === 'spell';
+      const nextSpell = Boolean(upNext && upNext.type === 'spell');
+      // 아이폰은 누른 순간에만 키보드가 열리므로, 객관식 → 스펠은 대기 없이 바로 넘어감
+      const jumpNow = !nowSpell && nextSpell && IS_IOS && Boolean(window.event && window.event.type === 'click');
       s.locked = true;
       clearTimers();
       const q = s.questions[s.index];
@@ -4899,7 +4908,7 @@ window.FB = (function () {
       }
       render();
 
-      scheduleAdvance(() => {
+      const advance = () => {
         if (!state.session || state.session.mode !== 'test') return;
         const ss = state.session;
 
@@ -4949,7 +4958,16 @@ window.FB = (function () {
             retried: ss.retryPhase
           });
         }
-      }, finalStatus === 'correct' ? 950 : WRONG_REVEAL_MS);
+      };
+      if (nowSpell && nextSpell) holdKeyboard();
+      else if (nowSpell && document.activeElement) document.activeElement.blur();
+      if (jumpNow) {
+        showToast(finalStatus === 'correct' ? '⭕ 정답!' : `❌ 정답: ${q.wordObj.word} · ${q.wordObj.meaning}`);
+        holdKeyboard();
+        advance();
+      } else {
+        scheduleAdvance(advance, finalStatus === 'correct' ? 950 : WRONG_REVEAL_MS);
+      }
     }
 
     // ---------- 단어 오답복습 (세트별 / 전체 오답 연습장 공용) ----------
@@ -7198,7 +7216,7 @@ window.FB = (function () {
             </div>
           </div>`;
         if (tab === 'words') {
-          const isDone = (set) => Boolean((state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`] || {}).testCompleted);
+          const isDone = (set) => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`]);
           const active = wSets.filter(x => !isDone(x));
           const done = wSets.filter(x => isDone(x));
           const pct = wSets.length ? Math.round(wSets.reduce((sum, set) => sum + getWordSetPct(set, getWordProg(set.id)), 0) / wSets.length) : 0;
@@ -8373,7 +8391,7 @@ ${homeStudyButtons()}
       const renderWordSetCard = (set) => {
                       const p = getWordProg(set.id);
                       const reqScore = Number(set.passScore) > 0 ? Number(set.passScore) : 100;
-                      const isCompleted = Boolean(p.testCompleted);
+                      const isCompleted = isWordSetAllDone(set, p);
                       const pct = getWordSetPct(set, p);
 
                       return `
@@ -8492,7 +8510,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const orderedWordSets = sortSetsByPref(assignedSets);
       const orderedSentenceSets = sortSetsByPref(sSets);
 
-      const completedWordSetCount = assignedSets.filter(set => Boolean((state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`] || {}).testCompleted)).length;
+      const completedWordSetCount = assignedSets.filter(set => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`])).length;
       const completedSetCount = sSets.filter(ss => isSentenceSetFullyDone(ss, getSentenceProg(ss.id))).length;
 
       const mySentenceLogs = myResults.filter(r => String(r.stage || '').includes('문장'));
@@ -8501,7 +8519,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
         : 0;
 
       // 학습 완료 세트는 오답 노트 아래에 흐리게 따로 모아서 보여 줌
-      const isWordSetDone = (set) => Boolean((state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`] || {}).testCompleted);
+      const isWordSetDone = (set) => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`]);
       const activeWordSets = orderedWordSets.filter(x => !isWordSetDone(x));
       const doneWordSets = orderedWordSets.filter(x => isWordSetDone(x));
       const activeSentenceSets = orderedSentenceSets.filter(x => !isSentenceSetFullyDone(x, getSentenceProg(x.id)));
@@ -9726,7 +9744,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-[#2A221E]">단어 세트 완료 기준 점수 관리</h3>
-              <p class="text-xs text-[#78675E] mt-0.5">퀴즈에서 기준 점수 이상이어야 해당 단어 세트가 학습완료로 인정됩니다.</p>
+              <p class="text-xs text-[#78675E] mt-0.5">암기·선택·쓰기·퀴즈를 모두 마쳐야 해당 단어 세트가 학습완료로 인정됩니다. 퀴즈는 기준 점수 이상이어야 합니다.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <select id="wp-bulk" class="px-2 py-1.5 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-mono font-extrabold">${passScoreOptions(100, false)}</select>
@@ -10613,7 +10631,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-26.9';
+    const APP_BUILD = '2026-12-27.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
