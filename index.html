@@ -4287,6 +4287,7 @@ window.FB = (function () {
       clearFocusHighlight();
       const cur = s.queue[0];
       const isCorrect = optionText === cur.wordObj.meaning;
+      tally(isCorrect);
       s.answered = true;
       s.chosenOption = optionText;
       s.wasCorrect = isCorrect;
@@ -4498,6 +4499,7 @@ window.FB = (function () {
         if (ws.slotIndex >= targetWord.length) {
           s.feedback = 'correct';
           if (!ws.wordMistaken) s.completedCount += 1;
+        tally(!ws.wordMistaken);
           playCorrectChime();
           render();
           setTimeout(() => advanceSpellQueue(set), 850);
@@ -4578,6 +4580,7 @@ window.FB = (function () {
 
       const target = s.queue[0];
       const isMatch = spellingMatches(typed, target.word);
+      tally(isMatch);
       holdKeyboard();
 
       if (isMatch) {
@@ -4896,6 +4899,7 @@ window.FB = (function () {
       if (!s || (!set && !s.review) || s.locked) return;
 
       const upNext = s.questions[s.index + 1];
+      tally(finalStatus === 'correct');
       const nowSpell = s.questions[s.index].type === 'spell';
       const nextSpell = Boolean(upNext && upNext.type === 'spell');
       // 아이폰은 누른 순간에만 키보드가 열리므로, 객관식 → 스펠은 대기 없이 바로 넘어감
@@ -5622,6 +5626,7 @@ window.FB = (function () {
 
       const built = cur.picked.map(t => t.word).join(' ');
       const ok = normalizeSpelling(built) === normalizeSpelling(cur.sentence);
+      tally(ok);
       s.checked = true;
       s.isCorrect = ok;
 
@@ -6064,6 +6069,7 @@ window.FB = (function () {
 
       const built = assembled.join(' ');
       const ok = normalizeSpelling(built) === normalizeSpelling(cur.sentence);
+      tally(ok);
       s.checked = true;
       s.isCorrect = ok;
 
@@ -9256,6 +9262,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
       const tabs = [
         { id: 'students', label: '학생·비번 관리', icon: 'users' },
+        { id: 'status', label: '학습현황', icon: 'activity' },
         { id: 'slides', label: '슬라이드', icon: 'presentation' },
         { id: 'exam', label: '단어시험', icon: 'pencil-line' },
         { id: 'battle', label: '퀴즈 대결', icon: 'swords' },
@@ -9323,6 +9330,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             ${state.teacherTab === 'words' ? renderTeacherWordsTab() : ''}
             ${state.teacherTab === 'slides' ? renderTeacherSlidesTab() : ''}
+            ${state.teacherTab === 'status' ? renderTeacherStatusTab() : ''}
             ${state.teacherTab === 'battle' ? renderTeacherBattleTab() : ''}
             ${state.teacherTab === 'sentences' ? renderTeacherSentencesTab() : ''}
             ${state.teacherTab === 'results' ? renderTeacherResultsTab() : ''}
@@ -9361,6 +9369,42 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         <div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2 mt-3"><h3 class="text-sm font-extrabold">저장한 문제 · 반별 대항</h3>
         ${!b.saved ? '<p class="text-xs text-[#78675E]">불러오는 중…</p>' : !b.saved.length ? '<p class="text-xs text-[#78675E]">저장한 문제가 없어요.</p>' : b.saved.map((v, i) => `<div class="p-3 rounded-xl bg-[#FFF6EE]"><div class="text-sm font-extrabold">${escapeHtml(v.title)}</div>${__battle.classBoard(v.results)}
           <div class="flex justify-end gap-1.5 mt-2"><button type="button" onclick="__battle.remove('${v.id}')" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">삭제</button><button type="button" onclick="__battle.run(${i})" class="btn-tap px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-xs font-extrabold">이 문제로 대결</button></div></div>`).join('')}</div>`;
+    }
+
+    function todayCount() {
+      const d = new Date().toDateString();
+      let v = null; try { v = JSON.parse(localStorage.getItem('oeToday')); } catch (e) {}
+      return v && v.d === d ? v : { d, q: 0, ok: 0, min: 0 };
+    }
+    function saveToday(v) { try { localStorage.setItem('oeToday', JSON.stringify(v)); } catch (e) {} }
+    function tally(ok) { const v = todayCount(); v.q++; if (ok) v.ok++; saveToday(v); }
+
+    function renderTeacherStatusTab() {
+      const w = state.watch || (state.watch = { grade: '', cls: '', on: false, data: {} });
+      const sel = (k, label, list) => `<select aria-label="${label}" ${w.on ? 'disabled' : ''} onchange="state.watch.${k}=this.value;${k === 'grade' ? "state.watch.cls='';" : ''}render()" class="flex-1 min-w-0 p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${w[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${v}" ${String(w[k]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+      const digit = v => String(v).replace(/\D/g, '');
+      const people = w.cls ? (state.students || []).filter(x => digit(x.grade) === digit(w.grade) && digit(x.classNum) === digit(w.cls)).sort((a, b) => digit(a.number) - digit(b.number)) : [];
+      const count = { on: 0, idle: 0, off: 0 };
+      const cards = people.map(x => {
+        const n = (w.data[`g${digit(x.grade)}-c${digit(x.classNum)}-n${digit(x.number)}`] || {});
+        const today = n.t && new Date(n.t).toDateString() === new Date().toDateString();
+        const gap = today ? Math.floor((Date.now() - n.t) / 60000) : 0;
+        const kind = !today ? 'off' : gap >= 5 ? 'idle' : 'on';
+        count[kind]++;
+        const tone = { on: ['#5E9E22', `● ${n.min || 0}분 학습`], idle: ['#B7791F', `● ${gap}분 멈춤`], off: ['#A8978C', '미접속'] }[kind];
+        const pct = today && n.mem && n.mem[1] ? Math.round(n.mem[0] / n.mem[1] * 100) : 0;
+        return `<div class="bg-white rounded-2xl p-3 text-xs font-bold text-[#78675E] ${kind === 'off' ? 'opacity-60' : ''}" style="border:2px solid ${kind === 'off' ? '#F5DEC8' : tone[0]}">
+          <div class="flex justify-between gap-1"><span class="text-sm font-extrabold text-[#2A221E] truncate">${digit(x.number)} ${escapeHtml(x.name)}</span><span class="shrink-0" style="color:${tone[0]}">${tone[1]}</span></div>
+          <div class="mt-1 truncate text-[#2A221E]">${today ? escapeHtml(n.act || '') : '–'}</div>
+          <div class="flex justify-between mt-1"><span>암기 구간</span><span>${today && n.mem ? n.mem.join('/') : '–'}</span></div>
+          <div style="height:6px;border-radius:4px;background:#FFE8D4;overflow:hidden"><div style="width:${pct}%;height:100%;background:#5E9E22"></div></div>
+          <div class="flex justify-between mt-1"><span>오늘 푼 문제</span><span>${today && n.q ? `${n.q} (정답 ${Math.round(n.ok / n.q * 100)}%)` : '0'}</span></div></div>`;
+      }).join('');
+      return `<div class="space-y-3"><div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold">학습현황</h3>
+        <div class="flex gap-2">${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}${w.grade ? sel('cls', '반', classListForGrade(w.grade).map(c => [c, c + '반'])) : ''}</div>
+        ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap w-full py-3 rounded-xl font-extrabold ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
+        <p class="text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 5분 이상 소식이 없으면 '멈춤'이며, 30분 뒤 자동으로 꺼집니다.</p></div>
+        ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">${cards}</div>` : ''}</div>`;
     }
 
     function renderTeacherSlidesTab() {
@@ -10682,7 +10726,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.10';
+    const APP_BUILD = '2026-12-27.12';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11364,7 +11408,59 @@ async function join() {
     const h = [...document.querySelectorAll('header')].find(e => !e.closest('.ex-bg') && e.offsetParent);
     bell.style.top = `calc(${Math.max(0, h ? h.getBoundingClientRect().bottom : 0)}px + ${h ? '8px' : 'env(safe-area-inset-top) + 60px'})`;
   }, 1000);
-  // ===== 퀴즈 대결 (개인전) : live/{학급}.battle 로 진행, 답안은 exams/{id}/answers 에 저장 =====
+  // ===== 학습현황: 선생님이 켠 학급만 2분마다 상태 전송 =====
+{
+  let off = [], timer, end, lastBeat = 0, seen = 0, touch = Date.now(), lastMin = Date.now();
+  ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { touch = Date.now(); }, true));
+  const paint = () => { if (state.screen === 'teacher' && state.teacherTab === 'status') render(); };
+  const classKey = () => `g${num(state.watch.grade)}-c${num(state.watch.cls)}`;
+  const setWatch = (until) => F.M.setDoc(F.M.doc(F.dbT, 'live', classKey()), { watch: until }, { merge: true });
+  async function stopWatch() {
+    off.forEach(f => f()); off = []; clearInterval(timer); clearTimeout(end);
+    state.watch.on = false; paint(); await setWatch(0).catch(fail);
+  }
+  async function startWatch() {
+    const w = state.watch, K = classKey();
+    try { await setWatch(Date.now() + 1800000); } catch (e) { return fail(e); }
+    w.on = true; w.data = {};
+    off = (state.students || []).filter(x => `g${num(x.grade)}-c${num(x.classNum)}` === K).map(x => {
+      const id = `${K}-n${num(x.number)}`;
+      return F.M.onSnapshot(F.M.doc(F.dbT, 'sd', id), d => { w.data[id] = d.data()?.now; paint(); }, () => {});
+    });
+    timer = setInterval(paint, 30000); end = setTimeout(stopWatch, 1800000); paint();
+  }
+  window.__watch = { start: startWatch, stop: stopWatch };
+
+  const label = () => {
+    const x = state.session;
+    if (!x || ['dashboard', 'login', 'result'].includes(state.screen)) return '화면 둘러보는 중';
+    const set = [...(state.wordSets || []), ...(state.sentenceSets || [])].find(v => v.id === state.activeSetId);
+    const mode = { memorize: '암기', recall: '선택', spell: '쓰기', test: '퀴즈' }[x.mode] || '문장';
+    return `${set ? set.title + ' · ' : ''}${mode}`;
+  };
+  setInterval(async () => {
+    const now = Date.now();
+    // 학습한 시간: 화면이 켜져 있고 최근 3분 안에 눌렀을 때만 셈
+    if (now - lastMin >= 60000) {
+      lastMin = now;
+      if (!document.hidden && now - touch < 180000 && state.currentUser) { const v = todayCount(); v.min++; saveToday(v); }
+    }
+    const until = +live.watch || 0, sid = F?.authS.currentUser && sidNow();
+    if (!sid || until < now || !state.currentUser || state.previewMode || document.hidden || now - touch > 150000) return;
+    if (seen === until && now - lastBeat < 120000) return;
+    seen = until; lastBeat = now;
+    const u = state.currentUser, mem = [0, 0];
+    getAssignedSetsForStudent(u).forEach(set => {
+      const p = state.progress[`${u.grade}_${u.classNum}_${u.number}_${set.id}`] || {};
+      mem[0] += countWordChunksDone({ ...p, wchunks: p.wchunks || {} }, set, 'memorize');
+      mem[1] += getWordChunkCount(set, 'memorize');
+    });
+    const v = todayCount();
+    try { await F.M.setDoc(F.M.doc(F.dbS, 'sd', sid), { now: { t: now, act: label(), mem, q: v.q, ok: v.ok, min: v.min } }, { merge: true }); } catch (e) { console.warn(e); }
+  }, 10000);
+}
+
+// ===== 퀴즈 대결 (개인전) : live/{학급}.battle 로 진행, 답안은 exams/{id}/answers 에 저장 =====
 {
   let ui, off = [], tick;
   const stop = () => { off.forEach(f => f()); off = []; clearInterval(tick); };
@@ -11489,7 +11585,7 @@ async function join() {
       await M.setDoc(M.doc(dbT, 'exams', id), { classKey: K, key: key.map(m => ({ ok: [m] })) });
       await push(b);
     } catch (e) { return fail(e); }
-    let players = [], left = 0;
+    let players = [], left = 0, t0 = 0, dur = 0;
     const main = shell(async () => { if (!await askBox('대결을 끝낼까요?', true)) return false; await push({ state: 'end' }).catch(fail); });
     const name = (sid) => { const n = +sid.split('-n')[1]; return (state.students || []).find(x => `g${num(x.grade)}-c${num(x.classNum)}` === K && +num(x.number) === n)?.name || `${n}번`; };
     const rank = () => players.map(p => ({ n: name(p.sid), pts: (p.a || []).reduce((sum, v, j) => {
@@ -11505,6 +11601,18 @@ async function join() {
       if (state.battle) state.battle.saved = undefined;
     };
     const board = () => rank().slice(0, 5).map((r, j) => `<div style="display:flex;justify-content:space-between;padding:10px 18px;margin-top:8px;border-radius:14px;background:#FFE8D4;font-size:clamp(18px,3vw,30px);font-weight:900"><span>${['🥇', '🥈', '🥉', '4', '5'][j]} ${esc(r.n)}</span><span>${r.pts}</span></div>`).join('');
+    // 버튼 둘레를 도는 녹색 선 (화면을 다시 그려도 이어짐)
+    const ring = (go) => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:relative;max-width:360px;margin:14px auto 0;padding:8px';
+      go.style.marginTop = '0'; go.before(box); box.append(go);
+      const r = (color) => `<rect x="3" y="3" rx="21" fill="none" stroke="${color}" stroke-width="5" pathLength="100" style="width:calc(100% - 6px);height:calc(100% - 6px)"/>`;
+      box.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible">${r('#E2F0CC')}${r('#5E9E22')}</svg>`);
+      const line = box.querySelector('svg').lastElementChild;
+      line.setAttribute('stroke-dasharray', '100');
+      const anim = line.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: dur, fill: 'forwards' });
+      anim.currentTime = Math.min(dur, Date.now() - t0);
+    };
     const sent = () => players.filter(p => String(p.a?.[b.i] || '')).length;
     const draw = () => {
       if (b.state === 'wait') main.innerHTML = `<p style="margin:0 0 14px;font-size:clamp(15px,2vw,20px);font-weight:700;color:#78675E">${esc(title)} · ${q.length}문제</p>
@@ -11512,13 +11620,9 @@ async function join() {
           <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #FFE8D4;font-weight:800;font-size:clamp(16px,2.2vw,22px)"><span>참여 현황</span><span style="background:#FFE8D4;color:#C2540A;border-radius:999px;padding:4px 14px">${players.length}명</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;min-height:140px;padding-top:14px">${players.length ? rank().map(r => `<span style="background:#FFF6EE;border:1px solid #F5DEC8;border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(15px,2vw,20px)">${esc(r.n)}</span>`).join('') : '<span style="align-self:center;color:#A8978C;font-weight:700">학생들의 참여를 기다리고 있어요</span>'}</div>
         </section>` + button('go', '▶ 대결 시작');
-      else if (b.state === 'rules') {
-        if (main.querySelector('[data-rules]')) return;
-        main.innerHTML = rules() + `<div data-rules style="position:relative;max-width:360px;margin:14px auto 0;padding:8px">${button('go', '첫 문제 시작').replace('margin-top:14px', 'margin-top:0')}${auto ? '<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible"><rect x="3" y="3" rx="21" fill="none" stroke="#FFE0C4" stroke-width="5" style="width:calc(100% - 6px);height:calc(100% - 6px)"/><rect id="track" x="3" y="3" rx="21" fill="none" stroke="#6FB52C" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="width:calc(100% - 6px);height:calc(100% - 6px)"/></svg>' : ''}</div>` + (auto ? '<p style="font-weight:800;color:#78675E">7초 뒤 자동으로 시작해요</p>' : '');
-        main.querySelector('#track')?.animate([{ strokeDashoffset: 100, stroke: '#6FB52C' }, { stroke: '#FF9F1C', offset: 0.6 }, { strokeDashoffset: 0, stroke: '#E11D48' }], { duration: 7000, fill: 'forwards' });
-      }
-      else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개') + (reveal ? '<p style="font-weight:800;color:#78675E">시간이 끝나면 자동으로 공개돼요</p>' : '');
-      else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(18px,2.4vw,28px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표') + (auto ? '<p style="font-weight:800;color:#78675E">6초 뒤 자동으로 넘어가요</p>' : '');
+      else if (b.state === 'rules') main.innerHTML = rules() + button('go', '첫 문제 시작');
+      else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개');
+      else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(18px,2.4vw,28px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표');
       else if (b.state === 'drum') main.innerHTML = drum();
       else {
         main.innerHTML = big('🏆 최종 순위') + board() + (saved ? big('반별 대항', '24px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
@@ -11529,22 +11633,23 @@ async function join() {
           if (saved) draw(); else k.disabled = false;
         };
       }
-      const go = main.querySelector('#go'); if (go) go.onclick = step;
+      const go = main.querySelector('#go');
+      if (go) { go.onclick = step; if (dur) ring(go); }
     };
     const step = async () => {
       clearInterval(tick);
+      t0 = Date.now(); dur = 0;
       audio?.resume();
       if (b.state === 'wait') b.state = 'rules';
       else if (b.state === 'q') Object.assign(b, { state: 'a', ans: key[b.i] });
       else if (b.i + 1 < q.length) {
-        Object.assign(b, { state: 'q', i: b.i + 1, ans: null }); left = q[b.i].s;
+        Object.assign(b, { state: 'q', i: b.i + 1, ans: null }); left = q[b.i].s; if (reveal) dur = left * 1000;
         tick = setInterval(() => { if (--left > 0) return draw(); if (reveal) return step(); left = 0; clearInterval(tick); draw(); }, 1000);
       } else {
         b.state = 'drum'; const wait = roll(); shake();
         tick = setTimeout(() => { b.state = 'end'; record(); draw(); push(b).catch(fail); }, wait);
       }
-      if (b.state === 'a' && auto) tick = setTimeout(step, 6000);
-      if (b.state === 'rules' && auto) tick = setTimeout(step, 7000);
+      if (auto && (b.state === 'a' || b.state === 'rules')) { dur = b.state === 'a' ? 6000 : 7000; tick = setTimeout(step, dur); }
       draw(); await push(b).catch(fail);
     };
     off.push(M.onSnapshot(M.collection(dbT, 'exams', id, 'answers'), snap => {
