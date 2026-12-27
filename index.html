@@ -9315,16 +9315,27 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       `;
     }
 
+    // 문제 유형은 하나 이상 선택
+    function toggleBattleType(v) {
+      const list = state.battle.types[state.battle.kind], i = list.indexOf(v);
+      if (i < 0) list.push(v); else if (list.length > 1) list.splice(i, 1);
+    }
+
     function renderTeacherBattleTab() {
       const b = state.battle || (state.battle = { grade: '', cls: '', set: '', n: 20, sec: 15, kind: 'word' });
+      if (b.reveal === undefined) b.reveal = true;
+      if (!b.types) Object.assign(b, { types: { word: ['mean'], sentence: ['choose', 'fill', 'write'] }, auto: false });
+      const chip = (on, label, click) => `<button type="button" aria-pressed="${on}" onclick="${click};render()" class="btn-tap px-3 py-2 rounded-xl border text-xs font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#78675E]'}">${on ? '✓ ' : ''}${label}</button>`;
       const sel = (k, label, list) => `<select aria-label="${label}" onchange="state.battle.${k}=this.value;${k === 'grade' ? "state.battle.cls='';state.battle.set='';" : k === 'cls' ? "state.battle.set='';" : ''}render()" class="w-full p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${b[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${escapeHtml(String(v))}" ${String(b[k]) === String(v) ? 'selected' : ''}>${escapeHtml(String(t))}</option>`).join('')}</select>`;
       const sets = b.grade && b.cls ? (b.kind === 'sentence' ? getSentenceSetsForStudent : getAssignedSetsForStudent)({ grade: b.grade, classNum: b.cls }) : [];
       return `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold">퀴즈 대결 · 개인전</h3>
         ${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}
         ${b.grade ? sel('cls', '반', classListForGrade(b.grade).map(c => [c, c + '반'])) : ''}
         ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
-        ${sel('n', '문제 수', [10, 20, 30, 40, 50].map(n => [n, n + '문제']))}${sel('sec', '제한 시간 (빈칸 2배, 영작 4배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
-        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button>` : ''}</div>`;
+        <div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-extrabold mr-1">문제 유형</span>${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기']]).map(([v, t]) => chip(b.types[b.kind].includes(v), t, `toggleBattleType('${v}')`)).join('')}</div>
+        <div class="flex flex-wrap gap-1.5">${chip(b.reveal, '시간이 되면 정답 자동 공개', 'state.battle.reveal=!state.battle.reveal')}${chip(b.auto, '공개 후 자동으로 다음 문제', 'state.battle.auto=!state.battle.auto')}</div>
+        ${sel('n', '문제 수', [10, 20, 30, 40, 50].map(n => [n, n + '문제']))}${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
+        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.reveal)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button>` : ''}</div>`;
     }
 
     function renderTeacherSlidesTab() {
@@ -10646,7 +10657,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.3';
+    const APP_BUILD = '2026-12-27.5';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11350,23 +11361,32 @@ async function join() {
   const shake = () => ui?.querySelector('main').animate([{ transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }], { duration: 90, iterations: 40, direction: 'alternate' });
   const roll = () => {
     try {
-      const c = new (window.AudioContext || window.webkitAudioContext)();
-      for (let t = 0; t < 3.6; t += 0.055) {
-        const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + t;
-        o.type = 'triangle'; o.frequency.value = 110;
-        g.gain.setValueAtTime(0.05 + t * 0.06, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
-        o.connect(g).connect(c.destination); o.start(at); o.stop(at + 0.05);
-      }
-      setTimeout(() => c.close(), 4200);
+      const c = audio; c.resume();
+      const noise = c.createBuffer(1, c.sampleRate, c.sampleRate), d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const hit = (t, vol, len, freq) => {
+        const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), at = c.currentTime + t;
+        n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.7;
+        g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.001, at + len);
+        n.connect(f).connect(g).connect(c.destination); n.start(at); n.stop(at + len);
+      };
+      for (let t = 0; t < 3.7; t += 0.065) hit(t, 0.35 + t * 0.17, 0.06, 900);
+      hit(4, 1, 0.9, 5000);
     } catch (e) {}
   };
 
   // 문제 만들기 (반환: 문제와 정답)
-  function makeQuestions(set, kind, count, sec) {
+  function makeQuestions(set, kind, count, sec, types) {
     if (kind === 'word') {
       const words = (set.words || []).filter(w => w.meaning), ms = [...new Set(words.map(w => w.meaning))];
       if (ms.length < 4) return [];
-      return mix(words).slice(0, count).map(w => ({ a: w.meaning, q: { t: '뜻 고르기', w: w.word, s: sec, o: mix([w.meaning, ...mix(ms.filter(m => m !== w.meaning)).slice(0, 3)]) } }));
+      const all = [...new Set(words.map(w => w.word))];
+      return mix(words).slice(0, count).map((w, j) => {
+        const type = types[j % types.length];
+        if (type === 'spell') return { a: w.word, q: { t: '철자 쓰기', w: w.meaning, h: `${w.word[0]}로 시작, ${w.word.replace(/[^a-z]/gi, '').length}글자`, s: sec * 2 } };
+        if (type === 'pick') return { a: w.word, q: { t: '단어 고르기', w: w.meaning, s: sec, o: mix([w.word, ...mix(all.filter(x => x !== w.word)).slice(0, 3)]) } };
+        return { a: w.meaning, q: { t: '뜻 고르기', w: w.word, s: sec, o: mix([w.meaning, ...mix(ms.filter(m => m !== w.meaning)).slice(0, 3)]) } };
+      });
     }
     const clean = t => t.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
     const list = (set.sentences || []).filter(x => x.sentence && x.translation);
@@ -11374,7 +11394,7 @@ async function join() {
     return mix(list).slice(0, count).map((x, j) => {
       const tokens = x.sentence.trim().split(/\s+/), long = tokens.map(clean).filter(w => w.length > 2);
       const word = mix(long.length ? long : tokens.map(clean).filter(Boolean))[0];
-      let type = j % 3;
+      let type = ['choose', 'fill', 'write'].indexOf(types[j % types.length]);
       const others = mix(pool.filter(w => w.toLowerCase() !== String(word).toLowerCase())).slice(0, 3);
       if (type === 0 && others.length < 3) type = 1;
       if (!word || type === 2) return { a: x.sentence, q: { t: '영작하기 (직접 쓰기)', w: x.translation, h: `${tokens.length}단어 문장`, s: sec * 4 } };
@@ -11385,10 +11405,13 @@ async function join() {
     });
   }
 
-  async function host(grade, cls, setId, count, sec, kind) {
+  let audio;
+  async function host(grade, cls, setId, count, sec, kind, types, auto, reveal = true) {
+    // 소리는 누른 순간에 켜 두어야 자동 진행 중에도 납니다
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
     const K = `g${num(grade)}-c${num(cls)}`;
     const set = (kind === 'sentence' ? state.sentenceSets : state.wordSets).find(x => x.id === setId);
-    const made = set ? makeQuestions(set, kind, count, sec) : [];
+    const made = set ? makeQuestions(set, kind, count, sec, types) : [];
     if (!made.length) return askBox(kind === 'sentence' ? '해석이 있는 문장이 필요합니다.' : '뜻이 서로 다른 단어가 4개 이상 필요합니다.');
     const q = made.map(m => m.q), key = made.map(m => m.a);
     const { M, dbT } = F, id = 'b' + Date.now(), live = M.doc(dbT, 'live', K);
@@ -11411,28 +11434,30 @@ async function join() {
     const draw = () => {
       if (b.state === 'wait') main.innerHTML = big(`${players.length}명 참여 중`) + `<p style="font-size:20px;font-weight:800">${rank().map(r => esc(r.n)).join(' · ')}</p>` + button('go', '▶ 대결 시작');
       else if (b.state === 'rules') main.innerHTML = rules() + button('go', '첫 문제 시작');
-      else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개');
-      else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(22px,4vw,40px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표');
+      else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개') + (reveal ? '<p style="font-weight:800;color:#78675E">시간이 끝나면 자동으로 공개돼요</p>' : '');
+      else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(22px,4vw,40px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표') + (auto ? '<p style="font-weight:800;color:#78675E">6초 뒤 자동으로 넘어가요</p>' : '');
       else if (b.state === 'drum') main.innerHTML = drum();
       else main.innerHTML = big('🏆 최종 순위') + board();
       const go = main.querySelector('#go'); if (go) go.onclick = step;
     };
     const step = async () => {
       clearInterval(tick);
+      audio?.resume();
       if (b.state === 'wait') b.state = 'rules';
       else if (b.state === 'q') Object.assign(b, { state: 'a', ans: key[b.i] });
       else if (b.i + 1 < q.length) {
         Object.assign(b, { state: 'q', i: b.i + 1, ans: null }); left = q[b.i].s;
-        tick = setInterval(() => { if (--left <= 0) step(); else draw(); }, 1000);
+        tick = setInterval(() => { if (--left > 0) return draw(); if (reveal) return step(); left = 0; clearInterval(tick); draw(); }, 1000);
       } else {
         b.state = 'drum'; roll(); shake();
         tick = setTimeout(() => { b.state = 'end'; draw(); push(b).catch(fail); }, 4000);
       }
+      if (b.state === 'a' && auto) tick = setTimeout(step, 6000);
       draw(); await push(b).catch(fail);
     };
     off.push(M.onSnapshot(M.collection(dbT, 'exams', id, 'answers'), snap => {
       players = []; snap.forEach(d => players.push({ sid: d.id, ...d.data() }));
-      if (b.state === 'q' && players.length && sent() === players.length) step(); // 모두 제출하면 바로 공개
+      if (reveal && b.state === 'q' && players.length && sent() === players.length) step(); // 모두 제출하면 바로 공개
       else if (b.state !== 'drum') draw();
     }, fail));
     draw();
