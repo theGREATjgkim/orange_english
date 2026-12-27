@@ -9324,7 +9324,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     function renderTeacherBattleTab() {
       const b = state.battle || (state.battle = { grade: '', cls: '', set: '', n: 20, sec: 15, kind: 'word' });
       if (b.reveal === undefined) b.reveal = true;
-      if (!b.types) Object.assign(b, { types: { word: ['mean'], sentence: ['choose', 'fill', 'write'] }, auto: false });
+      if (!b.types) Object.assign(b, { types: { word: ['mean'], sentence: ['choose', 'fill', 'write'] }, auto: true });
       const chip = (on, label, click) => `<button type="button" aria-pressed="${on}" onclick="${click};render()" class="btn-tap px-3 py-2 rounded-xl border text-xs font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#78675E]'}">${on ? '✓ ' : ''}${label}</button>`;
       const sel = (k, label, list) => `<select aria-label="${label}" onchange="state.battle.${k}=this.value;${k === 'grade' ? "state.battle.cls='';state.battle.set='';" : k === 'cls' ? "state.battle.set='';" : ''}render()" class="w-full p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${b[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${escapeHtml(String(v))}" ${String(b[k]) === String(v) ? 'selected' : ''}>${escapeHtml(String(t))}</option>`).join('')}</select>`;
       const sets = b.grade && b.cls ? (b.kind === 'sentence' ? getSentenceSetsForStudent : getAssignedSetsForStudent)({ grade: b.grade, classNum: b.cls }) : [];
@@ -9333,9 +9333,10 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         ${b.grade ? sel('cls', '반', classListForGrade(b.grade).map(c => [c, c + '반'])) : ''}
         ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
         <div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-extrabold mr-1">문제 유형</span>${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기']]).map(([v, t]) => chip(b.types[b.kind].includes(v), t, `toggleBattleType('${v}')`)).join('')}</div>
-        <div class="flex flex-wrap gap-1.5">${chip(b.reveal, '시간이 되면 정답 자동 공개', 'state.battle.reveal=!state.battle.reveal')}${chip(b.auto, '공개 후 자동으로 다음 문제', 'state.battle.auto=!state.battle.auto')}</div>
+        <div class="space-y-1.5">${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}
+          <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 6초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
         ${sel('n', '문제 수', [10, 20, 30, 40, 50].map(n => [n, n + '문제']))}${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
-        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.reveal)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button>` : ''}</div>`;
+        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button>` : ''}</div>`;
     }
 
     function renderTeacherSlidesTab() {
@@ -10657,7 +10658,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.5';
+    const APP_BUILD = '2026-12-27.6';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11346,7 +11347,7 @@ async function join() {
   const shell = (onClose) => {
     stop(); ui?.remove(); ui = document.createElement('div');
     ui.style.cssText = 'position:fixed;inset:0;z-index:9998;background:#FFF9F3;color:#2A221E;overflow:auto;text-align:center';
-    ui.innerHTML = '<div style="position:sticky;top:0;z-index:1;background:#FF7014;color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 56px 14px;font-weight:900;font-size:clamp(26px,5vw,44px)">퀴즈 대결<button aria-label="닫기" style="position:absolute;right:12px;bottom:14px;width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:#FF7014;font-size:18px;font-weight:900">✕</button></div><main style="max-width:760px;margin:4vh auto 0;padding:0 16px 32px"></main>';
+    ui.innerHTML = '<div style="position:sticky;top:0;z-index:1;background:#FF7014;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 56px 12px;font-weight:900;letter-spacing:.02em;font-size:clamp(22px,3.4vw,34px)">퀴즈 대결<button aria-label="닫기" style="position:absolute;right:12px;bottom:9px;width:38px;height:38px;border-radius:12px;border:0;background:#fff;color:#FF7014;font-size:18px;font-weight:900">✕</button></div><main style="max-width:760px;margin:4vh auto 0;padding:0 16px 32px"></main>';
     ui.querySelector('button').onclick = async () => { if (onClose && await onClose() === false) return; stop(); ui.remove(); ui = null; };
     document.body.append(ui); return ui.querySelector('main');
   };
@@ -11362,16 +11363,18 @@ async function join() {
   const roll = () => {
     try {
       const c = audio; c.resume();
-      const noise = c.createBuffer(1, c.sampleRate, c.sampleRate), d = noise.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      const hit = (t, vol, len, freq) => {
-        const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), at = c.currentTime + t;
-        n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 0.7;
-        g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(0.001, at + len);
-        n.connect(f).connect(g).connect(c.destination); n.start(at); n.stop(at + len);
+      const tone = (t, f0, f1, len, vol, type) => {
+        const o = c.createOscillator(), g = c.createGain(), at = c.currentTime + t;
+        o.type = type; o.frequency.setValueAtTime(f0, at); o.frequency.exponentialRampToValueAtTime(f1, at + len);
+        g.gain.setValueAtTime(0.001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.012); g.gain.exponentialRampToValueAtTime(0.001, at + len);
+        o.connect(g).connect(c.destination); o.start(at); o.stop(at + len);
       };
-      for (let t = 0; t < 3.7; t += 0.065) hit(t, 0.35 + t * 0.17, 0.06, 900);
-      hit(4, 1, 0.9, 5000);
+      // 낮은 북: 점점 빠르고 크게
+      for (let t = 0, gap = 0.34; t < 2.8; t += gap, gap = Math.max(0.11, gap * 0.9)) tone(t, 170, 55, 0.28, 0.35 + t * 0.16, 'triangle');
+      // 새로 만든 오르간 팡파르 (따라라 단 따라)
+      [[3.0, 262, .13], [3.14, 294, .13], [3.28, 330, .13], [3.46, 392, .28], [3.8, 440, .13], [3.94, 523, .75]].forEach(([t, f, len]) => {
+        tone(t, f, f, len, 0.22, 'square'); tone(t, f / 2, f / 2, len, 0.25, 'triangle');
+      });
     } catch (e) {}
   };
 
@@ -11432,7 +11435,11 @@ async function join() {
     const board = () => rank().slice(0, 5).map((r, j) => `<div style="display:flex;justify-content:space-between;padding:10px 18px;margin-top:8px;border-radius:14px;background:#FFE8D4;font-size:clamp(18px,3vw,30px);font-weight:900"><span>${['🥇', '🥈', '🥉', '4', '5'][j]} ${esc(r.n)}</span><span>${r.pts}</span></div>`).join('');
     const sent = () => players.filter(p => String(p.a?.[b.i] || '')).length;
     const draw = () => {
-      if (b.state === 'wait') main.innerHTML = big(`${players.length}명 참여 중`) + `<p style="font-size:20px;font-weight:800">${rank().map(r => esc(r.n)).join(' · ')}</p>` + button('go', '▶ 대결 시작');
+      if (b.state === 'wait') main.innerHTML = `<p style="margin:0 0 14px;font-size:clamp(15px,2vw,20px);font-weight:700;color:#78675E">${esc(set.title)} · ${q.length}문제</p>
+        <section style="background:#fff;border:1px solid #F5DEC8;border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(180,90,20,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #FFE8D4;font-weight:800;font-size:clamp(16px,2.2vw,22px)"><span>참여 현황</span><span style="background:#FFE8D4;color:#C2540A;border-radius:999px;padding:4px 14px">${players.length}명</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;min-height:140px;padding-top:14px">${players.length ? rank().map(r => `<span style="background:#FFF6EE;border:1px solid #F5DEC8;border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(15px,2vw,20px)">${esc(r.n)}</span>`).join('') : '<span style="align-self:center;color:#A8978C;font-weight:700">학생들의 참여를 기다리고 있어요</span>'}</div>
+        </section>` + button('go', '▶ 대결 시작');
       else if (b.state === 'rules') main.innerHTML = rules() + button('go', '첫 문제 시작');
       else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개') + (reveal ? '<p style="font-weight:800;color:#78675E">시간이 끝나면 자동으로 공개돼요</p>' : '');
       else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(22px,4vw,40px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표') + (auto ? '<p style="font-weight:800;color:#78675E">6초 뒤 자동으로 넘어가요</p>' : '');
@@ -11450,7 +11457,7 @@ async function join() {
         tick = setInterval(() => { if (--left > 0) return draw(); if (reveal) return step(); left = 0; clearInterval(tick); draw(); }, 1000);
       } else {
         b.state = 'drum'; roll(); shake();
-        tick = setTimeout(() => { b.state = 'end'; draw(); push(b).catch(fail); }, 4000);
+        tick = setTimeout(() => { b.state = 'end'; draw(); push(b).catch(fail); }, 4800);
       }
       if (b.state === 'a' && auto) tick = setTimeout(step, 6000);
       draw(); await push(b).catch(fail);
