@@ -492,6 +492,15 @@
     .kb-slots .spell-slot.cur { border-color: #FF7014; background: #FFE8D4; border-radius: 6px 6px 0 0; }
     .kb-slots .spell-slot.ok { border-color: #10B981; color: #047857; }
     .kb-slots .spell-slot.no { border-color: #FB7185; color: #BE123C; }
+
+    .home-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 116px; padding: 14px 8px; border: 0; border-radius: 22px; font-weight: 800; box-shadow: 0 6px 16px rgba(120,70,20,.12); }
+    .home-ic { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.65); }
+    .home-sub { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .7rem; font-weight: 600; opacity: .9; }
+    .home-tile.g-dark { background: #5E9E22; color: #fff; }
+    .home-tile.g-light { background: #E6F5CF; color: #345A0E; }
+    .home-tile.o-dark { background: #F96A0B; color: #fff; }
+    .home-tile.o-light { background: #FFE8D4; color: #8A3B06; }
+    .home-tile.g-dark .home-ic, .home-tile.o-dark .home-ic { background: rgba(255,255,255,.22); }
 </style>
 </head>
 <body>
@@ -3740,11 +3749,17 @@ window.FB = (function () {
       if (days >= 3) return '다시 만나 반가워요! 가볍게 하나부터 시작해요. 🌱';
       return '오늘도 상큼하게 한 걸음 나아가요! 🍊';
     }
+    // 홈 2×2 버튼 한 칸
+    function homeTile(icon, label, tone, onclick, sub = '', wide = false) {
+      return `<button type="button" onclick="${onclick}" class="btn-tap home-tile ${tone}${wide ? ' col-span-2' : ''}">
+        <span class="home-ic"><i data-lucide="${icon}" class="w-6 h-6"></i></span><span>${label}</span>${sub ? `<span class="home-sub">${escapeHtml(sub)}</span>` : ''}</button>`;
+    }
     function homeStudyButtons() {
       const d = lastStudy();
-      const base = 'btn-tap w-full max-w-xs py-4 rounded-2xl font-extrabold mb-3 ';
-      const resume = d ? `<button type="button" onclick="resumeStudy()" class="${base}bg-[#FF8A3D] text-white shadow-warm">이어서 학습하기<span class="block text-xs font-semibold opacity-90 mt-1 px-3 truncate">${escapeHtml(d.set.title || d.set.name || '')} · ${d.kind === 'write' ? (d.diff === '하' ? '빈칸' : '영작') : STUDY_NAMES[d.kind]}</span></button>` : '';
-      return resume + `<button type="button" onclick="state.screen='dashboard'; render();" class="${base}${d ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF8A3D] text-white shadow-warm'}">학습 세트 고르기</button>`;
+      const sets = "state.screen='dashboard'; render();";
+      // 이어 할 학습이 없으면 '학습 세트'를 넓고 진하게
+      if (!d) return homeTile('library', '학습 세트 고르기', 'o-dark', sets, '', true);
+      return homeTile('library', '학습 세트', 'o-light', sets) + homeTile('play', '이어서 학습', 'o-dark', 'resumeStudy()', d.set.title || d.set.name || '');
     }
     function startWordStage(setId, stage, chunkIdx = null) {
       if (stage === 'memorize') startMemorize(setId, chunkIdx);
@@ -7869,9 +7884,11 @@ window.FB = (function () {
           <div class="flex-1 flex flex-col items-center justify-center text-center">
             <div class="mb-8 text-lg sm:text-xl font-bold text-[#78675E] max-w-full">${promoRotator('', 'center')}</div>
             <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-7 text-[#2A221E]" style="word-break:keep-all"><span class="text-[#FF7014]">${escapeHtml(u.name)} 학생,</span><br>${cheerMessage()}</h1>
-            <button type="button" onclick="__exam.student()" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#BFE38A] text-[#2F4A12] font-extrabold shadow-warm mb-3">단어시험 <i data-lucide="pencil-line" class="inline w-4 h-4 ml-1"></i></button>
-            <button type="button" onclick="__battle.join()" class="btn-tap w-full max-w-xs py-4 rounded-2xl bg-[#FFD9B8] text-[#8A3B06] font-extrabold shadow-warm mb-3">퀴즈 대결</button>
-${homeStudyButtons()}
+            <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-4">
+            ${homeTile('pencil-line', '단어시험', 'g-dark', '__exam.student()')}
+            ${homeTile('swords', '퀴즈 대결', 'g-light', '__battle.join()')}
+            ${homeStudyButtons()}
+            </div>
             <button type="button" onclick="logoutStudent()" class="btn-tap px-5 py-2.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">로그아웃</button>
           </div>
           </div>`;
@@ -9251,19 +9268,19 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
       return `
         <div class="flex-1 flex flex-col pb-8 animate-pop">
-          <header class="sticky top-0 z-20 bg-[#FFF6EE] px-5 md:px-7 py-3.5 border-b border-[#F5DEC8] flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-[#FF8A3D] text-white flex items-center justify-center">
+          <header class="sticky top-0 z-20 bg-[#FFF6EE] px-4 md:px-7 py-3 border-b border-[#F5DEC8] flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="shrink-0 w-9 h-9 rounded-xl bg-[#FF8A3D] text-white flex items-center justify-center">
                 <i data-lucide="shield-check" class="w-5 h-5"></i>
               </div>
-              <div>
+              <div class="min-w-0">
                 <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">orange ENGLISH · 관리 콘솔</h2>
                 <p class="text-[11px] text-[#78675E]">${(function () { const t = FB.teacherInfo(); if (!t) return '1학년·2학년·3학년 (1반~5반) 관리'; return escapeHtml(t.name || t.email) + (t.role === 'admin' ? ' · 관리자(전체 학급)' : ' · 담당 ' + (t.classIds || []).length + '개 학급'); })()}</p>
               ${(function () { const b = FB.bundleBytes(); const si = FB.setInfo(); const kb = Math.round(b / 1024); const warn = b > FB.BUNDLE_WARN, near = b > 200000; const ver = ' · 버전 ' + APP_BUILD; let head; if (si.split === true) head = `세트 ${si.count}개(세트별 저장) · 설정 ${kb}KB`; else if (si.split === false) head = `세트·설정 데이터 ${kb}KB / 권장 250KB 이하 (옛 저장 방식)`; else head = '데이터 확인 중'; return `<p class="text-[11px] font-bold ${warn ? 'text-rose-600' : (near ? 'text-amber-600' : 'text-[#A8978C]')}">${head}${warn ? (si.split ? ' · 설정 데이터가 커졌어요. 정리가 필요합니다' : ' · 세트가 많아졌어요. 문서 분리가 필요합니다') : ''}${ver}</p>`; })()}
               </div>
             </div>
 
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center justify-end gap-1.5 shrink-0 whitespace-nowrap">
               
                 <button
                   type="button"
@@ -10658,7 +10675,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.7';
+    const APP_BUILD = '2026-12-27.9';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
