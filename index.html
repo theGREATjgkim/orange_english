@@ -497,9 +497,9 @@
     .home-ic { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.65); }
     .home-sub { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .7rem; font-weight: 600; opacity: .9; }
     .home-tile.g-dark { background: #5E9E22; color: #fff; }
-    .home-tile.g-light { background: #E6F5CF; color: #345A0E; }
+    .home-tile.g-light { background: #C5E693; color: #2A4509; border: 2px solid #8FC345; }
     .home-tile.o-dark { background: #F96A0B; color: #fff; }
-    .home-tile.o-light { background: #FFE8D4; color: #8A3B06; }
+    .home-tile.o-light { background: #FFC794; color: #662A03; border: 2px solid #FF9C4D; }
     .home-tile.g-dark .home-ic, .home-tile.o-dark .home-ic { background: rgba(255,255,255,.22); }
 </style>
 </head>
@@ -9355,18 +9355,20 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const chip = (on, label, click) => `<button type="button" aria-pressed="${on}" onclick="${click};render()" class="btn-tap px-3 py-2 rounded-xl border text-xs font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#78675E]'}">${on ? '✓ ' : ''}${label}</button>`;
       const sel = (k, label, list) => `<select aria-label="${label}" onchange="state.battle.${k}=this.value;${k === 'grade' ? "state.battle.cls='';state.battle.set='';" : k === 'cls' ? "state.battle.set='';" : ''}render()" class="w-full p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${b[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${escapeHtml(String(v))}" ${String(b[k]) === String(v) ? 'selected' : ''}>${escapeHtml(String(t))}</option>`).join('')}</select>`;
       const sets = b.grade && b.cls ? (b.kind === 'sentence' ? getSentenceSetsForStudent : getAssignedSetsForStudent)({ grade: b.grade, classNum: b.cls }) : [];
-      return `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold">퀴즈 대결 · 개인전</h3>
-        ${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}
-        ${b.grade ? sel('cls', '반', classListForGrade(b.grade).map(c => [c, c + '반'])) : ''}
+      const view = b.view || 'new';
+      return `<div class="space-y-3">${consoleHead('퀴즈 대결', '실시간 대결을 열고 반별로 겨뤄요', b, ['grade', 'cls'], 'state.battle')}
+        ${consoleSeg([['new', '새 대결'], ['saved', '저장한 문제']], view, 'state.battle.view')}
+        <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2.5 ${view === 'new' ? '' : 'hidden'}">
+        ${b.cls ? '' : '<p class="text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}
         ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
         <div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-extrabold mr-1">문제 유형</span>${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기']]).map(([v, t]) => chip(b.types[b.kind].includes(v), t, `toggleBattleType('${v}')`)).join('')}</div>
         <div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold mr-1">진행 방식</span>${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}</div>
           <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 6초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
         ${sel('n', '문제 수', [10, 20, 30, 40, 50].map(n => [n, n + '문제']))}${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
         ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div>
-        <div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2 mt-3"><h3 class="text-sm font-extrabold">저장한 문제 · 반별 대항</h3>
+        <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2 ${view === 'saved' ? '' : 'hidden'}">
         ${!b.saved ? '<p class="text-xs text-[#78675E]">불러오는 중…</p>' : !b.saved.length ? '<p class="text-xs text-[#78675E]">저장한 문제가 없어요.</p>' : b.saved.map((v, i) => `<div class="p-3 rounded-xl bg-[#FFF6EE]"><div class="text-sm font-extrabold">${escapeHtml(v.title)}</div>${__battle.classBoard(v.results)}
-          <div class="flex justify-end gap-1.5 mt-2"><button type="button" onclick="__battle.remove('${v.id}')" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">삭제</button><button type="button" onclick="__battle.run(${i})" class="btn-tap px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-xs font-extrabold">이 문제로 대결</button></div></div>`).join('')}</div>`;
+          <div class="flex justify-end gap-1.5 mt-2"><button type="button" onclick="__battle.remove('${v.id}')" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">삭제</button><button type="button" onclick="__battle.run(${i})" class="btn-tap px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-xs font-extrabold">이 문제로 대결</button></div></div>`).join('')}</div></div>`;
     }
 
     function todayCount() {
@@ -9405,30 +9407,27 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">${cards}</div>` : ''}</div>`;
     }
 
+    // 단어시험과 같은 모양: 주황 머리 + 학년/반 선택, 두 칸 전환 버튼
+    function consoleHead(title, desc, st, key, clear) {
+      const sel = (field, label, list, change) => `<select aria-label="${label} 선택" onchange="${change};render()"><option value="" disabled ${st[field] ? '' : 'selected'}>${label}</option>${list.map(([v, t]) => `<option value="${v}" ${String(st[field]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+      const [g, c] = key;
+      const grades = [...GRADE_LIST, FAMILY_GRADE].filter(x => classListForGrade(x).length).map(x => [x, gradeLabelForDisplay(x)]);
+      return `<div class="ex-tab"><div class="ex-head"><div><b>${title}</b><small>${desc}</small></div><span class="ex-pick">${sel(g, '학년', grades, `${clear}.${g}=this.value;${clear}.${c}=this.value==='가정'?classListForGrade(this.value)[0]:''`)}${st[g] && st[g] !== FAMILY_GRADE ? sel(c, '반', classListForGrade(st[g]).map(x => [x, x + '반']), `${clear}.${c}=this.value`) : ''}</span></div></div>`;
+    }
+    function consoleSeg(items, current, set) {
+      return `<div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#FFE8D4]">${items.map(([v, t]) => `<button type="button" aria-pressed="${current === v}" onclick="${set}='${v}';render()" class="btn-tap py-2.5 rounded-xl text-sm font-extrabold ${current === v ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E]'}">${t}</button>`).join('')}</div>`;
+    }
+
     function renderTeacherSlidesTab() {
-      const chip = (label, on, click) => `<button type="button" onclick="${click}" class="btn-tap px-4 py-2.5 rounded-xl border text-sm font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#2A221E]'}">${label}</button>`;
-      const box = (title, body) => `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold text-[#2A221E]">${title}</h3>${body}</div>`;
-      const grades = [...GRADE_LIST, FAMILY_GRADE].filter(g => classListForGrade(g).length);
-      const sel = (label, value, options, change) => `<select aria-label="${label}" onchange="${change}" class="flex-1 min-w-0 p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold text-[#2A221E]"><option value="" disabled ${value ? '' : 'selected'}>${label} 선택</option>${options.map(([v, t]) => `<option value="${v}" ${String(value) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
-      const rows = `<div class="flex gap-2">${sel('학년', state.slideGrade, grades.map(g => [g, gradeLabelForDisplay(g)]), "state.slideGrade=this.value; state.slideClassNum=this.value==='가정' ? classListForGrade(this.value)[0] : ''; render();")}${
-        state.slideGrade && state.slideGrade !== FAMILY_GRADE ? sel('반', state.slideClassNum, classListForGrade(state.slideGrade).map(c => [c, c + '반']), "state.slideClassNum=this.value; render();") : ''}</div>`;
-      const picked = Boolean(state.slideGrade && classListForGrade(state.slideGrade).map(String).includes(String(state.slideClassNum)));
-      const kind = state.slideKind;
-      let html = box('1. 학급 선택', rows);
-      if (picked) {
-        html += box('2. 단어 / 문장 선택', `<div class="flex gap-1.5">${chip('단어', kind === 'word', "state.slideKind='word'; render();")}${chip('문장', kind === 'sentence', "state.slideKind='sentence'; render();")}</div>`);
-      }
-      if (picked && kind) {
-        const stu = { grade: state.slideGrade, classNum: state.slideClassNum };
-        const isSent = kind === 'sentence';
-        const sets = isSent ? getSentenceSetsForStudent(stu) : getAssignedSetsForStudent(stu);
-        html += box('3. 슬라이드 실행', sets.length ? sets.map(x => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FFF6EE]">
-            <span class="min-w-0 truncate text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)} <span class="text-[11px] text-[#78675E]">${isSent ? (x.sentences || []).length + '문장' : (x.words || []).length + '단어'}</span></span>
-            <button type="button" onclick="openSlides('${escapeHtml(x.id)}', ${isSent})" class="btn-tap shrink-0 px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-sm font-extrabold">▶ 실행</button>
-          </div>`).join('') : `<p class="text-xs font-bold text-[#78675E]">이 학급에 배정된 ${isSent ? '문장' : '단어'} 세트가 없어요.</p>`);
-      }
-      return `<div class="space-y-3">${html}</div>`;
+      const kind = state.slideKind || 'word', isSent = kind === 'sentence';
+      const picked = Boolean(state.slideGrade && state.slideClassNum);
+      const sets = picked ? (isSent ? getSentenceSetsForStudent : getAssignedSetsForStudent)({ grade: state.slideGrade, classNum: state.slideClassNum }) : [];
+      const cards = sets.map(x => `<div class="flex items-center justify-between gap-2 p-4 rounded-2xl bg-white border-2 border-[#F5DEC8]">
+        <div class="min-w-0"><div class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}</div><div class="text-[11px] font-bold text-[#78675E]">${isSent ? (x.sentences || []).length + '문장' : (x.words || []).length + '단어'}</div></div>
+        <button type="button" onclick="openSlides('${escapeHtml(x.id)}', ${isSent})" class="btn-tap shrink-0 px-4 py-2.5 rounded-xl bg-[#FF8A3D] text-white text-sm font-extrabold">▶ 실행</button></div>`).join('');
+      return `<div class="space-y-3">${consoleHead('슬라이드', '학급을 고르고 세트를 실행해요', state, ['slideGrade', 'slideClassNum'], 'state')}
+        ${consoleSeg([['word', '단어'], ['sentence', '문장']], kind, 'state.slideKind')}
+        ${cards || `<p class="p-6 rounded-2xl bg-white border border-[#F5DEC8] text-center text-xs font-bold text-[#78675E]">${picked ? '이 학급에 배정된 세트가 없어요.' : '위에서 학년과 반을 선택해 주세요.'}</p>`}</div>`;
     }
 
     function renderTeacherStudentsTab() {
@@ -10724,7 +10723,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.13';
+    const APP_BUILD = '2026-12-27.14';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11464,6 +11463,12 @@ async function join() {
   const stop = () => { off.forEach(f => f()); off = []; clearInterval(tick); };
   const shell = (onClose) => {
     stop(); ui?.remove(); ui = document.createElement('div');
+    if (!onClose) {
+      ui.className = 'ex-bg'; ui.style.display = 'flex';
+      ui.innerHTML = '<div class="ex-m"><header><div><b>퀴즈 대결</b><small>orange ENGLISH</small></div><button type="button" aria-label="닫기">✕</button></header><main style="text-align:center"><div></div></main></div>';
+      ui.querySelector('button').onclick = () => { stop(); ui.remove(); ui = null; };
+      document.body.append(ui); return ui.querySelector('main > div');
+    }
     ui.style.cssText = 'position:fixed;inset:0;z-index:9998;background:#FFF9F3;color:#2A221E;overflow:auto;text-align:center';
     ui.innerHTML = '<div style="position:sticky;top:0;z-index:1;background:#FF7014;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 56px 12px;font-weight:900;letter-spacing:.02em;font-size:clamp(22px,3.4vw,34px)">퀴즈 대결<button aria-label="닫기" style="position:absolute;right:12px;bottom:9px;width:38px;height:38px;border-radius:12px;border:0;background:#fff;color:#FF7014;font-size:18px;font-weight:900">✕</button></div><main style="max-width:760px;margin:4vh auto 0;padding:0 16px 32px"></main>';
     ui.querySelector('button').onclick = async () => { if (onClose && await onClose() === false) return; stop(); ui.remove(); ui = null; };
@@ -11477,7 +11482,7 @@ async function join() {
   const rules = () => big('📢 대결 규칙', '30px') + ['정답을 맞히면 100점, 빨리 맞힐수록 최대 30점을 더해요.', '한 번 낸 답은 바꿀 수 없어요. 직접 쓰는 문제는 [제출]을 눌러야 해요.', '시간이 끝나거나 모두 제출하면 정답이 공개돼요.', '대소문자, 띄어쓰기, 문장부호는 채점하지 않아요.']
     .map((t, j) => `<p style="text-align:left;background:#FFE8D4;border-radius:14px;padding:14px;margin:10px 0;font-size:18px;font-weight:800;word-break:keep-all">${j + 1}. ${t}</p>`).join('');
   const drum = () => big('🥁', '90px') + big('두구두구두구…', '40px');
-  const shake = () => ui?.querySelector('main').animate([{ transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }], { duration: 90, iterations: 40, direction: 'alternate' });
+  const shake = () => ui?.querySelector('main')?.animate([{ transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }], { duration: 90, iterations: 40, direction: 'alternate' });
   // 같은 폴더에 fanfare.mp3 가 있으면 그 음원을, 없으면 아래 합성음을 재생
   let clip = null;
   const loadClip = async () => {
