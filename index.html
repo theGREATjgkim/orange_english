@@ -9340,6 +9340,10 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
 
     function renderTeacherBattleTab() {
       const b = state.battle || (state.battle = { grade: '', cls: '', set: '', n: 20, sec: 15, kind: 'word' });
+      if (b.saved === undefined && window.__battle) {
+        b.saved = null;
+        __battle.list().then(v => { b.saved = v; render(); }).catch(() => { b.saved = []; render(); showToast('저장한 문제를 불러오지 못했어요. 보안 규칙을 확인해 주세요.'); });
+      }
       if (b.reveal === undefined) b.reveal = true;
       if (!b.types) Object.assign(b, { types: { word: ['mean'], sentence: ['choose', 'fill', 'write'] }, auto: true });
       const chip = (on, label, click) => `<button type="button" aria-pressed="${on}" onclick="${click};render()" class="btn-tap px-3 py-2 rounded-xl border text-xs font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#78675E]'}">${on ? '✓ ' : ''}${label}</button>`;
@@ -9350,10 +9354,13 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         ${b.grade ? sel('cls', '반', classListForGrade(b.grade).map(c => [c, c + '반'])) : ''}
         ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
         <div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-extrabold mr-1">문제 유형</span>${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기']]).map(([v, t]) => chip(b.types[b.kind].includes(v), t, `toggleBattleType('${v}')`)).join('')}</div>
-        <div class="space-y-1.5">${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}
+        <div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold mr-1">진행 방식</span>${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}</div>
           <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 6초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
         ${sel('n', '문제 수', [10, 20, 30, 40, 50].map(n => [n, n + '문제']))}${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
-        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button>` : ''}</div>`;
+        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div>
+        <div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2 mt-3"><h3 class="text-sm font-extrabold">저장한 문제 · 반별 대항</h3>
+        ${!b.saved ? '<p class="text-xs text-[#78675E]">불러오는 중…</p>' : !b.saved.length ? '<p class="text-xs text-[#78675E]">저장한 문제가 없어요.</p>' : b.saved.map((v, i) => `<div class="p-3 rounded-xl bg-[#FFF6EE]"><div class="text-sm font-extrabold">${escapeHtml(v.title)}</div>${__battle.classBoard(v.results)}
+          <div class="flex justify-end gap-1.5 mt-2"><button type="button" onclick="__battle.remove('${v.id}')" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">삭제</button><button type="button" onclick="__battle.run(${i})" class="btn-tap px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-xs font-extrabold">이 문제로 대결</button></div></div>`).join('')}</div>`;
     }
 
     function renderTeacherSlidesTab() {
@@ -10675,7 +10682,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.9';
+    const APP_BUILD = '2026-12-27.10';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11437,12 +11444,42 @@ async function join() {
   }
 
   let audio;
-  async function host(grade, cls, setId, count, sec, kind, types, auto, reveal = true) {
+  const savedDoc = (id) => F.M.doc(F.dbT, 'battles', id);
+  const classBoard = (results) => {
+    const rows = Object.entries(results || {}).sort((x, y) => y[1].avg - x[1].avg);
+    return rows.map(([k, r], j) => { const [, g, c] = k.match(/g(\w+)-c(\d+)/) || []; return `<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 14px;margin-top:6px;border-radius:12px;background:#EFF8DF;font-weight:800"><span>${j + 1}위 ${g}학년 ${c}반 (${r.n}명)</span><span>평균 ${r.avg}점</span></div>`; }).join('');
+  };
+  const list = async () => {
+    const out = [];
+    (await F.M.getDocs(F.M.collection(F.dbT, 'battles'))).forEach(d => out.push({ id: d.id, ...d.data() }));
+    return out.sort((x, y) => y.at - x.at);
+  };
+  async function keep(data) {
+    const id = 'q' + Date.now(), item = { ...data, at: Date.now(), results: data.results || {} };
+    try { await F.M.setDoc(savedDoc(id), item); } catch (e) { fail(e); return null; }
+    if (state.battle) state.battle.saved = undefined;
+    return { id, ...item };
+  }
+  async function save(cfg) {
+    const set = (cfg.kind === 'sentence' ? state.sentenceSets : state.wordSets).find(x => x.id === cfg.set);
+    const made = set ? makeQuestions(set, cfg.kind, +cfg.n, +cfg.sec, cfg.types[cfg.kind]) : [];
+    if (!made.length) return askBox('이 세트로는 문제를 만들 수 없어요.');
+    const d = new Date();
+    if (await keep({ title: `${set.title} · ${made.length}문제 (${d.getMonth() + 1}/${d.getDate()})`, q: made.map(m => m.q), key: made.map(m => m.a) })) { render(); askBox('문제를 저장했어요.'); }
+  }
+  async function remove(id) {
+    if (!await askBox('저장한 문제와 반별 기록을 삭제할까요?', true)) return;
+    try { await F.M.deleteDoc(savedDoc(id)); } catch (e) { return fail(e); }
+    state.battle.saved = undefined; render();
+  }
+
+  async function host(grade, cls, setId, count, sec, kind, types, auto, reveal = true, saved = null) {
     // 소리는 누른 순간에 켜 두어야 자동 진행 중에도 납니다
     try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); loadClip(); } catch (e) {}
     const K = `g${num(grade)}-c${num(cls)}`;
     const set = (kind === 'sentence' ? state.sentenceSets : state.wordSets).find(x => x.id === setId);
-    const made = set ? makeQuestions(set, kind, count, sec, types) : [];
+    const made = saved ? saved.q.map((q, i) => ({ q, a: saved.key[i] })) : set ? makeQuestions(set, kind, count, sec, types) : [];
+    const title = saved ? saved.title : set?.title;
     if (!made.length) return askBox(kind === 'sentence' ? '해석이 있는 문장이 필요합니다.' : '뜻이 서로 다른 단어가 4개 이상 필요합니다.');
     const q = made.map(m => m.q), key = made.map(m => m.a);
     const { M, dbT } = F, id = 'b' + Date.now(), live = M.doc(dbT, 'live', K);
@@ -11460,19 +11497,38 @@ async function join() {
       if (cut < 0 || j > b.i || (j === b.i && b.state === 'q') || !same(v.slice(0, cut), key[j])) return sum;
       return sum + 100 + Math.round(30 * Math.max(0, 1 - v.slice(cut + 1) / (q[j].s * 1000)));
     }, 0) })).sort((x, y) => y.pts - x.pts);
+    const score = () => players.length ? { [K]: { avg: Math.round(rank().reduce((sum, r) => sum + r.pts, 0) / players.length), n: players.length } } : {};
+    const record = () => {
+      if (!saved || !players.length) return;
+      Object.assign(saved.results ||= {}, score());
+      F.M.setDoc(savedDoc(saved.id), { results: score() }, { merge: true }).catch(fail);
+      if (state.battle) state.battle.saved = undefined;
+    };
     const board = () => rank().slice(0, 5).map((r, j) => `<div style="display:flex;justify-content:space-between;padding:10px 18px;margin-top:8px;border-radius:14px;background:#FFE8D4;font-size:clamp(18px,3vw,30px);font-weight:900"><span>${['🥇', '🥈', '🥉', '4', '5'][j]} ${esc(r.n)}</span><span>${r.pts}</span></div>`).join('');
     const sent = () => players.filter(p => String(p.a?.[b.i] || '')).length;
     const draw = () => {
-      if (b.state === 'wait') main.innerHTML = `<p style="margin:0 0 14px;font-size:clamp(15px,2vw,20px);font-weight:700;color:#78675E">${esc(set.title)} · ${q.length}문제</p>
+      if (b.state === 'wait') main.innerHTML = `<p style="margin:0 0 14px;font-size:clamp(15px,2vw,20px);font-weight:700;color:#78675E">${esc(title)} · ${q.length}문제</p>
         <section style="background:#fff;border:1px solid #F5DEC8;border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(180,90,20,.08)">
           <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #FFE8D4;font-weight:800;font-size:clamp(16px,2.2vw,22px)"><span>참여 현황</span><span style="background:#FFE8D4;color:#C2540A;border-radius:999px;padding:4px 14px">${players.length}명</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;min-height:140px;padding-top:14px">${players.length ? rank().map(r => `<span style="background:#FFF6EE;border:1px solid #F5DEC8;border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(15px,2vw,20px)">${esc(r.n)}</span>`).join('') : '<span style="align-self:center;color:#A8978C;font-weight:700">학생들의 참여를 기다리고 있어요</span>'}</div>
         </section>` + button('go', '▶ 대결 시작');
-      else if (b.state === 'rules') main.innerHTML = rules() + button('go', '첫 문제 시작');
+      else if (b.state === 'rules') {
+        if (main.querySelector('[data-rules]')) return;
+        main.innerHTML = rules() + `<div data-rules style="position:relative;max-width:360px;margin:14px auto 0;padding:8px">${button('go', '첫 문제 시작').replace('margin-top:14px', 'margin-top:0')}${auto ? '<svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible"><rect x="3" y="3" rx="21" fill="none" stroke="#FFE0C4" stroke-width="5" style="width:calc(100% - 6px);height:calc(100% - 6px)"/><rect id="track" x="3" y="3" rx="21" fill="none" stroke="#6FB52C" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="width:calc(100% - 6px);height:calc(100% - 6px)"/></svg>' : ''}</div>` + (auto ? '<p style="font-weight:800;color:#78675E">7초 뒤 자동으로 시작해요</p>' : '');
+        main.querySelector('#track')?.animate([{ strokeDashoffset: 100, stroke: '#6FB52C' }, { stroke: '#FF9F1C', offset: 0.6 }, { strokeDashoffset: 0, stroke: '#E11D48' }], { duration: 7000, fill: 'forwards' });
+      }
       else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개') + (reveal ? '<p style="font-weight:800;color:#78675E">시간이 끝나면 자동으로 공개돼요</p>' : '');
       else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(18px,2.4vw,28px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표') + (auto ? '<p style="font-weight:800;color:#78675E">6초 뒤 자동으로 넘어가요</p>' : '');
       else if (b.state === 'drum') main.innerHTML = drum();
-      else main.innerHTML = big('🏆 최종 순위') + board();
+      else {
+        main.innerHTML = big('🏆 최종 순위') + board() + (saved ? big('반별 대항', '24px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
+        const k = main.querySelector('#keep');
+        if (k) k.onclick = async () => {
+          k.disabled = true;
+          saved = await keep({ title: `${title} · ${q.length}문제`, q, key, results: score() });
+          if (saved) draw(); else k.disabled = false;
+        };
+      }
       const go = main.querySelector('#go'); if (go) go.onclick = step;
     };
     const step = async () => {
@@ -11485,9 +11541,10 @@ async function join() {
         tick = setInterval(() => { if (--left > 0) return draw(); if (reveal) return step(); left = 0; clearInterval(tick); draw(); }, 1000);
       } else {
         b.state = 'drum'; const wait = roll(); shake();
-        tick = setTimeout(() => { b.state = 'end'; draw(); push(b).catch(fail); }, wait);
+        tick = setTimeout(() => { b.state = 'end'; record(); draw(); push(b).catch(fail); }, wait);
       }
       if (b.state === 'a' && auto) tick = setTimeout(step, 6000);
+      if (b.state === 'rules' && auto) tick = setTimeout(step, 7000);
       draw(); await push(b).catch(fail);
     };
     off.push(M.onSnapshot(M.collection(dbT, 'exams', id, 'answers'), snap => {
@@ -11538,7 +11595,14 @@ async function join() {
       const now = b.id + b.state + b.i; if (now !== last) { last = now; draw(); }
     }, fail));
   }
-  window.__battle = { host, join };
+  window.__battle = {
+    host, join, save, remove, list, classBoard,
+    run: (i) => {
+      const c = state.battle, v = c.saved[i];
+      if (!c.grade || !c.cls) return askBox('위에서 학년과 반을 먼저 선택해 주세요.');
+      host(c.grade, c.cls, '', 0, 0, '', [], c.auto, c.auto, JSON.parse(JSON.stringify(v)));
+    }
+  };
 
   // 대결이 열리면 알림 띄우기
   const ring = document.createElement('button');
