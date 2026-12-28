@@ -2344,18 +2344,7 @@ window.FB = (function () {
         ${renderSheetChunkBar(chunkCount, ck, 'setSentenceSheetChunk')}
 
         <div class="flex items-center gap-1 shrink-0">
-          <button
-            type="button"
-            onclick="toggleSentenceSheetMask('${sid}', 'ko')"
-            class="btn-tap px-2 py-1 rounded-lg text-[11px] font-extrabold border ${
-              sentenceSheetHideKo ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-[#FFF6EE] text-[#FF7014] border-[#F5DEC8]'
-            }">${sentenceSheetHideKo ? '해석 보이기' : '해석 가리기'}</button>
-          <button
-            type="button"
-            onclick="toggleSentenceSheetMask('${sid}', 'en')"
-            class="btn-tap px-2 py-1 rounded-lg text-[11px] font-extrabold border ${
-              sentenceSheetHideEn ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-[#FFF6EE] text-[#FF7014] border-[#F5DEC8]'
-            }">${sentenceSheetHideEn ? '영문 보이기' : '영문 가리기'}</button>
+          ${[['해석', 'ko', !sentenceSheetHideKo], ['영문', 'en', !sentenceSheetHideEn]].map(([t, k, on]) => `<button type="button" aria-pressed="${on}" aria-label="${t} ${on ? '가리기' : '보기'}" onclick="toggleSentenceSheetMask('${sid}', '${k}')" class="btn-tap flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-[#FFF6EE] text-[#A8978C] border-[#F5DEC8]'}"><i data-lucide="${on ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i><span>${t}</span></button>`).join('')}
           <span class="text-[10px] text-[#78675E] ml-auto">누르면 발음</span>
         </div>
 
@@ -4780,7 +4769,7 @@ window.FB = (function () {
       }).join('')}</div>`).join('');
       return `<div class="kb-slots" style="position:relative;padding:6px 0">
         <div class="spell-slots" style="--len:${Math.max(1, ...String(word).split(' ').map(x => x.length))}">${words}</div>
-        <input id="${inputId}" form="${formId}" data-word="${escapeHtml(word)}" type="text" aria-label="영어 철자 입력" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+        <input id="${inputId}" enterkeyhint="go" form="${formId}" data-word="${escapeHtml(word)}" type="text" aria-label="영어 철자 입력" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
           maxlength="${String(word).length}" value="${escapeHtml(typed || '')}" ${result ? 'readonly' : ''} oninput="${onInput} paintTypedSlots(this);" />
       </div>`;
     }
@@ -4794,7 +4783,7 @@ window.FB = (function () {
         el.classList.toggle('cur', k === letters.length);
         if (input.id === 'spell-input') el.classList.toggle('ok', Boolean(letters[k]) && letters[k].toLowerCase() === target[k]);
       });
-      if (!input.form) return; // 단어시험은 정답 표시·자동 채점 없음
+      if (!input.form || input.dataset.noauto) return; // 단어시험은 정답 표시·자동 채점 없음
       // 정답을 다 쓰면 녹색으로 바뀌고 확인을 누르지 않아도 채점
       if (!input.readOnly && spellingMatches(input.value, input.dataset.word)) {
         input.parentNode.querySelectorAll('.spell-slot').forEach(el => el.classList.add('ok'));
@@ -9033,7 +9022,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               data-sc-blank
               data-need="${p.restLen}"
               type="text"
-              enterkeyhint="next"
+              enterkeyhint="go"
               autocomplete="off"
               autocorrect="off"
               autocapitalize="none"
@@ -9352,6 +9341,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         __battle.list().then(v => { b.saved = v; render(); }).catch(() => { b.saved = []; render(); showToast('저장한 문제를 불러오지 못했어요. 보안 규칙을 확인해 주세요.'); });
       }
       if (b.reveal === undefined) b.reveal = true;
+      if (!b.counts) b.counts = { word: { mean: 10, pick: 0, spell: 0, def: 0, defw: 0 }, sentence: { choose: 4, fill: 3, write: 3 } };
       if (!b.types) Object.assign(b, { types: { word: ['mean'], sentence: ['choose', 'fill', 'write'] }, auto: true });
       const chip = (on, label, click) => `<button type="button" aria-pressed="${on}" onclick="${click};render()" class="btn-tap px-3 py-2 rounded-xl border text-xs font-extrabold ${on ? 'bg-[#FF7014] border-[#FF7014] text-white' : 'bg-white border-[#F5DEC8] text-[#78675E]'}">${on ? '✓ ' : ''}${label}</button>`;
       const sel = (k, label, list) => `<select aria-label="${label}" onchange="state.battle.${k}=this.value;${k === 'grade' ? "state.battle.cls='';state.battle.set='';" : k === 'cls' ? "state.battle.set='';" : ''}render()" class="w-full p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${b[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${escapeHtml(String(v))}" ${String(b[k]) === String(v) ? 'selected' : ''}>${escapeHtml(String(t))}</option>`).join('')}</select>`;
@@ -9363,11 +9353,11 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2.5 ${view === 'new' ? '' : 'hidden'}">
         ${b.cls ? '' : '<p class="text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}
         ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
-        <div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-extrabold mr-1">문제 유형</span>${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기']]).map(([v, t]) => chip(b.types[b.kind].includes(v), t, `toggleBattleType('${v}')`)).join('')}</div>
+        <div class="space-y-1.5"><span class="text-xs font-extrabold">유형별 문항 수 (합계 ${Object.values(b.counts[b.kind]).reduce((n, v) => n + (+v || 0), 0)} / 50)</span><div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기'], ['def', '영영→단어 고르기'], ['defw', '영영→단어 쓰기']]).map(([v, t]) => `<label class="flex items-center justify-between gap-1 p-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-[11px] font-extrabold"><span>${t}</span><input type="number" inputmode="numeric" min="0" max="50" value="${b.counts[b.kind][v]}" onchange="state.battle.counts[state.battle.kind].${v}=Math.max(0,Math.min(50,+this.value||0));render()" class="w-12 p-1 rounded-lg border border-[#F5DEC8] bg-white text-center" /></label>`).join('')}</div></div>
         <div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold mr-1">진행 방식</span>${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}</div>
           <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 6초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
-        ${sel('n', '문제 수', [10, 20, 30, 40, 50].map(n => [n, n + '문제']))}${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
-        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.types[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div>
+        ${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배, 영영 2~3배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
+        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.counts[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div>
         <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2 ${view === 'saved' ? '' : 'hidden'}">
         ${!b.saved ? '<p class="text-xs text-[#78675E]">불러오는 중…</p>' : !b.saved.some(v => v.type !== 'result') ? '<p class="text-xs text-[#78675E]">저장한 문제가 없어요.</p>' : b.saved.map((v, i) => v.type === 'result' ? '' : `<div class="p-3 rounded-xl bg-[#FFF6EE]"><div class="text-sm font-extrabold">${escapeHtml(v.title)}</div>${__battle.classBoard(v.results)}
           <div class="flex justify-end gap-1.5 mt-2"><button type="button" onclick="__battle.remove('${v.id}')" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">삭제</button><button type="button" onclick="__battle.run(${i})" class="btn-tap px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-xs font-extrabold">이 문제로 대결</button></div></div>`).join('')}</div>
@@ -10834,7 +10824,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.5';
+    const APP_BUILD = '2026-12-28.6';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11039,7 +11029,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 const num = (v) => String(v ?? '').replace(/\D/g, '');
 const mix = (a) => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
-const TYPES = { ek: '영→한 객관식', ke: '한→영 객관식', sp: '철자 쓰기', bl: '예문 빈칸' };
+const TYPES = { ek: '영→한 객관식', ke: '한→영 객관식', sp: '철자 쓰기', bl: '예문 빈칸', dc: '영영→단어 고르기', ds: '영영→단어 쓰기' };
 const klabel = (k) => k.replace(/^g(\w+)-c(\d+)/, '$1학년 $2반');
 // 앱 전용 확인창 (cancel=true면 확인/취소)
 const askBox = window.askBox = (msg, cancel) => new Promise(done => {
@@ -11064,23 +11054,25 @@ const fail = (e) => askBox('처리하지 못했습니다. 연결과 권한을 �
 
 function make(words, counts) {
   const used = new Set(), out = [];
-  for (const t of ['bl', 'ek', 'ke', 'sp']) {
+  for (const t of ['dc', 'ds', 'bl', 'ek', 'ke', 'sp']) {
     let n = 0;
     for (const w of mix(words)) {
       if (n >= counts[t]) break;
       if (used.has(w.word)) continue;
       const re = new RegExp('\\b' + w.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
       if (t === 'bl' && !re.test(w.example || '')) continue;
-      const q = { t, p: t === 'ek' ? w.word : t === 'bl' ? w.example.replace(re, '_____') : w.meaning };
+      const isDef = t === 'dc' || t === 'ds';
+      if (isDef && !w.definition) continue;
+      const q = { t, p: t === 'ek' ? w.word : t === 'bl' ? w.example.replace(re, '_____') : isDef ? w.definition.replace(new RegExp(re.source, 'gi'), '_____') : w.meaning };
       if (t === 'bl' && w.exampleKo) q.h = w.exampleKo;
       let ans = t === 'ek' ? w.meaning : w.word;
-      if (t === 'ek' || t === 'ke') {
+      if (t === 'ek' || t === 'ke' || t === 'dc') {
         const f = t === 'ek' ? 'meaning' : 'word';
         const wrong = [...new Set(mix(words).filter(x => x.word !== w.word && x.meaning !== w.meaning).map(x => x[f]))].slice(0, 3);
         q.o = mix([ans, ...wrong]);
       }
       const ok = t === 'sp' ? words.filter(x => x.meaning === w.meaning).map(x => x.word) : [ans];
-      if ((t === 'sp' || t === 'bl') && ok.length === 1) q.m = ans.replace(/[a-z]/gi, '_');
+      if ((t === 'sp' || t === 'bl' || t === 'ds') && ok.length === 1) q.m = ans.replace(/[a-z]/gi, '_');
           used.add(w.word); out.push({ q, ok, w: w.word }); n++;
     }
   }
@@ -11127,13 +11119,13 @@ async function teacher() {
 function compose(exams) {
   const sets = [...state.wordSets].sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
   $('#body').innerHTML = `<div class="ex-sec"><h3>1. 학년/반 선택</h3><div id="clsbox"></div></div><div id="saved"></div><div class="ex-sec"><h3>2. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
-    <div class="ex-sec"><h3>3. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="5" class="ex-i"></label>`).join('')}</div></div>
+    <div class="ex-sec"><h3>3. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="${k === 'dc' || k === 'ds' ? 0 : 5}" class="ex-i"></label>`).join('')}</div></div>
     <div class="ex-sec"><h3>4. 시험 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기 (재출제)</button><div id="pv"></div>`;
   // 학년/반 선택을 헤더에서 1번 항목으로 이동(결과 조회·진행 화면은 헤더 유지)
   const pick = panel.querySelector('.ex-pick');
   if (pick) $('#clsbox').append(pick);
   const ids = Object.keys(TYPES), total = () => ids.reduce((n, k) => n + (+$('#' + k).value || 0), 0);
-  let ratio = [5, 5, 5, 5];
+  let ratio = [5, 5, 5, 5, 0, 0];
   const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문항${n < 20 || n > 50 ? ' (20~50문항으로 맞춰 주세요)' : ''}`; };
   ids.forEach(k => $('#' + k).oninput = () => { if (total()) ratio = ids.map(x => +$('#' + x).value || 0); $('#tot').value = total(); sum(); });
   $('#tot').oninput = () => {
@@ -11387,7 +11379,12 @@ async function join() {
       };
       $('#pr').onclick = () => go(at - 1); $('#nx').onclick = () => go(at + 1);
       // 철자 입력 중 엔터 = 다음
-      all('section input[data-i]:not([type=radio])').forEach(e => e.enterKeyHint = 'next');
+      all('section input[data-i]:not([type=radio])').forEach(e => {
+        e.enterKeyHint = 'go'; e.dataset.noauto = '1';
+        const wrap = e.closest('.kb-slots') || e, f = document.createElement('form');
+        e.removeAttribute('form'); wrap.before(f); f.append(wrap);
+        f.onsubmit = (ev) => { ev.preventDefault(); go(at + 1); };
+      });
       $('.ex-view').onkeydown = (e) => {
         if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input[data-i]:not([type=radio])')) return;
         e.preventDefault();
@@ -11642,13 +11639,22 @@ async function join() {
   };
 
   // 문제 만들기 (반환: 문제와 정답)
-  function makeQuestions(set, kind, count, sec, types) {
+  function makeQuestions(set, kind, count, sec, counts) {
+    // counts: 유형별 문항 수. 영영 유형은 풀이가 있는 단어에 먼저 배정
+    const plan = Object.entries(counts).flatMap(([t, n]) => Array(Math.max(0, +n || 0)).fill(t)).slice(0, 50);
     if (kind === 'word') {
       const words = (set.words || []).filter(w => w.meaning), ms = [...new Set(words.map(w => w.meaning))];
       if (ms.length < 4) return [];
       const all = [...new Set(words.map(w => w.word))];
-      return mix(words).slice(0, count).map((w, j) => {
-        const type = types[j % types.length];
+      const pool = mix(words), picked = [];
+      [...plan].sort((x, y) => y.startsWith('def') - x.startsWith('def')).forEach(type => {
+        const i = pool.findIndex(w => !type.startsWith('def') || w.definition);
+        if (i >= 0) picked.push([type, pool.splice(i, 1)[0]]);
+      });
+      return mix(picked).map(([type, w]) => {
+        const mask = t => String(t).replace(new RegExp(w.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '_____');
+        if (type === 'def') return { a: w.word, q: { t: '영영풀이 → 단어 고르기', w: mask(w.definition), s: sec * 2, o: mix([w.word, ...mix(all.filter(x => x !== w.word)).slice(0, 3)]) } };
+        if (type === 'defw') return { a: w.word, q: { t: '철자 쓰기 (영영풀이)', w: mask(w.definition), s: sec * 3 } };
         if (type === 'spell') return { a: w.word, q: { t: '철자 쓰기', w: w.meaning, s: sec * 2 } };
         if (type === 'pick') return { a: w.word, q: { t: '단어 고르기', w: w.meaning, s: sec, o: mix([w.word, ...mix(all.filter(x => x !== w.word)).slice(0, 3)]) } };
         return { a: w.meaning, q: { t: '뜻 고르기', w: w.word, s: sec, o: mix([w.meaning, ...mix(ms.filter(m => m !== w.meaning)).slice(0, 3)]) } };
@@ -11657,10 +11663,10 @@ async function join() {
     const clean = t => t.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
     const list = (set.sentences || []).filter(x => x.sentence && x.translation);
     const pool = [...new Set(list.flatMap(x => x.sentence.split(/\s+/).map(clean)).filter(w => w.length > 2))];
-    return mix(list).slice(0, count).map((x, j) => {
+    return mix(list).slice(0, plan.length).map((x, j) => {
       const tokens = x.sentence.trim().split(/\s+/), long = tokens.map(clean).filter(w => w.length > 2);
       const word = mix(long.length ? long : tokens.map(clean).filter(Boolean))[0];
-      let type = ['choose', 'fill', 'write'].indexOf(types[j % types.length]);
+      let type = ['choose', 'fill', 'write'].indexOf(plan[j]);
       const others = mix(pool.filter(w => w.toLowerCase() !== String(word).toLowerCase())).slice(0, 3);
       if (type === 0 && others.length < 3) type = 1;
       if (!word || type === 2) return { a: x.sentence, q: { t: '영작하기 (직접 쓰기)', w: x.translation, h: `${tokens.length}단어 문장`, s: sec * 4 } };
@@ -11690,7 +11696,7 @@ async function join() {
   }
   async function save(cfg) {
     const set = (cfg.kind === 'sentence' ? state.sentenceSets : state.wordSets).find(x => x.id === cfg.set);
-    const made = set ? makeQuestions(set, cfg.kind, +cfg.n, +cfg.sec, cfg.types[cfg.kind]) : [];
+    const made = set ? makeQuestions(set, cfg.kind, 0, +cfg.sec, cfg.counts[cfg.kind]) : [];
     if (!made.length) return askBox('이 세트로는 문제를 만들 수 없어요.');
     const d = new Date();
     if (await keep({ title: `${set.title} · ${made.length}문제 (${d.getMonth() + 1}/${d.getDate()})`, q: made.map(m => m.q), key: made.map(m => m.a) })) { render(); askBox('문제를 저장했어요.'); }
@@ -11748,7 +11754,7 @@ async function join() {
       F.M.setDoc(savedDoc(saved.id), { results: score() }, { merge: true }).catch(fail);
       if (state.battle) state.battle.saved = undefined;
     };
-    const board = () => rank().slice(0, 5).map((r, j) => `<div style="display:flex;justify-content:space-between;padding:10px 18px;margin-top:8px;border-radius:14px;background:#FFE8D4;font-size:clamp(18px,3vw,30px);font-weight:900"><span>${['🥇', '🥈', '🥉', '4', '5'][j]} ${esc(r.n)}</span><span>${r.pts}</span></div>`).join('');
+    const board = (top = 5) => rank().slice(0, top).map((r, j) => `<div style="display:flex;justify-content:space-between;padding:10px 18px;margin-top:8px;border-radius:14px;background:#FFE8D4;font-size:clamp(18px,3vw,30px);font-weight:900"><span>${['🥇', '🥈', '🥉'][j] || j + 1} ${esc(r.n)}</span><span>${r.pts}</span></div>`).join('');
     // 버튼 둘레를 도는 녹색 선 (화면을 다시 그려도 이어짐)
     const ring = (go) => {
       const box = document.createElement('div');
@@ -11773,7 +11779,7 @@ async function join() {
       else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(18px,2.4vw,28px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표');
       else if (b.state === 'drum') main.innerHTML = drum();
       else {
-        main.innerHTML = big('🏆 최종 순위') + board() + (saved ? big('반별 대항', '24px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
+        main.innerHTML = big('🏆 최종 순위') + board(10) + (saved ? big('반별 대항', '24px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
         const k = main.querySelector('#keep');
         if (k) k.onclick = async () => {
           k.disabled = true;
@@ -11835,7 +11841,7 @@ async function join() {
         };
         main.innerHTML = `<b>${b.i + 1} / ${b.q.length}</b>` + question(q)
           + (q.o ? q.o.map((o, k) => choice(o, `data-k="${k}" ${open ? '' : 'disabled'}`, b.state === 'a' && same(o, b.ans) ? '#EFF8DF' : o === mine ? '#FFE8D4' : '#fff')).join('')
-            : `<form><label style="display:block;position:relative;margin-top:22px"><span style="position:absolute;top:-10px;left:16px;padding:0 8px;background:#FFF9F3;color:#C2540A;font-size:13px;font-weight:800">${q.t.startsWith('빈칸') ? '빈칸 정답' : q.t.startsWith('철자') ? '철자' : '영작'}</span><input aria-label="답 입력" value="${esc(mine)}" ${open ? '' : 'readonly'} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:16px 12px;border:2px solid #FF8A3D;border-radius:16px;background:#fff;text-align:center;font-size:18px;font-weight:800"></label>${open ? button('send', '제출') : ''}</form>`)
+            : `<form><label style="display:block;position:relative;margin-top:22px"><span style="position:absolute;top:-10px;left:16px;padding:0 8px;background:#FFF9F3;color:#C2540A;font-size:13px;font-weight:800">${q.t.startsWith('빈칸') ? '빈칸 정답' : q.t.startsWith('철자') ? '철자' : '영작'}</span><input enterkeyhint="go" aria-label="답 입력" value="${esc(mine)}" ${open ? '' : 'readonly'} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:16px 12px;border:2px solid #FF8A3D;border-radius:16px;background:#fff;text-align:center;font-size:18px;font-weight:800"></label>${open ? button('send', '제출') : ''}</form>`)
           + (b.state === 'a' ? big(same(mine, b.ans) ? '⭕ 정답!' : '❌ 아쉬워요', '26px') + `<p style="font-weight:800">정답: ${esc(b.ans)}</p>` : raw ? '<p style="display:block;margin:16px auto 0;max-width:260px;padding:14px;border-radius:16px;border:2px solid #6FB52C;background:#EFF8DF;color:#44780F;font-size:18px;font-weight:900">✓ 제출 완료</p>' : '');
         main.querySelectorAll('[data-k]').forEach(el => el.onclick = () => send(q.o[el.dataset.k]));
         const form = main.querySelector('form');
