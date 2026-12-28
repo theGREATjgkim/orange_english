@@ -9404,7 +9404,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
 
     function renderTeacherStatusTab() {
       const w = state.watch || (state.watch = { grade: '', cls: '', on: false, data: {} });
-      const sel = (k, label, list) => `<select aria-label="${label}" ${w.on ? 'disabled' : ''} onchange="state.watch.${k}=this.value;${k === 'grade' ? "state.watch.cls='';" : ''}render()" class="flex-1 min-w-0 p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${w[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${v}" ${String(w[k]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+      const sel = (k, label, list) => `<select aria-label="${label}" ${w.on ? 'disabled' : ''} onchange="state.watch.${k}=this.value;${k === 'grade' ? "state.watch.cls='';" : ''}render()" class="flex-1 min-w-0 ${w.on ? 'p-1.5' : 'p-3'} rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${w[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${v}" ${String(w[k]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
       const digit = v => String(v).replace(/\D/g, '');
       const people = w.cls ? (state.students || []).filter(x => digit(x.grade) === digit(w.grade) && digit(x.classNum) === digit(w.cls)).sort((a, b) => digit(a.number) - digit(b.number)) : [];
       const count = { on: 0, idle: 0, off: 0 };
@@ -9416,18 +9416,17 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         count[kind]++;
         const tone = { on: ['#5E9E22', `● ${n.min || 0}분 학습`], idle: ['#B7791F', n.away ? '● 화면 이탈' : `● ${gap}분 멈춤`], off: ['#A8978C', '미접속'] }[kind];
         const pct = today && n.mem && n.mem[1] ? Math.round(n.mem[0] / n.mem[1] * 100) : 0;
-        return `<div role="button" tabindex="0" data-g="${escapeHtml(x.grade)}" data-c="${escapeHtml(x.classNum)}" data-n="${escapeHtml(x.number)}" data-name="${escapeHtml(x.name)}" onclick="openStatusStudent(this)" onkeydown="if(event.key==='Enter'){openStatusStudent(this)}" class="btn-tap cursor-pointer bg-white rounded-2xl p-3 text-xs font-bold text-[#78675E] ${kind === 'off' ? 'opacity-60' : ''}" style="border:2px solid ${kind === 'off' ? '#F5DEC8' : tone[0]}">
-          <div class="flex justify-between gap-1"><span class="text-sm font-extrabold text-[#2A221E] truncate">${digit(x.number)} ${escapeHtml(x.name)}</span><span class="shrink-0" style="color:${tone[0]}">${tone[1]}</span></div>
-          <div class="mt-1 truncate text-[#2A221E]">${today ? escapeHtml(n.act || '') : '–'}</div>
-          <div class="flex justify-between mt-1"><span>암기 구간</span><span>${today && n.mem ? n.mem.join('/') : '–'}</span></div>
-          <div style="height:6px;border-radius:4px;background:#FFE8D4;overflow:hidden"><div style="width:${pct}%;height:100%;background:#5E9E22"></div></div>
-          <div class="flex justify-between mt-1"><span>오늘 푼 문제</span><span>${today && n.q ? `${n.q} (정답 ${Math.round(n.ok / n.q * 100)}%)` : '0'}</span></div></div>`;
+        return `<div role="button" tabindex="0" data-g="${escapeHtml(x.grade)}" data-c="${escapeHtml(x.classNum)}" data-n="${escapeHtml(x.number)}" data-name="${escapeHtml(x.name)}" onclick="openStatusStudent(this)" onkeydown="if(event.key==='Enter'){openStatusStudent(this)}" class="btn-tap cursor-pointer bg-white rounded-xl px-2 py-1.5 text-[11px] leading-tight min-w-0 font-bold text-[#78675E] ${kind === 'off' ? 'opacity-60' : ''}" style="border:2px solid ${kind === 'off' ? '#F5DEC8' : tone[0]}">
+          <div class="flex justify-between gap-1"><span class="text-[13px] font-extrabold text-[#2A221E] truncate">${digit(x.number)} ${escapeHtml(x.name)}</span><span class="shrink-0" style="color:${tone[0]}">${tone[1]}</span></div>
+          <div class="truncate text-[#2A221E]" title="${escapeHtml(today ? n.act || '' : '')}">${today ? escapeHtml(n.act || '') : '–'}</div>
+          <div class="truncate">${today ? `암기 ${n.mem ? n.mem.join('/') : '–'} · ${n.q ? `${n.q}문제 ${Math.round(n.ok / n.q * 100)}%` : '0문제'}` : '–'}</div>
+          <div style="height:3px;margin-top:3px;border-radius:2px;background:#FFE8D4;overflow:hidden"><div style="width:${pct}%;height:100%;background:#5E9E22"></div></div></div>`;
       }).join('');
-      return `<div id="status-tab" class="space-y-3"><div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold">실시간 현황</h3>
-        <div class="flex gap-2">${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}${w.grade ? sel('cls', '반', classListForGrade(w.grade).map(c => [c, c + '반'])) : ''}</div>
-        ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap w-full py-3 rounded-xl font-extrabold ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
-        <p class="text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 화면을 벗어나거나 5분 이상 멈춘 학생이 오늘 푼 문제가 30개 이하이면 경고음과 팝업으로 알립니다. 30분 뒤 자동으로 꺼집니다.</p></div>
-        ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">${cards}</div>` : ''}</div>`;
+      return `<div id="status-tab" class="space-y-2"><div class="bg-white rounded-2xl border border-[#F5DEC8] ${w.on ? 'p-2 flex flex-wrap items-center gap-2' : 'p-4 space-y-2.5'}"><h3 class="text-sm font-extrabold">실시간 현황</h3>
+        <div class="flex gap-2 ${w.on ? 'flex-1 min-w-[180px]' : ''}">${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}${w.grade ? sel('cls', '반', classListForGrade(w.grade).map(c => [c, c + '반'])) : ''}</div>
+        ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap rounded-xl font-extrabold ${w.on ? 'px-3 py-2 text-xs' : 'w-full py-3'} ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
+        <p class="${w.on ? 'hidden' : ''} text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 화면을 벗어나거나 5분 이상 멈춘 학생이 오늘 푼 문제가 30개 이하이면 경고음과 팝업으로 알립니다. 30분 뒤 자동으로 꺼집니다.</p></div>
+        ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">${cards}</div>` : ''}</div>`;
     }
 
     // 단어시험과 같은 모양: 주황 머리 + 학년/반 선택, 두 칸 전환 버튼
@@ -10847,7 +10846,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.10';
+    const APP_BUILD = '2026-12-28.11';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
