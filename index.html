@@ -10834,7 +10834,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.3';
+    const APP_BUILD = '2026-12-28.4';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -12045,12 +12045,24 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   }
   const onShow = () => { if (document.visibilityState === 'visible') { if (auto) { wake(true); play(); } } else stop(); };
   function close() {
-    stop(); auto = false; wake(false); window.__slideOpen = false;
+    stop(); auto = false; wake(false); keepAwake(false); window.__slideOpen = false;
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('visibilitychange', onShow);
     if (document.fullscreenElement) document.exitFullscreen();
     box.remove(); document.body.style.overflow = '';
   }
+  // HDMI·전자칠판: 조용하면 소리 장치가 잠들어 발음 앞부분이 잘리므로, 거의 안 들리는 신호로 깨워 둠
+  let awake = null;
+  const keepAwake = (on) => {
+    try {
+      if (!on) { if (awake) awake.close(); awake = null; return; }
+      awake = awake || new (window.AudioContext || window.webkitAudioContext)();
+      const o = awake.createOscillator(), g = awake.createGain();
+      o.frequency.value = 30; g.gain.value = 0.003;
+      o.connect(g).connect(awake.destination); o.start(); awake.resume();
+    } catch (e) {}
+  };
+
   window.openSlides = function (setId, sentence) {
     const set = (sentence ? state.sentenceSets : state.wordSets).find(s => s.id === setId);
     const list = set && (sentence ? set.sentences : set.words);
@@ -12060,6 +12072,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#FFF9F3;color:#2A221E;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)';
     box.onclick = (e) => { const t = e.target.closest('[data-a]'); if (t) { e.stopPropagation(); act(t.dataset.a); } };
     document.body.appendChild(box); document.body.style.overflow = 'hidden';
+    if (!IS_IOS) keepAwake(true);
     document.addEventListener('keydown', onKey);
     document.addEventListener('visibilitychange', onShow);
     play();
