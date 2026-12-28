@@ -10834,7 +10834,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.4';
+    const APP_BUILD = '2026-12-28.5';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11386,6 +11386,13 @@ async function join() {
         all('[data-go]').forEach(b => b.classList.toggle('ex-done', !!a[b.dataset.go]));
       };
       $('#pr').onclick = () => go(at - 1); $('#nx').onclick = () => go(at + 1);
+      // 철자 입력 중 엔터 = 다음
+      all('section input[data-i]:not([type=radio])').forEach(e => e.enterKeyHint = 'next');
+      $('.ex-view').onkeydown = (e) => {
+        if (e.key !== 'Enter' || e.isComposing || !e.target.matches('input[data-i]:not([type=radio])')) return;
+        e.preventDefault();
+        if (!e.repeat) go(at + 1);
+      };
       // 아이폰: 누르는 순간 입력칸 포커스가 풀려 버튼이 밀리면 click 이 사라지므로 touchend 에서 바로 처리
       [['#pr', -1], ['#nx', 1]].forEach(([sel, d]) => {
         const b = $(sel); let x0 = 0, y0 = 0;
