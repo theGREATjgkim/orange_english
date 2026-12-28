@@ -9356,8 +9356,9 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const sel = (k, label, list) => `<select aria-label="${label}" onchange="state.battle.${k}=this.value;${k === 'grade' ? "state.battle.cls='';state.battle.set='';" : k === 'cls' ? "state.battle.set='';" : ''}render()" class="w-full p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${b[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${escapeHtml(String(v))}" ${String(b[k]) === String(v) ? 'selected' : ''}>${escapeHtml(String(t))}</option>`).join('')}</select>`;
       const sets = b.grade && b.cls ? (b.kind === 'sentence' ? getSentenceSetsForStudent : getAssignedSetsForStudent)({ grade: b.grade, classNum: b.cls }) : [];
       const view = b.view || 'new';
-      return `<div class="space-y-3">${consoleHead('퀴즈 대결', '실시간 대결을 열고 반별로 겨뤄요', b, ['grade', 'cls'], 'state.battle')}
+      return `<div class="space-y-3">${consoleHead('퀴즈 대결', '실시간 대결을 열고 반별로 겨뤄요')}
         ${consoleSeg([['new', '새 대결'], ['saved', '저장한 문제']], view, 'state.battle.view')}
+        ${consolePick(b, ['grade', 'cls'], 'state.battle')}
         <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2.5 ${view === 'new' ? '' : 'hidden'}">
         ${b.cls ? '' : '<p class="text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}
         ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
@@ -9379,6 +9380,13 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     function saveToday(v) { try { localStorage.setItem('oeToday', JSON.stringify(v)); } catch (e) {} }
     function tally(ok) { const v = todayCount(); v.q++; if (ok) v.ok++; saveToday(v); }
 
+    // 학습현황 카드 → 확인 후 '학생 화면 보기'
+    async function openStatusStudent(el) {
+      if (!await askBox(`${el.dataset.name} 학생의 화면을 볼까요?`, true)) return;
+      selectTeacherTab('results');
+      openStudentReportFromEl(el);
+    }
+
     function renderTeacherStatusTab() {
       const w = state.watch || (state.watch = { grade: '', cls: '', on: false, data: {} });
       const sel = (k, label, list) => `<select aria-label="${label}" ${w.on ? 'disabled' : ''} onchange="state.watch.${k}=this.value;${k === 'grade' ? "state.watch.cls='';" : ''}render()" class="flex-1 min-w-0 p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${w[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${v}" ${String(w[k]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
@@ -9393,7 +9401,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         count[kind]++;
         const tone = { on: ['#5E9E22', `● ${n.min || 0}분 학습`], idle: ['#B7791F', `● ${gap}분 멈춤`], off: ['#A8978C', '미접속'] }[kind];
         const pct = today && n.mem && n.mem[1] ? Math.round(n.mem[0] / n.mem[1] * 100) : 0;
-        return `<div class="bg-white rounded-2xl p-3 text-xs font-bold text-[#78675E] ${kind === 'off' ? 'opacity-60' : ''}" style="border:2px solid ${kind === 'off' ? '#F5DEC8' : tone[0]}">
+        return `<div role="button" tabindex="0" data-g="${escapeHtml(x.grade)}" data-c="${escapeHtml(x.classNum)}" data-n="${escapeHtml(x.number)}" data-name="${escapeHtml(x.name)}" onclick="openStatusStudent(this)" onkeydown="if(event.key==='Enter'){openStatusStudent(this)}" class="btn-tap cursor-pointer bg-white rounded-2xl p-3 text-xs font-bold text-[#78675E] ${kind === 'off' ? 'opacity-60' : ''}" style="border:2px solid ${kind === 'off' ? '#F5DEC8' : tone[0]}">
           <div class="flex justify-between gap-1"><span class="text-sm font-extrabold text-[#2A221E] truncate">${digit(x.number)} ${escapeHtml(x.name)}</span><span class="shrink-0" style="color:${tone[0]}">${tone[1]}</span></div>
           <div class="mt-1 truncate text-[#2A221E]">${today ? escapeHtml(n.act || '') : '–'}</div>
           <div class="flex justify-between mt-1"><span>암기 구간</span><span>${today && n.mem ? n.mem.join('/') : '–'}</span></div>
@@ -9408,11 +9416,16 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     }
 
     // 단어시험과 같은 모양: 주황 머리 + 학년/반 선택, 두 칸 전환 버튼
-    function consoleHead(title, desc, st, key, clear) {
-      const sel = (field, label, list, change) => `<select aria-label="${label} 선택" onchange="${change};render()"><option value="" disabled ${st[field] ? '' : 'selected'}>${label}</option>${list.map(([v, t]) => `<option value="${v}" ${String(st[field]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+    function consoleHead(title, desc) {
+      return `<div class="ex-tab"><div class="ex-head"><div><b>${title}</b><small>${desc}</small></div></div></div>`;
+    }
+    function consolePick(st, key, obj) {
       const [g, c] = key;
+      const sel = (field, label, list, change, off) => `<select aria-label="${label} 선택" ${off ? 'disabled' : ''} onchange="${change};render()" class="w-full min-w-0 p-3 rounded-xl bg-white border-2 border-[#F5DEC8] text-sm font-extrabold text-[#2A221E]"><option value="" disabled ${st[field] ? '' : 'selected'}>${label}</option>${list.map(([v, t]) => `<option value="${v}" ${String(st[field]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
       const grades = [...GRADE_LIST, FAMILY_GRADE].filter(x => classListForGrade(x).length).map(x => [x, gradeLabelForDisplay(x)]);
-      return `<div class="ex-tab"><div class="ex-head"><div><b>${title}</b><small>${desc}</small></div><span class="ex-pick">${sel(g, '학년', grades, `${clear}.${g}=this.value;${clear}.${c}=this.value==='가정'?classListForGrade(this.value)[0]:''`)}${st[g] && st[g] !== FAMILY_GRADE ? sel(c, '반', classListForGrade(st[g]).map(x => [x, x + '반']), `${clear}.${c}=this.value`) : ''}</span></div></div>`;
+      const classes = st[g] ? classListForGrade(st[g]).map(x => [x, st[g] === FAMILY_GRADE ? '가정' : x + '반']) : [];
+      return `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-base font-extrabold text-[#2A221E]">1. 학년/반 선택</h3><div class="grid grid-cols-2 gap-2.5">
+        ${sel(g, '학년', grades, `${obj}.${g}=this.value;${obj}.${c}=this.value==='가정'?classListForGrade(this.value)[0]:''`)}${sel(c, '반', classes, `${obj}.${c}=this.value`, !st[g])}</div></div>`;
     }
     function consoleSeg(items, current, set) {
       return `<div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#FFE8D4]">${items.map(([v, t]) => `<button type="button" aria-pressed="${current === v}" onclick="${set}='${v}';render()" class="btn-tap py-2.5 rounded-xl text-sm font-extrabold ${current === v ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E]'}">${t}</button>`).join('')}</div>`;
@@ -9425,8 +9438,9 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const cards = sets.map(x => `<div class="flex items-center justify-between gap-2 p-4 rounded-2xl bg-white border-2 border-[#F5DEC8]">
         <div class="min-w-0"><div class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}</div><div class="text-[11px] font-bold text-[#78675E]">${isSent ? (x.sentences || []).length + '문장' : (x.words || []).length + '단어'}</div></div>
         <button type="button" onclick="openSlides('${escapeHtml(x.id)}', ${isSent})" class="btn-tap shrink-0 px-4 py-2.5 rounded-xl bg-[#FF8A3D] text-white text-sm font-extrabold">▶ 실행</button></div>`).join('');
-      return `<div class="space-y-3">${consoleHead('슬라이드', '학급을 고르고 세트를 실행해요', state, ['slideGrade', 'slideClassNum'], 'state')}
+      return `<div class="space-y-3">${consoleHead('슬라이드', '학급을 고르고 세트를 실행해요')}
         ${consoleSeg([['word', '단어'], ['sentence', '문장']], kind, 'state.slideKind')}
+        ${consolePick(state, ['slideGrade', 'slideClassNum'], 'state')}
         ${cards || `<p class="p-6 rounded-2xl bg-white border border-[#F5DEC8] text-center text-xs font-bold text-[#78675E]">${picked ? '이 학급에 배정된 세트가 없어요.' : '위에서 학년과 반을 선택해 주세요.'}</p>`}</div>`;
     }
 
@@ -10723,7 +10737,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.14';
+    const APP_BUILD = '2026-12-27.16';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
