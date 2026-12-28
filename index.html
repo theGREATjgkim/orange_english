@@ -1567,7 +1567,8 @@ window.FB = (function () {
             meaning: String(w.meaning || '').trim(),
             pos: String(w.pos || '').trim(),
             example: String(w.example || '').trim(),
-            exampleKo: String(w.exampleKo || '').trim()
+            exampleKo: String(w.exampleKo || '').trim(),
+            definition: String(w.definition || '').trim()
           }))
         }));
 
@@ -2153,6 +2154,7 @@ window.FB = (function () {
       }
       wordSheetHideMeaning = false;
       wordSheetHideWord = false;
+      wordSheetShowDef = false;
       wordSheetChunk = null;
       renderFullWordListModalContent(set);
     }
@@ -2161,6 +2163,14 @@ window.FB = (function () {
       const set = state.wordSets.find(s => s.id === setId);
       if (!set) return;
       wordSheetHideMeaning = !wordSheetHideMeaning;
+      renderFullWordListModalContent(set);
+    }
+
+    let wordSheetShowDef = false;
+    function toggleWordSheetDef(setId) {
+      const set = state.wordSets.find(s => s.id === setId);
+      if (!set) return;
+      wordSheetShowDef = !wordSheetShowDef;
       renderFullWordListModalContent(set);
     }
 
@@ -2201,27 +2211,8 @@ window.FB = (function () {
             <h3 class="text-sm sm:text-base font-extrabold text-[#2A221E] truncate leading-tight">${escapeHtml(set.title)}</h3>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onclick="toggleWordSheetWordMask('${escapeHtml(set.id)}')"
-              class="btn-tap px-2 py-1 rounded-lg text-[11px] font-extrabold border ${
-                wordSheetHideWord
-                  ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
-                  : 'bg-[#FFF6EE] text-[#FF7014] border-[#F5DEC8]'
-              }">
-              ${wordSheetHideWord ? '단어 보이기' : '단어 가리기'}
-            </button>
-            <button
-              type="button"
-              onclick="toggleWordSheetMeaningMask('${escapeHtml(set.id)}')"
-              class="btn-tap px-2 py-1 rounded-lg text-[11px] font-extrabold border ${
-                wordSheetHideMeaning
-                  ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]'
-                  : 'bg-[#FFF6EE] text-[#FF7014] border-[#F5DEC8]'
-              }">
-              ${wordSheetHideMeaning ? '뜻 보이기' : '뜻 가리기'}
-            </button>
-            <button
+            ${[['단어', 'toggleWordSheetWordMask', !wordSheetHideWord], ['뜻', 'toggleWordSheetMeaningMask', !wordSheetHideMeaning], ...(set.words.some(w => w.definition) ? [['영영', 'toggleWordSheetDef', wordSheetShowDef]] : [])].map(([t, fn, on]) => `<button type="button" aria-pressed="${on}" aria-label="${t} ${on ? '가리기' : '보기'}" onclick="${fn}('${escapeHtml(set.id)}')" class="btn-tap flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-[#FFF6EE] text-[#A8978C] border-[#F5DEC8]'}"><i data-lucide="${on ? 'eye' : 'eye-off'}" class="w-3.5 h-3.5"></i><span>${t}</span></button>`).join('')}
+          <button
               type="button"
               onclick="closeModal()"
               class="btn-tap p-1 rounded-lg bg-[#FFF6EE] border border-[#F5DEC8] text-[#78675E] hover:text-[#2A221E]">
@@ -2240,7 +2231,7 @@ window.FB = (function () {
           ${view.map((w, i) => `
             <div
               onclick="speakEnglish('${escapeHtml(w.word)}')"
-              class="py-1.5 px-1.5 flex items-center justify-between gap-2 hover:bg-[#FFF6EE]/80 rounded-lg cursor-pointer select-none">
+              class="py-1.5 px-1.5 flex flex-wrap items-center justify-between gap-x-2 hover:bg-[#FFF6EE]/80 rounded-lg cursor-pointer select-none">
               <div class="flex items-baseline gap-2.5 min-w-0">
                 <span class="font-mono text-[11px] font-extrabold text-[#FF7014] w-6 shrink-0">${from + i + 1}.</span>
                 <span class="font-en text-[15px] font-extrabold break-all leading-tight ${wordSheetHideWord ? 'bg-[#FFE8D4] text-transparent rounded px-2 select-none' : 'text-[#2A221E]'}">${escapeHtml(w.word)}</span>
@@ -2254,6 +2245,7 @@ window.FB = (function () {
                 </span>
                 <i data-lucide="volume-2" class="w-3 h-3 text-[#FF8A3D] shrink-0"></i>
               </div>
+              ${wordSheetShowDef && w.definition ? `<p class="w-full pl-8 mt-0.5 text-[12px] font-semibold leading-snug text-[#78675E] font-en">${escapeHtml(w.definition)}</p>` : ''}
             </div>
           `).join('')}
         </div>
@@ -2975,7 +2967,8 @@ window.FB = (function () {
         meaning: String((w && w.meaning) || '').trim(),
         pos: String((w && w.pos) || '').trim(),
         example: String((w && w.example) || '').trim(),
-        exampleKo: String((w && w.exampleKo) || '').trim()
+        exampleKo: String((w && w.exampleKo) || '').trim(),
+          definition: String((w && w.definition) || '').trim()
       })).filter(w => w.word && w.meaning);
       if (words.length === 0) return null;
       return {
@@ -3289,7 +3282,8 @@ window.FB = (function () {
                 meaning: String(w.meaning || '').trim(),
                 pos: String(w.pos || '').trim(),
                 example: String(w.example || '').trim(),
-                exampleKo: String(w.exampleKo || '').trim()
+                exampleKo: String(w.exampleKo || '').trim(),
+                definition: String(w.definition || '').trim()
               }))
             };
             const idx = merged.findIndex(m => m.id === normalizedSet.id);
@@ -6901,14 +6895,9 @@ window.FB = (function () {
           if (m) parts = [m[1].trim(), m[2].trim()];
         }
 
-        if (parts.length >= 2 && parts[0] && parts[1]) {
-          parsedWords.push({
-            word: parts[0],
-            meaning: parts[1],
-            pos: parts[2] || '',
-            example: parts[3] || '',
-            exampleKo: parts[4] || ''
-          });
+        const w0 = parts.length >= 2 ? wordFromParts(parts) : null;
+        if (w0 && w0.word && w0.meaning) {
+          parsedWords.push(wordFromParts(parts));
         }
       });
 
@@ -9682,6 +9671,54 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       await postToServer({ action: 'saveTeacherSettings', settings: { [key]: obj ? obj : 'deleted' } });
     }
 
+    // 순서: 단어 | 품사 | 뜻 | 영영풀이 | 예문 | 해석. 2칸이면 단어·뜻, 예전 순서(단어 | 뜻 | 품사…)도 인식
+    const POS_ONLY = /^((명|동|형|부|전|접|대|감|조)(사)?|전치사|접속사|형용사|감탄사|대명사|숙어|구동사|n|v|adj|adv|prep|conj)\.?([\/,·] ?((명|동|형|부|전|접)(사)?|n|v|adj|adv)\.?)*$/i;
+    function wordFromParts(t) {
+      const [a = '', b = '', c = '', d = '', e = '', f = ''] = t;
+      if (t.length > 2 && (b === '' || POS_ONLY.test(b))) return { word: a, pos: b, meaning: c, definition: d, example: e, exampleKo: f };
+      return { word: a, meaning: b, pos: c, definition: '', example: d, exampleKo: e };
+    }
+    const wordToLine = w => [w.word, w.pos, w.meaning, w.definition, w.example, w.exampleKo].map(v => String(v || '')).join(' | ').replace(/( \| )+$/, '');
+
+    // 엑셀 양식 (도구는 누를 때만 내려받음)
+    const XLSX_HEAD = ['단어', '품사', '한글 뜻', '영영풀이', '예문', '예문해석'];
+    function loadXlsx() {
+      return window.XLSX ? Promise.resolve() : new Promise((ok, no) => {
+        const el = document.createElement('script');
+        el.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+        el.onload = ok; el.onerror = () => { el.remove(); no(); };
+        document.head.appendChild(el);
+      });
+    }
+    async function downloadWordTemplate() {
+      try { await loadXlsx(); } catch (e) { return showToast('인터넷 연결을 확인해 주세요.'); }
+      const ws = XLSX.utils.aoa_to_sheet([XLSX_HEAD]), wb = XLSX.utils.book_new();
+      ws['!cols'] = [18, 8, 22, 40, 44, 40].map(wch => ({ wch }));
+      XLSX.utils.book_append_sheet(wb, ws, '단어');
+      XLSX.writeFile(wb, '단어세트_양식.xlsx');
+    }
+    async function uploadWordXlsx(input, targetId) {
+      const file = input.files[0]; input.value = '';
+      if (!file) return;
+      let rows;
+      try {
+        await loadXlsx();
+        const wb = XLSX.read(await file.arrayBuffer());
+        rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+      } catch (e) { return askBox('파일을 읽지 못했어요. 인터넷 연결과 파일 형식(.xlsx)을 확인해 주세요.'); }
+      const norm = v => String(v).replace(/\s/g, ''), head = (rows.shift() || []).map(norm);
+      const col = XLSX_HEAD.map(h => head.indexOf(norm(h)));
+      if (col[0] < 0 || col[2] < 0) return askBox("첫 줄에 '단어'와 '한글 뜻' 제목이 필요해요. 양식을 내려받아 사용해 주세요.");
+      const cell = (r, i) => i < 0 ? '' : String(r[i] ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
+      const filled = rows.filter(r => r.some(v => String(v).trim()));
+      const list = filled.map(r => { const [word, pos, meaning, definition, example, exampleKo] = col.map(i => cell(r, i)); return { word, pos, meaning, definition, example, exampleKo }; }).filter(w => w.word && w.meaning);
+      // 품사가 비었거나 낯선 표기여도 칸이 밀리지 않게 확인
+      list.forEach(w => { if (w.pos && !POS_ONLY.test(w.pos)) w.pos = ''; });
+      const box = document.getElementById(targetId);
+      if (box) box.value = list.map(wordToLine).join('\n');
+      askBox(`${list.length}개를 불러왔어요.${filled.length > list.length ? ` 단어나 뜻이 빠진 ${filled.length - list.length}줄은 제외했어요.` : ''} 입력칸에서 확인한 뒤 저장해 주세요.`);
+    }
+
     function parseWordLines(raw) {
       const out = [];
       String(raw || '').split('\n').forEach(line => {
@@ -9695,8 +9732,9 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           const m = trimmed.match(/^([A-Za-z0-9'\- ]+?)\s+(.+)$/);
           if (m) parts = [m[1].trim(), m[2].trim()];
         }
-        if (parts.length >= 2 && parts[0] && parts[1]) {
-          out.push({ word: parts[0], meaning: parts[1], pos: parts[2] || '', example: parts[3] || '', exampleKo: parts[4] || '' });
+        const w0 = parts.length >= 2 ? wordFromParts(parts) : null;
+        if (w0 && w0.word && w0.meaning) {
+          out.push(wordFromParts(parts));
         }
       });
       return out;
@@ -9740,7 +9778,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const formTitle = editingSet ? editingSet.title : '';
       const formPassScore = editingSet ? (editingSet.passScore || 100) : 100;
       const formLines = editingSet
-        ? editingSet.words.map(w => [w.word, w.meaning, w.pos, w.example, w.exampleKo].filter(Boolean).join(' | ')).join('\n')
+        ? editingSet.words.map(wordToLine).join('\n')
         : '';
       const quickId = state.wordSets.some(w => w.id === state.quickWordSetId) ? state.quickWordSetId : (state.wordSets[0] ? state.wordSets[0].id : '');
 
@@ -9775,9 +9813,10 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-[#78675E] mb-1">단어 목록 (한 줄에 하나: 영어 | 한글뜻 | 품사 | 예문 | 예문해석)</label>
-                <textarea id="ws-words" rows="7"
-                  placeholder="challenge | 도전, 과제 | 명 | Every challenge helps us grow. | 모든 도전은 우리가 성장하도록 돕는다.&#10;improve | 향상시키다 | 동"
+                <label class="block text-[11px] font-bold text-[#78675E] mb-1">단어 목록 (한 줄에 하나: 단어 | 품사 | 뜻 | 영영풀이 | 예문 | 해석)</label>
+                <div class="flex gap-1.5 mb-1.5"><button type="button" onclick="downloadWordTemplate()" class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#F5DEC8] text-[11px] font-extrabold text-[#78675E]">양식 내려받기</button><label class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#FF8A3D] text-[11px] font-extrabold text-[#FF7014] text-center cursor-pointer">엑셀 올리기<input type="file" accept=".xlsx,.xls" class="hidden" onchange="uploadWordXlsx(this, 'ws-words')" /></label></div>
+              <textarea id="ws-words" rows="7"
+                  placeholder="challenge | 명 | 도전, 과제 | something difficult that tests you | Every challenge helps us grow. | 모든 도전은 우리가 성장하도록 돕는다.&#10;improve | 동 | 향상시키다"
                   class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]">${escapeHtml(formLines)}</textarea>
               </div>
 
@@ -9791,7 +9830,8 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               <select id="qw-set" onchange="state.quickWordSetId = this.value" class="w-full px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
                 ${state.wordSets.map(w => `<option value="${escapeHtml(w.id)}" ${w.id === quickId ? 'selected' : ''}>${escapeHtml(setLevelsLabel(w))} · ${escapeHtml(w.title)} (${w.words.length}단어)</option>`).join('')}
               </select>
-              <textarea id="qw-words" rows="4" placeholder="한 줄에 하나: 영어 | 한글뜻 | 품사 | 예문 | 예문해석" class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]"></textarea>
+              <div class="flex gap-1.5 mb-1.5"><button type="button" onclick="downloadWordTemplate()" class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#F5DEC8] text-[11px] font-extrabold text-[#78675E]">양식 내려받기</button><label class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#FF8A3D] text-[11px] font-extrabold text-[#FF7014] text-center cursor-pointer">엑셀 올리기<input type="file" accept=".xlsx,.xls" class="hidden" onchange="uploadWordXlsx(this, 'qw-words')" /></label></div>
+              <textarea id="qw-words" rows="4" placeholder="한 줄에 하나: 단어 | 품사 | 뜻 | 영영풀이 | 예문 | 해석" class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]"></textarea>
               <button type="submit" class="btn-tap w-full py-2.5 rounded-xl bg-[#2A221E] text-white text-xs font-extrabold">단어 추가</button>
             </form>
           </div>
@@ -10737,7 +10777,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-27.16';
+    const APP_BUILD = '2026-12-28.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
