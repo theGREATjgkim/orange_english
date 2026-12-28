@@ -9334,6 +9334,27 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       if (i < 0) list.push(v); else if (list.length > 1) list.splice(i, 1);
     }
 
+    const battleTotal = b => Object.values(b.counts[b.kind]).reduce((n, v) => n + (+v || 0), 0);
+    // 슬라이더: 지금 비율을 유지하며 총 문항 수를 맞춤
+    function scaleBattle(n) {
+      const counts = state.battle.counts[state.battle.kind], keys = Object.keys(counts);
+      const sum = battleTotal(state.battle), ratio = keys.map(k => sum ? +counts[k] || 0 : 1), all = ratio.reduce((x, y) => x + y, 0);
+      const raw = ratio.map(v => v * n / all), out = raw.map(Math.floor);
+      let rest = n - out.reduce((x, y) => x + y, 0);
+      raw.map((v, i) => [v - out[i], i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (rest-- > 0) out[i]++; });
+      keys.forEach((k, i) => { counts[k] = out[i]; });
+      render();
+    }
+    // 단어시험과 같은 세트 카드 (지난 대결 평균 표시)
+    function battleSetCard(b, x) {
+      const digit = v => String(v).replace(/\D/g, '');
+      const K = `g${digit(b.grade)}-c${digit(b.cls)}`;
+      const last = (b.saved || []).find(v => v.type === 'result' && v.K === K && v.title === x.title && v.rows.length);
+      const avg = last ? Math.round(last.rows.reduce((n, r) => n + r.pts, 0) / last.rows.length) : 0;
+      const d = last ? new Date(last.at) : null;
+      return `<label class="ex-set"><input type="radio" name="battle-set" ${b.set === x.id ? 'checked' : ''} onchange="state.battle.set='${escapeHtml(x.id)}';render()"><span><b>${escapeHtml(x.title)}</b><small>${b.kind === 'sentence' ? (x.sentences || []).length + '문장' : (x.words || []).length + '단어'}${d ? `, ${d.getMonth() + 1}/${d.getDate()} 대결` : ''}</small></span><em class="ex-pill">${last ? `평균 ${avg}점` : '미실시'}</em></label>`;
+    }
+
     function renderTeacherBattleTab() {
       const b = state.battle || (state.battle = { grade: '', cls: '', set: '', n: 20, sec: 15, kind: 'word' });
       if (b.saved === undefined && window.__battle) {
@@ -9350,14 +9371,17 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       return `<div class="space-y-3">${consoleHead('퀴즈 대결', '실시간 대결을 열고 반별로 겨뤄요')}
         ${consoleSeg([['new', '새 대결'], ['saved', '저장한 문제'], ['result', '대결 결과']], view, 'state.battle.view')}
         ${consolePick(b, ['grade', 'cls'], 'state.battle')}
-        <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2.5 ${view === 'new' ? '' : 'hidden'}">
-        ${b.cls ? '' : '<p class="text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}
-        ${b.cls ? sel('kind', '종류', [['word', '단어'], ['sentence', '문장']]).replace('state.battle.kind=this.value;', "state.battle.kind=this.value;state.battle.set='';") + sel('set', b.kind === 'sentence' ? '문장 세트' : '단어 세트', sets.map(x => [x.id, x.title])) : ''}
-        <div class="space-y-1.5"><span class="text-xs font-extrabold">유형별 문항 수 (합계 ${Object.values(b.counts[b.kind]).reduce((n, v) => n + (+v || 0), 0)} / 50)</span><div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기'], ['def', '영영→단어 고르기'], ['defw', '영영→단어 쓰기']]).map(([v, t]) => `<label class="flex items-center justify-between gap-1 p-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-[11px] font-extrabold"><span>${t}</span><input type="number" inputmode="numeric" min="0" max="50" value="${b.counts[b.kind][v]}" onchange="state.battle.counts[state.battle.kind].${v}=Math.max(0,Math.min(50,+this.value||0));render()" class="w-12 p-1 rounded-lg border border-[#F5DEC8] bg-white text-center" /></label>`).join('')}</div></div>
+        <div class="ex-tab space-y-3 ${view === 'new' ? '' : 'hidden'}">
+        <div class="ex-sec"><h3>2. 세트 선택</h3>${consoleSeg([['word', '단어'], ['sentence', '문장']], b.kind, "state.battle.set='';state.battle.kind")}
+          ${b.cls ? `<div class="ex-list" style="margin-top:10px">${sets.map(x => battleSetCard(b, x)).join('') || '<p class="text-xs font-bold text-[#78675E]">배정된 세트가 없어요.</p>'}</div>` : '<p class="mt-3 text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}</div>
+        <div class="ex-sec"><h3>3. 유형별 문항 수 <span class="ex-pill">총 ${battleTotal(b)}문항${battleTotal(b) > 50 ? ' (50문항까지)' : ''}</span></h3>
+          <label class="ex-range">10<input type="range" min="10" max="50" value="${Math.max(10, Math.min(50, battleTotal(b)))}" aria-label="총 문항 수" onchange="scaleBattle(+this.value)">50</label>
+          <div class="ex-grid">${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기'], ['def', '영영→단어 고르기'], ['defw', '영영→단어 쓰기']]).map(([v, t]) => `<label class="ex-tile">${t}<input type="number" inputmode="numeric" min="0" max="50" value="${b.counts[b.kind][v]}" onchange="state.battle.counts[state.battle.kind].${v}=Math.max(0,Math.min(50,+this.value||0));render()" class="ex-i"></label>`).join('')}</div></div>
+        <div class="ex-sec space-y-2.5"><h3>4. 진행 설정</h3>
         <div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold mr-1">진행 방식</span>${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}</div>
           <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 6초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
-        ${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배, 영영 2~3배)', [[10, '10초'], [15, '15초'], [20, '20초']])}
-        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.counts[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div>
+        ${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배, 영영 2~3배)', [[5, '5초'], [10, '10초'], [15, '15초'], [20, '20초']])}
+        ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.counts[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div></div>
         <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2 ${view === 'saved' ? '' : 'hidden'}">
         ${!b.saved ? '<p class="text-xs text-[#78675E]">불러오는 중…</p>' : !b.saved.some(v => v.type !== 'result') ? '<p class="text-xs text-[#78675E]">저장한 문제가 없어요.</p>' : b.saved.map((v, i) => v.type === 'result' ? '' : `<div class="p-3 rounded-xl bg-[#FFF6EE]"><div class="text-sm font-extrabold">${escapeHtml(v.title)}</div>${__battle.classBoard(v.results)}
           <div class="flex justify-end gap-1.5 mt-2"><button type="button" onclick="__battle.remove('${v.id}')" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">삭제</button><button type="button" onclick="__battle.run(${i})" class="btn-tap px-4 py-2 rounded-xl bg-[#FF8A3D] text-white text-xs font-extrabold">이 문제로 대결</button></div></div>`).join('')}</div>
@@ -10824,7 +10848,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.6';
+    const APP_BUILD = '2026-12-28.8';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
