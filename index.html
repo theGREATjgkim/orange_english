@@ -9423,7 +9423,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           <div style="height:6px;border-radius:4px;background:#FFE8D4;overflow:hidden"><div style="width:${pct}%;height:100%;background:#5E9E22"></div></div>
           <div class="flex justify-between mt-1"><span>오늘 푼 문제</span><span>${today && n.q ? `${n.q} (정답 ${Math.round(n.ok / n.q * 100)}%)` : '0'}</span></div></div>`;
       }).join('');
-      return `<div class="space-y-3"><div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold">실시간 현황</h3>
+      return `<div id="status-tab" class="space-y-3"><div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-sm font-extrabold">실시간 현황</h3>
         <div class="flex gap-2">${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}${w.grade ? sel('cls', '반', classListForGrade(w.grade).map(c => [c, c + '반'])) : ''}</div>
         ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap w-full py-3 rounded-xl font-extrabold ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
         <p class="text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 화면을 벗어나거나 5분 이상 멈춘 학생이 오늘 푼 문제가 30개 이하이면 경고음과 팝업으로 알립니다. 30분 뒤 자동으로 꺼집니다.</p></div>
@@ -10847,7 +10847,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.9';
+    const APP_BUILD = '2026-12-28.10';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11584,7 +11584,16 @@ async function join() {
   };
   let off = [], timer, end, lastBeat = 0, seen = 0, touch = Date.now(), lastMin = Date.now();
   ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { touch = Date.now(); }, true));
-  const paint = () => { if (state.screen === 'teacher' && state.teacherTab === 'status') render(); };
+  // 화면 전체를 다시 그리지 않고, 내용이 달라졌을 때 현황 상자만 바꿈 (깜빡임 방지)
+  const paint = () => {
+    if (state.screen !== 'teacher' || state.teacherTab !== 'status') return;
+    const el = document.getElementById('status-tab');
+    if (!el) return render();
+    const next = document.createElement('div');
+    next.innerHTML = renderTeacherStatusTab();
+    const html = next.firstElementChild.innerHTML;
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+  };
   const classKey = () => `g${num(state.watch.grade)}-c${num(state.watch.cls)}`;
   const setWatch = (until) => F.M.setDoc(F.M.doc(F.dbT, 'live', classKey()), { watch: until }, { merge: true });
   async function stopWatch() {
