@@ -884,8 +884,30 @@ window.FB = (function () {
   }
 
   // ---- 학생 계정 ----
+  // 비밀번호를 재설정하면 계정 번호(v)가 올라감 → 저장해 둔 값 말고 서버의 최신 명단으로 확인
+  async function freshAccount(student) {
+    try {
+      await ready;
+      const sid = sidOf(student);
+      const snap = await withTimeout(M.getDocFromServer(M.doc(dbS, 'public', 'roster')), 8000, '명단 확인');
+      const r = snap.exists() ? snap.data()['s_' + sid] : null;
+      if (!r) return null;
+      return (meta[sid] = { v: Number(r.v) || 1, hasPw: Boolean(r.hasPw) });
+    } catch (e) { return null; }   // 연결이 안 되면 판단하지 않음
+  }
+  // 지금 로그인된 계정이 재설정 전의 옛 계정인지
+  async function sessionStale(student) {
+    await ready; await authReady;
+    const cu = authS && authS.currentUser;
+    if (!cu) return false;
+    const [sid, ver] = String(cu.email || '').split('@')[0].split('-v');
+    if (sid !== sidOf(student)) return false;
+    const now = await freshAccount(student);
+    return Boolean(now && now.v !== (Number(ver) || 1));
+  }
   async function registerStudent(student, pw, consentAt) {
     await ready; await authReady;
+    await freshAccount(student);
     const sid = sidOf(student); const v = (meta[sid] && meta[sid].v) || 1;
     try {
       await M.createUserWithEmailAndPassword(authS, emailOf(student, v), PFX + pw);
@@ -908,6 +930,7 @@ window.FB = (function () {
 
   async function signInStudent(student, pw) {
     await ready; await authReady;
+    await freshAccount(student);
     const sid = sidOf(student); const v = (meta[sid] && meta[sid].v) || 1;
     try {
       await M.signInWithEmailAndPassword(authS, emailOf(student, v), PFX + pw);
@@ -1044,7 +1067,7 @@ window.FB = (function () {
     return null;
   }
 
-  return { ready, bundleBytes, setInfo, BUNDLE_WARN, readStudentDoc, listTeachers, saveTeacher, createTeacher, sendReset, teacherInfo, allowsGrade, filterClassList, firstAllowedClass, classCode, teacherAllows, scopedTeacher, fetchSync, post, registerStudent, signInStudent, signOutStudent, writeStudentDoc, teacherLogin, teacherLogout, restoreTeacher, sidOf, emailOf, encKey, decKey, _meta: meta };
+  return { ready, bundleBytes, setInfo, BUNDLE_WARN, readStudentDoc, listTeachers, saveTeacher, createTeacher, sendReset, teacherInfo, allowsGrade, filterClassList, firstAllowedClass, classCode, teacherAllows, scopedTeacher, fetchSync, post, registerStudent, signInStudent, signOutStudent, writeStudentDoc, freshAccount, sessionStale, teacherLogin, teacherLogout, restoreTeacher, sidOf, emailOf, encKey, decKey, _meta: meta };
 })();
 
 </script>
@@ -4783,12 +4806,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       return `<div class="kb-slots" style="position:relative;padding:6px 0">
         <div class="spell-slots" style="--len:${Math.max(1, ...String(word).split(' ').map(x => x.length))}">${words}</div>
         <input id="${inputId}" enterkeyhint="go" form="${formId}" data-word="${escapeHtml(word)}" type="text" aria-label="영어 철자 입력" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
-          maxlength="${String(word).length}" value="${escapeHtml(typed || '')}" ${result ? 'readonly' : ''} oninput="${onInput} paintTypedSlots(this);" />
+          value="${escapeHtml(typed || '')}" ${result ? 'readonly' : ''} oninput="paintTypedSlots(this); ${onInput}" />
       </div>`;
     }
 
     function paintTypedSlots(input) {
-      const letters = input.value.replace(/[^a-z]/gi, '');
+      const room = input.parentNode.querySelectorAll('.spell-slot').length;
+      const letters = input.value.replace(/[^a-z]/gi, '').slice(0, room);
+      if (input.value !== letters) input.value = letters;
       const target = String(input.dataset.word).replace(/[^a-z]/gi, '').toLowerCase();
       input.parentNode.querySelectorAll('.spell-slot').forEach((el, k) => {
         el.textContent = letters[k] || '';
@@ -5874,6 +5899,17 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       }, 60);
     }
 
+    // 글자만 쳐도 원문 자리의 부호를 끼워 넣음 (다음 글자를 칠 때 넣어 지우기가 막히지 않음)
+    function withMarks(typed, rest) {
+      const letters = String(typed).replace(/[^A-Za-z0-9]/g, '');
+      let out = '', j = 0;
+      for (const ch of rest) {
+        if (j >= letters.length) break;
+        out += /[A-Za-z0-9]/.test(ch) ? letters[j++] : ch;
+      }
+      return out + letters.slice(j);
+    }
+
     function scBlankInput(idx, el) {
       const s = state.session;
       if (!s || s.mode !== 'sentence_complete') return;
@@ -5881,6 +5917,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       let v = el.value;
       const hadSpace = /\s/.test(v);
       v = v.replace(/\s+/g, '');
+      if (el.dataset.rest) v = withMarks(v, el.dataset.rest);
       if (v !== el.value) el.value = v;
       cur.inputs[idx] = v;
       const need = Number(el.dataset.need || 0);
@@ -8229,7 +8266,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         showToast(state.selectedNumber ? '선택된 학생 정보가 없습니다.' : '이름을 선택하세요.');
         return;
       }
-      const student = state.students[idx];
+      let student = state.students[idx];
+      const account = await FB.freshAccount(student);
+      if (account && !account.hasPw && student.password) {
+        state.students[idx] = student = { ...student, password: '' };
+        saveData(STORAGE_KEYS.STUDENTS, state.students);
+        state.studentPwError = '비밀번호가 재설정되었어요. 새 비밀번호를 만들어 주세요.';
+        render(); focusInputById('student-pw-input'); return;
+      }
       if (!student.password && !state.rosterFresh) {
         showToast('저장소 연결을 확인하는 중이에요. 잠시 후 다시 눌러 주세요.');
         return;
@@ -8374,6 +8418,22 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       history.replaceState(null, '', location.pathname + location.search);
       setTimeout(goToTeacher, 300);
     });
+
+    // 비밀번호가 재설정된 뒤에도 로그인 상태인 기기: 저장이 막히므로 다시 로그인하게 함
+    let staleChecked = 0;
+    async function checkStaleSession(force) {
+      const u = state.currentUser;
+      if (!u || state.previewMode || !window.FB || (!force && Date.now() - staleChecked < 240000)) return;
+      staleChecked = Date.now();
+      if (!await FB.sessionStale(u) || state.currentUser !== u) return;
+      state.students = state.students.map(st => FB.sidOf(st) === FB.sidOf(u) ? { ...st, password: '' } : st);
+      saveData(STORAGE_KEYS.STUDENTS, state.students);
+      logoutStudent();
+      askBox('비밀번호가 재설정되었어요. 새 비밀번호를 만들고 다시 로그인해 주세요.');
+    }
+    setTimeout(() => checkStaleSession(true), 5000);
+    setInterval(() => checkStaleSession(), 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkStaleSession(); });
 
     function logoutStudent() {
       if (state.previewMode) return exitPreview();
@@ -9019,6 +9079,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
         }
 
         const p = getSentenceBlankParts(origWord, diff);
+        // 부호만 있는 토막은 입력칸 없이 그대로 표시
+        if (!p.shown && !p.rest) return `<span class="sc-blank font-en"><span class="sc-affix">${escapeHtml(origWord)}</span></span>`;
         const val = cur.inputs[idx] || '';
         const widthEm = Math.max(1.6, p.restLen * 0.66 + 0.9);
         let stateCls = '';
@@ -9034,6 +9096,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               id="sc-input-${idx}"
               data-sc-blank
               data-need="${p.restLen}"
+                  ${/[^A-Za-z0-9]/.test(p.rest) ? `data-rest="${escapeHtml(p.rest)}" placeholder="${escapeHtml(p.rest.replace(/[A-Za-z0-9]/g, '_'))}"` : ''}
               type="text"
               enterkeyhint="go"
               autocomplete="off"
@@ -9391,8 +9454,8 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           <div class="ex-grid">${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기'], ['def', '영영→단어 고르기'], ['defw', '영영→단어 쓰기']]).map(([v, t]) => `<label class="ex-tile">${t}<input type="number" inputmode="numeric" min="0" max="50" value="${b.counts[b.kind][v]}" onchange="state.battle.counts[state.battle.kind].${v}=Math.max(0,Math.min(50,+this.value||0));render()" class="ex-i"></label>`).join('')}</div></div>
         <div class="ex-sec space-y-2.5"><h3>4. 진행 설정</h3>
         <div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold mr-1">진행 방식</span>${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}</div>
-          <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 6초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
-        ${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배, 영영 2~3배)', [[5, '5초'], [10, '10초'], [15, '15초'], [20, '20초']])}
+          <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 2초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
+        ${sel('sec', '제한 시간 (쓰기·빈칸 2배, 영작 4배, 영영 2~3배)', [[5, '5초'], [7, '7초'], [10, '10초'], [15, '15초'], [20, '20초']])}
         ${b.set ? `<button type="button" onclick="__battle.host(state.battle.grade, state.battle.cls, state.battle.set, +state.battle.n, +state.battle.sec, state.battle.kind, state.battle.counts[state.battle.kind], state.battle.auto, state.battle.auto)" class="btn-tap w-full py-3 rounded-xl bg-[#FF7014] text-white font-extrabold">대결 열기</button><button type="button" onclick="__battle.preview(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-[#2A221E] font-extrabold">문제 미리보기</button><button type="button" onclick="__battle.save(state.battle)" class="btn-tap w-full py-3 rounded-xl bg-white border border-[#FF8A3D] text-[#FF7014] font-extrabold">문제만 저장</button>` : ''}</div></div>
         <div class="bg-white rounded-2xl border-2 border-[#F5DEC8] p-4 space-y-2 ${view === 'saved' ? '' : 'hidden'}">
         ${!b.saved ? '<p class="text-xs text-[#78675E]">불러오는 중…</p>' : !b.saved.some(v => v.type !== 'result') ? '<p class="text-xs text-[#78675E]">저장한 문제가 없어요.</p>' : b.saved.map((v, i) => v.type === 'result' ? '' : `<div class="p-3 rounded-xl bg-[#FFF6EE]"><div class="text-sm font-extrabold">${escapeHtml(v.title)}</div>${__battle.classBoard(v.results)}
@@ -10859,7 +10922,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.13';
+    const APP_BUILD = '2026-12-29.2';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11440,7 +11503,7 @@ async function join() {
       $('.ex-view').ontouchstart = (e) => { sx = e.touches[0].clientX; };
       $('.ex-view').ontouchend = (e) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); };
       go(0);
-      all('[data-i]').forEach(e => e.oninput = () => { a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); if (e.closest('.kb-slots')) paintTypedSlots(e); });
+      all('[data-i]').forEach(e => e.oninput = () => { if (e.closest('.kb-slots')) paintTypedSlots(e); a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); });
       let busy = false;
       const submit = async () => {
         if (busy) return; busy = true;
@@ -11833,7 +11896,10 @@ async function join() {
       F.M.setDoc(savedDoc(saved.id), { results: score() }, { merge: true }).catch(fail);
       if (state.battle) state.battle.saved = undefined;
     };
-    const board = (top = 5) => rank().slice(0, top).map((r, j) => `<div style="display:flex;justify-content:space-between;padding:10px 18px;margin-top:8px;border-radius:14px;background:#FFE8D4;font-size:clamp(18px,3vw,30px);font-weight:900"><span>${['🥇', '🥈', '🥉'][j] || j + 1} ${esc(r.n)}</span><span>${r.pts}</span></div>`).join('');
+    const board = (top = 5) => {
+      const rows = rank().slice(0, top), wide = top > 5 && innerWidth >= 640;
+      return `<div style="display:grid;gap:6px 12px;margin-top:8px;text-align:left;${wide ? `grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(${Math.ceil(rows.length / 2) || 1},auto)` : ''}">${rows.map((r, j) => `<div style="display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:12px;background:${j < 3 ? '#FFE8D4' : '#fff'};border:1px solid ${j < 3 ? '#FFC794' : '#F5DEC8'};font-size:clamp(14px,1.6vw,19px);font-weight:800"><span style="width:28px;text-align:center;color:#C2540A">${['🥇', '🥈', '🥉'][j] || j + 1}</span><span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.n)}</span><span>${r.pts}점</span></div>`).join('')}</div>`;
+    };
     // 버튼 둘레를 도는 녹색 선 (화면을 다시 그려도 이어짐)
     const ring = (go) => {
       const box = document.createElement('div');
@@ -11858,7 +11924,7 @@ async function join() {
       else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(18px,2.4vw,28px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표');
       else if (b.state === 'drum') main.innerHTML = drum();
       else {
-        main.innerHTML = big('🏆 최종 순위') + board(10) + (saved?.id ? big('반별 대항', '24px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
+        main.innerHTML = big('🏆 최종 순위', 'clamp(20px,2.6vw,30px)') + board(10) + (saved?.id ? big('반별 대항', '18px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
         const k = main.querySelector('#keep');
         if (k) k.onclick = async () => {
           k.disabled = true;
@@ -11882,7 +11948,7 @@ async function join() {
         b.state = 'drum'; const wait = roll(); shake();
         tick = setTimeout(() => { b.state = 'end'; record(); draw(); push(b).catch(fail); }, wait);
       }
-      if (auto && (b.state === 'a' || b.state === 'rules')) { dur = b.state === 'a' ? 6000 : 7000; tick = setTimeout(step, dur); }
+      if (auto && (b.state === 'a' || b.state === 'rules')) { dur = b.state === 'a' ? 2000 : 7000; tick = setTimeout(step, dur); }
       draw(); await push(b).catch(fail);
     };
     off.push(M.onSnapshot(M.collection(dbT, 'exams', id, 'answers'), snap => {
@@ -11921,7 +11987,7 @@ async function join() {
         main.innerHTML = `<b>${b.i + 1} / ${b.q.length}</b>` + question(q)
           + (q.o ? q.o.map((o, k) => choice(o, `data-k="${k}" ${open ? '' : 'disabled'}`, b.state === 'a' && same(o, b.ans) ? '#EFF8DF' : o === mine ? '#FFE8D4' : '#fff')).join('')
             : `<form><label style="display:block;position:relative;margin-top:22px"><span style="position:absolute;top:-10px;left:16px;padding:0 8px;background:#FFF9F3;color:#C2540A;font-size:13px;font-weight:800">${q.t.startsWith('빈칸') ? '빈칸 정답' : q.t.startsWith('철자') ? '철자' : '영작'}</span><input enterkeyhint="go" aria-label="답 입력" value="${esc(mine)}" ${open ? '' : 'readonly'} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:16px 12px;border:2px solid #FF8A3D;border-radius:16px;background:#fff;text-align:center;font-size:18px;font-weight:800"></label>${open ? button('send', '제출') : ''}</form>`)
-          + (b.state === 'a' ? big(same(mine, b.ans) ? '⭕ 정답!' : '❌ 아쉬워요', '26px') + `<p style="font-weight:800">정답: ${esc(b.ans)}</p>` : raw ? '<p style="display:block;margin:16px auto 0;max-width:260px;padding:14px;border-radius:16px;border:2px solid #6FB52C;background:#EFF8DF;color:#44780F;font-size:18px;font-weight:900">✓ 제출 완료</p>' : '');
+          + (b.state === 'a' ? big(same(mine, b.ans) ? '⭕ 정답!' : '❌ 아쉬워요', '18px') + `<p style="margin:0;padding:10px 12px;border-radius:14px;background:#EFF8DF;color:#44780F;font-size:18px;font-weight:900">정답: ${esc(b.ans)}</p>` : raw ? '<p style="display:block;margin:16px auto 0;max-width:260px;padding:14px;border-radius:16px;border:2px solid #6FB52C;background:#EFF8DF;color:#44780F;font-size:18px;font-weight:900">✓ 제출 완료</p>' : '');
         main.querySelectorAll('[data-k]').forEach(el => el.onclick = () => send(q.o[el.dataset.k]));
         const form = main.querySelector('form');
         if (form) {
