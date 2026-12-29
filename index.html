@@ -10925,7 +10925,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-29.3';
+    const APP_BUILD = '2026-12-29.4';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11867,9 +11867,12 @@ async function join() {
     if (!made.length) return askBox(kind === 'sentence' ? '해석이 있는 문장이 필요합니다.' : '뜻이 서로 다른 단어가 4개 이상 필요합니다.');
     const q = made.map(m => m.q), key = made.map(m => m.a);
     const { M, dbT } = F, id = 'b' + Date.now(), live = M.doc(dbT, 'live', K);
-    const push = (v) => M.setDoc(live, { battle: v }, { merge: true });
+    const push = (v) => M.setDoc(live, { battle: v }, { mergeFields: Object.keys(v).map(f => 'battle.' + f) });
     const b = { id, q, i: -1, state: 'wait', ans: null, at: Date.now() };
     try {
+      // 학생별 계정 번호를 함께 저장 → 답안 저장 때 보안 규칙이 명단 문서를 다시 읽지 않아도 됨
+      const rd = (await M.getDoc(M.doc(dbT, 'public', 'roster'))).data() || {};
+      b.v = Object.fromEntries(Object.entries(rd).filter(([k]) => k.startsWith(`s_${K}-n`)).map(([k, s]) => [k.slice(2), Number(s.v) || 1]));
       await M.setDoc(M.doc(dbT, 'exams', id), { classKey: K, key: key.map(m => ({ ok: [m] })) });
       await push(b);
     } catch (e) { return fail(e); }
