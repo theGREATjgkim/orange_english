@@ -558,7 +558,7 @@ window.FB = (function () {
   const DOMAIN = 'orange-english-eeec7.firebaseapp.com';
   const PFX = 'oe-pw-';
   const BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
-  const TEACHER_CACHE_MS = 5 * 60 * 1000;
+  const TEACHER_CACHE_MS = 30 * 60 * 1000;
   const TEACHER_RESULT_CAP = 3000;
 
   let M = null, authS = null, authT = null, dbS = null, dbT = null;
@@ -965,6 +965,7 @@ window.FB = (function () {
       await withTimeout(M.setDoc(M.doc(dbS, 'sd', sid), Object.assign({}, data, { updatedAt: Date.now() }), { merge: true }), 25000, '저장');
       return { ok: true };
     } catch (e) {
+      if (e && e.code === 'permission-denied') window.dispatchEvent(new Event('oe-denied'));
       return { ok: false, code: (e && e.code) || 'error' };
     }
   }
@@ -1987,6 +1988,7 @@ window.FB = (function () {
           if (sc2) sc2.scrollTop = top;
         }
       } catch (e) {
+        if (e && e.code === 'permission-denied') window.dispatchEvent(new Event('oe-denied'));
         console.warn('진행 현황 새로고침 실패:', e);
       } finally {
         _progressPulling = false;
@@ -8423,7 +8425,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     let staleChecked = 0;
     async function checkStaleSession(force) {
       const u = state.currentUser;
-      if (!u || state.previewMode || !window.FB || (!force && Date.now() - staleChecked < 240000)) return;
+      if (!u || state.previewMode || !window.FB || (!force && Date.now() - staleChecked < 3600000)) return;
       staleChecked = Date.now();
       if (!await FB.sessionStale(u) || state.currentUser !== u) return;
       state.students = state.students.map(st => FB.sidOf(st) === FB.sidOf(u) ? { ...st, password: '' } : st);
@@ -8432,7 +8434,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       askBox('비밀번호가 재설정되었어요. 새 비밀번호를 만들고 다시 로그인해 주세요.');
     }
     setTimeout(() => checkStaleSession(true), 5000);
-    setInterval(() => checkStaleSession(), 60000);
+    // 저장·읽기가 거부되면 바로 확인 (평소에는 앱을 켤 때와 1시간 넘게 지나 돌아올 때만)
+    window.addEventListener('oe-denied', () => checkStaleSession(Date.now() - staleChecked > 30000));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkStaleSession(); });
 
     function logoutStudent() {
@@ -9527,7 +9530,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const digit = v => String(v).replace(/\D/g, '');
       const K = b.grade && b.cls ? `g${digit(b.grade)}-c${digit(b.cls)}` : '';
       const list = b.saved.filter(v => v.type === 'result' && (!K || v.K === K));
-      if (!list.length) return note('저장된 대결 결과가 없어요.');
+      if (!list.length) return note('최근 3개월 안의 대결 결과가 없어요.');
       return list.map(v => { const [, g, c] = v.K.match(/g(\w+)-c(\d+)/) || []; const d = new Date(v.at); return `<details class="p-4 rounded-2xl bg-white border-2 border-[#F5DEC8]">
         <summary class="cursor-pointer text-sm font-extrabold">${g}학년 ${c}반 · ${escapeHtml(v.title)}<span class="block text-[11px] font-bold text-[#78675E]">${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} · ${v.played}/${v.total}문제 · 참여 ${v.rows.length}명 · 미참여 ${v.absent.length}명</span></summary>
         ${v.rows.map((r, j) => `<div class="flex justify-between gap-2 py-1.5 border-b border-[#FFE8D4] text-sm font-bold"><span>${j + 1}. ${escapeHtml(r.name)}</span><span>${r.pts}점</span></div>`).join('')}
@@ -10922,7 +10925,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-29.2';
+    const APP_BUILD = '2026-12-29.3';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11049,7 +11052,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     window.addEventListener('focus', () => resumeRefresh());
     window.addEventListener('pagehide', () => flushAllPending({ keepalive: true }));
     setInterval(() => { if (document.visibilityState === 'visible') flushAllPending(); }, 60000);
-    setInterval(() => { if (document.visibilityState === 'visible') pullMyProgress(); }, 180000);
+    setInterval(() => { if (document.visibilityState === 'visible') pullMyProgress(); }, 600000);
     flushAllPending();
 
     // ---- 모달이 열리면 body에 modal-open 표시(뒤 화면 스크롤 잠금) ----
@@ -11148,6 +11151,8 @@ function show(html) {
   box.innerHTML = `<div class="ex-m"><header><div><b>단어시험</b><small>orange ENGLISH</small></div><button id="x" type="button" aria-label="닫기">✕</button></header><main>${html}</main></div>`;
   $('#x').onclick = close;
 }
+// 거부된 저장·읽기 → 비밀번호가 재설정된 계정인지 바로 확인
+const denied = (e) => { if (e?.code === 'permission-denied') window.dispatchEvent(new Event('oe-denied')); };
 const fail = (e) => askBox('처리하지 못했습니다. 연결과 권한을 확인해 주세요. (' + (e.code || e.message) + ')');
 
 function make(words, counts) {
@@ -11619,7 +11624,7 @@ async function join() {
     const sid = F.authS.currentUser ? sidNow() : '';
     if (sid !== who) {
       off && off(); off = null; who = sid; live = {};
-      if (sid) off = F.M.onSnapshot(F.M.doc(F.dbS, 'live', sid.split('-n')[0]), s => { live = s.data() || {}; }, () => { who = ''; });
+      if (sid) off = F.M.onSnapshot(F.M.doc(F.dbS, 'live', sid.split('-n')[0]), s => { live = s.data() || {}; }, e => { who = ''; denied(e); });
     }
     const L = live;
     bell.hidden = !(sid && !state.previewMode && state.currentUser && state.screen !== 'teacher' && box.style.display === 'none'
@@ -11693,7 +11698,7 @@ async function join() {
     const sid = F?.authS.currentUser && sidNow();
     if (!sid || !(+live.watch > Date.now()) || !state.currentUser || state.previewMode) return;
     if (!document.hidden) { lastBeat = 0; touch = Date.now(); }
-    F.M.setDoc(F.M.doc(F.dbS, 'sd', sid), { now: { away: document.hidden, awayAt: Date.now() } }, { merge: true }).catch(() => {});
+    F.M.setDoc(F.M.doc(F.dbS, 'sd', sid), { now: { away: document.hidden, awayAt: Date.now() } }, { merge: true }).catch(denied);
   });
 
   const label = () => {
@@ -11721,7 +11726,7 @@ async function join() {
       mem[1] += getWordChunkCount(set, 'memorize');
     });
     const v = todayCount();
-    try { await F.M.setDoc(F.M.doc(F.dbS, 'sd', sid), { now: { t: now, away: false, act: label(), mem, q: v.q, ok: v.ok, min: v.min } }, { merge: true }); } catch (e) { console.warn(e); }
+    try { await F.M.setDoc(F.M.doc(F.dbS, 'sd', sid), { now: { t: now, away: false, act: label(), mem, q: v.q, ok: v.ok, min: v.min } }, { merge: true }); } catch (e) { denied(e); console.warn(e); }
   }, 10000);
 }
 
@@ -11826,8 +11831,11 @@ async function join() {
     return rows.map(([k, r], j) => { const [, g, c] = k.match(/g(\w+)-c(\d+)/) || []; return `<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 14px;margin-top:6px;border-radius:12px;background:#EFF8DF;font-weight:800"><span>${j + 1}위 ${g}학년 ${c}반 (${r.n}명)</span><span>평균 ${r.avg}점</span></div>`; }).join('');
   };
   const list = async () => {
-    const out = [];
-    (await F.M.getDocs(F.M.collection(F.dbT, 'battles'))).forEach(d => out.push({ id: d.id, ...d.data() }));
+    // 저장한 문제(q…)는 전부, 대결 결과(rb시각)는 최근 3개월만 읽음
+    const { M, dbT } = F, out = [];
+    const range = (from, to) => M.getDocs(M.query(M.collection(dbT, 'battles'), M.where(M.documentId(), '>=', from), M.where(M.documentId(), '<', to)));
+    (await Promise.all([range('q', 'r'), range('rb' + (Date.now() - 90 * 86400000), 's')]))
+      .forEach(snap => snap.forEach(d => out.push({ id: d.id, ...d.data() })));
     return out.sort((x, y) => y.at - x.at);
   };
   async function keep(data) {
@@ -11967,7 +11975,7 @@ async function join() {
     off.push(M.onSnapshot(M.doc(dbS, 'live', sid.split('-n')[0]), async snap => {
       const b = snap.data()?.battle;
       if (!b || Date.now() - b.at > 3600000 || (!id && b.state === 'end')) { main.innerHTML = big('진행 중인 대결이 없어요', '22px'); return; }
-      const save = () => M.setDoc(M.doc(dbS, 'exams', b.id, 'answers', sid), { a, at: M.serverTimestamp() }).catch(fail);
+      const save = () => M.setDoc(M.doc(dbS, 'exams', b.id, 'answers', sid), { a, at: M.serverTimestamp() }).catch(e => { denied(e); fail(e); });
       if (id !== b.id) {
         id = b.id; shown = -1; last = '';
         try { a = JSON.parse(localStorage.getItem('battle_' + id + sid)) || []; } catch (e) { a = []; }
