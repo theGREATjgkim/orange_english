@@ -10941,7 +10941,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-30.2';
+    const APP_BUILD = '2026-12-30.3';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -12157,7 +12157,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .sl-tg.on span::after{left:21px}
 .sl-stage{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,70px)}
 .sl-word{position:relative;min-width:0;transition:color .3s}
-.sl-wave{display:flex;flex:none;align-items:center;gap:clamp(4px,.7vw,9px);height:clamp(46px,9vw,110px)}
+.sl-wave{display:flex;flex:none;align-items:center;gap:clamp(4px,.7vw,9px);height:calc(var(--k,1) * clamp(46px,9vw,110px))}
 .sl-wave.r{transform:scaleX(-1)}
 .sl-wave i{width:clamp(4px,.8vw,10px);height:18%;border-radius:6px;background:#FFC299;opacity:0;transition:opacity .2s}
 .sl-follow .sl-wave i{opacity:1;animation:sl-eq .6s ease-in-out infinite alternate}
@@ -12172,6 +12172,12 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .sl-follow .sl-msg{visibility:visible}
 @keyframes sl-zoom{50%{transform:scale(1.3)}}
 @keyframes sl-hold{20%,80%{transform:scale(1.2)}}
+/* 휴대폰 가로: 위아래 버튼 줄을 낮춰 내용 자리를 넓힘 */
+@media (orientation:landscape) and (max-height:500px){
+  .sl-box{gap:2px!important;padding-top:calc(env(safe-area-inset-top) + 6px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 6px)!important}
+  .sl-box button:not(.sl-tg){padding-top:6px!important;padding-bottom:6px!important;height:36px!important}
+  .sl-body>div{padding:4px 12px!important}
+}
 </style>`);
 (function () {
   let box, words, title, i, step, auto, run = 0, timer, dwell = 2500, lock, isSent = false, ask = false;
@@ -12257,23 +12263,23 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     const w = words[i], ex = isSent ? null : getEffectiveWordExample(w);
     const show = (n) => step >= n ? '' : 'visibility:hidden;';
     const body = step === 3
-      ? `<div style="font-size:clamp(24px,5vw,44px);font-weight:900">${words.length}${isSent ? '문장을' : '단어를'} 모두 봤어요 👏</div><div style="margin-top:24px">${btn('restart', '처음부터 다시', true)}</div>`
+      ? `<div style="font-size:calc(var(--k,1) * clamp(24px,5vw,44px));font-weight:900">${words.length}${isSent ? '문장을' : '단어를'} 모두 봤어요 👏</div><div style="margin-top:calc(var(--k,1) * 24px)">${btn('restart', '처음부터 다시', true)}</div>`
       : isSent
-      ? `<div style="font-size:clamp(20px,5.4vw,68px);font-weight:900;line-height:1.4;max-width:1100px;overflow-wrap:anywhere">${escapeHtml(w.sentence)}</div>
-         <div style="${show(1)}font-size:clamp(16px,4vw,44px);font-weight:800;color:#FF7014;margin-top:4vh;word-break:keep-all">${escapeHtml(w.translation || '')}</div>`
-      : `<div class="sl-stage"><span class="sl-wave"><i></i><i></i><i></i></span><div class="sl-word" style="font-size:min(clamp(40px,10vw,120px), calc((100vw - 130px) / ${(Math.max(...String(w.word).split(/\s+/).map(t => t.length), 1) * 0.72).toFixed(2)}));font-weight:900;overflow-wrap:anywhere">${escapeHtml(w.word)}</div><span class="sl-wave r"><i></i><i></i><i></i></span></div>
+      ? `<div style="font-size:calc(var(--k,1) * clamp(20px,5.4vw,68px));font-weight:900;line-height:1.4;max-width:1100px;overflow-wrap:anywhere">${escapeHtml(w.sentence)}</div>
+         <div style="${show(1)}font-size:calc(var(--k,1) * clamp(16px,4vw,44px));font-weight:800;color:#FF7014;margin-top:calc(var(--k,1) * 4vh);word-break:keep-all">${escapeHtml(w.translation || '')}</div>`
+      : `<div class="sl-stage"><span class="sl-wave"><i></i><i></i><i></i></span><div class="sl-word" style="font-size:calc(var(--k,1) * min(clamp(40px,10vw,120px), calc((100vw - 130px) / ${(Math.max(...String(w.word).split(/\s+/).map(t => t.length), 1) * 0.72).toFixed(2)})));font-weight:900;overflow-wrap:anywhere">${escapeHtml(w.word)}</div><span class="sl-wave r"><i></i><i></i><i></i></span></div>
          <div class="sl-slot"><div class="sl-msg">큰 소리로 따라 해요.</div>
-         <div style="${show(1)}font-size:clamp(24px,5vw,56px);font-weight:800;color:#FF7014;margin-top:2vh">${w.pos ? `<small style="font-size:.5em;color:#78675E">${escapeHtml(w.pos)}</small> ` : ''}${escapeHtml(w.meaning)}</div></div>
-         ${opt.def && w.definition ? `<div style="${show(1)}margin-top:2vh;max-width:900px;font-size:clamp(17px,2.8vw,32px);font-weight:700;color:#4F7A2A">${escapeHtml(w.definition)}</div>` : ''}
-         <div style="${show(2)}margin-top:4vh;max-width:900px"><div style="font-size:clamp(20px,3.6vw,42px);font-weight:700">${markWord(ex.example, w.word)}</div>
-         <div style="font-size:clamp(15px,2.4vw,28px);color:#78675E;margin-top:8px">${escapeHtml(ex.exampleKo)}</div></div>`;
+         <div style="${show(1)}font-size:calc(var(--k,1) * clamp(24px,5vw,56px));font-weight:800;color:#FF7014;margin-top:calc(var(--k,1) * 2vh)">${w.pos ? `<small style="font-size:.5em;color:#78675E">${escapeHtml(w.pos)}</small> ` : ''}${escapeHtml(w.meaning)}</div></div>
+         ${opt.def && w.definition ? `<div style="${show(1)}margin-top:calc(var(--k,1) * 2vh);max-width:900px;font-size:calc(var(--k,1) * clamp(17px,2.8vw,32px));font-weight:700;color:#4F7A2A">${escapeHtml(w.definition)}</div>` : ''}
+         <div style="${show(2)}margin-top:calc(var(--k,1) * 4vh);max-width:900px"><div style="font-size:calc(var(--k,1) * clamp(20px,3.6vw,42px));font-weight:700">${markWord(ex.example, w.word)}</div>
+         <div style="font-size:calc(var(--k,1) * clamp(15px,2.4vw,28px));color:#78675E;margin-top:calc(var(--k,1) * 8px)">${escapeHtml(ex.exampleKo)}</div></div>`;
     box.innerHTML = `
       <div style="display:flex;gap:8px;align-items:center">
         <b style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(title)}</b>
         <span style="font-weight:800;color:#78675E">${i + 1} / ${words.length}</span>
         ${!isSent && words.some(v => v.definition) ? btn('opt-def', '영영', opt.def) : ''}${document.fullscreenEnabled ? btn('full', '⛶') : ''}${btn('close', '✕')}
       </div>
-      <div data-a="next" style="flex:1;min-height:0;overflow:auto;display:flex;cursor:pointer"><div style="margin:auto;text-align:center;padding:12px">${body}</div></div>
+      <div class="sl-body" data-a="next" style="flex:1;min-height:0;overflow:auto;display:flex;cursor:pointer"><div style="margin:auto;text-align:center;padding:12px">${body}</div></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
         ${icon('prev', '‹', '이전')}${icon('say', '🔊', '다시 듣기')}${btn('auto', auto ? '⏸ 멈춤' : '▶ 자동', auto || (i === 0 && step === 0), !auto && i === 0 && step === 0 ? 'sl-cta' : '')}
         ${btn('speed', ({ 4000: '느림', 2500: '보통', 1500: '빠름' })[dwell])}${icon('next', '›', '다음')}
@@ -12283,7 +12289,17 @@ document.head.insertAdjacentHTML('beforeend', `<style>
           <b style="font-size:21px;font-weight:900;color:#FF7014">자동재생 옵션</b>${toggle('follow', '따라하기')}${toggle('example', '예문')}${toggle('def', '영영풀이')}
           <div style="display:flex;gap:8px;margin-top:4px">${btn('cancel', '취소')}${btn('go', '▶ 시작', true)}</div>
         </div></div>` : ''}`;
+    fit();
   }
+  // 내용이 화면보다 길면 글자를 줄여 한 화면에 맞춤 (가로로 돌리거나 전체화면으로 바꿔도 다시 계산)
+  function fit() {
+    const area = box && box.querySelector('.sl-body');
+    if (!area) return;
+    let k = 1;
+    area.style.setProperty('--k', k);
+    while (k > 0.4 && area.scrollHeight > area.clientHeight + 1) area.style.setProperty('--k', k = +(k - 0.04).toFixed(2));
+  }
+  const refit = () => { fit(); setTimeout(fit, 350); };
   function act(a) {
     if (a === 'close') return close();
     if (ask) {
@@ -12314,6 +12330,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     stop(); auto = false; wake(false); keepAwake(false); window.__slideOpen = false;
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('visibilitychange', onShow);
+    window.removeEventListener('resize', refit);
     if (document.fullscreenElement) document.exitFullscreen();
     box.remove(); document.body.style.overflow = '';
   }
@@ -12334,13 +12351,14 @@ document.head.insertAdjacentHTML('beforeend', `<style>
     const list = set && (sentence ? set.sentences : set.words);
     if (!list || !list.length) return showToast(sentence ? '표시할 문장이 없습니다.' : '표시할 단어가 없습니다.');
     isSent = Boolean(sentence); words = list; ask = false; title = set.title; i = 0; step = 0; auto = false; window.__slideOpen = true;
-    box = document.createElement('div');
-    box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#FFF9F3;color:#2A221E;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)';
+    box = document.createElement('div'); box.className = 'sl-box';
+    box.style.cssText = 'position:fixed;inset:0;height:100dvh;box-sizing:border-box;z-index:9999;background:#FFF9F3;color:#2A221E;display:flex;flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left))';
     box.onclick = (e) => { const t = e.target.closest('[data-a]'); if (t) { e.stopPropagation(); act(t.dataset.a); } };
     document.body.appendChild(box); document.body.style.overflow = 'hidden';
     if (!IS_IOS) keepAwake(true);
     document.addEventListener('keydown', onKey);
     document.addEventListener('visibilitychange', onShow);
+    window.addEventListener('resize', refit);
     play();
   };
 })();
