@@ -4135,6 +4135,15 @@ window.FB = (function () {
       if (s.queue[0]) speakEnglish(s.queue[0].word);
     }
 
+    // 암기 카드의 영영풀이 표시 (기본 꺼짐, 기기에 기억)
+    let memoDef = false;
+    try { memoDef = localStorage.getItem('memoDef') === '1'; } catch (e) {}
+    function toggleMemoDef() {
+      memoDef = !memoDef;
+      try { localStorage.setItem('memoDef', memoDef ? '1' : '0'); } catch (e) {}
+      render();
+    }
+
     function renderMemorize() {
       const s = state.session;
       const set = getActiveSet();
@@ -4173,13 +4182,16 @@ window.FB = (function () {
             <div class="md:col-span-8 bg-white rounded-[26px] p-6 md:p-8 border border-[#F5DEC8] shadow-warm flex flex-col justify-between min-h-[320px]">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-1 rounded-lg bg-[#FFF6EE] text-xs font-bold text-[#78675E]">남은 카드 ${s.queue.length + s.unknownPool.length}장</span>
-                <button
+                <div class="flex items-center gap-1.5">
+                ${set.words.some(w => w.definition) ? `<button type="button" aria-pressed="${memoDef}" onclick="toggleMemoDef()" class="btn-tap px-3 py-2 rounded-2xl border text-xs font-extrabold flex items-center gap-1 ${memoDef ? 'bg-[#FF8A3D] border-[#FF8A3D] text-white' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}"><i data-lucide="${memoDef ? 'eye' : 'eye-off'}" class="w-4 h-4"></i><span>영영</span></button>` : ''}
+              <button
                   type="button"
                   onclick="speakEnglish('${escapeHtml(cur.word)}')"
                   class="btn-tap px-3.5 py-2 rounded-2xl bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] flex items-center gap-1.5">
                   <i data-lucide="volume-2" class="w-4 h-4"></i>
                   <span>발음 듣기</span>
                 </button>
+              </div>
               </div>
 
               <div class="text-center my-4">
@@ -4196,6 +4208,7 @@ window.FB = (function () {
                     ${cur.pos ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FFE8D4] text-[#FF7014]">${escapeHtml(cur.pos)}</span>` : ''}
                     <span class="text-xl md:text-2xl font-extrabold text-[#2A221E]">${escapeHtml(cur.meaning)}</span>
                   </div>
+${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semibold leading-snug text-[#4A3F38]">${escapeHtml(cur.definition)}</p>` : ''}
                   <div class="pt-1.5 border-t border-[#F5DEC8]/80">
                     <p class="font-en text-xs md:text-sm font-semibold text-[#2A221E]/90">${escapeHtml(ex.example)}</p>
                     <p class="text-[11px] md:text-xs text-[#78675E] mt-0.5">${escapeHtml(ex.exampleKo)}</p>
@@ -10846,7 +10859,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-28.11';
+    const APP_BUILD = '2026-12-28.12';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
