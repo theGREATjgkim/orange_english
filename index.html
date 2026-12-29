@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-23.10" />
+  <meta name="app-build" content="2026-12-30.4" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -7946,7 +7946,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-7 text-[#2A221E]" style="word-break:keep-all"><span class="text-[#FF7014]">${escapeHtml(u.name)} 학생,</span><br>${cheerMessage()}</h1>
             <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-4">
             ${homeTile('pencil-line', '단어시험', 'g-dark', '__exam.student()')}
-            ${homeTile('swords', '퀴즈 대결', 'g-light', '__battle.join()')}
+            ${homeTile('swords', '퀴즈 대결', 'g-light', '__battle.mine()')}
             ${homeStudyButtons()}
             </div>
             <button type="button" onclick="logoutStudent()" class="btn-tap px-5 py-2.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E]">로그아웃</button>
@@ -10941,7 +10941,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-30.3';
+    const APP_BUILD = '2026-12-30.4';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11282,9 +11282,11 @@ function preview(exams, set, list, want) {
         const warn = (exams.some(e => e.set === set.id) ? '이미 시험을 본 세트입니다.\n' : '') + (exams.some(e => !e.rows) ? '채점 전인 시험이 있습니다. 새로 시작하면 그 시험은 마감됩니다.\n' : '');
         if (!list.length || !await askBox(warn + `${klabel(K)} 학급의 시험을 시작할까요?`, true)) return;
         try {
+          // live 문서를 새로 쓰므로 지난 대결 목록은 옮겨 담음
+          const past = (await M.getDoc(liveRef())).data()?.battle?.past;
           const w = M.writeBatch(dbT);
           w.set(M.doc(dbT, 'exams', id), { classKey: K, key: list.map(x => ({ ok: x.ok })) });
-          w.set(M.doc(dbT, 'live', K), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false });
+          w.set(M.doc(dbT, 'live', K), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false, ...(past?.length ? { battle: { past, state: 'end', at: 0 } } : {}) });
           w.set(indexRef(), { list: { [id]: { set: set.id, title: set.title, at, q: list.map(x => ({ p: x.q.p, t: x.q.t, w: x.w })) } } }, { merge: true });
           await w.commit(); teacher();
         } catch (e) { fail(e); }
@@ -11888,7 +11890,15 @@ async function join() {
   }
   async function remove(id) {
     if (!await askBox('이 기록을 삭제할까요?', true)) return;
-    try { await F.M.deleteDoc(savedDoc(id)); } catch (e) { return fail(e); }
+    try {
+      const { M, dbT } = F, v = (state.battle.saved || []).find(x => x.id === id);
+      // 대결 결과를 지우면 학생 화면의 기록에서도 뺌
+      if (v?.type === 'result') {
+        const ref = M.doc(dbT, 'live', v.K), past = (await M.getDoc(ref)).data()?.battle?.past || [];
+        if (past.some(h => 'r' + h.id === id)) await M.setDoc(ref, { battle: { past: past.filter(h => 'r' + h.id !== id) } }, { mergeFields: ['battle.past'] });
+      }
+      await M.deleteDoc(savedDoc(id));
+    } catch (e) { return fail(e); }
     state.battle.saved = undefined; render();
   }
 
@@ -11921,15 +11931,33 @@ async function join() {
     };
     const main = shell(async () => { if (!await askBox('대결을 끝낼까요?', true)) return false; history(); await push({ state: 'end' }).catch(fail); });
     const name = (sid) => { const n = +sid.split('-n')[1]; return (state.students || []).find(x => `g${num(x.grade)}-c${num(x.classNum)}` === K && +num(x.number) === n)?.name || `${n}번`; };
-    const rank = () => players.map(p => ({ n: name(p.sid), pts: (p.a || []).reduce((sum, v, j) => {
+    const rank = () => players.map(p => ({ sid: p.sid, a: p.a || [], n: name(p.sid), pts: (p.a || []).reduce((sum, v, j) => {
       const cut = String(v || '').lastIndexOf('|');
       if (cut < 0 || j > b.i || (j === b.i && b.state === 'q') || !same(v.slice(0, cut), key[j])) return sum;
       return sum + 100 + Math.round(30 * Math.max(0, 1 - v.slice(cut + 1) / (q[j].s * 1000)));
     }, 0) })).sort((x, y) => y.pts - x.pts);
     const score = () => players.length ? { [K]: { avg: Math.round(rank().reduce((sum, r) => sum + r.pts, 0) / players.length), n: players.length } } : {};
+    // 학생별 기록: 점수는 exams/{id}/scores, 목록은 live.battle.past (최근 30회)
+    const publish = async () => {
+      const total = b.i + (b.state === 'q' ? 0 : 1), n = players.length;
+      if (total < 1) return;
+      const w = M.writeBatch(dbT);
+      rank().forEach((r, j) => {
+        const wrong = [];
+        for (let i = 0; i < total; i++) {
+          const v = String(r.a[i] || ''), my = v.slice(0, Math.max(0, v.lastIndexOf('|')));
+          if (!same(my, key[i])) wrong.push({ n: i + 1, p: q[i].w, my, ok: key[i] });
+        }
+        w.set(M.doc(dbT, 'exams', id, 'scores', r.sid), { score: total - wrong.length, total, wrong, rank: j + 1, pts: r.pts });
+      });
+      await w.commit();
+      const past = (await M.getDoc(live)).data()?.battle?.past || [];
+      await push({ past: [{ id, title, at: b.at, n }, ...past].slice(0, 30) });
+    };
     const history = () => {
       if (logged || !players.length || b.i < 0) return;
       logged = true;
+      publish().catch(fail);
       const rows = rank().map(r => ({ name: r.n, pts: r.pts }));
       const absent = roster.filter(r => !players.some(p => p.sid === r.sid)).map(r => `${r.n} ${r.name}`);
       F.M.setDoc(savedDoc('r' + id), { type: 'result', title, K, at: Date.now(), total: q.length, played: Math.min(q.length, b.i + 1), rows, absent }).catch(fail);
@@ -12005,6 +12033,41 @@ async function join() {
     draw();
   }
 
+  // 내 대결 기록 (단어시험 기록과 같은 카드)
+  function myLog() {
+    if (state.previewMode) return askBox('체험 중에는 퀴즈 대결에 참여할 수 없어요.');
+    const { M, dbS } = F, sid = sidNow();
+    if (!sid) return askBox('로그인 후 참여할 수 있어요.');
+    const main = shell(), got = new Map(); main.className = 'ex-score';
+    main.innerHTML = '<p>불러오는 중</p>';
+    let seq = 0, drawn = null, b;
+    const open = () => !!b?.id && b.state !== 'end' && Date.now() - b.at < 3600000;
+    const check = () => {
+      const now = main.querySelector('#now'); if (!now) return;
+      main.querySelector('#join').classList.toggle('ex-beat', open());
+      now.textContent = open() ? '지금 참여하세요.' : '';
+    };
+    off.push(M.onSnapshot(M.doc(dbS, 'live', sid.split('-n')[0]), async snap => {
+      const n = ++seq; b = snap.data()?.battle;
+      const past = b?.past || [], sig = past.map(h => h.id).join();
+      if (sig === drawn) return check(); // 대결 진행 중에는 버튼만 갱신
+      try {
+        await Promise.all(past.filter(h => !got.has(h.id)).map(async h => got.set(h.id, (await M.getDoc(M.doc(dbS, 'exams', h.id, 'scores', sid))).data() || null)));
+        if (n !== seq || !main.isConnected) return;
+        drawn = sig;
+        const list = past.map(h => ({ ...h, s: got.get(h.id) })).filter(h => h.s), pct = s => Math.round(s.score / s.total * 100);
+        const cards = list.map(({ s, ...h }) => { const p = pct(s); return `<article class="ex-rc ${p >= 80 ? 'good' : p >= 60 ? 'mid' : 'low'}"><div class="ex-rc-top"><div class="ex-rc-ring" style="--p:${p}%"><div><b>${s.rank}</b><span>등</span></div></div>
+          <div class="ex-rc-info"><h3>${esc(h.title)}</h3><time>${new Date(h.at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })} · ${h.n}명 참여</time>
+          <p><span>정답 <b>${s.score}</b></span><span>오답 <b>${s.total - s.score}</b></span><span>점수 <b>${s.pts.toLocaleString()}</b></span></p></div></div>${wrongBox(s)}</article>`; }).join('');
+        const sum = list.length < 2 ? '' : `<div class="ex-sum">${[['참여', list.length + '회'], ['최고 등수', Math.min(...list.map(h => h.s.rank)) + '등'], ['평균 정답률', avg(list.map(h => h.s)) + '%']].map(([t, v]) => `<div><small>${t}</small><b>${v}</b></div>`).join('')}</div>`;
+        main.innerHTML = `${sum}${cards || '<div class="ex-empty"><span>🍊</span><b>아직 대결 기록이 없어요</b><small>첫 대결에 도전해 보세요!</small></div>'}
+          <div class="ex-foot"><button id="join" class="ex-b ex-p ex-w">퀴즈 대결 참여</button><p id="now" class="ex-now" role="status"></p></div>`;
+        main.querySelector('#join').onclick = () => open() ? join() : askBox('현재 진행 중인 대결이 없어요.');
+        check();
+      } catch (e) { denied(e); fail(e); }
+    }, e => { denied(e); fail(e); }));
+  }
+
   async function join() {
     const { M, dbS } = F, sid = sidNow();
     if (!sid) return askBox('로그인 후 참여할 수 있어요.');
@@ -12015,7 +12078,7 @@ async function join() {
     let id = '', a = [], shown = -1, from = 0, last = '';
     off.push(M.onSnapshot(M.doc(dbS, 'live', sid.split('-n')[0]), async snap => {
       const b = snap.data()?.battle;
-      if (!b || Date.now() - b.at > 3600000 || (!id && b.state === 'end')) { main.innerHTML = info('🍊', '진행 중인 대결이 없어요', '선생님이 대결을 열면 알려 드릴게요.'); return; }
+      if (!b?.id || Date.now() - b.at > 3600000 || (!id && b.state === 'end')) { main.innerHTML = info('🍊', '진행 중인 대결이 없어요', '선생님이 대결을 열면 알려 드릴게요.'); return; }
       const save = () => M.setDoc(M.doc(dbS, 'exams', b.id, 'answers', sid), { a, at: M.serverTimestamp() }).catch(e => { denied(e); fail(e); });
       if (id !== b.id) {
         id = b.id; shown = -1; last = '';
@@ -12026,7 +12089,7 @@ async function join() {
         if (b.state === 'wait') { main.innerHTML = info('✓', '참여 완료', '선생님이 시작하면 문제가 열려요.'); return; }
         if (b.state === 'rules') { main.innerHTML = `<div class="ex-bcard ex-rules">${rules()}</div>`; return; }
         if (b.state === 'drum') { main.innerHTML = `<div class="ex-bcard ex-state">${drum()}</div>`; shake(); return; }
-        if (b.state === 'end') { main.innerHTML = info('🏁', '대결 끝!', '순위는 교실 화면에서 확인하세요.'); return; }
+        if (b.state === 'end') { main.innerHTML = info('🏁', '대결 끝!', '순위는 교실 화면에서 확인하세요.') + button('mine', '내 대결 기록 보기'); main.querySelector('#mine').onclick = myLog; return; }
         const q = b.q[b.i], raw = String(a[b.i] || ''), mine = raw.slice(0, raw.lastIndexOf('|')), open = b.state === 'q' && !raw;
         const send = (v) => {
           while (a.length < b.i) a.push('');
@@ -12107,7 +12170,7 @@ async function join() {
   }
 
   window.__battle = {
-    host, join, save, remove, list, classBoard, preview,
+    host, join, mine: myLog, save, remove, list, classBoard, preview,
     edit: (i) => editor(state.battle.saved[i]),
     run: (i) => {
       const c = state.battle, v = c.saved[i];
