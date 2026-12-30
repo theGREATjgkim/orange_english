@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-30.4" />
+  <meta name="app-build" content="2026-12-30.5" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -1617,6 +1617,7 @@ window.FB = (function () {
             title: String(sset.title || '문장 목록').trim(),
             subtitle: String(sset.subtitle || '단원별 문장 연습').trim(),
             passScore: Number(sset.passScore) > 0 ? Math.min(100, Math.max(10, Number(sset.passScore))) : 0,
+            ...(sset.needAssign ? { needAssign: true } : {}),
             sentences: (sset.sentences || [])
               .map(item => ({
                 sentence: String(item.sentence || '').trim(),
@@ -3023,6 +3024,7 @@ window.FB = (function () {
         title: String(v.title || id).trim(),
         subtitle: String(v.subtitle || '').trim(),
         passScore: Number(v.passScore) > 0 ? Math.min(100, Math.max(10, Number(v.passScore))) : 0,
+        ...(v.needAssign ? { needAssign: true } : {}),
         sentences
       };
     }
@@ -4008,7 +4010,8 @@ window.FB = (function () {
       const assignedIds = Array.isArray(state.classAssignments[classKey]) ? state.classAssignments[classKey] : [];
 
       const assignedMatches = state.sentenceSets.filter(sset => assignedIds.includes(sset.id));
-      const gradeMatches = state.sentenceSets.filter(sset => setHasLevel(sset, g));
+      // needAssign: 새로 추가한 세트. [세트 할당]에서 지정하기 전에는 학생에게 보이지 않음
+      const gradeMatches = state.sentenceSets.filter(sset => !sset.needAssign && setHasLevel(sset, g));
 
       const combined = [];
       const seen = new Set();
@@ -4036,7 +4039,7 @@ window.FB = (function () {
       const combined = getDefaultSentenceSetsForClass(g, student.classNum);
       if (combined.length === 0) { const d = defaultSetsFor('sentence', g); if (d.length) return d; }
       if (g === FAMILY_GRADE) return combined;
-      return combined.length > 0 ? combined : state.sentenceSets.filter(x => setLevelsOf(x).some(g => g !== FAMILY_GRADE));
+      return combined.length > 0 ? combined : state.sentenceSets.filter(x => !x.needAssign && setLevelsOf(x).some(g => g !== FAMILY_GRADE));
     }
 
     function buildMeaningOptions(targetWordObj, allWords) {
@@ -10222,6 +10225,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                   placeholder="I like to read English books. | 나는 영어 책 읽는 것을 좋아한다.&#10;She helps her classmates. | 그녀는 반 친구들을 돕는다."
                   class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]">${escapeHtml(formLines)}</textarea>
               </div>
+              ${editing ? '' : '<label class="flex items-center gap-2 text-xs font-extrabold text-[#78675E] cursor-pointer"><input id="ss-assign" type="checkbox" class="w-4 h-4 accent-[#FF7014]" /><span>저장하면서 해당 학년 반에 할당</span></label>'}
               <button type="submit" class="btn-tap w-full py-3 rounded-xl bg-[#FF8A3D] hover:bg-[#FF7014] text-white text-xs font-extrabold">
                 ${editing ? '수정 내용 저장' : '문장 세트 저장'}
               </button>
@@ -10534,6 +10538,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         if (idx >= 0) {
           const oldId = state.sentenceSets[idx].id;
           if (oldId !== setId && state.sentenceSets.some(x => x.id === setId)) { showToast('이미 존재하는 세트 ID입니다.'); return; }
+          if (state.sentenceSets[idx].needAssign) base.needAssign = true;
           state.sentenceSets[idx] = base;
           if (oldId !== setId) {
             Object.keys(state.sentenceAssignments || {}).forEach(k => {
@@ -10547,18 +10552,21 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         state.editingSentenceSetId = null;
       } else {
         if (state.sentenceSets.some(x => x.id === setId)) { showToast('이미 존재하는 세트 ID입니다.'); return; }
+        base.needAssign = true;
         state.sentenceSets.unshift(base);
-        // 직접 지정된 학급이 있으면 해당 학년 학급에도 자동 추가
-        levels.forEach(lv => {
-          classListForGrade(lv).forEach(c => {
-            const k = `${lv}-${c}`;
-            if (state.sentenceAssignments && Array.isArray(state.sentenceAssignments[k]) && !state.sentenceAssignments[k].includes(setId)) {
-              state.sentenceAssignments[k].push(setId);
-            }
+        const assignNow = Boolean(document.getElementById('ss-assign')?.checked);
+        if (assignNow) {
+          if (!state.sentenceAssignments || typeof state.sentenceAssignments !== 'object') state.sentenceAssignments = {};
+          levels.forEach(lv => {
+            classListForGrade(lv).forEach(c => {
+              const list = [...sentenceEffectiveIds(lv, c)];
+              if (!list.includes(setId)) list.push(setId);
+              state.sentenceAssignments[getClassKey(lv, c)] = list;
+            });
           });
-        });
-        saveData(STORAGE_KEYS.SENTENCE_ASSIGNMENTS, state.sentenceAssignments);
-        showToast(`"${title}" 문장 세트가 추가되었습니다.`);
+          saveData(STORAGE_KEYS.SENTENCE_ASSIGNMENTS, state.sentenceAssignments);
+        }
+        showToast(assignNow ? `"${title}" 문장 세트가 추가되고 ${levelLabel}에 할당되었습니다.` : `"${title}" 문장 세트를 저장했어요. 학생에게 보이려면 '세트 할당'에서 지정해 주세요.`);
       }
 
       saveData(STORAGE_KEYS.SENTENCE_SETS, state.sentenceSets);
@@ -10941,7 +10949,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-30.4';
+    const APP_BUILD = '2026-12-30.5';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
