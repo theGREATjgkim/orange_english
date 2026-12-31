@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-31.5" />
+  <meta name="app-build" content="2026-12-31.6" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -280,6 +280,56 @@
     button[onclick="openFontSizeModal()"] { flex: none; white-space: nowrap; font-size: min(0.75rem, 15px) !important; line-height: 1.4 !important; padding: 8px 11px !important; }
     button[onclick="openFontSizeModal()"] span { font-size: 0.85em !important; }
     button[onclick="goToTeacher()"] { flex: none; white-space: nowrap; padding: 8px 6px !important; gap: 4px !important; }
+    /* 첫 화면: 홍보 문구 + 앱 사용법 버튼을 같은 높이로 나란히 (칸이 좁으면 위아래로) */
+    .home-top { container-type: inline-size; }
+    .home-row { display: grid; gap: 10px; }
+    .home-promo { display: grid; align-content: center; min-width: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F5DEC8; box-shadow: 0 6px 20px -4px rgba(42, 34, 30, 0.06); color: #78675E; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .home-row .guide-btn { max-width: none; }
+    @container (min-width: 312px) {
+      .home-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .home-promo { font-size: clamp(11px, calc((100cqi - 172px) / 12.4), 18px); padding: 12px; }
+      .home-row .guide-btn { width: auto; padding: 10px 14px 10px 10px !important; gap: 8px; white-space: nowrap; }
+      .home-row .gb-ico { width: 36px !important; height: 36px !important; }
+      .home-row .gb-sub, .home-row .gb-arrow { display: none; }
+    }
+    @container (min-width: 520px) {
+      .home-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+      .home-promo { padding: 14px 20px; }
+      .home-row .guide-btn { padding: 12px 18px !important; gap: 12px; }
+      .home-row .gb-ico { width: 44px !important; height: 44px !important; }
+      .home-row .gb-sub, .home-row .gb-arrow { display: block; }
+    }
+    /* 첫 화면 안내: 오렌지 캐릭터 + 말풍선. 칸이 좁은 태블릿 세로에서는 캐릭터 아래에 말풍선 */
+    .home-say { container-type: inline-size; padding: 2px 0; }
+    .say-in { display: flex; align-items: center; gap: 14px; }
+    .say-in svg { flex: none; width: 64px; height: auto; }
+    .say-in p { position: relative; flex: 1; min-width: 0; margin: 0; padding: 11px 14px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid #FFC79E; color: #5F4A3E; font-size: min(0.875rem, 18px); font-weight: 600; line-height: 1.5; word-break: keep-all; }
+    .say-in p b { display: block; color: #B84D06; font-weight: 800; }
+    .say-in p::before { content: ""; position: absolute; left: -8px; top: 50%; width: 13px; height: 13px; margin-top: -7px; background: #FFFFFF; border-left: 1.5px solid #FFC79E; border-bottom: 1.5px solid #FFC79E; border-bottom-left-radius: 3px; transform: rotate(45deg); }
+    @media (min-width: 768px) {
+      .say-in svg { width: 92px; }
+      @container (max-width: 330px) {
+        .say-in { flex-direction: column; gap: 12px; }
+        .say-in p { width: 100%; text-align: center; }
+        .say-in p::before { left: 50%; top: -8px; margin: 0 0 0 -7px; transform: rotate(135deg); }
+      }
+    }
+    /* 첫 화면 홍보 카드 4개: 태블릿·컴퓨터에서만 */
+    .home-cards { display: none; }
+    @media (min-width: 768px) {
+      .home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 6px; }
+      .home-cards > div { padding: 13px 14px 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #F5DEC8; box-shadow: 0 6px 20px -4px rgba(42, 34, 30, 0.05); word-break: keep-all; }
+      .home-cards .hc-ico { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 8px; border-radius: 50%; background: #FFE8D4; color: #D65A0C; }
+      .home-cards > div:nth-child(2) .hc-ico, .home-cards > div:nth-child(3) .hc-ico { background: #E6F1D6; color: #4C7A1C; }
+      .home-cards .hc-ico svg { width: 19px; height: 19px; }
+      .home-cards b { display: block; color: #2A221E; font-size: min(0.875rem, 20px); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+      .home-cards p { margin: 3px 0 0; color: #78675E; font-size: min(0.75rem, 17px); font-weight: 500; line-height: 1.5; }
+      @media (max-width: 1000px) {
+        .say-in svg { width: 74px; }
+        .home-cards > div { padding: 11px 12px 12px; }
+        .home-cards .hc-ico { width: 30px; height: 30px; margin-bottom: 6px; }
+      }
+    }
     .stat-row { flex-wrap: wrap; }
     .stat-row > div { margin-left: auto; white-space: nowrap; }
     @media (max-width: 639px) { .stat-row > div > div { padding-left: 9px !important; padding-right: 9px !important; } }
@@ -8050,10 +8100,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     // 앱 사용법: guide.html을 받아 앱 위에 전체 화면 창으로 띄움
     // (링크로 이동하면 서비스 워커가 설명서를 앱 화면 보관본으로 저장하므로 반드시 fetch로 받음)
     function guideButton() {
-      return `<button type="button" onclick="openGuide()" class="btn-tap w-full max-w-xs flex items-center gap-3 text-left rounded-2xl shadow-card" style="padding:12px 16px 12px 12px;background:#FFE1C4;border:2px solid #FF8A3D;color:#2A221E">
-        <span class="flex items-center justify-center rounded-full" style="flex:none;width:42px;height:42px;background:#FF7014;color:#fff"><i data-lucide="book-open" style="width:22px;height:22px"></i></span>
-        <span style="flex:1;min-width:0"><span class="block font-extrabold" style="font-size:17px;line-height:1.3">앱 사용법</span><span class="block font-semibold" style="font-size:13px;line-height:1.4;color:#6B4A35">처음이라면 먼저 눌러 보세요</span></span>
-        <i data-lucide="chevron-right" style="flex:none;width:20px;height:20px;color:#B84D06"></i>
+      return `<button type="button" onclick="openGuide()" class="guide-btn btn-tap w-full max-w-xs flex items-center gap-3 text-left rounded-2xl shadow-card" style="padding:12px 16px 12px 12px;background:#FFE1C4;border:2px solid #FF8A3D;color:#2A221E">
+        <span class="gb-ico flex items-center justify-center rounded-full" style="flex:none;width:42px;height:42px;background:#FF7014;color:#fff"><i data-lucide="book-open" style="width:22px;height:22px"></i></span>
+        <span style="flex:1;min-width:0"><span class="block font-extrabold" style="font-size:17px;line-height:1.3">앱 사용법</span><span class="gb-sub block font-semibold" style="font-size:13px;line-height:1.4;color:#6B4A35">처음이라면 먼저 눌러 보세요</span></span>
+        <span class="gb-arrow" style="flex:none"><i data-lucide="chevron-right" style="width:20px;height:20px;color:#B84D06"></i></span>
       </button>`;
     }
     let guideLoading = false;
@@ -8197,26 +8247,23 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           </div>
 
           <div class="my-auto py-5 grid grid-cols-1 md:grid-cols-12 md:gap-8 md:items-center">
+            <div class="home-top md:col-span-12 mb-2.5 md:mb-0"><div class="home-row">
+                <div class="home-promo">${promoRotator('', 'left')}</div>
+                ${guideButton()}
+              </div></div>
             <div class="md:col-span-5 mb-5 md:mb-0 space-y-2.5">
-              <h1 class="text-2xl sm:text-3xl md:text-[32px] font-extrabold leading-tight tracking-tight">
-                <span class="text-[#2A221E]">즐거운 영어공부를</span><br />
-                <span class="text-[#FF7014]">시작하세요.</span>
-              </h1>
-              <p class="text-xs sm:text-sm text-[#78675E] leading-relaxed">
-                학년과 반, 이름을 선택하고 오늘의 영어 학습을 시작해 보세요.
-              </p>
-              <div>${guideButton()}</div>
-              <div class="inline-block max-w-full rounded-2xl bg-white/90 border border-[#F5DEC8] shadow-card px-4 py-2.5 text-base sm:text-lg font-bold text-[#78675E]">${promoRotator('', 'left')}</div>
+              <div class="home-say"><div class="say-in">
+                <svg viewBox="0 0 104 112" aria-hidden="true"><defs><radialGradient id="sayG" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#FFB866"/><stop offset="1" stop-color="#FF8A2E"/></radialGradient></defs><ellipse cx="52" cy="107" rx="28" ry="4" fill="#F3DCC6"/><path d="M52 26Q51 18 55 12" fill="none" stroke="#6B8F3A" stroke-width="4" stroke-linecap="round"/><path d="M55 20C58 5 75 0 91 5 86 20 71 28 55 20Z" fill="#86B84B"/><path d="M58 19Q72 14 86 8" fill="none" stroke="#CFE6AE" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="65" r="40" fill="url(#sayG)"/><path d="M25 50Q30 38 41 34" fill="none" stroke="#FFDDB0" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="62" r="4.6" fill="#3A1C08"/><circle cx="66" cy="62" r="4.6" fill="#3A1C08"/><circle cx="39.6" cy="60.4" r="1.5" fill="#fff"/><circle cx="67.6" cy="60.4" r="1.5" fill="#fff"/><path d="M42 74Q52 85 62 74" fill="none" stroke="#3A1C08" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="73" rx="6" ry="4.4" fill="#FF6F3C" opacity=".65"/><ellipse cx="76" cy="73" rx="6" ry="4.4" fill="#FF6F3C" opacity=".65"/></svg>
+                <p>학년과 반, 이름을 선택하고 <b>오늘의 영어 학습을 시작해 보세요.</b></p>
+              </div></div>
 
-              <div class="hidden md:grid grid-cols-2 gap-2.5 pt-2">
-                <div class="bg-white/85 border border-[#F5DEC8] rounded-2xl p-3.5">
-                  <div class="text-xs font-extrabold text-[#FF7014]">단어 &amp; 문장 학습</div>
-                  <div class="text-[11px] text-[#78675E] mt-0.5">암기·선택·쓰기·퀴즈 + 문장 학습·배열·영작</div>
-                </div>
-                <div class="bg-white/85 border border-[#F5DEC8] rounded-2xl p-3.5">
-                  <div class="text-xs font-extrabold text-[#FF7014]">전체 단어 보기</div>
-                  <div class="text-[11px] text-[#78675E] mt-0.5">연습장에 쓰며 외우는 스크롤 단어장</div>
-                </div>
+              <div class="home-cards">
+                ${[
+                  ['target', '10단어씩 가볍게', '한 구간만 끝내도 오늘은 성공!'],
+                  ['notebook-pen', '틀려도 괜찮아', '틀린 단어는 오답 노트가 기억해요.'],
+                  ['graduation-cap', '교과서 그대로', '배운 단어를 바로 연습해요.'],
+                  ['volume-2', '듣고 또 쓰고', '미국·영국 발음으로 익혀요.']
+                ].map(([icon, head, text]) => `<div><span class="hc-ico"><i data-lucide="${icon}"></i></span><b>${head}</b><p>${text}</p></div>`).join('')}
               </div>
             </div>
 
@@ -11128,7 +11175,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-31.5';
+    const APP_BUILD = '2026-12-31.6';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
