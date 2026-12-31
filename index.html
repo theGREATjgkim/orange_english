@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.3" />
+  <meta name="app-build" content="2027-01-01.4" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -434,6 +434,115 @@
     #modal-card .modal-btn-confirm.is-danger { background-color: #E11D48 !important; border-color: #BE123C !important; }
     /* 구간 목록의 완료 항목: 아이폰에서 흰색으로 보이지 않도록 연한 초록을 직접 지정 */
     #modal-card .chunk-row-done { background-color: #E9F7EF !important; background-image: none !important; border: 1px solid #C3E6D2 !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+    /* 선생님 첫 화면(대시보드) */
+    .th { container-type: inline-size; color: #2A221E; word-break: keep-all; }
+    .th-z { padding: 22px 28px 26px; display: grid; gap: 14px; }
+    .th-les { background: #FF8A3D; }
+    .th-zh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .th-zh h2 { font-size: min(1.5rem, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+    .th-zh > span { font-size: min(0.875rem, 18px); font-weight: 700; }
+    .th-set .th-zh > span { color: #6B5A50; }
+    .th-pick { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .th-pick div { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: #FFC59B; }
+    .th-pick button { min-width: 44px; height: 42px; padding: 0 9px; border-radius: 10px; font-size: min(0.875rem, 17px); font-weight: 800; white-space: nowrap; }
+    .th-pick [aria-pressed="true"] { background: #FFFFFF; color: #B54708; }
+    .th-g { display: grid; gap: 12px; }
+    .th-les .th-g { grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); }
+    .th-set .th-g { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .th-set .th-c { grid-column: span 2; border: 1px solid #F0D9C4; }
+    .th-set .is-wide { grid-column: span 4; } .th-set .is-all { grid-column: 1 / -1; }
+    .th-c { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: #FFFFFF; }
+    .th-ch { display: flex; align-items: center; gap: 10px; }
+    .th-ch > div { min-width: 0; }
+    .th-ch h3 { font-size: min(1.0625rem, 22px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+    .th-ch p { font-size: min(0.8125rem, 17px); font-weight: 600; line-height: 1.35; color: #6B5A50; }
+    .th-i { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: #FFE8D4; color: #B54708; }
+    .th-i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .th-n { margin-left: auto; font-size: min(1.5rem, 30px); font-weight: 800; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+    .th-n small { margin-left: 2px; font-size: min(0.8125rem, 17px); letter-spacing: 0; }
+    .th-info { font-size: min(0.875rem, 18px); font-weight: 600; line-height: 1.5; color: #6B5A50; overflow-wrap: anywhere; }
+    .th-info b { color: #2A221E; font-weight: 800; }
+    .th-act { margin-top: auto; display: grid; gap: 7px; }
+    .th-act.is-row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .th button { line-height: 1.25; }
+    .th-main, .th-sub { min-height: 45px; padding: 4px 6px; border-radius: 13px; font-size: min(0.9375rem, 18px); font-weight: 800; }
+    .th-main { background: #2A221E; color: #FFFFFF; }
+    .th-sub { background: #FFF6EE; color: #B54708; }
+    .th-links { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .th-links button { min-height: 44px; padding: 5px 4px; border-radius: 12px; background: #FFF6EE; font-size: min(0.875rem, 17px); font-weight: 800; }
+    .th-links .is-key { background: #FFE8D4; color: #8A3606; }
+    .th-links.is-3 .is-key { grid-column: 1 / -1; }
+    .th-links.is-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .th-links.is-5 button { grid-column: span 2; } .th-links.is-5 button:nth-child(-n+2) { grid-column: span 3; }
+    .th-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(22px, 1fr)); gap: 5px; }
+    .th-seats i { height: 22px; border-radius: 6px; background: #F1E7DE; }
+    .th-seats .is-on { background: #7DB343; } .th-seats .is-idle { background: #F2B632; } .th-seats .is-off { background: #D9CDC3; }
+    .th-key { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: min(0.875rem, 18px); font-weight: 800; }
+    .th-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; background: #D9CDC3; }
+    .th-key .is-on::before { background: #7DB343; } .th-key .is-idle::before { background: #F2B632; }
+    .th-res { flex: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+    .th-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 126px; }
+    .th-days div { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; text-align: center; font-size: min(0.8125rem, 15px); font-weight: 700; line-height: 1.4; color: #6B5A50; }
+    .th-days i { align-self: end; justify-self: center; width: min(100%, 40px); min-height: 3px; border-radius: 8px 8px 3px 3px; background: #F6C7A2; }
+    .th-days .is-today { color: #2A221E; } .th-days .is-today i { background: #FF8A3D; }
+    @container (max-width: 960px) {
+      .th-z { padding: 20px 20px 22px; }
+      .th-les .th-g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .th-les .is-big { grid-column: 1 / -1; }
+      .th-set .th-c { grid-column: span 3; }
+      .th-set .is-wide { grid-column: 1 / -1; order: -1; }
+    }
+    @container (max-width: 600px) {
+      .th-z { padding: 18px 14px 20px; }
+      .th-les .th-g, .th-set .th-g { grid-template-columns: minmax(0, 1fr); }
+      .th-set .th-c, .th-les .is-big { grid-column: auto; }
+      .th-set .is-wide { order: 0; }
+      .th-c { padding: 14px; border-radius: 18px; }
+      .th-pick { margin: 0; width: 100%; } .th-pick div { flex: 1 1 100%; } .th-pick button { flex: 1; }
+      .th-res { grid-template-columns: minmax(0, 1fr); }
+      .th-les .th-act:not(.is-row) { grid-template-columns: 1.4fr 1fr; }
+    }
+    /* 선생님 세부 화면: 첫 화면과 같은 머리·버튼·글자 크기 */
+    .td-top { container-type: inline-size; color: #2A221E; word-break: keep-all; background: #FFEFE0; }
+    .td-top.is-les { background: #FF8A3D; }
+    .td-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 28px; }
+    .td-back { flex: none; display: inline-flex; align-items: center; gap: 3px; min-height: 45px; padding: 0 14px 0 9px; border-radius: 13px; background: #2A221E; color: #FFFFFF; font-size: min(0.9375rem, 18px); font-weight: 800; }
+    .td-back svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .td-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .td-title .th-i { background: #FFFFFF; }
+    .td-title h2 { font-size: min(1.25rem, 26px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+    .td-title p { font-size: min(0.8125rem, 17px); font-weight: 600; line-height: 1.35; }
+    .td-menu { margin-left: auto; display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: #FFE0C6; }
+    .is-les .td-menu { background: #FFC59B; }
+    .td-menu button { min-height: 42px; padding: 0 12px; border-radius: 10px; font-size: min(0.875rem, 17px); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+    .td-menu [aria-current] { background: #FFFFFF; color: #B54708; }
+    @container (max-width: 900px) { .td-in { padding: 14px 20px; } .td-menu { margin: 0; width: 100%; } .td-menu button { flex: 1 1 auto; padding: 0 4px; } }
+    @container (max-width: 600px) { .td-in { padding: 12px 14px; gap: 10px 12px; } .td-title .th-i { display: none; } .td-menu button { font-size: min(0.8125rem, 15px); letter-spacing: -.03em; padding: 0 2px; } }
+    .td { padding: 18px 28px 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .td > :not(:has(#status-tab)):not(#status-tab) .truncate { white-space: normal; overflow: visible; }
+    .td .flex.items-center.gap-2.min-w-0 { flex-wrap: wrap; }
+    .td button { flex-shrink: 0; } .td .td-seg button, .td .td-pick button { flex-shrink: 1; }
+    .td-seg { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 13px; background: #FFE8D4; }
+    .td-seg button { flex: 1 1 auto; min-height: 42px; padding: 4px 8px; border-radius: 10px; font-size: min(0.875rem, 17px); font-weight: 800; color: #2A221E; }
+    .td-seg [aria-pressed="true"] { background: #FFFFFF; color: #B54708; }
+    .td-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .td-pick div { flex: 1 1 270px; display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: #FFE8D4; }
+    .td-pick button { flex: 1; min-height: 42px; border-radius: 10px; font-size: min(0.875rem, 17px); font-weight: 800; white-space: nowrap; }
+    .td-pick [aria-pressed="true"] { background: #FFFFFF; color: #B54708; }
+    .td .shadow-card { box-shadow: none; }
+    .td .font-mono { font-family: inherit; font-variant-numeric: tabular-nums; }
+    .td .text-\[10px\], .td .text-\[11px\], .td .text-xs { font-size: min(0.8125rem, 17px); line-height: 1.45; }
+    .td h3.text-sm { font-size: min(1.0625rem, 22px); letter-spacing: -.02em; line-height: 1.35; }
+    .td .text-\[\#78675E\], .td .text-\[\#A8978C\] { color: #6B5A50; }
+    .td button.bg-\[\#FF8A3D\].text-white, .td button.bg-\[\#FF7014\].text-white, .td .ex-p { background: #2A221E; border-color: #2A221E; color: #FFFFFF; }
+    .td button.bg-\[\#FF8A3D\].text-white.border-\[\#FF8A3D\], .td button.bg-\[\#FF7014\].text-white.border-\[\#FF7014\] { background: #FFE8D4; border-color: #E0762A; color: #8A3606; }
+    .td #exam-tab .ex-head { padding: 0; background: none; justify-content: stretch; }
+    .td #exam-tab .ex-head > div { display: none; }
+    .td #exam-tab .ex-pick { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .td #exam-tab .ex-pick select { width: 100%; min-height: 45px; padding: 0 12px; border: 1px solid #F0D9C4; border-radius: 13px; background: #FFFFFF; color: #2A221E; font-size: min(0.9375rem, 18px); font-weight: 800; }
+    .td .ex-tab .ex-sub { padding: 3px; gap: 3px; border-radius: 13px; } .td .ex-tab .ex-sub button { min-height: 42px; border-radius: 10px; color: #2A221E; } .td .ex-tab .ex-sub button.on { color: #B54708; }
+    @media (max-width: 900px) { .td { padding: 16px 20px 0; } }
+    @media (max-width: 600px) { .td { padding: 14px 14px 0; } .td .flex.items-center.gap-2, .td .flex.items-center.gap-1\.5 { flex-wrap: wrap; } .td .flex-wrap > * { min-width: 0; max-width: 100%; } }
     /* 홈 화면 윗줄: 제목 + 가± + 선생님 (높이 통일). '다시 연결'은 연결에 문제가 있을 때만, 휴대폰에서는 아랫줄에 */
     .home-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
     .home-head .app-logo { margin-right: auto; line-height: 1; }
@@ -1721,7 +1830,7 @@ window.FB = (function () {
       sentenceProgress: {},
 
       teacherUnlocked: false,
-      teacherTab: 'status',
+      teacherTab: 'home',
       rosterGradeFilter: '전체',
       rosterClassFilter: '전체',
       assignGrade: '1학년',
@@ -3924,21 +4033,214 @@ window.FB = (function () {
       }
     }
 
-    // 콘솔 메뉴: 수업 / 설정 두 묶음
+    // ---------- 선생님 화면의 첫 화면(대시보드): 위는 수업, 아래는 설정 ----------
+    var _homeLast = {};   // 학급별 지난 시험·대결 (첫 화면으로 돌아올 때 새로 확인)
+    const HOME_ICONS = {
+      status: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+      slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 8 4 2-4 2zM12 16v4M8 20h8"/>',
+      exam: '<path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="m18 3 3 3-8 8-4 1 1-4z"/>',
+      battle: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 4 1 5 4 5M16 5h4c0 4-1 5-4 5M12 13v4M8 20h8M9 17h6"/>',
+      students: '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 14c3 1 4 3 4 6"/>',
+      words: '<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>',
+      sentences: '<path d="M4 6h16M4 12h16M4 18h9"/>',
+      results: '<path d="M4 20V4M4 20h16M9 16v-5M14 16V8M19 16v-3"/>',
+      admin: '<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM9 12l2 2 4-4"/>'
+    };
+    const homeDigit = v => String(v).replace(/\D/g, '');
+    function homeClass() {
+      const ok = (g, c) => g && classListForGrade(g).map(String).includes(String(c));
+      if (!ok(state.homeGrade, state.homeCls)) {
+        let saved = []; try { saved = (localStorage.getItem('oe_home_class') || '').split('|'); } catch (e) {}
+        const g = ALL_GRADE_LIST.find(x => classListForGrade(x).length) || '1학년';
+        [state.homeGrade, state.homeCls] = ok(saved[0], saved[1]) ? saved : [g, String(classListForGrade(g)[0] || '1')];
+      }
+      return { grade: state.homeGrade, cls: String(state.homeCls) };
+    }
+    function pickHomeClass(g, c) {
+      state.homeGrade = g;
+      state.homeCls = c || String(classListForGrade(g)[0] || '1');
+      try { localStorage.setItem('oe_home_class', g + '|' + state.homeCls); } catch (e) {}
+      paintHome();
+    }
+    const homePeople = (g, c) => (state.students || []).filter(x => normalizeGradeLabel(x.grade) === g && String(x.classNum) === String(c));
+    const homeHeadHtml = (icon, title, desc, n = '', unit = '') => `<div class="th-ch"><span class="th-i"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICONS[icon]}</svg></span><div><h3>${title}</h3><p>${desc}</p></div>${n === '' ? '' : `<div class="th-n">${n}<small>${unit}</small></div>`}</div>`;
+    const homeBtn = (label, go, cls) => `<button type="button" class="btn-tap ${cls}" onclick="homeGo('${go}')">${label}</button>`;
+    const homeLinks = list => `<div class="th-links is-${list.length}">${list.map(([label, go], i) => homeBtn(label, go, i ? '' : 'is-key')).join('')}</div>`;
+
+    function homeStatusHtml() {
+      const { grade, cls } = homeClass(), w = state.watch;
+      const on = Boolean(w && w.on), g = on ? w.grade : grade, c = on ? String(w.cls) : cls;
+      const people = homePeople(g, c).sort((a, b) => homeDigit(a.number) - homeDigit(b.number));
+      const count = { on: 0, idle: 0, off: 0 };
+      const seats = people.map(x => {
+        if (!on) return '<i></i>';
+        const n = w.data[`g${homeDigit(x.grade)}-c${homeDigit(x.classNum)}-n${homeDigit(x.number)}`] || {};
+        const today = n.t && new Date(n.t).toDateString() === new Date().toDateString();
+        const kind = !today ? 'off' : n.away || Date.now() - n.t >= 300000 ? 'idle' : 'on';
+        count[kind]++;
+        return `<i class="is-${kind}"></i>`;
+      }).join('');
+      const family = grade === FAMILY_GRADE && !on;
+      return `${homeHeadHtml('status', '실시간 현황', on ? `${g} ${c}반을 지켜보는 중` : '지금 공부하는 모습을 지켜봐요')}
+        ${family ? '' : `<div class="th-seats" aria-hidden="true">${seats}</div>`}
+        ${on ? `<div class="th-key"><span class="is-on">학습 중 ${count.on}</span><span class="is-idle">멈춤 ${count.idle}</span><span class="is-off">미접속 ${count.off}</span></div>`
+          : `<p class="th-info">${family ? '가정 학급에서는 쓰지 않는 기능이에요.' : people.length ? `켜면 ${people.length}명의 상태가 2분마다 바뀌어요.` : '이 반에 등록된 학생이 없어요.'}</p>`}
+        ${family || (!on && !people.length) ? '' : `<div class="th-act is-row">${homeBtn(on ? '현황 끄기' : '현황 켜기', 'live', 'th-main')}${on ? homeBtn('학생별 보기', 'status', 'th-sub') : ''}</div>`}`;
+    }
+
+    // 지난 시험·대결 한 줄: 학급마다 한 번만 읽음
+    function homeLastHtml(kind) {
+      const { grade, cls } = homeClass(), key = `${kind}|${grade}|${cls}`, v = _homeLast[key];
+      const name = kind === 'exam' ? '시험' : '대결';
+      if (kind === 'exam' && grade === FAMILY_GRADE) return '가정 학급에서는<br>쓰지 않는 기능이에요.';
+      if (v === undefined) {
+        const src = kind === 'exam' ? window.__exam : window.__battle;
+        const p = src && src.last ? src.last(grade, cls) : null;
+        if (!p) setTimeout(() => { const el = document.getElementById('th-last-' + kind); if (el) el.innerHTML = homeLastHtml(kind); }, 1500);
+        if (p) {
+          _homeLast[key] = null;
+          p.then(x => { _homeLast[key] = x || false; }, () => { _homeLast[key] = false; }).then(() => {
+            const el = document.getElementById('th-last-' + kind), now = homeClass();
+            if (el && now.grade === grade && now.cls === cls) el.innerHTML = homeLastHtml(kind);
+          });
+        }
+      }
+      if (!v) return v === false ? `지난 ${name}<br><b>아직 없어요</b>` : `지난 ${name}<br>확인하는 중`;
+      const d = new Date(v.at);
+      return `${d.getMonth() + 1}/${d.getDate()} · ${escapeHtml(v.title)}<br><b>평균 ${v.avg}점</b>`;
+    }
+
+    function homeWeek() {
+      const pad = n => String(n).padStart(2, '0'), days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        days.push({ key: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, label: i ? '일월화수목금토'[d.getDay()] : '오늘', n: 0 });
+      }
+      const map = new Map(days.map(d => [d.key, d]));
+      (state.results || []).forEach(r => { const d = map.get(String(r.timestamp || '').slice(0, 10)); if (d) d.n++; });
+      return days;
+    }
+
+    function homeInner() {
+      const { grade, cls } = homeClass(), who = { grade, classNum: cls }, people = homePeople(grade, cls);
+      const family = grade === FAMILY_GRADE, admin = (FB.teacherInfo() || {}).role === 'admin', def = canManageDefaults();
+      const week = homeWeek(), top = Math.max(1, ...week.map(d => d.n)), sum = week.reduce((n, d) => n + d.n, 0);
+      const seg = (label, list, cur, click) => `<div role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" aria-pressed="${String(v) === String(cur)}" onclick="${click(v)}">${t}</button>`).join('')}</div>`;
+      return `
+        <section class="th-z th-les"><div class="th-zh"><h2>수업</h2><span>${escapeHtml(grade)} ${escapeHtml(cls)}반 · ${people.length}명</span>
+          <div class="th-pick">${seg('학년', ALL_GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, g]), grade, v => `pickHomeClass('${v}')`)}${seg('반', classListForGrade(grade).map(c => [c, c + '반']), cls, v => `pickHomeClass('${grade}','${v}')`)}</div></div>
+          <div class="th-g">
+            <article class="th-c is-big" id="th-status">${homeStatusHtml()}</article>
+            <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">배정된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-sub')}</div></article>
+            <article class="th-c">${homeHeadHtml('exam', '단어시험', '시작부터 채점까지')}<p class="th-info" id="th-last-exam">${homeLastHtml('exam')}</p>${family ? '' : `<div class="th-act">${homeBtn('시험 준비', 'exam', 'th-main')}${homeBtn('지난 결과', 'examR', 'th-sub')}</div>`}</article>
+            <article class="th-c">${homeHeadHtml('battle', '퀴즈 대결', '반 전체가 함께 겨뤄요')}<p class="th-info" id="th-last-battle">${homeLastHtml('battle')}</p><div class="th-act">${homeBtn('대결 준비', 'battle', 'th-main')}${homeBtn('지난 결과', 'battleR', 'th-sub')}</div></article>
+          </div></section>
+        <section class="th-z th-set"><div class="th-zh"><h2>설정</h2><span>세트와 학생, 기록을 관리해요</span></div>
+          <div class="th-g">
+            <article class="th-c">${homeHeadHtml('words', '단어 관리', '단어 세트', teacherSets('word').length, '세트')}${homeLinks([['세트 할당', 'words:assign'], ['추가·수정', 'words:manage'], ['기준점수', 'words:pass'], ...(def ? [['기본 세트', 'words:default']] : [])])}</article>
+            <article class="th-c">${homeHeadHtml('sentences', '문장 관리', '본문과 대화문', teacherSets('sentence').length, '세트')}${homeLinks([['세트 할당', 'sentences:assign'], ['추가·수정', 'sentences:manage'], ...(def ? [['기본 세트', 'sentences:default']] : []), ['기준점수', 'sentences:pass'], ['빈칸 제외', 'sentences:blank']])}</article>
+            <article class="th-c">${homeHeadHtml('students', '학생·비번', '명단과 비밀번호', (state.students || []).length, '명')}${homeLinks([['비밀번호 초기화', 'st:reset'], ['학생 등록', 'st:add'], ['명단 붙여넣기', 'st:paste'], ['전체 명단', 'st:list']])}</article>
+            <article class="th-c is-wide ${admin ? '' : 'is-all'}">${homeHeadHtml('results', '결과 리포트', '최근 7일 학습 기록', sum, '건')}<div class="th-res">
+              <div class="th-days">${week.map((d, i) => `<div class="${i === 6 ? 'is-today' : ''}"><i style="height:${Math.round(d.n / top * 100)}%"></i><span>${d.n}</span><span>${d.label}</span></div>`).join('')}</div>
+              ${homeLinks([['학생별 기록', 'results:student'], ['세트별 기록', 'results:set'], ['전체 기록', 'results:list'], ['CSV 내려받기', 'csv']])}</div></article>
+            ${admin ? `<article class="th-c">${homeHeadHtml('admin', '배정·계정', '관리자에게만 보여요')}<p class="th-info">선생님마다 담당 학급을 정하고 계정을 관리해요.</p>${homeLinks([['학급 배정', 'admin:top'], ['교사 계정', 'admin:add']])}</article>` : ''}
+          </div></section>`;
+    }
+    function renderTeacherHome() { return `<div class="th" id="t-home">${homeInner()}</div>`; }
+    function paintHome() {
+      const el = document.getElementById('t-home');
+      if (!el) return render();
+      const at = document.activeElement && el.contains(document.activeElement) ? [...el.querySelectorAll('button')].indexOf(document.activeElement) : -1;
+      el.innerHTML = homeInner();
+      const b = at < 0 ? null : el.querySelectorAll('button')[at];
+      if (b) b.focus({ preventScroll: true });
+    }
+    // 메뉴로 들어간 뒤: 맨 위로, 또는 제목이 있는 곳으로
+    function homeLand(heading) {
+      const h = heading && [...document.querySelectorAll('#app h3')].find(x => x.textContent.includes(heading));
+      if (h) { h.style.scrollMarginTop = '130px'; h.scrollIntoView({ block: 'start' }); return; }
+      const top = document.querySelector('#app header');
+      window.scrollTo(0, 0);
+      for (let p = top && top.parentElement; p; p = p.parentElement) p.scrollTop = 0;
+    }
+    function homeGo(what) {
+      const { grade, cls } = homeClass(), [menu, sub] = what.split(':');
+      const open = (tab, heading) => { selectTeacherTab(tab); homeLand(heading); };
+      if (menu === 'live' || menu === 'status') {
+        const w = state.watch || (state.watch = { grade: '', cls: '', on: false, data: {} });
+        if (menu === 'live' && w.on) return void __watch.stop();
+        if (!w.on) { w.grade = grade === FAMILY_GRADE ? '' : grade; w.cls = w.grade ? cls : ''; }
+        return menu === 'live' ? void __watch.start() : open('status');
+      }
+      if (menu === 'slideW' || menu === 'slideS') {
+        Object.assign(state, { slideKind: menu === 'slideS' ? 'sentence' : 'word', slideGrade: grade, slideClassNum: cls });
+        return open('slides');
+      }
+      if (menu === 'exam' || menu === 'examR') { __exam.open(grade, cls, menu === 'examR'); return open('exam'); }
+      if (menu === 'battle' || menu === 'battleR') {
+        const b = state.battle || (state.battle = { grade: '', cls: '', set: '', n: 20, sec: 5, kind: 'word' });
+        if (b.grade !== grade || String(b.cls) !== cls) Object.assign(b, { grade, cls, set: '' });
+        b.view = menu === 'battleR' ? 'result' : 'new';
+        return open('battle');
+      }
+      if (menu === 'words' || menu === 'sentences') {
+        state[menu === 'words' ? 'wordSub' : 'sentSub'] = sub;
+        if (sub === 'assign') Object.assign(state, { assignGrade: grade, assignClass: cls, assignAll: false });
+        return open(menu);
+      }
+      if (menu === 'st') {
+        if (sub === 'reset') Object.assign(state, { rosterGradeFilter: grade, rosterClassFilter: cls });
+        if (sub === 'list') Object.assign(state, { rosterGradeFilter: '전체', rosterClassFilter: '전체' });
+        return open('students', { reset: '등록된 학생 명단', list: '등록된 학생 명단', paste: '명단 일괄 붙여넣기' }[sub]);
+      }
+      if (menu === 'results') { state.reportView = sub; return open('results'); }
+      if (menu === 'csv') {
+        Object.assign(state, { reportGradeFilter: '전체', reportClassFilter: '전체', reportStageFilter: '전체', reportSearchQuery: '' });
+        return exportResultsToCsv();
+      }
+      if (menu === 'admin') return open('admin', sub === 'add' ? '교사 추가' : '');
+    }
+
+    // 콘솔 메뉴: 첫 화면 / 수업 / 설정
     const LESSON_TABS = ['status', 'slides', 'exam', 'battle'];
     function renderTeacherNav(tabs) {
       const lesson = LESSON_TABS.includes(state.teacherTab);
-      const shown = lesson ? LESSON_TABS.map(id => tabs.find(t => t.id === id)).filter(Boolean) : tabs.filter(t => !LESSON_TABS.includes(t.id));
-      const names = { students: '학생·비번', words: '단어 관리', sentences: '문장 관리', results: '결과 리포트', admin: '배정·계정' };
-      const group = (on, label, icon, first) => `<button type="button" aria-pressed="${on}" onclick="${on ? '' : `selectTeacherTab('${first}')`}" class="btn-tap py-2.5 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 ${on ? 'bg-[#FF7014] text-white shadow-sm' : 'text-[#78675E]'}"><i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span></button>`;
-      return `<div class="space-y-2">
-        <div class="grid grid-cols-2 gap-1.5 bg-white border border-[#F5DEC8] p-1 rounded-2xl">${group(lesson, '수업', 'presentation', 'status')}${group(!lesson, '설정', 'settings', 'students')}</div>
-        <div class="grid ${shown.length > 4 ? 'grid-cols-5' : 'grid-cols-4'} gap-1 bg-[#FFE8D4]/75 p-1.5 rounded-2xl">${shown.map(t => `<button type="button" onclick="selectTeacherTab('${t.id}')" class="btn-tap min-w-0 py-2 px-0.5 rounded-xl text-[11px] sm:text-xs font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1 ${state.teacherTab === t.id ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E]'}"><i data-lucide="${t.icon}" class="w-4 h-4 shrink-0"></i><span class="max-w-full truncate">${names[t.id] || t.label}</span></button>`).join('')}</div>
-      </div>`;
+      const info = {
+        status: ['실시간 현황', '지금 공부하는 모습을 지켜봐요'], slides: ['슬라이드', '화면에 띄워 함께 봐요'], exam: ['단어시험', '시작부터 채점까지'], battle: ['퀴즈 대결', '반 전체가 함께 겨뤄요'],
+        words: ['단어 관리', '단어 세트를 만들고 반에 할당해요'], sentences: ['문장 관리', '본문과 대화문 세트를 관리해요'], students: ['학생·비번', '명단과 비밀번호를 관리해요'], results: ['결과 리포트', '학생이 남긴 학습 기록이에요'], admin: ['배정·계정', '선생님의 담당 학급과 계정을 관리해요']
+      };
+      const ids = (lesson ? LESSON_TABS : ['words', 'sentences', 'students', 'results', 'admin']).filter(id => tabs.some(t => t.id === id));
+      const [title, desc] = info[state.teacherTab] || ['', ''];
+      return `<div class="td-top ${lesson ? 'is-les' : ''}"><div class="td-in">
+        <button type="button" class="btn-tap td-back" onclick="selectTeacherTab('home');homeLand()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>첫 화면</button>
+        <div class="td-title"><span class="th-i"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICONS[state.teacherTab] || ''}</svg></span><div><h2>${title}</h2><p>${desc}</p></div></div>
+        <nav class="td-menu" aria-label="${lesson ? '수업' : '설정'} 메뉴">${ids.map(id => `<button type="button" class="btn-tap" ${state.teacherTab === id ? 'aria-current="page"' : ''} onclick="openSibling('${id}')">${info[id][0]}</button>`).join('')}</nav>
+      </div></div>`;
     }
 
-    function selectTeacherTab(id) {
+    // 옆 메뉴로 이동: 수업 메뉴끼리는 고른 반을 그대로 이어 줌
+    function openSibling(id) {
+      if (id === state.teacherTab) return;
+      if (!LESSON_TABS.includes(id)) { selectTeacherTab(id); return homeLand(); }
+      homeGo(id === 'slides' ? (state.slideKind === 'sentence' ? 'slideS' : 'slideW') : id);
+    }
+    function setLessonClass(menu, g, c) {
+      const cls = c || String(classListForGrade(g)[0] || '1');
+      state.homeGrade = g; state.homeCls = cls;
+      try { localStorage.setItem('oe_home_class', g + '|' + cls); } catch (e) {}
+      if (menu === 'slides') { state.slideGrade = g; state.slideClassNum = cls; }
+      if (menu === 'battle' && state.battle) Object.assign(state.battle, { grade: g, cls, set: '' });
+      if (menu === 'status' && state.watch && !state.watch.on) { state.watch.grade = g; state.watch.cls = cls; }
+      if (menu !== 'exam') render();
+    }
+    function classPick(menu, g, c, grades) {
+      const row = (label, list, cur, click) => `<div role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" aria-pressed="${String(v) === String(cur)}" onclick="${click(v)}">${t}</button>`).join('')}</div>`;
+      return `<div class="td-pick">${row('학년', grades.filter(x => classListForGrade(x).length).map(x => [x, x]), g, v => `setLessonClass('${menu}','${v}')`)}${g ? row('반', classListForGrade(g).map(x => [x, x + '반']), c, v => `setLessonClass('${menu}','${g}','${v}')`) : ''}</div>`;
+    }
+
+function selectTeacherTab(id) {
       state.teacherTab = id;
+      if (id === 'home') _homeLast = {};
       render();
       if (id === 'results') refreshResultsFromServer();
       if (id === 'admin') adminLoadTeachers(true);
@@ -6974,6 +7276,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       if (state.previewMode) return exitPreview();
       clearTimers();
       state.screen = 'teacher';
+      state.teacherTab = 'home';
       if (!state.teacherUnlocked) {
         const saved = await FB.restoreTeacher();      // 저장된 로그인이 있으면 비밀번호 없이 바로 입장
         if (saved && state.screen === 'teacher') { onTeacherUnlocked(saved, false); return; }
@@ -9873,7 +10176,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           <header class="sticky top-0 z-20 bg-[#FFF6EE] px-4 md:px-7 py-3 border-b border-[#F5DEC8] flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="shrink-0 w-9 h-9 rounded-xl bg-[#FF8A3D] text-white flex items-center justify-center">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                <i data-lucide="presentation" class="w-5 h-5"></i>
               </div>
               <div class="min-w-0">
                 <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">orange ENGLISH · 선생님 화면</h2>
@@ -9900,21 +10203,19 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             </div>
           </header>
 
-          <div class="px-5 md:px-7 pt-3.5 max-w-5xl w-full mx-auto">
-            ${renderTeacherNav(tabs)}
-          </div>
+          ${state.teacherTab === 'home' ? renderTeacherHome() : renderTeacherNav(tabs)}
 
-          <div class="px-5 md:px-7 pt-4 max-w-5xl w-full mx-auto space-y-4">
+          <div class="td space-y-4">
             ${state.teacherTab === 'exam' ? '<div id="exam-tab"></div>' : ''}
 ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             ${state.teacherTab === 'words' ? renderTeacherWordsTab() : ''}
             ${state.teacherTab === 'slides' ? renderTeacherSlidesTab() : ''}
-            ${LESSON_TABS.includes(state.teacherTab) ? '' : `<div class="order-last text-center pt-2">${(function () { const b = FB.bundleBytes(); const si = FB.setInfo(); const kb = Math.round(b / 1024); const warn = b > FB.BUNDLE_WARN, near = b > 200000; const ver = ' · 버전 ' + APP_BUILD; let head; if (si.split === true) head = `세트 ${si.count}개(세트별 저장) · 설정 ${kb}KB`; else if (si.split === false) head = `세트·설정 데이터 ${kb}KB / 권장 250KB 이하 (옛 저장 방식)`; else head = '데이터 확인 중'; return `<p class="text-[11px] font-bold ${warn ? 'text-rose-600' : (near ? 'text-amber-600' : 'text-[#A8978C]')}">${head}${warn ? (si.split ? ' · 설정 데이터가 커졌어요. 정리가 필요합니다' : ' · 세트가 많아졌어요. 문서 분리가 필요합니다') : ''}${ver}</p>`; })()}</div>`}
             ${state.teacherTab === 'status' ? renderTeacherStatusTab() : ''}
             ${state.teacherTab === 'battle' ? renderTeacherBattleTab() : ''}
             ${state.teacherTab === 'sentences' ? renderTeacherSentencesTab() : ''}
             ${state.teacherTab === 'results' ? renderTeacherResultsTab() : ''}
             ${state.teacherTab === 'admin' ? renderTeacherAdminTab() : ''}
+            ${LESSON_TABS.includes(state.teacherTab) ? '' : `<div class="order-last text-center pt-2">${(function () { const b = FB.bundleBytes(); const si = FB.setInfo(); const kb = Math.round(b / 1024); const warn = b > FB.BUNDLE_WARN, near = b > 200000; const ver = ' · 버전 ' + APP_BUILD; let head; if (si.split === true) head = `세트 ${si.count}개(세트별 저장) · 설정 ${kb}KB`; else if (si.split === false) head = `세트·설정 데이터 ${kb}KB / 권장 250KB 이하 (옛 저장 방식)`; else head = '데이터 확인 중'; return `<p class="text-[11px] font-bold ${warn ? 'text-rose-600' : (near ? 'text-amber-600' : 'text-[#A8978C]')}">${head}${warn ? (si.split ? ' · 설정 데이터가 커졌어요. 정리가 필요합니다' : ' · 세트가 많아졌어요. 문서 분리가 필요합니다') : ''}${ver}</p>`; })()}</div>`}
           </div>
         </div>
       `;
@@ -9959,7 +10260,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const sel = (k, label, list) => `<select aria-label="${label}" onchange="state.battle.${k}=this.value;${k === 'grade' ? "state.battle.cls='';state.battle.set='';" : k === 'cls' ? "state.battle.set='';" : ''}render()" class="w-full p-3 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${b[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${escapeHtml(String(v))}" ${String(b[k]) === String(v) ? 'selected' : ''}>${escapeHtml(String(t))}</option>`).join('')}</select>`;
       const sets = b.grade && b.cls ? (b.kind === 'sentence' ? getSentenceSetsForStudent : getAssignedSetsForStudent)({ grade: b.grade, classNum: b.cls }) : [];
       const view = b.view || 'new';
-      return `<div class="space-y-3">${consoleHead('퀴즈 대결', '실시간 대결을 열고 반별로 겨뤄요')}
+      return `<div class="space-y-3">
         ${consoleSeg([['new', '새 대결'], ['saved', '저장한 문제'], ['result', '대결 결과']], view, 'state.battle.view')}
         ${consolePick(b, ['grade', 'cls'], 'state.battle')}
         <div class="ex-tab space-y-3 ${view === 'new' ? '' : 'hidden'}">
@@ -9996,7 +10297,6 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
 
     function renderTeacherStatusTab() {
       const w = state.watch || (state.watch = { grade: '', cls: '', on: false, data: {} });
-      const sel = (k, label, list) => `<select aria-label="${label}" ${w.on ? 'disabled' : ''} onchange="state.watch.${k}=this.value;${k === 'grade' ? "state.watch.cls='';" : ''}render()" class="flex-1 min-w-0 ${w.on ? 'p-1.5 border' : 'p-3 border-2'} rounded-xl bg-white border-[#F5DEC8] text-sm font-extrabold"><option value="" disabled ${w[k] ? '' : 'selected'}>${label} 선택</option>${list.map(([v, t]) => `<option value="${v}" ${String(w[k]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
       const digit = v => String(v).replace(/\D/g, '');
       const people = w.cls ? (state.students || []).filter(x => digit(x.grade) === digit(w.grade) && digit(x.classNum) === digit(w.cls)).sort((a, b) => digit(a.number) - digit(b.number)) : [];
       const count = { on: 0, idle: 0, off: 0 };
@@ -10014,27 +10314,19 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           <div class="truncate">${today ? `암기 ${n.mem ? n.mem.join('/') : '–'} · ${n.q ? `${n.q}문제 ${Math.round(n.ok / n.q * 100)}%` : '0문제'}` : '–'}</div>
           <div style="height:3px;margin-top:3px;border-radius:2px;background:#FFE8D4;overflow:hidden"><div style="width:${pct}%;height:100%;background:#5E9E22"></div></div></div>`;
       }).join('');
-      return `<div id="status-tab" class="space-y-2">${w.on ? '' : consoleHead('실시간 현황', '학급을 골라 학습 상태를 지켜봐요')}<div class="bg-white rounded-2xl border border-[#F5DEC8] ${w.on ? 'p-2 flex flex-wrap items-center gap-2' : 'p-4 space-y-2.5'}"><h3 class="${w.on ? 'text-sm' : 'text-base'} font-extrabold">${w.on ? '실시간 현황' : '1. 학년/반 선택'}</h3>
-        <div class="flex gap-2 ${w.on ? 'flex-1 min-w-[180px]' : ''}">${sel('grade', '학년', GRADE_LIST.filter(g => classListForGrade(g).length).map(g => [g, gradeLabelForDisplay(g)]))}${w.grade ? sel('cls', '반', classListForGrade(w.grade).map(c => [c, c + '반'])) : ''}</div>
+      return `<div id="status-tab" class="space-y-2"><div class="bg-white rounded-2xl border border-[#F5DEC8] ${w.on ? 'p-2 flex flex-wrap items-center gap-2' : 'p-4 space-y-2.5'}"><h3 class="${w.on ? 'text-sm' : 'text-base'} font-extrabold">${w.on ? `${escapeHtml(w.grade)} ${escapeHtml(w.cls)}반을 지켜보는 중` : '학년/반 선택'}</h3>
+        ${w.on ? '<span class="flex-1"></span>' : classPick('status', w.grade, w.cls, GRADE_LIST)}
         ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap rounded-xl font-extrabold ${w.on ? 'px-3 py-2 text-xs' : 'w-full py-3'} ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
         <p class="${w.on ? 'hidden' : ''} text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 화면을 벗어나거나 5분 이상 멈춘 학생이 오늘 푼 문제가 30개 이하이면 경고음과 팝업으로 알립니다. 30분 뒤 자동으로 꺼집니다.</p></div>
         ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">${cards}</div>` : ''}</div>`;
     }
 
-    // 단어시험과 같은 모양: 주황 머리 + 학년/반 선택, 두 칸 전환 버튼
-    function consoleHead(title, desc) {
-      return `<div class="ex-tab"><div class="ex-head"><div><b>${title}</b><small>${desc}</small></div></div></div>`;
-    }
+    // 수업 메뉴 공통: 학년/반 선택, 전환 버튼
     function consolePick(st, key, obj) {
-      const [g, c] = key;
-      const sel = (field, label, list, change, off) => `<select aria-label="${label} 선택" ${off ? 'disabled' : ''} onchange="${change};render()" class="w-full min-w-0 p-3 rounded-xl bg-white border-2 border-[#F5DEC8] text-sm font-extrabold text-[#2A221E]"><option value="" disabled ${st[field] ? '' : 'selected'}>${label}</option>${list.map(([v, t]) => `<option value="${v}" ${String(st[field]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
-      const grades = [...GRADE_LIST, FAMILY_GRADE].filter(x => classListForGrade(x).length).map(x => [x, gradeLabelForDisplay(x)]);
-      const classes = st[g] ? classListForGrade(st[g]).map(x => [x, x + '반']) : [];
-      return `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-base font-extrabold text-[#2A221E]">1. 학년/반 선택</h3><div class="grid grid-cols-2 gap-2.5">
-        ${sel(g, '학년', grades, `${obj}.${g}=this.value;${obj}.${c}=this.value==='가정'?classListForGrade(this.value)[0]:''`)}${sel(c, '반', classes, `${obj}.${c}=this.value`, !st[g])}</div></div>`;
+      return `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-base font-extrabold text-[#2A221E]">1. 학년/반 선택</h3>${classPick(obj === 'state' ? 'slides' : 'battle', st[key[0]], st[key[1]], ALL_GRADE_LIST)}</div>`;
     }
     function consoleSeg(items, current, set) {
-      return `<div class="grid ${items.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded-2xl bg-[#FFE8D4]">${items.map(([v, t]) => `<button type="button" aria-pressed="${current === v}" onclick="${set}='${v}';render()" class="btn-tap py-2.5 rounded-xl text-sm font-extrabold ${current === v ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E]'}">${t}</button>`).join('')}</div>`;
+      return `<div class="td-seg">${items.map(([v, t]) => `<button type="button" aria-pressed="${current === v}" onclick="${set}='${v}';render()" class="btn-tap">${t}</button>`).join('')}</div>`;
     }
 
     function battleHistory(b) {
@@ -10058,7 +10350,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const cards = sets.map(x => `<div class="flex items-center justify-between gap-2 p-4 rounded-2xl bg-white border-2 border-[#F5DEC8]">
         <div class="min-w-0"><div class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}</div><div class="text-[11px] font-bold text-[#78675E]">${isSent ? (x.sentences || []).length + '문장' : (x.words || []).length + '단어'}</div></div>
         <button type="button" onclick="openSlides('${escapeHtml(x.id)}', ${isSent})" class="btn-tap shrink-0 px-4 py-2.5 rounded-xl bg-[#FF8A3D] text-white text-sm font-extrabold">▶ 실행</button></div>`).join('');
-      return `<div class="space-y-3">${consoleHead('슬라이드', '학급을 고르고 세트를 실행해요')}
+      return `<div class="space-y-3">
         ${consoleSeg([['word', '단어'], ['sentence', '문장']], kind, 'state.slideKind')}
         ${consolePick(state, ['slideGrade', 'slideClassNum'], 'state')}
         ${cards || `<p class="p-6 rounded-2xl bg-white border border-[#F5DEC8] text-center text-xs font-bold text-[#78675E]">${picked ? '이 학급에 배정된 세트가 없어요.' : '위에서 학년과 반을 선택해 주세요.'}</p>`}</div>`;
@@ -10211,16 +10503,13 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // ======================= 교사: 공통 UI 조각 =======================
     function teacherSubNav(stateKey, active, items) {
       return `
-        <div class="grid ${items.length > 3 ? 'grid-cols-2 sm:grid-cols-' + items.length : 'grid-cols-3'} gap-1.5 bg-white border border-[#F5DEC8] rounded-[18px] p-1.5">
+        <div class="td-seg">
           ${items.map(it => `
             <button
               type="button"
               onclick="state.${stateKey} = '${it.id}'; render();"
-              class="btn-tap py-2.5 px-2 rounded-[13px] text-xs font-extrabold flex items-center justify-center gap-1.5 ${
-                active === it.id ? 'bg-[#FF8A3D] text-white' : 'bg-[#FFF6EE] text-[#78675E] hover:text-[#2A221E]'
-              }">
-              <i data-lucide="${it.icon}" class="w-3.5 h-3.5 shrink-0"></i>
-              <span class="truncate">${it.label}</span>
+              aria-pressed="${active === it.id}" class="btn-tap">
+              ${it.label}
             </button>
           `).join('')}
         </div>
@@ -10418,9 +10707,8 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       return `
         <div class="space-y-4">
           ${teacherSubNav('wordSub', sub, [
-            { id: 'manage', label: '단어·세트 추가/관리', icon: 'plus-circle' },
-            { id: 'pass', label: '기준점수 관리', icon: 'target' },
-            { id: 'assign', label: '세트 할당', icon: 'layers' }, ...(canManageDefaults() ? [{ id: 'default', label: '기본 세트 관리', icon: 'star' }] : [])
+            { id: 'assign', label: '세트 할당' }, { id: 'manage', label: '추가·수정' }, { id: 'pass', label: '기준점수' },
+            ...(canManageDefaults() ? [{ id: 'default', label: '기본 세트' }] : [])
           ])}
           ${sub === 'manage' ? renderWordManageView() : ''}
           ${sub === 'pass' ? renderWordPassView() : ''}
@@ -10677,10 +10965,8 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       return `
         <div class="space-y-4">
           ${teacherSubNav('sentSub', sub, [
-            { id: 'manage', label: '문장·문장세트 추가/관리', icon: 'plus-circle' },
-            { id: 'pass', label: '기준점수 관리', icon: 'target' },
-            { id: 'assign', label: '세트 할당', icon: 'layers' }, ...(canManageDefaults() ? [{ id: 'default', label: '기본 세트 관리', icon: 'star' }] : []),
-            { id: 'blank', label: '빈칸 제외 단어', icon: 'ban' }
+            { id: 'assign', label: '세트 할당' }, { id: 'manage', label: '추가·수정' }, ...(canManageDefaults() ? [{ id: 'default', label: '기본 세트' }] : []),
+            { id: 'pass', label: '기준점수' }, { id: 'blank', label: '빈칸 제외' }
           ])}
           ${sub === 'manage' ? renderSentenceManageView() : ''}
           ${sub === 'pass' ? renderSentencePassView() : ''}
@@ -11142,10 +11428,10 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         : 0;
 
       const viewToggle = `
-        <div class="grid grid-cols-3 gap-1.5 bg-[#FFE8D4]/75 p-1.5 rounded-2xl">
+        <div class="td-seg">
           ${[['list', '전체 기록'], ['student', '학생별 기록'], ['set', '세트별 기록']].map(([id, label]) => `
             <button type="button" onclick="state.reportView = '${id}'; render();"
-              class="btn-tap py-2 rounded-xl text-xs font-extrabold ${state.reportView === id || (id === 'list' && !['student', 'set'].includes(state.reportView)) ? 'bg-white text-[#FF7014] shadow-xs' : 'text-[#78675E]'}">${label}</button>
+              aria-pressed="${state.reportView === id || (id === 'list' && !['student', 'set'].includes(state.reportView))}" class="btn-tap">${label}</button>
           `).join('')}
         </div>
       `;
@@ -11465,7 +11751,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.3';
+    const APP_BUILD = '2027-01-01.4';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11743,8 +12029,9 @@ async function teacher() {
   const opts = (list, on, unit) => list.map(v => `<option value="${v}" ${v === on ? 'selected' : ''}>${v}${unit}</option>`).join('');
   panel.innerHTML = `<div class="ex-head"><div><b>단어시험</b><small>세트별로 출제하고 결과를 확인해요</small></div><span class="ex-pick"><select id="gr1" aria-label="학년 선택">${opts(grades, G, '학년')}</select><select id="cl1" aria-label="반 선택">${opts(bans, C, '반')}</select></span></div>
     <div class="ex-sub">${['출제', '결과 조회'].map(t => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div><div id="body"><div class="ex-sec">불러오는 중</div></div>`;
-  $('#gr1').onchange = (e) => { K = classes.find(k => k.startsWith(`g${e.target.value}-`)); teacher(); };
-  $('#cl1').onchange = (e) => { K = `g${G}-c${e.target.value}`; teacher(); };
+  const keepClass = () => { const [g, c] = K.match(/\d+/g); setLessonClass('exam', g + '학년', c); };
+  $('#gr1').onchange = (e) => { K = classes.find(k => k.startsWith(`g${e.target.value}-`)); keepClass(); teacher(); };
+  $('#cl1').onchange = (e) => { K = `g${G}-c${e.target.value}`; keepClass(); teacher(); };
   all('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; teacher(); });
   try {
     const list = (await F.M.getDoc(indexRef())).data()?.list || {};
@@ -12164,7 +12451,21 @@ async function join() {
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
-  window.__exam = { student };
+  window.__exam = {
+  student,
+  // 선생님 첫 화면에서 학급을 정해 열기
+  open: (g, c, results) => {
+    const k = num(g) ? `g${num(g)}-c${num(c)}` : K, t = results ? '결과 조회' : '출제';
+    if (k === K && t === tab) return;   // 같은 반이면 만들던 문제를 그대로 둠
+    K = k; tab = t;
+    if (panel) { if (root === panel) close(); panel.innerHTML = ''; }
+  },
+  // 마지막으로 채점한 시험 (문서 1개 읽기)
+  last: (g, c) => !F ? null : F.M.getDoc(F.M.doc(F.dbT, 'exams', `g${num(g)}-c${num(c)}_index`)).then(d => {
+    const e = Object.values(d.data()?.list || {}).filter(x => x.rows && x.rows.length).sort((a, b) => b.at - a.at)[0];
+    return e ? { title: e.title, at: e.at, avg: avg(e.rows) } : null;
+  })
+};
 
   // 시험 알림: 로그인한 학생의 홈·학습 화면에 표시
   const bell = document.createElement('button');
@@ -12227,6 +12528,11 @@ async function join() {
   ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { touch = Date.now(); }, true));
   // 화면 전체를 다시 그리지 않고, 내용이 달라졌을 때 현황 상자만 바꿈 (깜빡임 방지)
   const paint = () => {
+    if (state.screen === 'teacher' && state.teacherTab === 'home') {
+      const card = document.getElementById('th-status'), html = homeStatusHtml();
+      if (card && card.dataset.html !== html) { card.innerHTML = html; card.dataset.html = html; }
+      return;
+    }
     if (state.screen !== 'teacher' || state.teacherTab !== 'status') return;
     const el = document.getElementById('status-tab');
     if (!el) return render();
@@ -12693,7 +12999,21 @@ async function join() {
     editor({ title: `${set.title} · ${made.length}문제`, q: made.map(m => m.q), key: made.map(m => m.a) });
   }
 
+  // 최근 30일 대결 결과: 첫 화면에서 한 번 읽어 모든 학급에 함께 씀
+  let recent = null, recentAt = 0;
+  const lastBattle = (g, c) => {
+    if (!F) return null;
+    const { M, dbT } = F, K = `g${num(g)}-c${num(c)}`;
+    if (!recent || Date.now() - recentAt > 300000) {
+      recentAt = Date.now();
+      recent = M.getDocs(M.query(M.collection(dbT, 'battles'), M.where(M.documentId(), '>=', 'rb' + (Date.now() - 30 * 86400000)), M.where(M.documentId(), '<', 's')))
+        .then(s => { const out = []; s.forEach(d => out.push(d.data())); return out.sort((x, y) => y.at - x.at); });
+      recent.catch(() => { recent = null; });
+    }
+    return recent.then(l => { const v = l.find(x => x.type === 'result' && x.K === K && x.rows?.length); return v ? { title: v.title, at: v.at, avg: Math.round(v.rows.reduce((n, r) => n + r.pts, 0) / v.rows.length) } : null; });
+  };
   window.__battle = {
+    last: lastBattle,
     host, join, mine: myLog, save, remove, list, classBoard, preview,
     edit: (i) => editor(state.battle.saved[i]),
     run: (i) => {
