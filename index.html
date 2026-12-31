@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-31.8" />
+  <meta name="app-build" content="2027-01-01.1" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -283,18 +283,18 @@
     /* 첫 화면: 홍보 문구 + 앱 사용법 버튼을 같은 높이로 나란히 (칸이 좁으면 위아래로) */
     .home-top { container-type: inline-size; }
     .home-row { display: grid; gap: 10px; }
-    .home-promo { display: grid; align-content: center; min-width: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F5DEC8; box-shadow: 0 6px 20px -4px rgba(42, 34, 30, 0.06); color: #78675E; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .home-promo { display: grid; align-content: center; min-width: 0; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F5DEC8; box-shadow: 0 6px 20px -4px rgba(42, 34, 30, 0.06); color: #B84D06; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
     .home-row .guide-btn { max-width: none; }
     @container (min-width: 312px) {
       .home-row { grid-template-columns: minmax(0, 1fr) auto; }
-      .home-promo { font-size: clamp(11px, calc((100cqi - 172px) / 12.4), 18px); padding: 12px; }
+      .home-promo { font-size: clamp(14px, calc((100cqi - 184px) / 7.9), 21px); padding: 10px 14px; }
       .home-row .guide-btn { width: auto; padding: 10px 14px 10px 10px !important; gap: 8px; white-space: nowrap; }
       .home-row .gb-ico { width: 36px !important; height: 36px !important; }
       .home-row .gb-sub, .home-row .gb-arrow { display: none; }
     }
     @container (min-width: 520px) {
       .home-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-      .home-promo { padding: 14px 20px; }
+      .home-promo { padding: 10px 20px; }
       .home-row .guide-btn { padding: 12px 18px !important; gap: 12px; }
       .home-row .gb-ico { width: 44px !important; height: 44px !important; }
       .home-row .gb-sub, .home-row .gb-arrow { display: block; }
@@ -8387,7 +8387,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               </div>
               <h2 class="text-lg font-extrabold text-[#2A221E]">${waiting ? '데이터 수신 중입니다.' : '저장소에 연결할 수 없습니다'}</h2>
               <p class="text-xs text-[#78675E] leading-relaxed">${waiting ? '잠시만 기다려 주세요.' : '학생 명단을 불러오지 못해 로그인할 수 없습니다.<br/>인터넷 연결을 확인한 뒤 다시 시도해 주세요.'}</p>
-              <div class="text-base sm:text-lg font-bold text-[#78675E] max-w-full pt-2">${promoRotator('', 'center')}</div>
+              <div class="text-base sm:text-lg font-bold text-[#78675E] max-w-full pt-2">${promoRotator('', 'center', 'one')}</div>
               ${!waiting && state.syncError ? `<p class="text-[11px] text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 break-all">오류 내용: ${escapeHtml(state.syncError)}</p>` : ''}
               ${waiting ? '' : `<button type="button" onclick="retrySyncNow()" class="btn-tap w-full py-3.5 rounded-2xl bg-[#FF8A3D] hover:bg-[#FF7014] text-white font-extrabold shadow-warm">다시 시도</button>`}
             </div>
@@ -8459,7 +8459,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
 
           <div class="my-auto py-5 grid grid-cols-1 md:grid-cols-12 md:gap-8 md:items-center">
             <div class="home-top md:col-span-12 mb-2.5 md:mb-0"><div class="home-row">
-                <div class="home-promo">${promoRotator('', 'left')}</div>
+                <div class="home-promo">${promoRotator('', 'left', 'two')}</div>
                 ${guideButton()}
               </div></div>
             <div class="md:col-span-5 mb-5 md:mb-0 space-y-2.5">
@@ -11224,14 +11224,18 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       'Vitamin C for your English',
       '매일 한 모금, 영어의 활력'
     ];
-    function promoLineHtml(i) {
+    // 화면 위에 앱 이름이 이미 있는 곳에서는 문구만 (two: 두 줄로 크게, one: 한 줄)
+    const PROMO_BREAKS = ['영어에|상큼함을 더하다', 'Vitamin C|for your English', '매일 한 모금,|영어의 활력'];
+    function promoLineHtml(i, mode = '') {
+      if (mode === 'two') return escapeHtml(PROMO_BREAKS[i]).replace('|', '<br>');
+      if (mode === 'one') return escapeHtml(PROMO_SLOGANS[i]);
       return `${escapeHtml(PROMO_SLOGANS[i])}<br><b class="font-en font-extrabold brand-grad" style="font-size:1.3em;line-height:1.25">orange ENGLISH</b>`;
     }
     // 3개 문구가 4초 간격으로 바뀌는 한 줄 배너. 화면이 다시 그려져도 순서가 이어지도록 시작 위치를 시간으로 맞춤
-    function promoRotator(extraCls = '', align = 'center') {
+    function promoRotator(extraCls = '', align = 'center', mode = '') {
       const off = (Date.now() / 1000) % 12;
-      return `<div class="promo-rot is-${align} ${extraCls}" role="text" aria-label="${escapeHtml(PROMO_SLOGANS.map(t => t + ' orange ENGLISH').join(' / '))}">${
-        PROMO_SLOGANS.map((_, i) => `<span style="animation-delay:${(i * 4 - off).toFixed(2)}s">${promoLineHtml(i)}</span>`).join('')
+      return `<div class="promo-rot is-${align} ${extraCls}" role="text" aria-label="${escapeHtml(PROMO_SLOGANS.map(t => mode ? t : t + ' orange ENGLISH').join(' / '))}">${
+        PROMO_SLOGANS.map((_, i) => `<span style="animation-delay:${(i * 4 - off).toFixed(2)}s">${promoLineHtml(i, mode)}</span>`).join('')
       }</div>`;
     }
 
@@ -11392,7 +11396,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-31.8';
+    const APP_BUILD = '2027-01-01.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
