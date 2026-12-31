@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>오렌지 잉글리시 사용법</title>
-<meta name="claude:search" content="중학생을 위한 영어 단어·문장 학습 앱 '오렌지 잉글리시' 사용 설명서. 로그인, 단어 4단계(암기·선택·쓰기·퀴즈), 문장 4단계, 오답 노트, 홈 화면에 추가하는 방법, 문제 해결을 작은 앱 화면 그림과 함께 안내한다. 살구색 바탕에 오렌지 그림과 눌러 볼 수 있는 휴대폰 모형이 있다. 학생용 매뉴얼, 앱 가이드.">
+<meta name="claude:search" content="중학생을 위한 영어 단어·문장 학습 앱 '오렌지 잉글리시' 사용 설명서. 로그인, 단어 4단계(암기·선택·쓰기·퀴즈), 영영 도전, 문장 4단계, 오답 노트, 홈 화면에 추가하는 방법, 문제 해결을 작은 앱 화면 그림과 함께 안내한다. 살구색 바탕에 오렌지 그림과 눌러 볼 수 있는 휴대폰 모형이 있다. 학생용 매뉴얼, 앱 가이드.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -70,6 +70,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tag{background:var(--pill);color:var(--deep);border-radius:12px;padding:2px 10px;font-size:13px;font-weight:500}
 .note{margin-top:26px;display:flex;gap:16px;align-items:center;background:var(--pill);border-radius:24px;padding:20px 24px}
 .note svg{flex:none;width:44px}
+.more{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px clamp(24px,4vw,48px);align-items:center}
+.more>div>h3{font-size:21px}.more>div>p{color:var(--soft);margin-top:10px}.more>div b{color:var(--ink)}.more .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m.g{background:linear-gradient(165deg,#eef6e2,#cfe4b2)}.m.g .u{border-color:#6ea73c}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,80px)}
 .duo h2+p{margin-top:12px}.duo p{color:var(--soft)}.duo p+p{margin-top:10px}.duo p b{color:var(--ink)}
 .num{counter-reset:n;margin-top:14px;display:grid;gap:12px}
@@ -83,8 +86,8 @@ dt svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(32px,6vw,80px);margin-top:28px}
 .qa p{color:var(--soft);margin-top:5px}
 .end{color-scheme:light;color:#33241c;background:linear-gradient(165deg,#ffd9b3,#ffb77a);text-align:center}.end h2{margin-bottom:22px}
-@media(max-width:980px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}#top .in{grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:24px}}
-@media(max-width:680px){#top .in,.cards,.duo,dl,.qa{grid-template-columns:minmax(0,1fr)}.art{overflow-x:clip;margin-inline:-20px;padding:14px 20px 24px}.art>svg{width:470px;left:calc(50% - 170px)}.cards{gap:16px}.note{align-items:flex-start;padding:18px}}
+@media(max-width:980px){.more{grid-template-columns:minmax(0,1fr)}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}#top .in{grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:24px}}
+@media(max-width:680px){#top .in,.cards,.duo,dl,.qa{grid-template-columns:minmax(0,1fr)}.art{overflow-x:clip;margin-inline:-20px;padding:14px 20px 24px}.art>svg{width:470px;left:calc(50% - 170px)}.cards,.more .cards{gap:16px}.more .cards{grid-template-columns:minmax(0,1fr)}.note{align-items:flex-start;padding:18px}}
 </style>
 </head>
 <body>
@@ -131,7 +134,14 @@ dt svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
     <li><div class="m"><span>함께 쓰다</span><span class="w"><span class="u">s</span><span class="u">h</span><span class="u">a</span><span class="u">&nbsp;</span><span class="u">&nbsp;</span></span><div class="r"><span class="k">r</span><span class="k">o</span><span class="k">t</span><span class="k">m</span></div></div><div class="t"><div class="hd"><h3>쓰기</h3><span class="tag">10단어씩</span></div><p>뜻을 보고 철자를 완성해요. ‘4지선택’⁠은 한 글자씩 고르고, ‘키보드’⁠는 직접 써요.</p></div></li>
     <li><div class="m"><span class="time wide" style="background:#fff"></span><span class="w">100점</span><span>뜻 12초, 철자 20초</span></div><div class="t"><div class="hd"><h3>퀴즈</h3><span class="tag">20단어씩</span></div><p>뜻 고르기와 철자 쓰기가 번갈아 나와요. 틀린 문제는 끝에 한 번 더 풀고, 맞히면 점수가 올라가요.</p></div></li>
   </ol>
-  <div class="note"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#6ea73c"/><path d="m13 23 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p>퀴즈는 카드에 적힌 <b>기준 점수(보통 100점)</b>를 받아야 완료돼요. 네 단계를 모두 마치면 카드에 ‘학습완료’⁠가 붙어요.</p></div>
+  <div class="note"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#6ea73c"/><path d="m13 23 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><p>퀴즈는 카드에 적힌 <b>기준 점수(보통 100점)</b>를 받아야 완료돼요. 네 단계를 모두 마치면 카드에 ‘학습완료’&#8288;가 붙어요.</p></div>
+  <div class="more">
+    <div><h3>더 해 보고 싶다면, 영영 도전</h3><p>세트 카드의 초록색 ‘영영’ 버튼을 눌러요. 영어 풀이만 보고 단어를 맞히는 도전이에요. <b>안 해도 학습완료가 되고</b>, 평균 점수에도 들어가지 않아요.</p></div>
+    <ul class="cards">
+      <li><div class="m g"><span>a person who lives near you</span><div class="r"><span class="k ok">neighbor ✓</span><span class="k">gym</span></div></div><div class="t"><h3>고르기</h3><p>풀이에 맞는 단어를 네 개 중에서 골라요. 답을 고르면 뜻이 나와요.</p></div></li>
+      <li><div class="m g"><span>a person who lives near you</span><span class="w"><span class="u">n</span><span class="u">e</span><span class="u">&nbsp;</span><span class="u">&nbsp;</span><span class="u">&nbsp;</span><span class="u">&nbsp;</span><span class="u">&nbsp;</span><span class="u">&nbsp;</span></span></div><div class="t"><h3>쓰기</h3><p>풀이를 보고 단어를 써요. ‘첫 글자’ 힌트를 쓴 단어는 끝에 한 번 더 나와요.</p></div></li>
+    </ul>
+  </div>
 </div></section>
 
 <section class="band"><div class="in">
@@ -208,6 +218,7 @@ const ic=(n,p)=>`<svg viewBox="0 0 24 24" role="img" aria-label="${n}">${p}</svg
 $('btns').innerHTML=[
 ['▶ 슬라이드','단어와 문장을 한 장씩 크게 보며 들어요.'],
 ['전체보기','세트에 있는 단어나 문장을 한눈에 봐요.'],
+['영영','영어 풀이로 단어를 맞히는 도전 과제예요. 다 하면 ✓가 붙어요.'],
 ['1x','발음 속도를 바꿔요. 0.8x는 조금 느려요.'],
 ['US / UK','미국 발음과 영국 발음을 바꿔요.'],
 ['가±','글자 크기를 조절해요.'],
