@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-31.2" />
+  <meta name="app-build" content="2026-12-31.3" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -1216,12 +1216,13 @@ window.FB = (function () {
      ***************************************************************************/
     const GRADE_LIST = ['1학년', '2학년', '3학년'];
     const CLASS_LIST = ['1', '2', '3', '4', '5'];
-    // 가정 학습(딸 전용) 학급: 학교 학생 화면에는 보이지 않고, 숨은 입구로만 접속
+    // 가정 학습 학급(1반·2반, 반마다 할당 따로): 학교 학생 화면에는 보이지 않고, 숨은 입구로만 접속
     const FAMILY_GRADE = '가정';
     const FAMILY_CLASS = '1';
+    const FAMILY_CLASSES = ['1', '2'];
     const ALL_GRADE_LIST = [...GRADE_LIST, FAMILY_GRADE];
     function classListForGrade(g) {
-      return FB.filterClassList(g, g === FAMILY_GRADE ? [FAMILY_CLASS] : CLASS_LIST);
+      return FB.filterClassList(g, g === FAMILY_GRADE ? FAMILY_CLASSES : CLASS_LIST);
     }
     function gradeLabelForDisplay(g) {
       return g === FAMILY_GRADE ? '🏠 가정' : g;
@@ -1237,10 +1238,14 @@ window.FB = (function () {
     function readFamilyModeFlag() {
       try {
         const q = new URLSearchParams(location.search).get('home');
-        if (q === '1') { localStorage.setItem(FAMILY_MODE_KEY, '1'); return true; }
+        if (FAMILY_CLASSES.includes(q)) { localStorage.setItem(FAMILY_MODE_KEY, q); return true; }   // ?home=1 → 가정 1반, ?home=2 → 가정 2반
         if (q === '0') { localStorage.removeItem(FAMILY_MODE_KEY); return false; }
-        return localStorage.getItem(FAMILY_MODE_KEY) === '1';
+        return FAMILY_CLASSES.includes(localStorage.getItem(FAMILY_MODE_KEY));
       } catch (e) { return false; }
+    }
+    // 이 기기에서 마지막으로 고른 가정 반
+    function savedFamilyClass() {
+      try { const c = localStorage.getItem(FAMILY_MODE_KEY); return FAMILY_CLASSES.includes(c) ? c : FAMILY_CLASS; } catch (e) { return FAMILY_CLASS; }
     }
 
     const DEFAULT_CLASS_ASSIGNMENTS = {};
@@ -6633,7 +6638,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     // ===== 학급 배정 관리 (관리자 전용) =====
     function fbClassCodes() {
       const out = [];
-      ALL_GRADE_LIST.forEach(g => (g === FAMILY_GRADE ? [FAMILY_CLASS] : CLASS_LIST).forEach(c => out.push({ code: FB.classCode(g, c), label: g === FAMILY_GRADE ? '가정' : `${g.replace('학년', '')}-${c}`, grade: g, cls: c })));
+      ALL_GRADE_LIST.forEach(g => (g === FAMILY_GRADE ? FAMILY_CLASSES : CLASS_LIST).forEach(c => out.push({ code: FB.classCode(g, c), label: g === FAMILY_GRADE ? `가정-${c}` : `${g.replace('학년', '')}-${c}`, grade: g, cls: c })));
       return out;
     }
     async function adminLoadTeachers(force) {
@@ -6752,7 +6757,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   const allOn = gc.every(c => d.classIds.includes(c.code));
                   return `<div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" onclick="adminToggleGrade('${t.uid}', '${g}')" class="btn-tap w-20 px-2 py-1.5 rounded-lg text-[11px] font-extrabold border ${chip(allOn)}">${escapeHtml(g === FAMILY_GRADE ? '가정' : g)} 전체</button>
-                    ${gc.map(c => `<button type="button" onclick="adminToggleClass('${t.uid}', '${c.code}')" class="btn-tap px-3 py-1.5 rounded-lg text-[11px] font-extrabold border ${chip(d.classIds.includes(c.code))}">${escapeHtml(g === FAMILY_GRADE ? '가정' : c.cls + '반')}</button>`).join('')}
+                    ${gc.map(c => `<button type="button" onclick="adminToggleClass('${t.uid}', '${c.code}')" class="btn-tap px-3 py-1.5 rounded-lg text-[11px] font-extrabold border ${chip(d.classIds.includes(c.code))}">${escapeHtml(c.cls + '반')}</button>`).join('')}
                   </div>`;
                 }).join('')}
               </div>
@@ -7088,7 +7093,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         const assignNow = Boolean(document.getElementById('ws-assign')?.checked);
         if (assignNow) {
         levels.forEach(lv => {
-          classListForGrade(lv).forEach(c => {
+          (lv === FAMILY_GRADE ? [FAMILY_CLASS] : classListForGrade(lv)).forEach(c => {   // 가정은 1반만(2반은 [세트 할당]에서 직접)
             const k = `${lv}-${c}`;
             if (!Array.isArray(state.classAssignments[k])) state.classAssignments[k] = [];
             if (!state.classAssignments[k].includes(setId)) state.classAssignments[k].push(setId);
@@ -8075,8 +8080,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
 
       if (familyMode) {
         state.selectedGrade = FAMILY_GRADE;
-        state.selectedClass = FAMILY_CLASS;
+        if (!state.familyClassPicked) { state.selectedClass = savedFamilyClass(); state.familyClassPicked = true; }
+        if (!FAMILY_CLASSES.includes(String(state.selectedClass))) state.selectedClass = FAMILY_CLASS;
       } else {
+        state.familyClassPicked = false;
         if (!grades.includes(state.selectedGrade)) { state.selectedGrade = '1학년'; state.selectedNumber = ''; }
         if (!classes.includes(state.selectedClass)) state.selectedClass = '1';
       }
@@ -8157,6 +8164,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               <div class="rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] px-4 py-3 flex items-center justify-between gap-2">
                 <div class="text-xs font-extrabold text-[#FF7014]">🏠 가정 학습 모드</div>
                 <button type="button" onclick="setFamilyMode(false)" class="text-[11px] font-bold text-[#78675E] underline">학교 로그인으로</button>
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-[#78675E] mb-2">반 선택</label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${FAMILY_CLASSES.map(c => `
+                    <button type="button" onclick="selectFamilyClass('${c}')"
+                      class="btn-tap py-2.5 rounded-xl text-sm font-extrabold border ${String(state.selectedClass) === c ? 'bg-[#FF8A3D] text-white border-[#FF8A3D] shadow-sm' : 'bg-[#FFF6EE] text-[#2A221E] border-[#F5DEC8] hover:bg-[#FFE8D4]'}">${c}반</button>`).join('')}
+                </div>
               </div>
 
               ` : `
@@ -8281,7 +8296,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     function setFamilyMode(on) {
       state.familyMode = Boolean(on);
       try {
-        if (on) localStorage.setItem(FAMILY_MODE_KEY, '1');
+        if (on) localStorage.setItem(FAMILY_MODE_KEY, savedFamilyClass());
         else localStorage.removeItem(FAMILY_MODE_KEY);
       } catch (e) { /* ignore */ }
       state.selectedNumber = '';
@@ -8289,7 +8304,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       state.studentPwConfirm = '';
       state.studentPwError = '';
       state.studentPwSheetStatus = '';
-      if (on) { state.selectedGrade = FAMILY_GRADE; state.selectedClass = FAMILY_CLASS; }
+      if (on) { state.selectedGrade = FAMILY_GRADE; state.selectedClass = savedFamilyClass(); state.familyClassPicked = true; }
       else { state.selectedGrade = '1학년'; state.selectedClass = '1'; }
       render();
     }
@@ -8315,6 +8330,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       render();
     }
 
+    function selectFamilyClass(c) {
+      try { localStorage.setItem(FAMILY_MODE_KEY, String(c)); } catch (e) { /* ignore */ }
+      selectClass(c);
+    }
     function selectClass(c) {
       state.selectedClass = String(c);
       state.selectedNumber = '';
@@ -9620,7 +9639,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const [g, c] = key;
       const sel = (field, label, list, change, off) => `<select aria-label="${label} 선택" ${off ? 'disabled' : ''} onchange="${change};render()" class="w-full min-w-0 p-3 rounded-xl bg-white border-2 border-[#F5DEC8] text-sm font-extrabold text-[#2A221E]"><option value="" disabled ${st[field] ? '' : 'selected'}>${label}</option>${list.map(([v, t]) => `<option value="${v}" ${String(st[field]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
       const grades = [...GRADE_LIST, FAMILY_GRADE].filter(x => classListForGrade(x).length).map(x => [x, gradeLabelForDisplay(x)]);
-      const classes = st[g] ? classListForGrade(st[g]).map(x => [x, st[g] === FAMILY_GRADE ? '가정' : x + '반']) : [];
+      const classes = st[g] ? classListForGrade(st[g]).map(x => [x, x + '반']) : [];
       return `<div class="bg-white rounded-2xl border border-[#F5DEC8] p-4 space-y-2.5"><h3 class="text-base font-extrabold text-[#2A221E]">1. 학년/반 선택</h3><div class="grid grid-cols-2 gap-2.5">
         ${sel(g, '학년', grades, `${obj}.${g}=this.value;${obj}.${c}=this.value==='가정'?classListForGrade(this.value)[0]:''`)}${sel(c, '반', classes, `${obj}.${c}=this.value`, !st[g])}</div></div>`;
     }
@@ -9677,7 +9696,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                     <option value="1학년">1학년</option>
                     <option value="2학년">2학년</option>
                     <option value="3학년">3학년</option>
-                    <option value="가정">가정 (딸 전용)</option>
+                    <option value="가정">가정</option>
                   </select>
                 </div>
                 <div>
@@ -9748,7 +9767,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                 <option value="1학년" ${state.rosterGradeFilter === '1학년' ? 'selected' : ''}>1학년</option>
                 <option value="2학년" ${state.rosterGradeFilter === '2학년' ? 'selected' : ''}>2학년</option>
                 <option value="3학년" ${state.rosterGradeFilter === '3학년' ? 'selected' : ''}>3학년</option>
-                <option value="가정" ${state.rosterGradeFilter === '가정' ? 'selected' : ''}>🏠 가정(딸 전용)</option>
+                <option value="가정" ${state.rosterGradeFilter === '가정' ? 'selected' : ''}>🏠 가정</option>
               </select>
               <select onchange="state.rosterClassFilter = this.value; render();" class="px-3 py-1.5 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
                 <option value="전체" ${state.rosterClassFilter === '전체' ? 'selected' : ''}>전체 반</option>
@@ -9831,7 +9850,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         <div class="grid grid-cols-3 gap-1.5">
           ${['전체', '학교', '가정'].map(v => `
             <button type="button" onclick="state.setScope='${v}'; render();"
-              class="btn-tap py-1.5 rounded-xl text-[11px] font-extrabold border ${f === v ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#2A221E] border-[#F5DEC8]'}">${v === '가정' ? '🏠 가정(딸 전용)' : (v === '학교' ? '학교 학생용' : '전체')}</button>
+              class="btn-tap py-1.5 rounded-xl text-[11px] font-extrabold border ${f === v ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#2A221E] border-[#F5DEC8]'}">${v === '가정' ? '🏠 가정' : (v === '학교' ? '학교 학생용' : '전체')}</button>
           `).join('')}
         </div>`;
     }
@@ -10657,7 +10676,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         if (assignNow) {
           if (!state.sentenceAssignments || typeof state.sentenceAssignments !== 'object') state.sentenceAssignments = {};
           levels.forEach(lv => {
-            classListForGrade(lv).forEach(c => {
+            (lv === FAMILY_GRADE ? [FAMILY_CLASS] : classListForGrade(lv)).forEach(c => {
               const list = [...sentenceEffectiveIds(lv, c)];
               if (!list.includes(setId)) list.push(setId);
               state.sentenceAssignments[getClassKey(lv, c)] = list;
@@ -11048,7 +11067,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-31.2';
+    const APP_BUILD = '2026-12-31.3';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
