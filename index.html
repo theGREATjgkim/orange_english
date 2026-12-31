@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-31.4" />
+  <meta name="app-build" content="2026-12-31.5" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -273,7 +273,38 @@
 
     /* ===== 확인 팝업: 확인(초기화) 버튼이 다른 요소에 가려지거나 색이 빠져 안 보이는 문제 방지 ===== */
     #modal-backdrop { z-index: 200 !important; }
-    #modal-card .modal-footer { position: relative; z-index: 1; background: #FFFFFF; }
+    #modal-card .modal-footer { position: relative; z-index: 1; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+    /* 첫 화면 윗줄: 글자를 크게 해도 로고와 버튼이 두 줄로 꺾이지 않게 */
+    .app-logo { font-size: min(1.25rem, 4.9vw) !important; white-space: nowrap; }
+    @media (min-width: 640px) { .app-logo { font-size: 1.5rem !important; } }
+    button[onclick="openFontSizeModal()"] { flex: none; white-space: nowrap; font-size: min(0.75rem, 15px) !important; line-height: 1.4 !important; padding: 8px 11px !important; }
+    button[onclick="openFontSizeModal()"] span { font-size: 0.85em !important; }
+    button[onclick="goToTeacher()"] { flex: none; white-space: nowrap; padding: 8px 6px !important; gap: 4px !important; }
+    .stat-row { flex-wrap: wrap; }
+    .stat-row > div { margin-left: auto; white-space: nowrap; }
+    @media (max-width: 639px) { .stat-row > div > div { padding-left: 9px !important; padding-right: 9px !important; } }
+    div:has(> form[onsubmit^="handleStudentLoginSubmit"]) { column-gap: min(2rem, 28px) !important; }
+    div:has(> .head-sync) { gap: 6px !important; }
+    @media (max-width: 380px) { .app-logo { font-size: min(1.25rem, 4.5vw) !important; } button[onclick="goToTeacher()"] svg { display: none; } }
+    @media (max-width: 639px) {
+      .dash-logo { font-size: min(1.05rem, 4.5vw) !important; }
+      header:has(.dash-btns) { padding-left: 18px !important; padding-right: 18px !important; }
+      .dash-btns button { font-size: min(0.75rem, 14px) !important; padding: 8px 9px !important; line-height: 1.4 !important; white-space: nowrap; }
+    }
+    .head-sync { flex: none; width: min(1.75rem, 32px) !important; height: min(1.75rem, 32px) !important; }
+    /* 글자 크기 창: Tailwind가 늦거나 멈춰도 모양이 유지되도록 직접 지정. 조절 버튼은 글자 크기와 상관없이 같은 크기 */
+    #modal-card .fsz-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #modal-card .fsz-step { flex: none; width: 60px; height: 60px; padding: 0; border-radius: 18px; border: 1px solid #F5DEC8; background: #FFF6EE; color: #FF7014; font-size: 18px; font-weight: 800; line-height: 1; white-space: nowrap; }
+    #modal-card .fsz-step.up { border-color: #FF8A3D; background: #FF8A3D; color: #FFFFFF; font-size: 23px; }
+    #modal-card .fsz-step:disabled { opacity: 0.4; }
+    #modal-card .fsz-now { flex: 1; min-width: 0; text-align: center; color: #2A221E; font-size: 20px; font-weight: 800; line-height: 1.35; }
+    #modal-card .fsz-now small { display: block; color: #78675E; font-size: 14px; font-weight: 700; }
+    #modal-card .fsz-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+    #modal-card .fsz-list button { min-height: 44px; padding: 0; border-radius: 13px; border: 1px solid #F5DEC8; background: #FFFFFF; color: #78675E; font-size: 13px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+    #modal-card .fsz-list button.on { border-color: #FF8A3D; background: #FFE8D4; color: #C2500A; }
+    #modal-card .fsz-view { margin-top: 16px; padding: 14px 10px; border-radius: 18px; border: 1px solid #F5DEC8; background: #FFF6EE; text-align: center; }
+    #modal-card .fsz-view b { display: block; color: #2A221E; font-size: 1.25rem; font-weight: 800; line-height: 1.35; }
+    #modal-card .fsz-view span { display: block; margin-top: 4px; color: #78675E; font-size: 0.875rem; font-weight: 700; line-height: 1.5; }
     #modal-card .modal-btn-confirm { background-color: #FF8A3D !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; min-width: 4.5rem; opacity: 1 !important; visibility: visible !important; }
     #modal-card .modal-btn-confirm.is-danger { background-color: #E11D48 !important; border-color: #BE123C !important; }
     /* 구간 목록의 완료 항목: 아이폰에서 흰색으로 보이지 않도록 연한 초록을 직접 지정 */
@@ -1307,23 +1338,15 @@ window.FB = (function () {
         cancelText: '',
         confirmText: '닫기',
         bodyHtml: `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <button type="button" onclick="setFontScaleIdx(${cur - 1})" ${cur === 0 ? 'disabled' : ''} class="btn-tap w-14 h-14 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-[#FF7014] font-extrabold text-base disabled:opacity-40">가-</button>
-              <div class="flex-1 text-center">
-                <div class="text-base font-extrabold text-[#2A221E]">${FONT_SCALE_STEPS[cur].label}</div>
-                <div class="text-xs font-mono font-bold text-[#78675E] mt-0.5">${cur + 1} / ${FONT_SCALE_STEPS.length}</div>
-              </div>
-              <button type="button" onclick="setFontScaleIdx(${cur + 1})" ${cur === FONT_SCALE_STEPS.length - 1 ? 'disabled' : ''} class="btn-tap w-14 h-14 rounded-2xl bg-[#FF8A3D] text-white font-extrabold text-xl disabled:opacity-40">가+</button>
-            </div>
-            <div class="grid grid-cols-5 gap-1.5">
-              ${FONT_SCALE_STEPS.map((st, i) => `<button type="button" onclick="setFontScaleIdx(${i})" class="btn-tap py-2 rounded-xl border text-[11px] font-extrabold ${i === cur ? 'bg-[#FFE8D4] border-[#FFB27D] text-[#FF7014]' : 'bg-white border-[#F5DEC8] text-[#78675E]'}">${st.label}</button>`).join('')}
-            </div>
-            <div class="rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] p-3 text-center">
-              <div class="font-en text-xl font-extrabold text-[#2A221E]">orange ENGLISH</div>
-              <div class="text-sm font-bold text-[#78675E] mt-1">이 크기로 표시됩니다.</div>
-            </div>
-          </div>`
+          <div class="fsz-row">
+            <button type="button" aria-label="글자 작게" onclick="setFontScaleIdx(${cur - 1})" ${cur === 0 ? 'disabled' : ''} class="btn-tap fsz-step">가-</button>
+            <div class="fsz-now">${FONT_SCALE_STEPS[cur].label}<small>${cur + 1} / ${FONT_SCALE_STEPS.length}</small></div>
+            <button type="button" aria-label="글자 크게" onclick="setFontScaleIdx(${cur + 1})" ${cur === FONT_SCALE_STEPS.length - 1 ? 'disabled' : ''} class="btn-tap fsz-step up">가+</button>
+          </div>
+          <div class="fsz-list">
+            ${FONT_SCALE_STEPS.map((st, i) => `<button type="button" onclick="setFontScaleIdx(${i})" aria-pressed="${i === cur}" class="btn-tap ${i === cur ? 'on' : ''}">${st.label}</button>`).join('')}
+          </div>
+          <div class="fsz-view"><b class="font-en">orange ENGLISH</b><span>이 크기로 표시됩니다.</span></div>`
       });
     }
     applyFontScale(getFontScaleIdx());
@@ -7363,7 +7386,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         const R = buildStudentSetCardRenderers([], [], { readonly: true });
         const statBox = (done, total, pct, avg, guide) => `
           <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
-            <div class="flex items-center justify-between gap-2">
+            <div class="stat-row flex items-center justify-between gap-2">
               <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
               <div class="flex items-center gap-1.5 text-right">
                 <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
@@ -8089,7 +8112,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         return `
           <div class="flex-1 flex flex-col justify-between p-5 sm:p-7 md:p-8 animate-pop">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-en text-xl sm:text-2xl font-extrabold tracking-tight text-[#FF7014]">orange ENGLISH</span>
+              <span class="app-logo font-en text-xl sm:text-2xl font-extrabold tracking-tight text-[#FF7014]">orange ENGLISH</span>
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="openFontSizeModal()" aria-label="글자 크기 조절" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] shadow-card">가<span class="text-[10px]">±</span></button>
                 <button type="button" onclick="goToTeacher()" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E] flex items-center gap-1.5 shadow-card">
@@ -8147,7 +8170,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         <div class="flex-1 flex flex-col justify-between p-5 sm:p-7 md:p-8 animate-pop">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span onclick="handleLogoTap()" class="font-en text-xl sm:text-2xl font-extrabold tracking-tight block leading-none text-[#FF7014] select-none">
+              <span onclick="handleLogoTap()" class="app-logo font-en text-xl sm:text-2xl font-extrabold tracking-tight block leading-none text-[#FF7014] select-none">
                 orange ENGLISH
               </span>
             </div>
@@ -8158,7 +8181,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                 onclick="syncFromServer(false)"
                 title="${escapeHtml(statusTitle)}"
                 aria-label="${escapeHtml(statusTitle)}"
-                class="btn-tap w-7 h-7 rounded-full border flex items-center justify-center shadow-xs ${arrowColorClass}">
+                class="head-sync btn-tap w-7 h-7 rounded-full border flex items-center justify-center shadow-xs ${arrowColorClass}">
                 <i data-lucide="rotate-cw" class="w-3.5 h-3.5 ${state.syncing ? 'animate-spin' : ''}"></i>
               </button>
 
@@ -8777,7 +8800,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       return `
         <header class="sticky top-0 z-40 bg-[#FFF6EE] px-5 md:px-7 py-3.5 border-b border-[#F5DEC8] sm:rounded-t-[28px] flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <h1 class="font-en text-[1.05rem] sm:text-2xl font-extrabold tracking-tight text-[#FF7014] leading-none whitespace-nowrap">
+            <h1 class="dash-logo font-en text-[1.05rem] sm:text-2xl font-extrabold tracking-tight text-[#FF7014] leading-none whitespace-nowrap">
               orange ENGLISH
             </h1>
             <p class="text-xs font-bold text-[#78675E] mt-1.5 truncate">
@@ -8789,7 +8812,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ${[['words', '단어', 'book-open'], ['sentences', '문장', 'align-left']].map(([k, t, icon]) => `<button type="button" role="tab" aria-selected="${state.studioTab === k}" onclick="state.studioTab = '${k}'; state.bottomTabVisible = true; render();" class="btn-tap"><i data-lucide="${icon}"></i>${t}</button>`).join('')}
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="dash-btns flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onclick="openFontSizeModal()"
@@ -8834,7 +8857,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           ${state.studioTab === 'words' ? `
             <div class="px-5 md:px-7 pt-4 space-y-4 dash-col">
               <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
-                <div class="flex items-center justify-between gap-2">
+                <div class="stat-row flex items-center justify-between gap-2">
                   <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
                   <div class="flex items-center gap-1.5 text-right">
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
@@ -8889,7 +8912,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           ` : `
             <div class="px-5 md:px-7 pt-4 dash-col space-y-4">
               <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
-                <div class="flex items-center justify-between gap-2">
+                <div class="stat-row flex items-center justify-between gap-2">
                   <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
                   <div class="flex items-center gap-1.5 text-right">
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
@@ -11105,7 +11128,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-31.4';
+    const APP_BUILD = '2026-12-31.5';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
