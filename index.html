@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.2" />
+  <meta name="app-build" content="2027-01-01.3" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -279,7 +279,6 @@
     @media (min-width: 640px) { .app-logo { font-size: 1.5rem !important; } }
     button[onclick="openFontSizeModal()"] { flex: none; white-space: nowrap; font-size: min(0.75rem, 15px) !important; line-height: 1.4 !important; padding: 8px 11px !important; }
     button[onclick="openFontSizeModal()"] span { font-size: 0.85em !important; }
-    button[onclick="goToTeacher()"] { flex: none; white-space: nowrap; padding: 8px 6px !important; gap: 4px !important; }
     /* 첫 화면: 홍보 문구 + 앱 사용법 버튼을 같은 높이로 나란히 (칸이 좁으면 위아래로) */
     .home-top { container-type: inline-size; }
     .home-row { display: grid; gap: 10px; }
@@ -412,14 +411,12 @@
     .stat-row > div { margin-left: auto; white-space: nowrap; }
     @media (max-width: 639px) { .stat-row > div > div { padding-left: 9px !important; padding-right: 9px !important; } }
     div:has(> form[onsubmit^="handleStudentLoginSubmit"]) { column-gap: min(2rem, 28px) !important; }
-    div:has(> .head-sync) { gap: 6px !important; }
-    @media (max-width: 380px) { .app-logo { font-size: min(1.25rem, 4.5vw) !important; } button[onclick="goToTeacher()"] svg { display: none; } }
+    @media (max-width: 380px) { .app-logo { font-size: min(1.25rem, 4.5vw) !important; } }
     @media (max-width: 639px) {
       .dash-logo { font-size: min(1.05rem, 4.5vw) !important; }
       header:has(.dash-btns) { padding-left: 18px !important; padding-right: 18px !important; }
       .dash-btns button { font-size: min(0.75rem, 14px) !important; padding: 8px 9px !important; line-height: 1.4 !important; white-space: nowrap; }
     }
-    .head-sync { flex: none; width: min(1.75rem, 32px) !important; height: min(1.75rem, 32px) !important; }
     /* 글자 크기 창: Tailwind가 늦거나 멈춰도 모양이 유지되도록 직접 지정. 조절 버튼은 글자 크기와 상관없이 같은 크기 */
     #modal-card .fsz-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     #modal-card .fsz-step { flex: none; width: 60px; height: 60px; padding: 0; border-radius: 18px; border: 1px solid #F5DEC8; background: #FFF6EE; color: #FF7014; font-size: 18px; font-weight: 800; line-height: 1; white-space: nowrap; }
@@ -437,10 +434,24 @@
     #modal-card .modal-btn-confirm.is-danger { background-color: #E11D48 !important; border-color: #BE123C !important; }
     /* 구간 목록의 완료 항목: 아이폰에서 흰색으로 보이지 않도록 연한 초록을 직접 지정 */
     #modal-card .chunk-row-done { background-color: #E9F7EF !important; background-image: none !important; border: 1px solid #C3E6D2 !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
-    /* 홈 화면의 '관리기능' 버튼: 학생 눈에 덜 띄도록 테두리·배경·그림자를 없애고 작고 흐리게 */
-    button[onclick="goToTeacher()"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; padding: 0.48rem 0.6rem !important; font-size: 12px !important; font-weight: 600 !important; color: #78675E !important; opacity: 0.65; }
-    button[onclick="goToTeacher()"] svg { width: 13px !important; height: 13px !important; }
-    button[onclick="goToTeacher()"]:hover, button[onclick="goToTeacher()"]:active { opacity: 0.8; }
+    /* 홈 화면 윗줄: 제목 + 가± + 선생님 (높이 통일). '다시 연결'은 연결에 문제가 있을 때만, 휴대폰에서는 아랫줄에 */
+    .home-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
+    .home-head .app-logo { margin-right: auto; line-height: 1; }
+    .home-tools { flex: none; display: flex; gap: 6px; }
+    .home-head button { display: flex; align-items: center; justify-content: center; gap: 5px; height: 36px; min-width: 36px; padding: 0 10px !important; border: 1px solid #F5DEC8; border-radius: 12px; background: #FFFFFF; color: #5F4A3E; font-size: min(0.8125rem, 15px) !important; font-weight: 800; line-height: 1 !important; white-space: nowrap; }
+    .home-head button svg { flex: none; width: 16px; height: 16px; color: #E8640F; }
+    .home-head .home-font { padding: 0 6px !important; gap: 0; color: #B84D06; }
+    .home-head .home-conn { order: 3; flex: 1 0 100%; border-color: #FDA4AF; background: #FFF1F2; color: #BE123C; }
+    .home-head .home-conn svg { color: inherit; }
+    .home-head .home-conn[hidden] { display: none; }
+    @keyframes home-spin { to { transform: rotate(360deg); } } .home-conn.is-busy svg { animation: home-spin 1s linear infinite; }
+    @media (min-width: 640px) {
+      .home-tools { gap: 8px; }
+      .home-head button { height: 44px; min-width: 44px; padding: 0 15px !important; border-radius: 14px; font-size: min(0.9375rem, 19px) !important; }
+      .home-head button svg { width: 19px; height: 19px; }
+      .home-head .home-font { padding: 0 8px !important; }
+      .home-head .home-conn { order: 0; flex: none; }
+    }
     /* 단어 칩 영역: 줄바꿈 금지 후에도 칩이 한 줄로 옆으로 퍼지지 않고, 화면 폭 안에서 여러 줄로 쌓이도록 */
     #order-pool-zone, #sc-pool-zone, #order-answer-zone { display: flex; flex-wrap: wrap; width: 100%; min-width: 0; max-width: min(100%, calc(100vw - 2.5rem)); box-sizing: border-box; overflow-x: hidden; }
     #order-pool-zone, #sc-pool-zone { justify-content: center; }
@@ -807,7 +818,7 @@ window.FB = (function () {
     if (!tInfo || tInfo.role !== 'admin') throw new Error('관리자만 할 수 있습니다.');
   }
   function needTeacher() {
-    if (!authT || !authT.currentUser) throw new Error('교사 로그인이 필요합니다. 관리 기능에 다시 로그인해 주세요.');
+    if (!authT || !authT.currentUser) throw new Error('교사 로그인이 필요합니다. 선생님 화면에 다시 로그인해 주세요.');
   }
 
   async function teacherSd(force) {
@@ -3152,7 +3163,7 @@ window.FB = (function () {
     function logoutTeacher() {
       openModal({
         title: '로그아웃',
-        bodyHtml: '관리 콘솔에서 로그아웃할까요?<br/>변경한 내용은 먼저 서버에 저장하고, 이 기기의 로그인 정보는 삭제됩니다.',
+        bodyHtml: '선생님 화면에서 로그아웃할까요?<br/>변경한 내용은 먼저 서버에 저장하고, 이 기기의 로그인 정보는 삭제됩니다.',
         confirmText: '로그아웃',
         cancelText: '취소',
         onConfirm: async () => {
@@ -3445,7 +3456,7 @@ window.FB = (function () {
       const wasRosterReady = state.studentsSynced;
       state.syncing = true;
       state._syncStartedAt = Date.now();
-      if (!bg) render();
+      if (!bg) render(); else paintConn();
 
       try {
         const setsKey = setsKeyNow();
@@ -3640,7 +3651,7 @@ window.FB = (function () {
         }
         _lastFullSyncAt = Date.now();
         _lastPullAt = Date.now();
-        if (!bg || !wasRosterReady || syncSignature() !== sigBefore) render();
+        if (!bg || !wasRosterReady || syncSignature() !== sigBefore) render(); else paintConn();
         // 받는 사이에 로그인하거나 관리 콘솔을 연 경우: 필요한 범위로 한 번 더 받음
         if (setsKeyNow() && !setsReady()) setTimeout(() => syncFromServer(true, { background: true }), 0);
         return true;
@@ -3654,7 +3665,7 @@ window.FB = (function () {
         }
         // 실패해도 곧바로 오류 화면을 띄우지 않고, 간격을 늘려 가며 자동으로 다시 시도
         const willRetry = scheduleSyncRetry();
-        if (!bg || (!willRetry && !STUDY_SCREENS.includes(state.screen))) render();
+        if (!bg || (!willRetry && !STUDY_SCREENS.includes(state.screen))) render(); else paintConn();
         return false;
       }
     }
@@ -4160,6 +4171,32 @@ window.FB = (function () {
       return '오늘도 상큼하게 한 걸음 나아가요! 🍊';
     }
     // 홈 2×2 버튼 한 칸
+    // 두 번 넘게 이어서 실패했을 때만 '다시 연결'을 보여 줌(잠깐 끊긴 것은 자동 재시도로 해결)
+    const connTrouble = () => !state.serverHealthy && _syncRetryN >= 2;
+    function paintConn() {
+      document.querySelectorAll('.home-conn').forEach(b => {
+        b.hidden = !connTrouble();
+        b.classList.toggle('is-busy', Boolean(state.syncing));
+        b.querySelector('span').textContent = state.syncing ? '연결 중' : '다시 연결';
+      });
+    }
+    function reconnectNow() {
+      if (state.syncing) return;
+      clearTimeout(_syncRetryTimer);
+      _syncRetryN = 2;
+      syncFromServer(false);
+    }
+    // 홈 화면 윗줄(로그인 전·후 공통)
+    function homeHead(logoTap = false) {
+      return `<div class="home-head">
+            <span ${logoTap ? 'onclick="handleLogoTap()" ' : ''}class="app-logo font-en text-xl sm:text-2xl font-extrabold tracking-tight text-[#FF7014] select-none">orange ENGLISH</span>
+            <button type="button" onclick="reconnectNow()" ${connTrouble() ? '' : 'hidden'} class="home-conn btn-tap ${state.syncing ? 'is-busy' : ''}"><i data-lucide="rotate-cw"></i><span>${state.syncing ? '연결 중' : '다시 연결'}</span></button>
+            <div class="home-tools">
+              <button type="button" onclick="openFontSizeModal()" aria-label="글자 크기 조절" class="home-font btn-tap shadow-card">가<span>±</span></button>
+              <button type="button" onclick="goToTeacher()" class="btn-tap shadow-card"><i data-lucide="presentation"></i><span>선생님</span></button>
+            </div>
+          </div>`;
+    }
     function homeTile(icon, label, tone, onclick, sub = '', wide = false) {
       return `<button type="button" onclick="${onclick}" class="btn-tap home-tile ${tone}${wide ? ' col-span-2' : ''}">
         <span class="home-ic"><i data-lucide="${icon}" class="w-6 h-6"></i></span><span>${label}</span>${sub ? `<span class="home-sub">${escapeHtml(sub)}</span>` : ''}</button>`;
@@ -6928,7 +6965,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       // 담당 학급이 정해진 교사는 첫 화면의 학급 선택을 담당 학급으로 맞춤
       const first = FB.firstAllowedClass(ALL_GRADE_LIST, CLASS_LIST.concat([FAMILY_CLASS]));
       if (FB.scopedTeacher() && first) { state.assignGrade = first.grade; state.assignClass = String(first.cls); state.assignAll = false; }
-      if (announce) showToast((info && info.name ? info.name + ' 선생님, ' : '') + '관리 콘솔이 열렸습니다.');
+      if (announce) showToast((info && info.name ? info.name + ' 선생님, ' : '') + '선생님 화면이 열렸습니다.');
       render();
       syncFromServer(true, { background: true });   // 담당 학생 진행 현황·최근 결과 읽기
     }
@@ -8422,15 +8459,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       if (state.currentUser) {
         const u = state.currentUser;
         return `
-          <div class="flex-1 flex flex-col p-6 sm:p-8 animate-pop">
-          <div class="flex items-center justify-end gap-1.5">
-            <button type="button" onclick="openFontSizeModal()" aria-label="글자 크기 조절" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] shadow-card">가<span class="text-[10px]">±</span></button>
-            <button type="button" onclick="goToTeacher()" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E] hover:text-[#2A221E] flex items-center gap-1.5 shadow-card">
-              <i data-lucide="shield" class="w-3.5 h-3.5 text-[#FF8A3D]"></i><span>관리기능</span>
-            </button>
-          </div>
+          <div class="flex-1 flex flex-col p-5 sm:p-7 md:p-8 animate-pop">
+          ${homeHead()}
           <div class="flex-1 flex flex-col items-center justify-center text-center">
-            <div class="mb-8 text-lg sm:text-xl font-bold text-[#78675E] max-w-full">${promoRotator('', 'center')}</div>
+            <div class="mb-6 mt-6 text-lg sm:text-xl font-bold text-[#78675E] max-w-full">${promoRotator('', 'center', 'one')}</div>
             <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-7 text-[#2A221E]" style="word-break:keep-all"><span class="text-[#FF7014]">${escapeHtml(u.name)} 학생,</span><br>${cheerMessage()}</h1>
             <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-4">
             ${homeTile('pencil-line', '단어시험', 'g-dark', '__exam.student()')}
@@ -8445,15 +8477,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         const waiting = state.syncing || state.syncRetrying;
         return `
           <div class="flex-1 flex flex-col justify-between p-5 sm:p-7 md:p-8 animate-pop">
-            <div class="flex items-center justify-between gap-2">
-              <span class="app-logo font-en text-xl sm:text-2xl font-extrabold tracking-tight text-[#FF7014]">orange ENGLISH</span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openFontSizeModal()" aria-label="글자 크기 조절" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] shadow-card">가<span class="text-[10px]">±</span></button>
-                <button type="button" onclick="goToTeacher()" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E] flex items-center gap-1.5 shadow-card">
-                  <i data-lucide="shield" class="w-3.5 h-3.5 text-[#FF8A3D]"></i><span>관리기능</span>
-                </button>
-              </div>
-            </div>
+            ${homeHead().replace(/<button[^>]*home-conn[\s\S]*?<\/button>/, '')}
             <div class="my-auto py-10 text-center space-y-4 max-w-sm mx-auto">
               <div class="w-14 h-14 mx-auto rounded-full ${waiting ? 'bg-[#FFE8D4] text-[#FF7014]' : 'bg-rose-50 text-rose-600'} flex items-center justify-center">
                 <i data-lucide="${waiting ? 'rotate-cw' : 'wifi-off'}" class="w-6 h-6 ${waiting ? 'animate-spin' : ''}"></i>
@@ -8493,42 +8517,9 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       const activeStudent = rosterInClass.find(s => String(s.number) === String(state.selectedNumber));
       const hasPassword = Boolean(activeStudent && activeStudent.password && activeStudent.password.length > 0);
 
-      const arrowColorClass = state.serverHealthy
-        ? 'bg-emerald-50 border-emerald-200 text-emerald-600'
-        : 'bg-rose-50 border-rose-200 text-rose-600';
-      const statusTitle = state.serverHealthy
-        ? '연결 정상 (클릭 시 새로고침)'
-        : '연결 오류 또는 미연결 (클릭 시 새로고침)';
-
       return `
         <div class="flex-1 flex flex-col justify-between p-5 sm:p-7 md:p-8 animate-pop">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span onclick="handleLogoTap()" class="app-logo font-en text-xl sm:text-2xl font-extrabold tracking-tight block leading-none text-[#FF7014] select-none">
-                orange ENGLISH
-              </span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                onclick="syncFromServer(false)"
-                title="${escapeHtml(statusTitle)}"
-                aria-label="${escapeHtml(statusTitle)}"
-                class="head-sync btn-tap w-7 h-7 rounded-full border flex items-center justify-center shadow-xs ${arrowColorClass}">
-                <i data-lucide="rotate-cw" class="w-3.5 h-3.5 ${state.syncing ? 'animate-spin' : ''}"></i>
-              </button>
-
-              <button type="button" onclick="openFontSizeModal()" aria-label="글자 크기 조절" class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] shadow-card">가<span class="text-[10px]">±</span></button>
-              <button
-                type="button"
-                onclick="goToTeacher()"
-                class="btn-tap px-3 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#78675E] hover:text-[#2A221E] flex items-center gap-1.5 shadow-card">
-                <i data-lucide="shield" class="w-3.5 h-3.5 text-[#FF8A3D]"></i>
-                <span>관리기능</span>
-              </button>
-            </div>
-          </div>
+          ${homeHead(true)}
 
           <div class="my-auto py-5 grid grid-cols-1 md:grid-cols-12 md:gap-8 md:items-center">
             <div class="home-top md:col-span-12 mb-2.5 md:mb-0"><div class="home-row">
@@ -8892,7 +8883,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       state.currentUser = { grade: stu ? stu.grade : grade, classNum: stu ? stu.classNum : classNum, number: 0, name: '체험' };
       state.screen = 'login';
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = '체험 중 · 콘솔로 돌아가기'; b.onclick = exitPreview;
+      b.type = 'button'; b.textContent = '체험 중 · 선생님 화면으로 돌아가기'; b.onclick = exitPreview;
       b.style.cssText = 'display:block;flex:none;width:100%;position:sticky;z-index:15;padding:12px 14px;background:#2A221E;color:#fff;font-size:1.0625rem;font-weight:800;text-align:center';
       // 화면이 다시 그려질 때마다 헤더 바로 아래에 배치(헤더가 없는 화면은 맨 위)
       const app = document.getElementById('app');
@@ -9231,7 +9222,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                 ${assignedSets.length === 0 ? `
                   <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
                     ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>
-                    <p class="text-xs text-[#78675E]">관리 콘솔 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>`}
+                    <p class="text-xs text-[#78675E]">선생님 화면 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>`}
                   </div>
                 ` : `
                   <div class="card-grid grid grid-cols-1 gap-3">
@@ -9280,7 +9271,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               ${orderedSentenceSets.length === 0 ? `
                 <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
                   ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 문장 세트가 없습니다.</div>
-                  <p class="text-xs text-[#78675E]">관리 콘솔 [문장 관리 &gt; 세트 할당]에서 세트를 배정해 주세요.</p>`}
+                  <p class="text-xs text-[#78675E]">선생님 화면 [문장 관리 &gt; 세트 할당]에서 세트를 배정해 주세요.</p>`}
                 </div>
               ` : `
               <div class="card-grid grid grid-cols-1 gap-3">
@@ -9295,7 +9286,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             </div>
           `}
           <div class="px-5 pt-6 pb-24 sm:pb-6 text-center">
-            <div class="inline-block max-w-full rounded-2xl bg-white/80 border border-[#F5DEC8] px-4 py-2.5 text-sm sm:text-base font-bold text-[#78675E]">${promoRotator('', 'center')}</div>
+            <div class="inline-block max-w-full rounded-2xl bg-white/80 border border-[#F5DEC8] px-4 py-2.5 text-sm sm:text-base font-bold text-[#78675E]">${promoRotator('', 'center', 'one')}</div>
           </div>
         </div>
 
@@ -9822,7 +9813,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                 <i data-lucide="lock" class="w-6 h-6"></i>
               </div>
               <div>
-                <h2 class="text-lg font-extrabold text-[#2A221E]">관리 기능 로그인</h2>
+                <h2 class="text-lg font-extrabold text-[#2A221E]">선생님 로그인</h2>
                 <p class="text-base font-extrabold text-[#FF7014] mt-2">선생님용 화면입니다.</p>
               <p class="text-xs text-[#78675E] mt-1" style="word-break:keep-all">등록된 이메일주소와 비밀번호를 입력하세요.<br/><span class="text-[11px] text-[#A8978C]">한 번 로그인하면 이 기기에서 로그인이 유지됩니다.</span></p>
               </div>
@@ -9885,7 +9876,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                 <i data-lucide="shield-check" class="w-5 h-5"></i>
               </div>
               <div class="min-w-0">
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">orange ENGLISH · 관리 콘솔</h2>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">orange ENGLISH · 선생님 화면</h2>
                 <p class="text-[11px] text-[#78675E]">${(function () { const t = FB.teacherInfo(); if (!t) return '1학년·2학년·3학년 (1반~5반) 관리'; return escapeHtml(t.name || t.email) + (t.role === 'admin' ? ' · 관리자(전체 학급)' : ' · 담당 ' + (t.classIds || []).length + '개 학급'); })()}</p>
               </div>
             </div>
@@ -11474,7 +11465,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.2';
+    const APP_BUILD = '2027-01-01.3';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11684,7 +11675,7 @@ const klabel = (k) => k.replace(/^g(\w+)-c(\d+)/, '$1학년 $2반');
 // 앱 전용 확인창 (cancel=true면 확인/취소)
 const askBox = window.askBox = (msg, cancel) => new Promise(done => {
   const d = document.createElement('dialog'); d.className = 'ex-dlg';
-  d.innerHTML = `<b>orange ENGLISH${state.screen === 'teacher' ? ' 관리콘솔' : ''} 확인</b><p>${esc(msg)}</p><div>${cancel ? '<button value="">취소</button>' : ''}<button value="1" class="ok">확인</button></div>`;
+  d.innerHTML = `<b>orange ENGLISH${state.screen === 'teacher' ? ' 선생님 화면' : ''} 확인</b><p>${esc(msg)}</p><div>${cancel ? '<button value="">취소</button>' : ''}<button value="1" class="ok">확인</button></div>`;
   d.querySelectorAll('button').forEach(b => b.onclick = () => d.close(b.value));
   d.onclose = () => { d.remove(); done(!!d.returnValue); };
   document.body.append(d); d.showModal();
