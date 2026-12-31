@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-31.1" />
+  <meta name="app-build" content="2026-12-31.2" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -668,6 +668,42 @@ window.FB = (function () {
     return docs;
   }
 
+  // ---- 학생 기기가 받을 세트 고르기 ----
+  // setIndex.m: 문장 세트 문서ID → "버전|D(삭제)·N(할당해야 보임)·대상 학년". 내용을 받지 않고도 '할당 없는 반에 보일 세트'를 알기 위한 표시
+  const setDocKind = d => (d[0] === 'w' ? 'word' : d[0] === 's' ? 'sentence' : '');
+  const setDocId = d => decKey(d.slice(3));
+  function setMark(v, val) {
+    if (!val || val === 'deleted') return `${v}|D`;
+    if (typeof val === 'string') { try { val = JSON.parse(val); } catch (e) { return `${v}|D`; } }
+    if (val.needAssign) return `${v}|N`;
+    const lv = (Array.isArray(val.levels) && val.levels.length) ? val.levels : [val.level];
+    return `${v}|${[...new Set(lv.map(normGrade))].join(',')}`;
+  }
+  // 이 학생에게 보일 수 있는 세트인지 판단하는 함수. 확실하지 않은 세트는 받는 쪽으로 판단
+  function studentWants(user, bd, ixd) {
+    const conf = k => { const r = (bd.settings || {})[encKey(k)]; if (typeof r !== 'string') return r; try { return JSON.parse(r); } catch (e) { return null; } };
+    const filled = m => m && typeof m === 'object' && Object.keys(m).some(k => Array.isArray(m[k]) && m[k].length);
+    const g = normGrade(user.grade), key = `${g}-${digits(user.classNum) || '1'}`;
+    const words = ([conf('classAssignments'), bd.classAssignments].find(filled) || {})[key];
+    const sents = (conf('sentenceAssignments') || {})[key];
+    const def = conf('defaultSets') || {};
+    const ids = new Set([words, sents, def.word, def.sentence].flatMap(x => (Array.isArray(x) ? x.map(String) : [])));
+    if (!Array.isArray(sents)) {                 // 문장 세트를 따로 할당하지 않은 반: 대상 학년이 맞는 세트가 보임
+      const eff = {}, marks = ixd.m || {};
+      Object.keys(ixd.sets).forEach(d => { if (d.startsWith('sm_')) eff[setDocId(d)] = d; });   // sb_(옛 예시 세트)는 직접 할당했을 때만
+      const open = []; let hit = false;
+      Object.keys(eff).forEach(id => {
+        const [v, info] = String(marks[eff[id]] || '').split('|');
+        if (!info || v !== String(ixd.sets[eff[id]])) { ids.add(id); return; }     // 표시가 없거나 오래됨
+        if (info === 'D' || info === 'N') return;
+        const lv = info.split(',');
+        if (lv.includes(g)) { ids.add(id); hit = true; } else if (lv.some(x => x !== '가정')) open.push(id);
+      });
+      if (!hit && g !== '가정') open.forEach(id => ids.add(id));
+    }
+    return d => { const k = setDocKind(d); return !k || (k === 'word' && !Array.isArray(words)) || ids.has(setDocId(d)); };
+  }
+
   function fetchSync(ctx) { return withTimeout(fetchSyncInner(ctx), 25000, '데이터 읽기'); }
   async function fetchSyncInner(ctx) {
     await ready;
@@ -703,11 +739,21 @@ window.FB = (function () {
 
     let wordSets = bd.wordSets || [], sentenceSets = bd.sentenceSets || [];
     const managedFromSets = {};
+    let partial = false, setIds = null;      // partial: 받지 않은 세트가 있음
     const ixd = (ixs && ixs.exists && ixs.exists()) ? ixs.data() : null;
     splitMode = Boolean(ixd && ixd.sets);
     if (splitMode) {
       const idx = ixd.sets; const cache = loadSetCache(); const next = {}; const need = [];
-      Object.keys(idx).forEach(id => { const c = cache[id]; if (c && c.v === idx[id]) next[id] = c; else need.push(id); });
+      // 교사는 전체, 학생은 자기 반에 보일 세트만, 로그인 전에는 새로 받지 않음. 이미 받아 둔 최신 세트는 그대로 사용
+      const all = Boolean(ctx && ctx.teacher), wants = all ? null : (ctx && ctx.user) ? studentWants(ctx.user, bd, ixd) : () => false;
+      const groups = {};
+      Object.keys(idx).forEach(d => { const k = setDocKind(d) + ':' + setDocId(d); (groups[k] = groups[k] || []).push(d); });
+      Object.keys(groups).forEach(k => {
+        const ds = groups[k], fresh = ds.filter(d => cache[d] && cache[d].v === idx[d]);
+        if (all || wants(ds[0])) ds.forEach(d => { if (fresh.includes(d)) next[d] = cache[d]; else need.push(d); });
+        else if (fresh.length === ds.length) fresh.forEach(d => { next[d] = cache[d]; });
+        else partial = true;
+      });
       if (need.length) {
         const got = await withTimeout(Promise.all(need.map(id =>
           M.getDoc(M.doc(dbS, 'sets', id)).then(d => (d.exists() ? d.data() : null)).catch(() => null))), 25000, '세트 읽기');
@@ -730,6 +776,20 @@ window.FB = (function () {
       baseW.sort((a, b) => a.o - b.o); baseS.sort((a, b) => a.o - b.o);
       wordSets = baseW.map(x => x.val); sentenceSets = baseS.map(x => x.val);
       setCount = Object.keys(next).length;
+      if (partial) {
+        setIds = { word: [], sentence: [] };
+        Object.keys(next).forEach(d => { const k = setDocKind(d); if (k) setIds[k].push(setDocId(d)); });
+      }
+      // 관리자가 콘솔을 열었을 때 빠진 표시를 한 번 채움(예전 버전에서 저장한 세트 포함)
+      if (all && tInfo && tInfo.role === 'admin' && authT && authT.currentUser) {
+        const m = {};
+        Object.keys(next).forEach(d => {
+          const c = next[d]; if (!d.startsWith('sm_') || c.v !== idx[d]) return;
+          const mark = setMark(c.v, c.deleted ? 'deleted' : c.json);
+          if ((ixd.m || {})[d] !== mark) m[d] = mark;
+        });
+        if (Object.keys(m).length) M.setDoc(M.doc(dbT, 'public', 'setIndex'), { m }, { merge: true }).catch(e => console.warn('세트 표시 저장 실패:', e));
+      }
     } else {
       setCount = (wordSets.length + sentenceSets.length);
     }
@@ -771,7 +831,7 @@ window.FB = (function () {
       }
     }
     return {
-      status: 'ok', students, wordSets, sentenceSets,
+      status: 'ok', students, wordSets, sentenceSets, setIds,
       classAssignments: bd.classAssignments || {}, passwords, consents,
       teacherSettings: settings,
       results, resultsScope: scope, resultsTruncated: truncated
@@ -809,16 +869,17 @@ window.FB = (function () {
           try { const ix = await M.getDoc(M.doc(dbT, 'public', 'setIndex')); splitMode = ix.exists(); } catch (e) { splitMode = false; }
         }
         if (splitMode) {
-          const now = Date.now(); const idxUpd = {}; const batch = M.writeBatch(dbT);
+          const now = Date.now(); const idxUpd = {}; const marks = {}; const batch = M.writeBatch(dbT);
           setWrites.forEach(([k, id, val], i) => {
             const deleted = (val === 'deleted');
             const json = deleted ? '' : (typeof val === 'string' ? val : JSON.stringify(val));
             if (byteLen(json) > 900000) throw new Error('세트 하나가 문서 한도(1MB)에 가까워 저장할 수 없습니다. 세트를 나누어 주세요.');
             const docId = (k === 'wordset' ? 'wm_' : 'sm_') + encKey(id);
             const v = now + i; idxUpd[docId] = v;
+            if (k === 'sentenceset') marks[docId] = setMark(v, val);
             batch.set(M.doc(dbT, 'sets', docId), { k, id, base: false, deleted, json, v });
           });
-          batch.set(M.doc(dbT, 'public', 'setIndex'), { sets: idxUpd, rev: now }, { merge: true });
+          batch.set(M.doc(dbT, 'public', 'setIndex'), { sets: idxUpd, rev: now, ...(Object.keys(marks).length ? { m: marks } : {}) }, { merge: true });
           await batch.commit();
         } else {
           setWrites.forEach(([k, id, val]) => { upd[encKey(k + ':' + id)] = typeof val === 'string' ? val : JSON.stringify(val); any = true; });
@@ -2911,12 +2972,15 @@ window.FB = (function () {
         action: 'saveTeacherSettings',
         settings: {
           classAssignments: state.classAssignments,
-          passScores: buildPassScoresMap(),
-          sentencePassScores: buildSentencePassScoresMap(),
           sentenceAssignments: state.sentenceAssignments,
           blankExclusions: state.blankExclusions
         }
       };
+      // 세트를 일부만 받은 상태에서는 기준점수표를 보내지 않음(받지 않은 세트의 점수가 지워지지 않도록)
+      if (state._setsFull) {
+        payload.settings.passScores = buildPassScoresMap();
+        payload.settings.sentencePassScores = buildSentencePassScoresMap();
+      }
       const res = await postToServer(payload);
       if (res.ok) {
         state.serverHealthy = true;
@@ -3205,9 +3269,13 @@ window.FB = (function () {
       return stableStr([
         state.students, state.wordSets.map(w => `${w.id}:${w.words.length}:${w.passScore}:${(w.levels || []).join('')}`),
         state.sentenceSets.map(x => `${x.id}:${x.sentences.length}:${x.passScore || 0}:${(x.levels || []).join('')}`),
-        state.classAssignments, state.sentenceAssignments, state.blankExclusions, state.results.length
+        state.classAssignments, state.sentenceAssignments, state.blankExclusions, state.results.length,
+        setsReady()
       ]);
     }
+    // 어느 범위의 세트가 필요한지: 교사는 전체, 학생은 자기 반, 로그인 전에는 없음
+    function setsKeyNow() { return state.teacherUnlocked ? 'all' : state.currentUser ? getClassKey(state.currentUser.grade, state.currentUser.classNum) : ''; }
+    function setsReady() { return Boolean(state._setsFull || (state._setsKey && state._setsKey === setsKeyNow())); }
     let _lastFullSyncAt = 0;
     // opts.background: 화면을 깜박이지 않고 조용히 갱신(바뀐 내용이 있을 때만 다시 그림)
     async function syncFromServer(silent = false, opts = {}) {
@@ -3223,8 +3291,18 @@ window.FB = (function () {
       if (!bg) render();
 
       try {
+        const setsKey = setsKeyNow();
         const data = await fetchServerData();
         state.syncError = '';
+        state._setsFull = !data.setIds;
+        state._setsKey = setsKey;
+        // 받지 않은 세트의 예전 내용이 이 기기에 남아 있으면 정리(학습 중에는 건드리지 않음)
+        if (data.setIds && setsKey !== 'all' && !STUDY_SCREENS.includes(state.screen) && state.screen !== 'complete') {
+          state.wordSets = state.wordSets.filter(w => data.setIds.word.includes(w.id));
+          state.sentenceSets = state.sentenceSets.filter(x => data.setIds.sentence.includes(x.id));
+          saveData(STORAGE_KEYS.WORD_SETS, state.wordSets);
+          saveData(STORAGE_KEYS.SENTENCE_SETS, state.sentenceSets);
+        }
 
         const serverPasswords = data.passwords || {};
         const serverConsents = data.consents || {};
@@ -3406,6 +3484,8 @@ window.FB = (function () {
         _lastFullSyncAt = Date.now();
         _lastPullAt = Date.now();
         if (!bg || !wasRosterReady || syncSignature() !== sigBefore) render();
+        // 받는 사이에 로그인하거나 관리 콘솔을 연 경우: 필요한 범위로 한 번 더 받음
+        if (setsKeyNow() && !setsReady()) setTimeout(() => syncFromServer(true, { background: true }), 0);
         return true;
       } catch (err) {
         console.error('Google Sheets sync error:', err);
@@ -8734,8 +8814,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
                 ${assignedSets.length === 0 ? `
                   <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
-                    <div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>
-                    <p class="text-xs text-[#78675E]">관리 콘솔 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>
+                    ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>
+                    <p class="text-xs text-[#78675E]">관리 콘솔 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>`}
                   </div>
                 ` : `
                   <div class="card-grid grid grid-cols-1 gap-3">
@@ -8783,8 +8863,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
               ${orderedSentenceSets.length === 0 ? `
                 <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
-                  <div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 문장 세트가 없습니다.</div>
-                  <p class="text-xs text-[#78675E]">관리 콘솔 [문장 관리 &gt; 세트 할당]에서 세트를 배정해 주세요.</p>
+                  ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 문장 세트가 없습니다.</div>
+                  <p class="text-xs text-[#78675E]">관리 콘솔 [문장 관리 &gt; 세트 할당]에서 세트를 배정해 주세요.</p>`}
                 </div>
               ` : `
               <div class="card-grid grid grid-cols-1 gap-3">
@@ -9303,7 +9383,19 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       `;
     }
 
+    // 세트를 아직 받지 못했을 때의 안내(학생 첫 화면·관리 콘솔 공통)
+    function setsWaitHtml() {
+      return `<div class="text-sm font-extrabold text-[#2A221E]">세트를 불러오는 중이에요.</div>
+        <p class="text-xs text-[#78675E]">잠시만 기다려 주세요. 오래 걸리면 아래 버튼을 눌러 주세요.</p>
+        <button type="button" onclick="retrySyncNow()" class="btn-tap px-4 py-2 rounded-full bg-[#FF7014] text-white text-xs font-extrabold">다시 불러오기</button>`;
+    }
+
     function renderTeacher() {
+      // 콘솔은 전체 세트를 받은 뒤에 엶(일부만 보이는 상태에서 할당·점수를 바꾸지 않도록)
+      if (state.teacherUnlocked && !state._setsFull) {
+        return `<div class="flex-1 flex flex-col items-center px-6" style="padding-top: max(24px, 12vh);">
+          <div class="bg-white rounded-[26px] p-8 border border-[#F5DEC8] max-w-sm w-full text-center space-y-3">${setsWaitHtml()}</div></div>`;
+      }
       if (!state.teacherUnlocked) {
         return `
           <div class="flex-1 flex flex-col justify-start items-center px-6 pb-6" style="padding-top: max(24px, 12vh);">
@@ -10956,7 +11048,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-31.1';
+    const APP_BUILD = '2026-12-31.2';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
