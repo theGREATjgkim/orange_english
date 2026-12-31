@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2026-12-30.5" />
+  <meta name="app-build" content="2026-12-31.1" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -1373,6 +1373,12 @@ window.FB = (function () {
       return out.length ? out : ['1학년'];
     }
     function setHasLevel(set, g) { return setLevelsOf(set).includes(normalizeGradeLabel(g)); }
+    // 가정(딸 전용) 세트: 대상이 가정뿐인 세트는 관리자(또는 가정 학급을 맡은 교사)에게만 보임
+    function isFamilyOnlySet(set) { return setLevelsOf(set).every(g => g === FAMILY_GRADE); }
+    function canSeeFamily() { return !FB.scopedTeacher() || FB.allowsGrade(FAMILY_GRADE); }
+    function visibleGrades() { return ALL_GRADE_LIST.filter(g => g !== FAMILY_GRADE || canSeeFamily()); }
+    function teacherCanSeeSet(set) { return canSeeFamily() || !isFamilyOnlySet(set); }
+    function teacherSets(kind) { return (kind === 'word' ? state.wordSets : state.sentenceSets).filter(teacherCanSeeSet); }
     function setIsForAssignGrade(set, assignGrade) {
       return setHasLevel(set, assignGrade);
     }
@@ -1452,7 +1458,7 @@ window.FB = (function () {
       return `
         <div class="flex flex-wrap gap-1.5">
           <label class="${chip}"><input id="${prefix}-level-all" type="checkbox" ${allOn ? 'checked' : ''} onchange="toggleAllLevels('${prefix}', this.checked)" />전체</label>
-          ${ALL_GRADE_LIST.map(g => `<label class="${chip}"><input type="checkbox" class="${prefix}-level-cb" value="${g}" ${levels.includes(g) ? 'checked' : ''} onchange="syncLevelAll('${prefix}')" />${gradeLabelForDisplay(g)}</label>`).join('')}
+          ${ALL_GRADE_LIST.filter(g => levels.includes(g) || visibleGrades().includes(g)).map(g => `<label class="${chip}"><input type="checkbox" class="${prefix}-level-cb" value="${g}" ${levels.includes(g) ? 'checked' : ''} onchange="syncLevelAll('${prefix}')" />${gradeLabelForDisplay(g)}</label>`).join('')}
         </div>
         <p class="mt-1 text-[10px] text-[#78675E]">여러 학년을 함께 선택할 수 있어요. 선택한 학년의 모든 반에 자동 배정됩니다.</p>`;
     }
@@ -1556,7 +1562,7 @@ window.FB = (function () {
     }
 
     function ensureClassAssignmentsShape(rawMap, wordSets) {
-      const fallbackId = (wordSets && wordSets[0] && wordSets[0].id) || '';
+      const fallbackId = ((wordSets || []).find(w => w && !isFamilyOnlySet(w)) || {}).id || '';
       const result = {};
       ALL_GRADE_LIST.forEach(g => {
         classListForGrade(g).forEach(c => {
@@ -6895,7 +6901,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       const starred = defaultSetsFor('word', state.assignGrade);
       const matchingSets = (starred.length ? starred : state.wordSets.filter(w => setHasLevel(w, state.assignGrade))).map(w => w.id);
       assignTargetClasses().forEach(c => {
-        state.classAssignments[getClassKey(state.assignGrade, c)] = matchingSets.length > 0 ? [...matchingSets] : (state.wordSets[0] ? [state.wordSets[0].id] : []);
+        state.classAssignments[getClassKey(state.assignGrade, c)] = matchingSets.length > 0 ? [...matchingSets] : state.wordSets.filter(w => !isFamilyOnlySet(w)).slice(0, 1).map(w => w.id);
       });
       saveData(STORAGE_KEYS.CLASS_ASSIGNMENTS, state.classAssignments);
       await saveTeacherConfigToServer(true);
@@ -7537,7 +7543,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <select onchange="state.reportGradeFilter = this.value; render();" class="px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
               <option value="전체" ${state.reportGradeFilter === '전체' ? 'selected' : ''}>전체 학년</option>
-              ${ALL_GRADE_LIST.map(g => `<option value="${g}" ${state.reportGradeFilter === g ? 'selected' : ''}>${gradeLabelForDisplay(g)}</option>`).join('')}
+              ${visibleGrades().map(g => `<option value="${g}" ${state.reportGradeFilter === g ? 'selected' : ''}>${gradeLabelForDisplay(g)}</option>`).join('')}
             </select>
             <select onchange="state.reportClassFilter = this.value; render();" class="px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
               <option value="전체" ${state.reportClassFilter === '전체' ? 'selected' : ''}>전체 반</option>
@@ -7629,8 +7635,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         if (!groups.has(key)) groups.set(key, { key, kind, id, title, level: level || '', rows: [] });
         return groups.get(key);
       };
-      state.wordSets.forEach(w => ensure('word', w.id, w.title, setLevelsLabel(w)));
-      state.sentenceSets.forEach(ss => ensure('sentence', ss.id, ss.title, setLevelsLabel(ss)));
+      teacherSets('word').forEach(w => ensure('word', w.id, w.title, setLevelsLabel(w)));
+      teacherSets('sentence').forEach(ss => ensure('sentence', ss.id, ss.title, setLevelsLabel(ss)));
       state.results.forEach(r => {
         if (!reportRowPassesFilters(r)) return;
         const ref = resultSetRef(r);
@@ -7660,7 +7666,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <select onchange="state.reportGradeFilter = this.value; render();" class="px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
             <option value="전체" ${state.reportGradeFilter === '전체' ? 'selected' : ''}>전체 학년</option>
-            ${ALL_GRADE_LIST.map(g => `<option value="${g}" ${state.reportGradeFilter === g ? 'selected' : ''}>${gradeLabelForDisplay(g)}</option>`).join('')}
+            ${visibleGrades().map(g => `<option value="${g}" ${state.reportGradeFilter === g ? 'selected' : ''}>${gradeLabelForDisplay(g)}</option>`).join('')}
           </select>
           <select onchange="state.reportClassFilter = this.value; render();" class="px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
             <option value="전체" ${state.reportClassFilter === '전체' ? 'selected' : ''}>전체 반</option>
@@ -9727,6 +9733,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       return f === '가정' ? lv.includes(FAMILY_GRADE) : lv.some(g => g !== FAMILY_GRADE);
     }
     function setScopeBar() {
+      if (!canSeeFamily()) return '';
       const f = state.setScope || '전체';
       return `
         <div class="grid grid-cols-3 gap-1.5">
@@ -9931,7 +9938,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const formLines = editingSet
         ? editingSet.words.map(wordToLine).join('\n')
         : '';
-      const quickId = state.wordSets.some(w => w.id === state.quickWordSetId) ? state.quickWordSetId : (state.wordSets[0] ? state.wordSets[0].id : '');
+      const quickId = teacherSets('word').some(w => w.id === state.quickWordSetId) ? state.quickWordSetId : (teacherSets('word')[0] || { id: '' }).id;
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -9980,7 +9987,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             <form onsubmit="addWordsToExistingSet(event)" class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
               <h3 class="text-sm font-extrabold text-[#2A221E]">기존 단어 세트에 새 단어 추가</h3>
               <select id="qw-set" onchange="state.quickWordSetId = this.value" class="w-full px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
-                ${state.wordSets.map(w => `<option value="${escapeHtml(w.id)}" ${w.id === quickId ? 'selected' : ''}>${escapeHtml(setLevelsLabel(w))} · ${escapeHtml(w.title)} (${w.words.length}단어)</option>`).join('')}
+                ${teacherSets('word').map(w => `<option value="${escapeHtml(w.id)}" ${w.id === quickId ? 'selected' : ''}>${escapeHtml(setLevelsLabel(w))} · ${escapeHtml(w.title)} (${w.words.length}단어)</option>`).join('')}
               </select>
               <div class="flex gap-1.5 mb-1.5"><button type="button" onclick="downloadWordTemplate()" class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#F5DEC8] text-[11px] font-extrabold text-[#78675E]">양식 내려받기</button><label class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#FF8A3D] text-[11px] font-extrabold text-[#FF7014] text-center cursor-pointer">엑셀 올리기<input type="file" accept=".xlsx,.xls" class="hidden" onchange="uploadWordXlsx(this, 'qw-words')" /></label></div>
               <textarea id="qw-words" rows="4" placeholder="한 줄에 하나: 단어 | 품사 | 뜻 | 영영풀이 | 예문 | 해석" class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]"></textarea>
@@ -9990,12 +9997,12 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
 
           <div class="lg:col-span-7 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 단어 세트 (${state.wordSets.filter(w => inSetScope(w)).length}개)</h3>
+              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 단어 세트 (${teacherSets('word').filter(w => inSetScope(w)).length}개)</h3>
             </div>
             ${setScopeBar()}
             ${renderSetSortBar()}
             <div class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
-              ${sortSetsByPref(state.wordSets.filter(w => inSetScope(w))).map(ws => {
+              ${sortSetsByPref(teacherSets('word').filter(w => inSetScope(w))).map(ws => {
                 const curPass = Number(ws.passScore) > 0 ? Number(ws.passScore) : 100;
                 const open = state.expandedWordSetId === ws.id;
                 return `
@@ -10034,9 +10041,9 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     }
 
     function renderWordPassView() {
-      const grades = ['전체', ...ALL_GRADE_LIST];
+      const grades = ['전체', ...visibleGrades()];
       const f = state.passGradeFilter || '전체';
-      const list = state.wordSets.filter(ws => f === '전체' || setHasLevel(ws, f));
+      const list = teacherSets('word').filter(ws => f === '전체' || setHasLevel(ws, f));
       return `
         <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -10076,7 +10083,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const classes = assignTargetClasses();
       const listOf = c => Array.isArray(state.classAssignments[getClassKey(state.assignGrade, c)]) ? state.classAssignments[getClassKey(state.assignGrade, c)] : [];
       const cntOf = id => classes.filter(c => listOf(c).includes(id)).length;
-      const fullCount = state.wordSets.filter(w => cntOf(w.id) === classes.length).length;
+      const fullCount = teacherSets('word').filter(w => cntOf(w.id) === classes.length).length;
       return `
         <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -10090,7 +10097,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           ${renderSetSortBar()}
           <div class="text-xs font-extrabold text-[#2A221E]">${escapeHtml(assignTargetLabel())} 할당 단어 세트 (${fullCount}개 선택됨)</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-            ${sortSetsForAssign(state.wordSets, state.assignGrade).map(ws => {
+            ${sortSetsForAssign(teacherSets('word'), state.assignGrade).map(ws => {
               const n = cntOf(ws.id);
               const checked = n === classes.length;
               const partial = !checked && n > 0;
@@ -10148,14 +10155,14 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       if (kind === 'word') {
         const f = state.passGradeFilter || '전체';
         const n = Math.min(100, Math.max(10, num || 100));
-        state.wordSets = state.wordSets.map(ws => (f === '전체' || setHasLevel(ws, f) ? { ...ws, passScore: n } : ws));
+        state.wordSets = state.wordSets.map(ws => (teacherCanSeeSet(ws) && (f === '전체' || setHasLevel(ws, f)) ? { ...ws, passScore: n } : ws));
         saveData(STORAGE_KEYS.WORD_SETS, state.wordSets);
         await saveTeacherConfigToServer(true);
         showToast(`표시된 단어 세트의 완료 기준 점수가 ${n}점으로 설정되었습니다.`);
       } else {
         const f = state.sentPassGradeFilter || '전체';
         const n = num > 0 ? Math.min(100, Math.max(10, num)) : 0;
-        state.sentenceSets = state.sentenceSets.map(ss => (f === '전체' || setHasLevel(ss, f) ? { ...ss, passScore: n } : ss));
+        state.sentenceSets = state.sentenceSets.map(ss => (teacherCanSeeSet(ss) && (f === '전체' || setHasLevel(ss, f)) ? { ...ss, passScore: n } : ss));
         saveData(STORAGE_KEYS.SENTENCE_SETS, state.sentenceSets);
         await saveTeacherConfigToServer(true);
         showToast(n > 0 ? `표시된 문장 세트의 기준 점수가 ${n}점으로 설정되었습니다.` : '표시된 문장 세트의 기준 점수가 해제되었습니다.');
@@ -10190,7 +10197,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const formTitle = editing ? editing.title : '';
       const formPass = editing ? (Number(editing.passScore) || 0) : 0;
       const formLines = editing ? editing.sentences.map(x => `${x.sentence} | ${x.translation}`).join('\n') : '';
-      const quickId = state.sentenceSets.some(x => x.id === state.quickSentenceSetId) ? state.quickSentenceSetId : (state.sentenceSets[0] ? state.sentenceSets[0].id : '');
+      const quickId = teacherSets('sentence').some(x => x.id === state.quickSentenceSetId) ? state.quickSentenceSetId : (teacherSets('sentence')[0] || { id: '' }).id;
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -10234,7 +10241,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             <form onsubmit="addSentencesToExistingSet(event)" class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
               <h3 class="text-sm font-extrabold text-[#2A221E]">기존 문장 세트에 새 문장 추가</h3>
               <select id="qs-set" onchange="state.quickSentenceSetId = this.value" class="w-full px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
-                ${state.sentenceSets.map(x => `<option value="${escapeHtml(x.id)}" ${x.id === quickId ? 'selected' : ''}>${escapeHtml(setLevelsLabel(x))} · ${escapeHtml(x.title)} (${x.sentences.length}문장)</option>`).join('')}
+                ${teacherSets('sentence').map(x => `<option value="${escapeHtml(x.id)}" ${x.id === quickId ? 'selected' : ''}>${escapeHtml(setLevelsLabel(x))} · ${escapeHtml(x.title)} (${x.sentences.length}문장)</option>`).join('')}
               </select>
               <div class="flex gap-1.5 mb-1.5"><button type="button" onclick="downloadSentenceTemplate()" class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#F5DEC8] text-[11px] font-extrabold text-[#78675E]">양식 내려받기</button><label class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#FF8A3D] text-[11px] font-extrabold text-[#FF7014] text-center cursor-pointer">엑셀 올리기<input type="file" accept=".xlsx,.xls" class="hidden" onchange="uploadSentenceXlsx(this, 'qs-sentences')" /></label></div>
                 <textarea id="qs-sentences" rows="4" placeholder="한 줄에 하나: 영어 문장 | 한글 해석" class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]"></textarea>
@@ -10244,12 +10251,12 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
 
           <div class="lg:col-span-7 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문장 세트 (${state.sentenceSets.filter(x => inSetScope(x)).length}개)</h3>
+              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문장 세트 (${teacherSets('sentence').filter(x => inSetScope(x)).length}개)</h3>
             </div>
             ${setScopeBar()}
             ${renderSetSortBar()}
             <div class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
-              ${sortSetsByPref(state.sentenceSets.filter(x => inSetScope(x))).map(ss => {
+              ${sortSetsByPref(teacherSets('sentence').filter(x => inSetScope(x))).map(ss => {
                 const open = state.expandedSentenceSetId === ss.id;
                 const pass = Number(ss.passScore) > 0 ? `기준 ${ss.passScore}점` : '기준 없음';
                 return `
@@ -10287,9 +10294,9 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     }
 
     function renderSentencePassView() {
-      const grades = ['전체', ...ALL_GRADE_LIST];
+      const grades = ['전체', ...visibleGrades()];
       const f = state.sentPassGradeFilter || '전체';
-      const list = state.sentenceSets.filter(ss => f === '전체' || setHasLevel(ss, f));
+      const list = teacherSets('sentence').filter(ss => f === '전체' || setHasLevel(ss, f));
       return `
         <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -10335,7 +10342,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     function getBlankExclusionSuggestions() {
       const have = new Set(state.blankExclusions || []);
       const count = {};
-      state.sentenceSets.forEach(ss => (ss.sentences || []).forEach(x => {
+      teacherSets('sentence').forEach(ss => (ss.sentences || []).forEach(x => {
         const ws = String(x.sentence || '').trim().split(/\s+/).filter(Boolean);
         ws.forEach((w, i) => {
           const atStart = i === 0 || /[.!?]["'”’)\]]*$/.test(ws[i - 1]);
@@ -10428,7 +10435,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const classes = assignTargetClasses();
       const explicitCount = classes.filter(c => state.sentenceAssignments && Array.isArray(state.sentenceAssignments[getClassKey(state.assignGrade, c)])).length;
       const cntOf = id => classes.filter(c => sentenceEffectiveIds(state.assignGrade, c).includes(id)).length;
-      const fullCount = state.sentenceSets.filter(x => cntOf(x.id) === classes.length).length;
+      const fullCount = teacherSets('sentence').filter(x => cntOf(x.id) === classes.length).length;
       const badge = explicitCount === classes.length ? '직접 지정' : (explicitCount === 0 ? '학년 자동 배정' : '일부 직접 지정');
       return `
         <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
@@ -10446,7 +10453,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             <span class="ml-1 px-2 py-0.5 rounded-md ${explicitCount > 0 ? 'bg-[#FF8A3D] text-white' : 'bg-[#FFF6EE] text-[#78675E] border border-[#F5DEC8]'} text-[10px] font-bold">${badge}</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-            ${sortSetsForAssign(state.sentenceSets, state.assignGrade).map(ss => {
+            ${sortSetsForAssign(teacherSets('sentence'), state.assignGrade).map(ss => {
               const n = cntOf(ss.id);
               const checked = n === classes.length;
               const partial = !checked && n > 0;
@@ -10949,7 +10956,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2026-12-30.5';
+    const APP_BUILD = '2026-12-31.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -11244,7 +11251,7 @@ async function teacher() {
 }
 
 function compose(exams) {
-  const sets = [...state.wordSets].sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
+  const sets = teacherSets('word').sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
   $('#body').innerHTML = `<div class="ex-sec"><h3>1. 학년/반 선택</h3><div id="clsbox"></div></div><div id="saved"></div><div class="ex-sec"><h3>2. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('')}</div></div>
     <div class="ex-sec"><h3>3. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="${k === 'dc' || k === 'ds' ? 0 : 5}" class="ex-i"></label>`).join('')}</div></div>
     <div class="ex-sec"><h3>4. 시험 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기 (재출제)</button><div id="pv"></div>`;
