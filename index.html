@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.1" />
+  <meta name="app-build" content="2027-01-01.2" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -331,8 +331,48 @@
       }
     }
     /* 영영 도전 */
-    .def-chip { padding: 4px 8px; border-radius: 8px; border: 1px solid #B9D78F; background: #EDF5E0; color: #3F6B14; white-space: nowrap; }
-    .def-chip.is-done { background: #5F8F2C; border-color: #5F8F2C; color: #FFFFFF; }
+    .wcard { container-type: inline-size; padding: 9px 12px 10px; }
+    .wc-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; margin-bottom: 7px; }
+    .wc-main { display: grid; gap: 7px; }
+    @container (max-width: 539.9px) { .wc-main .ws-ring { width: 42px; height: 42px; } .wc-main .ws-ring > span { width: 32px; height: 32px; font-size: min(0.75rem, 14px); } .wc-main .ws-line { margin-top: 19px; } .wc-main .ws-btn { gap: 2px; } }
+    .chal { display: flex; align-items: center; gap: 8px; padding: 3px 3px 3px 10px; border-radius: 13px; background: #EDF5E0; color: #3F6B14; }
+    .chal > b { flex: none; font-size: min(0.75rem, 15px); font-weight: 800; white-space: nowrap; }
+    .chal-in { flex: 1; min-width: 0; display: flex; gap: 5px; }
+    .chal-btn { flex: 1; min-width: 0; min-height: 33px; padding: 2px 6px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 10px; border: 1px solid #C6DDA6; background: #FFFFFF; color: #2A221E; font-size: min(0.8125rem, 16px); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+    .chal-btn svg { flex: none; width: 15px; height: 18px; }
+    .chal-btn em { font-style: normal; color: #3F6B14; }
+    .chal-btn .cm-r { fill: #CFC6BE; } .chal-btn .cm-c { fill: #DDD6CF; }
+    .chal-btn.is-on .cm-r, .chal-btn.is-done .cm-r { fill: #E8640F; } .chal-btn.is-on .cm-c, .chal-btn.is-done .cm-c { fill: #FFC44D; }
+    .chal-btn.is-done { background: #FFF1C9; border-color: #F0B93A; color: #6B4300; }
+    /* 태블릿·PC: 도전 상자를 동그라미 오른쪽에, 같은 높이로 크게 */
+    @container (min-width: 540px) {
+      .wc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .wc-name { flex: 0 1 auto; min-width: 0; justify-content: flex-start; }
+      .wc-info { flex: 1 0 auto; flex-wrap: nowrap; justify-content: flex-end; }
+      .wc-main { grid-template-columns: minmax(0, 1fr) minmax(260px, 47%); gap: 14px; align-items: stretch; }
+      .wc-main:not(:has(.chal)) { grid-template-columns: minmax(0, 1fr); }
+      .chal { flex-direction: column; align-items: stretch; gap: 5px; padding: 7px 8px 8px; border-radius: 16px; }
+      .chal > b { padding-left: 4px; line-height: 1.3; }
+      .chal-in { gap: 6px; }
+      .chal-btn { flex: 1 1 auto; min-height: 50px; padding: 3px 5px; border-radius: 12px; font-size: min(0.875rem, 15px); }
+      .chal-btn svg { width: 18px; height: 22px; }
+    }
+    @container (min-width: 640px) {
+      .wc-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 42%); gap: 18px; }
+      .chal-in { gap: 8px; }
+      .chal-btn { gap: 8px; font-size: min(0.9375rem, 17px); }
+      .chal-btn svg { width: 22px; height: 27px; }
+    }
+    .dict-play { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .dict-play button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; padding: 0 18px; border-radius: 16px; border: 2px solid #FF8A3D; background: #FFE8D4; color: #8A3A06; font-size: min(1rem, 20px); font-weight: 800; white-space: nowrap; }
+    .dict-play button.is-slow { padding: 0 14px; border: 1px solid #F5DEC8; background: #FFFFFF; color: #5F4A3E; }
+    .dict-play svg { flex: none; width: 22px; height: 22px; }
+    .is-dict .def-hero { background: #7A3410 !important; }
+    .is-dict .def-hero p { color: #FFE1C4 !important; }
+    .is-dict .def-block { border-color: #F5D3B3; background: #FFF6EE; }
+    .is-dict .def-head svg { background: #FFE1C4; stroke: #A8480A; }
+    .is-dict .def-head i { color: #A8480A; }
+    #modal-card:has(.is-dict) { border-color: #7A3410 !important; }
     .def-title { color: #4C7A1C; }
     .def-word { margin: 8px 0 0; color: #C2500A; font-size: clamp(1.6rem, 7vw, 2.25rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
     .def-gap { display: inline-block; min-width: 3.2em; padding: 0 6px; border-radius: 8px; background: #E4F0D2; border-bottom: 2.5px solid #7DAE45; line-height: 1.3; }
@@ -2074,7 +2114,7 @@ window.FB = (function () {
         if ((Number(resets[key]) || 0) && t <= Number(resets[key])) return;
         const cur = state.progress[key] || { memorized: false, recalled: false, spelled: false, bestScore: null, testCompleted: false };
         const before = stableStr(cur);
-        const stageKey = { '암기학습': 'memorize', '리콜학습': 'recall', '스펠학습': 'spell', '테스트': 'test', '영영 고르기': 'defpick', '영영 쓰기': 'defwrite', '영영 빈칸': 'defblank' }[r.stage];
+        const stageKey = { '암기학습': 'memorize', '리콜학습': 'recall', '스펠학습': 'spell', '테스트': 'test', '영영 고르기': 'defpick', '영영 쓰기': 'defwrite', '영영 빈칸': 'defblank', '받아쓰기': 'dictate' }[r.stage];
         if (!stageKey) return;
         if (chunkIdx !== null) {
           // 구간 학습 기록: 해당 구간을 완료로 복원
@@ -2092,7 +2132,7 @@ window.FB = (function () {
         } else if (stageKey === 'memorize') cur.memorized = true;
         else if (stageKey === 'recall') cur.recalled = true;
         else if (stageKey === 'spell') cur.spelled = true;
-        else if (DEF_STAGES.includes(stageKey)) cur[WORD_STAGES[stageKey].field] = true;
+        else if (CHALLENGE_STAGES.includes(stageKey)) cur[WORD_STAGES[stageKey].field] = true;
         else if (stageKey === 'test') {
           cur.bestScore = maxScore(cur.bestScore, r.score);
           const need = Number(set.passScore) > 0 ? Number(set.passScore) : 100;
@@ -3911,9 +3951,20 @@ window.FB = (function () {
       // 영영 도전: 선택 과제. 학습완료·달성률·평균 점수에는 넣지 않음
       defpick: { label: '영영 고르기', short: '고르기', field: 'defPicked', next: 'defwrite', info: '영영풀이를 읽고 단어 고르기' },
       defwrite: { label: '영영 쓰기', short: '쓰기', field: 'defWritten', next: 'defblank', info: '영영풀이를 읽고 단어 쓰기' },
-      defblank: { label: '영영 빈칸', short: '빈칸', field: 'defBlanked', next: null, info: '단어를 보고 영영풀이의 빈칸 채우기' }
+      defblank: { label: '영영 빈칸', short: '빈칸', field: 'defBlanked', next: null, info: '단어를 보고 영영풀이의 빈칸 채우기' },
+      dictate: { label: '받아쓰기', short: '받아쓰기', field: 'dictated', next: null, info: '소리만 듣고 단어 쓰기' }
     };
     const DEF_STAGES = ['defpick', 'defwrite', 'defblank'];
+    const DICT_STAGES = ['dictate'];
+    const CHALLENGE_STAGES = [...DEF_STAGES, ...DICT_STAGES]; // 안 해도 학습완료가 되는 도전 단계
+    // 받아쓰기: 소리가 같은 다른 단어가 있어 뜻을 함께 보여 줄 단어
+    const HOMOPHONES = new Set('see sea meet meat right write their there they\'re hear here know no new knew by buy bye our hour one won two too to for four son sun week weak wait weight way weigh weather whether where wear which witch wood would piece peace plane plain road rode read red sale sail some sum steal steel tail tale through threw waste waist whole hole war wore break brake cell sell cent sent scent dear deer die dye eight ate fair fare flour flower great grate heal heel him hymn eye its it\'s made maid mail male main night knight not knot pair pear pray prey principal principle rain ring wring role roll root route sew so sow scene seen seat sweet suite site sight stair stare stationary stationery story storey tide tied toe tow allowed aloud be bee beat beet blue blew board bored bare bear berry bury course coarse desert dessert fur fir guest guessed hair hall haul hi high higher hire idle idol in inn key loan lone mist missed mind mined morning mourning none nun nose knows or pause peak peek plum poll pole pour poor pore sole soul soar sore tea tee team tire wave wheel check aisle isle air heir ant aunt ball bawl base bass bean cereal serial council counsel dew due find fined kneel lesson lessen medal muscle mussel pale pail past passed patience patients wrap rap raise rays rows rose sauce source shore sure earn urn threw throne thrown warn worn'.split(' '));
+    const dictNeedsMeaning = w => HOMOPHONES.has(String(w.word).toLowerCase()) || /[^A-Za-z'’ -]|\b[AB]\b|-ing\b/.test(w.word);
+    const dictSpeech = w => String(w.word).replace(/[^\x20-\x7E’]/g, ' ').replace(/[~+()]|\.{2,}/g, ' ').replace(/(^|\s)-(?=ing)/g, '$1').replace(/\s+/g, ' ').trim();
+    function speakDict(rate = null) {
+      const s = state.session;
+      if (s && s.def === 'dictate' && s.queue && s.queue[0]) speakEnglish(dictSpeech(s.queue[0]), rate);
+    }
     // 영영 빈칸: 풀이에서 비울 핵심 낱말 고르기. 기능어와 정답 단어의 가족은 빼고, 다른 풀이에도 나오는 익숙한 낱말을 먼저
     const DEF_STOP = new Set(('a an the and or but nor so of to in on at by for from with without as is are was were be been being am do does did done has have had having will would can could may might must shall should not no it its he she they them their his her him you your we our us i me my this that these those there here who whom whose which what when where why how if than then because while until into onto upon out off over under about between through during before after again very really more most much many few some any every each all both either neither other another such same own also just only even still too else etc usually often especially something someone somebody anything anyone everything everyone one ones thing things way ways used using use make makes making made get gets getting got give gives given take takes taken go goes going put puts let lets like relating related relates belonging belongs enough wanting part particular kind type piece state having adj adv').split(' '));
     let _defFreq = null, _defFreqFor = null;
@@ -3941,8 +3992,8 @@ window.FB = (function () {
     }
     // 쓰기 화면에서 실제로 써야 하는 낱말 (빈칸 단계는 풀이 속 낱말)
     const spellTarget = (s, w) => (s && s.blanks && s.blanks.get(w.word)) || w.word;
-    const isDefStage = label => String(label || '').startsWith('영영');
-    // 평균 점수: 영영 도전 기록은 빼고 계산 (영영 기록만 있는 목록이면 그 기록의 평균)
+    const isDefStage = label => String(label || '').startsWith('영영') || label === '받아쓰기';
+    // 평균 점수: 영영 도전과 받아쓰기 기록은 빼고 계산 (영영 기록만 있는 목록이면 그 기록의 평균)
     function scoreAvg(list) {
       const core = list.filter(r => !isDefStage(r.stage));
       const use = core.length ? core : list;
@@ -3976,30 +4027,39 @@ window.FB = (function () {
       return shuffleArray([target.word, ...picks]);
     }
     const DEF_CORRECT_MS = 1400; // 맞혔을 때 우리말 뜻을 읽을 시간
-    function defChip(set, p) {
-      if (!hasDefStage(set)) return '';
-      const total = getWordChunkCount(set, 'defpick') * DEF_STAGES.length;
-      const n = DEF_STAGES.reduce((sum, st) => sum + countWordChunksDone(p, set, st), 0);
-      return `<button type="button" onclick="openDefModal('${escapeHtml(set.id)}')" title="영영 도전" class="btn-tap text-[10px] font-extrabold def-chip ${n >= total ? 'is-done' : ''}">영영${n >= total ? ' ✓' : (n ? ` ${n}/${total}` : '')}</button>`;
+    // 단어 카드의 '도전' 줄: 메달 + 진행 (시작 전 회색, 하는 중 금색, 마치면 버튼 전체가 금색)
+    function challengeRow(set, p) {
+      const item = (kind, name, stages) => {
+        const total = getWordChunkCount(set, stages[0]) * stages.length;
+        const n = stages.reduce((sum, st) => sum + countWordChunksDone(p, set, st), 0);
+        const done = n >= total;
+        return `<button type="button" onclick="openDefModal('${escapeHtml(set.id)}', '${kind}')" aria-label="${name} 도전 ${done ? '완료' : `${total}구간 중 ${n}구간 완료`}" class="btn-tap chal-btn ${done ? 'is-done' : (n ? 'is-on' : '')}">
+          <svg viewBox="0 0 18 22" aria-hidden="true"><path class="cm-r" d="M4 12L2.500 21 6.500 19 9 21.500 9 13ZM14 12L15.500 21 11.500 19 9 21.500 9 13Z"/><circle class="cm-c" cx="9" cy="8" r="7.500"/><path d="M9 3.800L10.300 6.500 13.200 6.900 11.100 8.900 11.600 11.800 9 10.400 6.400 11.800 6.900 8.900 4.800 6.900 7.700 6.500Z" fill="#fff"/></svg>
+          <span>${name}${done ? ' ✓' : (n ? ` <em>${n}/${total}</em>` : '')}</span></button>`;
+      };
+      return `<div class="chal"><b>도전</b><div class="chal-in">${hasDefStage(set) ? item('def', '영영', DEF_STAGES) : ''}${item('dict', '받아쓰기', DICT_STAGES)}</div></div>`;
     }
-    function openDefModal(setId) {
+    function openDefModal(setId, kind = 'def') {
+      const dict = kind === 'dict';
+      const stages = dict ? DICT_STAGES : DEF_STAGES;
       const set = state.wordSets.find(x => x.id === setId);
       const backdrop = document.getElementById('modal-backdrop');
       const card = document.getElementById('modal-card');
-      if (!hasDefStage(set) || !backdrop || !card) return;
+      if (!set || (!dict && !hasDefStage(set)) || !backdrop || !card) return;
       const p = getWordProg(set.id);
-      const total = getWordChunkCount(set, 'defpick');
+      const total = getWordChunkCount(set, stages[0]);
       const icons = {
         defpick: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
         defwrite: '<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500 4 20z"/><path d="M14.500 6l3 3"/>',
-        defblank: '<path d="M4 7h16M4 12h4M16 12h4M4 17h10"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/>'
+        defblank: '<path d="M4 7h16M4 12h4M16 12h4M4 17h10"/><rect x="9.500" y="9.500" width="5" height="5" rx="1"/>',
+        dictate: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'
       };
       const block = stage => {
         const name = WORD_STAGES[stage].short;
         const n = countWordChunksDone(p, set, stage);
         const next = n < total ? getNextWordChunkIndex(p, set, stage, -1) : -1;
         return `<section class="def-block">
-          <div class="def-head"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[stage]}</svg><div><b>${name}</b><span>${{ defpick: '풀이를 읽고 네 개 중 하나 고르기', defwrite: '풀이만 보고 단어 쓰기', defblank: '단어를 보고 풀이의 빈칸 채우기' }[stage]}</span></div><i>${n}/${total}</i></div>
+          <div class="def-head"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[stage]}</svg><div><b>${name}</b><span>${{ defpick: '풀이를 읽고 네 개 중 하나 고르기', defwrite: '풀이만 보고 단어 쓰기', defblank: '단어를 보고 풀이의 빈칸 채우기', dictate: '소리만 듣고 단어 쓰기' }[stage]}</span></div><i>${n}/${total}</i></div>
           <div class="def-nums">${Array.from({ length: total }).map((_, i) => {
             const done = isWordChunkDone(p, stage, i);
             return `<button type="button" aria-label="${name} ${i + 1}구간 ${done ? '완료, 다시 하기' : '시작'}" onclick="closeModal(); startWordStage('${escapeHtml(set.id)}', '${stage}', ${i});" class="btn-tap ${done ? 'is-done' : (i === next ? 'is-next' : '')}">${i + 1}${done ? '<em>✓</em>' : ''}</button>`;
@@ -4007,15 +4067,15 @@ window.FB = (function () {
         </section>`;
       };
       card.classList.remove('modal-wide', 'modal-compact');
-      card.innerHTML = `<div class="def-scroll" role="dialog" aria-label="영영 도전">
+      card.innerHTML = `<div class="def-scroll${dict ? ' is-dict' : ''}" role="dialog" aria-label="${dict ? '받아쓰기' : '영영 도전'}">
         <div class="def-hero">
           <svg viewBox="0 0 150 62" aria-hidden="true"><path d="M62 34L54 60 66 54 74 61 76 42ZM88 34L96 60 84 54 76 61 74 42Z" fill="#E8640F"/><circle cx="75" cy="25" r="23" fill="#FFC44D"/><circle cx="75" cy="25" r="17" fill="#FF9A45"/><path d="M75 14L78.300 21.300 86 22 80 27.300 82 35 75 31 68 35 70 27.300 64 22 71.700 21.300Z" fill="#fff"/><g class="def-spark" stroke="#FFC44D" stroke-width="2.400" stroke-linecap="round"><path d="M20 14V24M15 19H25"/><path d="M130 10V20M125 15H135"/><path d="M34 42V48M31 45H37"/><path d="M117 40V46M114 43H120"/></g></svg>
-          <h3>진짜 실력자의 선택</h3>
-          <p>영영풀이를 선택하고 연습하는 당신, 멋져요!</p>
+          <h3>${dict ? '귀로 푸는 실력자' : '진짜 실력자의 선택'}</h3>
+          <p>${dict ? '받아쓰기를 선택하고 연습하는 당신, 멋져요!' : '영영풀이를 선택하고 연습하는 당신, 멋져요!'}</p>
         </div>
         <div class="def-body">
           <p class="def-note"><b>${escapeHtml(set.title)}</b> · 번호 하나에 10단어씩</p>
-          ${DEF_STAGES.map(block).join('')}
+          ${stages.map(block).join('')}
           <button type="button" class="btn-tap def-close" onclick="closeModal()">닫기</button>
         </div>
       </div>`;
@@ -4071,7 +4131,7 @@ window.FB = (function () {
       return { words: getWordChunkWords(set, stage, ci), chunk: { stage, index: ci, count } };
     }
     const lastStudyKey = () => 'oe_last_' + getStudentKey(state.currentUser);
-    const STUDY_NAMES = { memorize: '암기', recall: '선택', spell: '쓰기', test: '퀴즈', defpick: '영영 고르기', defwrite: '영영 쓰기', defblank: '영영 빈칸', learn: '문장 학습', order: '배열', write: '빈칸·영작' };
+    const STUDY_NAMES = { memorize: '암기', recall: '선택', spell: '쓰기', test: '퀴즈', defpick: '영영 고르기', defwrite: '영영 쓰기', defblank: '영영 빈칸', dictate: '받아쓰기', learn: '문장 학습', order: '배열', write: '빈칸·영작' };
     function noteStudy(kind, id, chunk, diff) {
       if (id && state.currentUser) try { localStorage.setItem(lastStudyKey(), JSON.stringify({ kind, id, chunk, diff, at: Date.now() })); } catch (e) {}
     }
@@ -4117,7 +4177,7 @@ window.FB = (function () {
       else if (stage === 'spell') startSpell(setId, chunkIdx);
       else if (stage === 'test') startTest(setId, chunkIdx);
       else if (stage === 'defpick') startRecall(setId, chunkIdx, true);
-      else if (stage === 'defwrite' || stage === 'defblank') startSpell(setId, chunkIdx, stage);
+      else if (stage === 'defwrite' || stage === 'defblank' || stage === 'dictate') startSpell(setId, chunkIdx, stage);
     }
     // 구간 선택 모달 헤더: 학습 유형 배지 + 완료 구간 수
     function chunkHeaderHtml(label, doneCnt, total, passScore) {
@@ -4228,6 +4288,7 @@ window.FB = (function () {
         if (stageLabel === '영영 고르기') prevProg.defPicked = true;
         if (stageLabel === '영영 쓰기') prevProg.defWritten = true;
         if (stageLabel === '영영 빈칸') prevProg.defBlanked = true;
+        if (stageLabel === '받아쓰기') prevProg.dictated = true;
         if (stageLabel === '테스트') {
           prevProg.bestScore = prevProg.bestScore === null ? score : Math.max(prevProg.bestScore, score);
           if (passed) prevProg.testCompleted = true;
@@ -4239,7 +4300,7 @@ window.FB = (function () {
       saveData(STORAGE_KEYS.PROGRESS, state.progress);
 
       // 오답 연습장에 틀린 단어 누적 (암기학습은 '모름' 표시라 제외)
-      if (['리콜학습', '스펠학습', '테스트', '영영 고르기', '영영 쓰기'].includes(stageLabel)) addWrongWords(set.id, wrongWords);
+      if (['리콜학습', '스펠학습', '테스트', '영영 고르기', '영영 쓰기', '받아쓰기'].includes(stageLabel)) addWrongWords(set.id, wrongWords);
 
       const wrongStr = wrongWords.length > 0 ? wrongWords.join(', ') : '없음';
       const wordChunkLabel = (chunk && chunk.count > 1) ? `${chunk.index + 1}/${chunk.count}구간` : '';
@@ -4823,6 +4884,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     }
 
     function startSpell(setId, chunkIdx = null, def = '') {
+      if (def === 'dictate' && !('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 소리가 나오지 않아요. 크롬이나 사파리에서 열어 주세요.');
+        return;
+      }
       noteStudy(def || 'spell', setId, chunkIdx);
       const set = state.wordSets.find(s => s.id === setId);
       if (!set || set.words.length === 0) return;
@@ -4854,6 +4919,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       state.screen = 'spell';
       render();
       if (state.session.spellInputMode === 'keyboard') focusInputById('spell-input');
+      speakDict();
     }
 
     function switchSpellInputMode(nextMode) {
@@ -4962,6 +5028,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       s.wordState = initSpellWordState(s.queue[0]);
       render();
       if (s.spellInputMode === 'keyboard') focusInputById('spell-input');
+      speakDict();
     }
 
     // 영영 쓰기: 첫 글자 힌트. 힌트로 맞힌 단어는 끝에 한 번 더 나옴
@@ -5007,7 +5074,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         s.feedback = 'wrong';
         s.missedWords.add(target.word);
         s.retryQueue.push(target);
-        speakEnglish(spellTarget(s, target), 0.8);
+        speakEnglish(s.def === 'dictate' ? dictSpeech(target) : spellTarget(s, target), 0.8);
       }
 
       render();
@@ -5046,6 +5113,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           state.session.wordState = initSpellWordState(state.session.queue[0]);
           render();
           focusInputById('spell-input');
+          speakDict();
         }
       }, isMatch ? (s.def ? DEF_CORRECT_MS : 800) : WRONG_REVEAL_MS);
     }
@@ -5070,7 +5138,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
               <div class="text-center">
-                <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'}">${s.def ? `영영 도전 · ${WORD_STAGES[s.def].short}` : '쓰기학습'}</div>
+                <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'}">${s.def === 'dictate' ? '도전 · 받아쓰기' : (s.def ? `영영 도전 · ${WORD_STAGES[s.def].short}` : '쓰기학습')}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">완료 ${s.completedCount} / ${s.totalWords}</div>
               </div>
               ${s.def ? `<button type="button" onmousedown="event.preventDefault()" onclick="showDefHint()" ${s.hintShown || s.feedback !== null ? 'disabled' : ''} class="btn-tap def-hint">첫 글자</button>` : `<div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#F5DEC8]">
@@ -5095,9 +5163,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
 
           <div class="my-auto py-4 max-w-2xl w-full mx-auto space-y-4">
             <div class="bg-white rounded-[24px] p-6 border border-[#F5DEC8] shadow-card text-center space-y-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-[#FFF6EE] text-xs font-bold text-[#FF7014]">${s.blanks ? '풀이의 빈칸에 들어갈 낱말을 쓰세요' : (s.def ? '풀이에 맞는 단어를 쓰세요' : '뜻에 맞는 영어 철자 완성')}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#FFF6EE] text-xs font-bold text-[#FF7014]">${s.def === 'dictate' ? '잘 듣고 단어를 쓰세요' : s.blanks ? '풀이의 빈칸에 들어갈 낱말을 쓰세요' : (s.def ? '풀이에 맞는 단어를 쓰세요' : '뜻에 맞는 영어 철자 완성')}</span>
               ${s.blanks ? `<h2 class="def-word font-en">${escapeHtml(cur.word)}</h2>` : ''}
-              ${s.def ? `<p class="def-text font-en">${s.blanks ? defBlankHtml(cur, spellTarget(s, cur), s.feedback !== null) : escapeHtml(maskDefinition(cur))}</p>
+              ${s.def === 'dictate' ? `<div class="dict-play">
+                <button type="button" onmousedown="event.preventDefault()" onclick="speakDict()" class="btn-tap"><i data-lucide="volume-2"></i><span>다시 듣기</span></button>
+                <button type="button" onmousedown="event.preventDefault()" onclick="speakDict(0.55)" class="btn-tap is-slow"><i data-lucide="turtle"></i><span>느리게</span></button>
+              </div>
+              <p class="def-ko" aria-live="polite">${s.feedback !== null ? escapeHtml(cur.meaning) : (dictNeedsMeaning(cur) ? `뜻: ${escapeHtml(cur.meaning)}` : '')}</p>`
+              : s.def ? `<p class="def-text font-en">${s.blanks ? defBlankHtml(cur, spellTarget(s, cur), s.feedback !== null) : escapeHtml(maskDefinition(cur))}</p>
               <p class="def-ko" aria-live="polite">${s.feedback !== null ? escapeHtml(cur.meaning) : ''}</p>`
               : `<h2 class="text-2xl sm:text-3xl font-extrabold text-[#2A221E]">${escapeHtml(cur.meaning)}</h2>`}
 
@@ -7546,7 +7619,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     }
 
     // ---------- 학생별 학습 결과 리포트 ----------
-    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '영영 고르기', '영영 쓰기', '영영 빈칸', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2'];
+    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '영영 고르기', '영영 쓰기', '영영 빈칸', '받아쓰기', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2'];
 
     function resultMatchesStudent(r, stu) {
       if (!stu) return false;
@@ -8924,8 +8997,9 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                       const pct = getWordSetPct(set, p);
 
                       return `
-                        <div class="bg-white rounded-[18px] p-3 border border-[#F5DEC8] shadow-card space-y-2 transition-opacity ${isCompleted ? 'opacity-70' : ''}">
-                          <div class="flex items-center justify-between gap-2">
+                        <div class="wcard bg-white rounded-[18px] border border-[#F5DEC8] shadow-card transition-opacity ${isCompleted ? 'opacity-70' : ''}">
+                          <div class="wc-top">
+                          <div class="wc-name flex items-center justify-between gap-2">
                             <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(set.title)}</h3>
                             ${isCompleted ? `
                               <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">학습완료</span>
@@ -8935,8 +9009,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
 ${readonly ? '' : `<button type="button" onclick="confirmResetWordSet('${escapeHtml(set.id)}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C] hover:text-rose-600 hover:bg-rose-50"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
                           </div>
 
-                          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-                            <p class="whitespace-nowrap text-[11px] font-bold text-[#78675E]"><span class="font-mono">${set.words.length}</span>단어 · 기준 ${reqScore}점 · 달성 ${pct}%</p>
+                          <div class="wc-info flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+                            <p class="whitespace-nowrap text-[11px] font-bold text-[#78675E]"><span class="font-mono">${set.words.length}</span>단어${reqScore !== 100 ? ` · 기준 ${reqScore}점` : ''} · 달성 ${pct}%</p>
                             <div class="flex items-center gap-1 shrink-0 ml-auto">
                               <button type="button" onclick="openSlides('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">▶ 슬라이드</button>
                               <button
@@ -8945,13 +9019,16 @@ ${readonly ? '' : `<button type="button" onclick="confirmResetWordSet('${escapeH
                                 class="btn-tap px-2 py-1 rounded-lg bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-[10px] font-extrabold text-[#FF7014] flex items-center gap-1">
                                 <span>전체보기</span>
                               </button>
-${readonly ? '' : defChip(set, p)}
 ${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wrongWordList.some(n => n.setId === set.id) ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답 <span class="font-mono">${wrongWordList.filter(n => n.setId === set.id).length}</span></button>`}
                             </div>
                           </div>
 
-                          <div class="flex items-start px-1">
-                            ${renderWordStageButtons(set, p)}
+                          </div>
+                          <div class="wc-main">
+                            <div class="flex items-start px-1">
+                              ${renderWordStageButtons(set, p)}
+                            </div>
+                            ${readonly ? '' : challengeRow(set, p)}
                           </div>
                         </div>
                       `;
@@ -11141,6 +11218,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                 <option value="영영 고르기" ${state.reportStageFilter === '영영 고르기' ? 'selected' : ''}>영영 고르기</option>
                 <option value="영영 쓰기" ${state.reportStageFilter === '영영 쓰기' ? 'selected' : ''}>영영 쓰기</option>
 <option value="영영 빈칸" ${state.reportStageFilter === '영영 빈칸' ? 'selected' : ''}>영영 빈칸</option>
+<option value="받아쓰기" ${state.reportStageFilter === '받아쓰기' ? 'selected' : ''}>받아쓰기</option>
               <option value="문장 학습" ${state.reportStageFilter === '문장 학습' ? 'selected' : ''}>문장 학습</option>
               <option value="문장 빈칸" ${state.reportStageFilter === '문장 빈칸' ? 'selected' : ''}>문장 빈칸</option>
               <option value="문장 배열" ${state.reportStageFilter === '문장 배열' ? 'selected' : ''}>문장 배열</option>
@@ -11396,7 +11474,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.1';
+    const APP_BUILD = '2027-01-01.2';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
