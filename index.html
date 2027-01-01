@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.10" />
+  <meta name="app-build" content="2027-01-01.11" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -482,7 +482,8 @@
     .gm-line, .gm-bank { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; }
     .gm-line { min-height: 112px; margin-top: 12px; padding: 10px; border: 2px dashed #F0CDAE; border-radius: 16px; background: #FFFFFF; }
     .gm-bank { min-height: 100px; margin-top: 14px; }
-    .gm-tile { min-height: 44px; padding: 5px 13px; font-size: 1rem; } .gm-line .gm-tile { border-color: #F4A261; background: #FFE8D4; } .gm-tile.off { visibility: hidden; }
+    .gm-tile { min-height: 44px; padding: 5px 13px; font-size: 1rem; } .gm-line .gm-tile, .gm-tile.is-in { border-color: #F4A261; background: #FFE8D4; } .gm-tile.off { visibility: hidden; }
+    .gm-line.is-over { border-color: #FF8A3D; background: #FFFAF5; } .order-ghost.gm-tile { visibility: visible; font-family: inherit; }
     .gm-write { width: 100%; min-height: 56px; margin-top: 14px; padding: 10px 14px; border: 2px solid #FF8A3D; border-radius: 15px; background: #FFFFFF; color: #2A221E; font-size: max(16px, 1.0625rem); font-weight: 700; box-sizing: border-box; }
     .gm-words { margin: 9px 0 0; color: #78675E; font-size: 0.875rem; font-weight: 700; }
     .gm-hint { min-height: 44px; margin-top: 10px; padding: 6px 15px; border: 1.5px solid #F0CDAE; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: 0.875rem; font-weight: 700; }
@@ -9756,8 +9757,68 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       render();
     }
     function gmPick(k) { const { s } = gmNow(); if (s.res) return; s.pick = k; gmGrade(k === 0); }
+    // 끌기: 만든 문장 안에서 순서 바꾸기, 아래 낱말을 원하는 자리에 끼우기, 밖으로 빼면 되돌리기 (누르기는 gmTile)
+    let gmDrag = null, gmDragEnd = 0;
+    function gmDown(e, k) {
+      const g = gmNow();
+      if (!g || g.s.res || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      gmDragClear();
+      gmDrag = { k, id: e.pointerId, x: e.clientX, y: e.clientY, el: e.currentTarget, s: g.s, at: -1, ghost: null, ph: null };
+      document.addEventListener('pointermove', gmMove, { passive: false });
+      document.addEventListener('pointerup', gmUp);
+      document.addEventListener('pointercancel', gmCancel);
+    }
+    function gmMove(e) {
+      const d = gmDrag;
+      if (!d || e.pointerId !== d.id) return;
+      const zone = document.querySelector('.gm-line');
+      if (!zone || state.session !== d.s) { gmDragClear(); return; }
+      if (!d.ghost) {
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) return;
+        const r = d.el.getBoundingClientRect(), size = `width:${r.width}px;height:${r.height}px;`;
+        d.ghost = d.el.cloneNode(true);
+        d.ghost.removeAttribute('onclick'); d.ghost.removeAttribute('onpointerdown');
+        d.ghost.classList.add('order-ghost', 'is-in');
+        d.ghost.style.cssText = size;
+        d.ph = document.createElement('span');
+        d.ph.className = 'order-placeholder'; d.ph.style.cssText = size;
+        document.body.append(d.ghost);
+        if (d.el.closest('.gm-line')) d.el.style.display = 'none'; else d.el.style.opacity = '0.3';
+      }
+      if (e.cancelable) e.preventDefault();
+      d.ghost.style.left = `${e.clientX}px`; d.ghost.style.top = `${e.clientY}px`;
+      const z = zone.getBoundingClientRect(), x = e.clientX, y = e.clientY;
+      const over = x >= z.left - 14 && x <= z.right + 14 && y >= z.top - 14 && y <= z.bottom + 14;
+      zone.classList.toggle('is-over', over);
+      if (!over) { d.at = -1; d.ph.remove(); return; }
+      const tiles = [...zone.querySelectorAll('.gm-tile')].filter(t => t !== d.el);
+      const i = tiles.findIndex(t => { const r = t.getBoundingClientRect(); return y < r.top || (y <= r.bottom && x < r.left + r.width / 2); });
+      d.at = i < 0 ? tiles.length : i;
+      zone.insertBefore(d.ph, tiles[d.at] || null);
+    }
+    function gmDragClear() {
+      const d = gmDrag;
+      document.removeEventListener('pointermove', gmMove);
+      document.removeEventListener('pointerup', gmUp);
+      document.removeEventListener('pointercancel', gmCancel);
+      gmDrag = null;
+      if (!d) return;
+      if (d.ghost) d.ghost.remove();
+      if (d.ph) d.ph.remove();
+    }
+    function gmUp(e) {
+      const d = gmDrag;
+      if (!d || e.pointerId !== d.id) return;
+      gmDragClear();
+      if (!d.ghost || state.session !== d.s || d.s.res) return;
+      gmDragEnd = Date.now(); // 놓을 때 함께 생기는 누르기는 무시
+      d.s.line = d.s.line.filter(x => x !== d.k);
+      if (d.at >= 0) d.s.line.splice(d.at, 0, d.k);
+      render();
+    }
+    function gmCancel(e) { if (!gmDrag || e.pointerId !== gmDrag.id) return; const moved = gmDrag.ghost; gmDragClear(); if (moved) render(); }
     function gmTile(k) {
-      const { s } = gmNow(); if (s.res) return;
+      const { s } = gmNow(); if (s.res || Date.now() - gmDragEnd < 80) return;
       s.line = s.line.includes(k) ? s.line.filter(x => x !== k) : [...s.line, k];
       render();
     }
@@ -9820,9 +9881,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           <div class="gm-opts">${s.order.map(k => `<button type="button" onclick="gmPick(${k})" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : ''}">${escapeHtml(q[k + 1])}</button>`).join('')}</div>`;
       } else if (s.st === 1) {
         const t = gmTiles(q);
-        body = `<p class="gm-ask">낱말을 순서대로 눌러 문장을 만드세요 (안 쓰는 낱말이 하나 있어요)</p><p class="gm-ko">${escapeHtml(q[0])}</p>
-          <div class="gm-line" aria-label="만든 문장">${s.line.map(k => `<button type="button" class="gm-tile" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>
-          <div class="gm-bank">${s.order.map(k => `<button type="button" class="gm-tile ${s.line.includes(k) ? 'off' : ''}" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>`;
+        body = `<p class="gm-ask">낱말을 누르거나 끌어서 문장을 만드세요 (안 쓰는 낱말이 하나 있어요)</p><p class="gm-ko">${escapeHtml(q[0])}</p>
+          <div class="gm-line" aria-label="만든 문장">${s.line.map(k => `<button type="button" class="gm-tile order-chip" onpointerdown="gmDown(event, ${k})" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>
+          <div class="gm-bank">${s.order.map(k => `<button type="button" class="gm-tile order-chip ${s.line.includes(k) ? 'off' : ''}" onpointerdown="gmDown(event, ${k})" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>`;
       } else {
         const mask = q[2].split(' ').map(w => w.replace(/[A-Za-z]+/g, x => x[0] + ' _'.repeat(x.length - 1))).map(w => `<span style="white-space:nowrap">${escapeHtml(w)}</span>`).join(' &nbsp; ');
         body = `<p class="gm-ask">우리말을 영어 문장으로 쓰세요</p><p class="gm-ko">${escapeHtml(q[0])}</p><p class="gm-words">쓸 낱말: ${escapeHtml(q[1])} <span style="white-space:nowrap">(모양을 바꿔도 돼요)</span></p>
@@ -12333,7 +12394,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.10';
+    const APP_BUILD = '2027-01-01.11';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
