@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.16" />
+  <meta name="app-build" content="2027-01-01.17" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -455,11 +455,16 @@
     .gm-pt { padding: 9px 10px 10px; border-radius: 14px; background: #FFF6EE; }
     .gm-pt > p { margin: 0 2px 7px; color: #2A221E; font-size: 0.9375rem; font-weight: 800; line-height: 1.4; }
     .gm-pt > p small { margin-left: 5px; color: #78675E; font-size: 0.75rem; font-weight: 700; }
-    .gm-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .gm-steps button { min-height: 46px; padding: 4px 2px; border: 1px solid #F7C9A0; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: min(0.8125rem, 16px); font-weight: 800; line-height: 1.3; word-break: keep-all; }
-    .gm-steps button small { display: block; color: #78675E; font-size: min(0.6875rem, 13px); font-weight: 700; }
-    .gm-steps .is-now { border-color: #FF8A3D; background: #FFE8D4; } .gm-steps .is-now small { color: #A84300; }
-    .gm-steps .is-done { border-color: #A9D672; background: #EFF8DF; color: #2F5410; } .gm-steps .is-done small { color: #3F6B14; }
+    /* 세 단계는 맞물린 퍼즐 조각: 초록 = 완료, 진한 오렌지 = 할 차례, 옅은 색 = 다음 */
+    .gm-steps { display: flex; gap: 3px; }
+    .gm-steps button { position: relative; flex: 1 1 0; min-width: 0; min-height: 68px; padding: 6px 2px 6px 12px; border: 0; background: #F8E4CF; color: #3A1C08; font-size: min(1rem, 20px); font-weight: 900; line-height: 1.3; word-break: keep-all; }
+    .gm-steps button:nth-child(1) { z-index: 3; padding-left: 2px; border-radius: 16px 0 0 16px; }
+    .gm-steps button:nth-child(2) { z-index: 2; }
+    .gm-steps button:nth-child(3) { z-index: 1; border-radius: 0 16px 16px 0; }
+    .gm-steps button:not(:last-child)::after { content: ''; position: absolute; right: -16px; top: 50%; width: 25px; height: 25px; margin-top: -12.5px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 3px #FFF6EE; clip-path: inset(-4px -4px -4px 9px); pointer-events: none; }
+    .gm-steps button small { display: block; color: #5F4330; font-size: min(0.75rem, 15px); font-weight: 800; }
+    .gm-steps .is-now { background: #FFBC80; } .gm-steps .is-now small { color: #4A2208; }
+    .gm-steps .is-done { background: #CBE5AE; color: #24420C; } .gm-steps .is-done small { color: #2F5410; }
     @container (min-width: 640px) { .gm-pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* 문법: 푸는 화면 */
     .gm { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 44rem; margin: 0 auto; }
@@ -9720,8 +9725,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           ${readonly ? '' : `<button type="button" onclick="confirmResetGrammar('${set.id}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C]"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
         </div>
         <div class="gm-pts">${set.points.map((pt, i) => `<div class="gm-pt"><p>${escapeHtml(pt.name)}</p><div class="gm-steps">${GM_STAGES.map((s, st) => {
-          const c = gmCell(p, st, gmKey(set, i)), next = !c.done && !now;
-          if (next) now = true;
+          const c = gmCell(p, st, gmKey(set, i)), next = !c.done && now !== i;
+          if (next) now = i; // 문법 항목마다 할 차례를 하나씩 표시
           return `<button type="button" class="btn-tap ${c.done ? 'is-done' : next ? 'is-now' : ''}" onclick="startGrammar('${set.id}', ${i}, ${st})">${s.label}<small>${c.done ? `${c.best}점 ✓` : `${pt[s.data].length}${s.unit}`}</small></button>`;
         }).join('')}</div></div>`).join('')}</div>
       </div>`;
@@ -12593,7 +12598,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.16';
+    const APP_BUILD = '2027-01-01.17';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
