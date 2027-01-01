@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.8" />
+  <meta name="app-build" content="2027-01-01.9" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -433,6 +433,32 @@
     #modal-card .modal-btn-confirm { background-color: #FF8A3D !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; min-width: 4.5rem; opacity: 1 !important; visibility: visible !important; }
     #modal-card .modal-btn-confirm.is-danger { background-color: #E11D48 !important; border-color: #BE123C !important; }
     /* 구간 목록의 완료 항목: 아이폰에서 흰색으로 보이지 않도록 연한 초록을 직접 지정 */
+    /* 구간 선택 창: 화면이 열린 뒤에 만들어지는 스타일에 기대지 않고 직접 지정 */
+    #modal-card .ck-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #F5DEC8; }
+    #modal-card .ck-head > span { display: flex; align-items: center; gap: 8px; color: #78675E; font-size: 1rem; font-weight: 800; }
+    #modal-card .ck-head > .is-all { color: #047857; }
+    #modal-card .ck-head b { padding: 4px 13px; border-radius: 99px; background: #FFE8D4; color: #C2540A; font-weight: 800; }
+    #modal-card .ck-head small { font-size: 0.75rem; font-weight: 700; }
+    #modal-card .ck-list { display: grid; gap: 8px; }
+    #modal-card .ck-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0; padding: 11px 12px 11px 16px; border: 1px solid #F5DEC8; border-radius: 16px; background: #FFF6EE; text-align: left; }
+    #modal-card .ck-row.is-next { border-color: #FF8A3D; background: #FFE8D4; }
+    #modal-card .ck-row > span:first-child { flex: 1; min-width: 0; text-align: left; }
+    #modal-card .ck-row b { display: block; color: #2A221E; font-size: 0.875rem; font-weight: 800; line-height: 1.45; }
+    #modal-card .ck-row b i { color: #78675E; font-size: 0.75rem; font-style: normal; font-weight: 700; }
+    #modal-card .ck-row small { display: block; color: #78675E; font-size: 0.75rem; font-weight: 700; line-height: 1.45; }
+    #modal-card .ck-row.chunk-row-done small { color: #047857; }
+    #modal-card .ck-go { flex: none; padding: 6px 12px; border: 1px solid #FF8A3D; border-radius: 10px; background: #FF8A3D; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+    #modal-card .chunk-row-done .ck-go { border-color: #A7E3C6; background: #FFFFFF; color: #047857; }
+    /* 학생별 기록: 영영·받아쓰기 도전 현황 */
+    .rc-wrap { overflow-x: auto; border: 1px solid #D5E6BC; border-radius: 16px; }
+    .rc-tb { width: 100%; border-collapse: collapse; color: #2A221E; font-size: 0.75rem; }
+    .rc-tb th, .rc-tb td { padding: 8px 10px; text-align: center; white-space: nowrap; }
+    .rc-tb th { background: #EDF5E0; color: #3F6B14; font-weight: 800; }
+    .rc-tb th:first-child, .rc-tb td:first-child { text-align: left; font-weight: 700; }
+    .rc-tb tr + tr td { border-top: 1px solid #F0F5E6; }
+    .rc-n { display: inline-block; min-width: 46px; padding: 2px 8px; border-radius: 99px; background: #F6F1EC; color: #78675E; font-weight: 800; }
+    @media (max-width: 640px) { .rc-tb th, .rc-tb td { padding: 7px 3px; } .rc-tb th { white-space: normal; word-break: keep-all; } .rc-tb th:first-child, .rc-tb td:first-child { min-width: 78px; padding-left: 9px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; } .rc-tb .rc-n { min-width: 0; padding: 2px 5px; font-size: min(0.75rem, 14px); } }
+    .rc-n.is-on { background: #FFE8D4; color: #B34700; } .rc-n.is-done { background: #DDEDC4; color: #2F5410; }
     #modal-card .chunk-row-done { background-color: #E9F7EF !important; background-image: none !important; border: 1px solid #C3E6D2 !important; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
     /* 선생님 첫 화면(대시보드) */
     .th { container-type: inline-size; color: #2A221E; word-break: keep-all; }
@@ -4625,10 +4651,12 @@ function selectTeacherTab(id) {
     // 구간 선택 모달 헤더: 학습 유형 배지 + 완료 구간 수
     function chunkHeaderHtml(label, doneCnt, total, passScore) {
       const all = doneCnt >= total;
-      return `<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F5DEC8]">
-        <span class="flex items-center gap-2"><span class="px-3 py-1 rounded-full bg-[#FFE8D4] text-[#C2540A] text-base font-extrabold">${escapeHtml(label)}</span>${passScore ? `<span class="text-xs font-bold text-[#78675E]">기준 ${passScore}점</span>` : ''}</span>
-        <span class="text-base font-extrabold ${all ? 'text-emerald-700' : 'text-[#78675E]'}">완료 : ${doneCnt} / ${total}</span>
-      </div>`;
+      return `<div class="ck-head"><span><b>${escapeHtml(label)}</b>${passScore ? `<small>기준 ${passScore}점</small>` : ''}</span><span class="${all ? 'is-all' : ''}">완료 : ${doneCnt} / ${total}</span></div>`;
+    }
+    // 구간 한 줄 (단어·문장 공통)
+    function chunkRowHtml(i, range, sub, done, isNext, click) {
+      return `<button type="button" onclick="${click}" class="btn-tap ck-row ${done ? 'chunk-row-done' : (isNext ? 'is-next' : '')}">
+        <span><b>${i + 1}구간 <i>· ${range}</i></b><small>${sub}</small></span><span class="ck-go">${done ? '다시' : (isNext ? '이어하기' : '시작')}</span></button>`;
     }
 
     function openWordChunkModal(setId, stage) {
@@ -4648,23 +4676,12 @@ function selectTeacherTab(id) {
         const sub = done
           ? (bucket && bucket.best !== undefined && stage === 'test' ? `완료 · 최고 ${bucket.best}점` : '완료')
           : (bucket && bucket.best !== undefined && stage === 'test' ? `최고 ${bucket.best}점 · 기준 ${reqScore}점 미달` : (isNext ? '이어서 진행할 구간' : '아직 진행 전'));
-        return `
-          <button type="button" onclick="closeModal(); startWordStage('${escapeHtml(set.id)}', '${stage}', ${i});"
-            class="btn-tap w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2 ${
-              done ? 'chunk-row-done' : (isNext ? 'bg-[#FFE8D4] border-[#FF8A3D]' : 'bg-[#FFF6EE] border-[#F5DEC8]')
-            }">
-            <div class="min-w-0">
-              <div class="text-sm font-extrabold text-[#2A221E]">${i + 1}구간 <span class="text-[11px] font-bold text-[#78675E]">· ${getWordChunkRangeLabel(set, stage, i)}</span></div>
-              <div class="text-[11px] font-bold ${done ? 'text-emerald-700' : 'text-[#78675E]'}">${sub}</div>
-            </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold ${done ? 'bg-white text-emerald-700 border border-emerald-200' : 'bg-[#FF8A3D] text-white'}">${done ? '다시' : (isNext ? '이어하기' : '시작')}</span>
-          </button>`;
+        return chunkRowHtml(i, getWordChunkRangeLabel(set, stage, i), sub, done, isNext, `closeModal(); startWordStage('${escapeHtml(set.id)}', '${stage}', ${i});`);
       }).join('');
       openModal({
         title: set.title,
         headerHtml: chunkHeaderHtml(def.label, doneCnt, total, stage === 'test' ? reqScore : 0),
-        bodyHtml: `
-          <div class="space-y-2">${rows}</div>`,
+        bodyHtml: `<div class="ck-list">${rows}</div>`,
         confirmText: '',
         cancelText: '닫기'
       });
@@ -6111,32 +6128,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         const bucket = (prog.chunks[chunkKey] || {})[i];
         const done = Boolean(bucket && bucket.done);
         const isNext = !done && i === nextIdx;
-        return `
-          <button
-            type="button"
-            onclick="${startFn(i)}"
-            class="btn-tap w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2 ${
-              done ? 'chunk-row-done' : (isNext ? 'bg-[#FFE8D4] border-[#FF8A3D]' : 'bg-[#FFF6EE] border-[#F5DEC8]')
-            }">
-            <div class="min-w-0">
-              <div class="text-sm font-extrabold text-[#2A221E]">${i + 1}구간 <span class="text-[11px] font-bold text-[#78675E]">· ${getChunkRangeLabel(set, i)}</span></div>
-              <div class="text-[11px] font-bold ${done ? 'text-emerald-700' : 'text-[#78675E]'}">
-                ${isLearnStage ? (done ? '학습 완료' : (isNext ? '이어서 진행할 구간' : '아직 진행 전')) : (done ? `완료 · 최고 ${bucket.best}점` : (bucket && bucket.best !== undefined ? `최고 ${bucket.best}점 · 기준 ${reqScoreForModal}점 미달` : (isNext ? '이어서 진행할 구간' : '아직 진행 전')))}
-              </div>
-            </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold ${
-              done ? 'bg-white text-emerald-700 border border-emerald-200' : 'bg-[#FF8A3D] text-white'
-            }">${done ? '다시' : (isNext ? '이어하기' : '시작')}</span>
-          </button>
-        `;
+        const sub = isLearnStage ? (done ? '학습 완료' : (isNext ? '이어서 진행할 구간' : '아직 진행 전')) : (done ? `완료 · 최고 ${bucket.best}점` : (bucket && bucket.best !== undefined ? `최고 ${bucket.best}점 · 기준 ${reqScoreForModal}점 미달` : (isNext ? '이어서 진행할 구간' : '아직 진행 전')));
+        return chunkRowHtml(i, getChunkRangeLabel(set, i), sub, done, isNext, startFn(i));
       }).join('');
 
       openModal({
         title: set.title,
         headerHtml: chunkHeaderHtml(def.label, doneCnt, total, isLearnStage ? 0 : reqScoreForModal),
-        bodyHtml: `
-          <div class="space-y-2">${rows}</div>
-        `,
+        bodyHtml: `<div class="ck-list">${rows}</div>`,
         confirmText: '',
         cancelText: '닫기'
       });
@@ -8148,6 +8147,27 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       return out;
     }
 
+    // 영영·받아쓰기 도전 현황: 서버에 저장된 진행 기록으로 세트마다 마친 구간 수를 셈
+    function studentChallenge(stu) {
+      const rp = getStudentRemoteProgress(stu).word;
+      return sortSetsByPref(getAssignedSetsForStudent(stu)).map(set => {
+        const e = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${set.id}`] || {}, p = { ...e, wchunks: e.wchunks || {} };
+        const cell = st => ({ n: countWordChunksDone(p, set, st), total: getWordChunkCount(set, st) });
+        return { title: set.title, def: hasDefStage(set) ? DEF_STAGES.map(cell) : null, dict: DICT_STAGES.map(cell) };
+      });
+    }
+    const challengeSum = (list, kind) => list.reduce((a, r) => { (r[kind] || []).forEach(c => { a.n += c.n; a.total += c.total; }); return a; }, { n: 0, total: 0 });
+    const challengeChip = c => c && c.total ? `<span class="rc-n ${c.n >= c.total ? 'is-done' : (c.n ? 'is-on' : '')}">${c.n}/${c.total}${c.n >= c.total ? ' ✓' : ''}</span>` : '–';
+    function renderStudentChallenge(stu) {
+      const list = studentChallenge(stu);
+      if (!list.length) return '';
+      return `<div>
+        <h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">영영·받아쓰기 도전 현황 <span class="text-[10px] font-bold text-[#78675E]">· 마친 구간 / 전체 구간</span></h4>
+        <div class="rc-wrap"><table class="rc-tb"><thead><tr><th>세트</th><th>영영 고르기</th><th>영영 쓰기</th><th>영영 빈칸</th><th>받아<wbr>쓰기</th></tr></thead>
+          <tbody>${list.map(r => `<tr><td>${escapeHtml(r.title)}</td>${[0, 1, 2].map(i => `<td>${challengeChip(r.def && r.def[i])}</td>`).join('')}<td>${challengeChip(r.dict[0])}</td></tr>`).join('')}</tbody></table></div>
+      </div>`;
+    }
+
     function renderStudentScreenPreview(stu) {
       const tab = state.reportPreviewTab === 'sentences' ? 'sentences' : 'words';
       const rp = getStudentRemoteProgress(stu);
@@ -8288,6 +8308,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
 
           ${total === 0 ? `
             <div class="py-10 text-center text-xs text-[#78675E] bg-[#FFF6EE] rounded-2xl border border-[#F5DEC8]">이 학생의 학습 기록이 아직 없습니다.</div>
+            ${renderStudentChallenge(stu)}
             ${renderStudentScreenPreview(stu)}
           ` : `
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -8305,6 +8326,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                 </div>
               `).join('')}
             </div>
+
+            ${renderStudentChallenge(stu)}
 
             ${renderStudentScreenPreview(stu)}
 
@@ -8458,21 +8481,26 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                 <th class="py-2.5 px-3 font-extrabold">이름</th>
                 <th class="py-2.5 px-3 font-extrabold">학습 횟수</th>
                 <th class="py-2.5 px-3 font-extrabold">평균 점수</th>
+                <th class="py-2.5 px-3 font-extrabold whitespace-nowrap">영영</th>
+                <th class="py-2.5 px-3 font-extrabold whitespace-nowrap">받아쓰기</th>
                 <th class="py-2.5 px-3 font-extrabold">최근 학습</th>
                 <th class="py-2.5 px-3 font-extrabold"></th>
               </tr></thead>
               <tbody class="divide-y divide-[#FFF6EE]">
                 ${students.length === 0 ? `
-                  <tr><td colspan="6" class="py-8 text-center text-[#78675E]">조건에 맞는 학생이 없습니다.</td></tr>
+                  <tr><td colspan="8" class="py-8 text-center text-[#78675E]">조건에 맞는 학생이 없습니다.</td></tr>
                 ` : students.map(st => {
                   const rows = getStudentResults(st);
                   const avg = rows.length ? scoreAvg(rows) : null;
+                  const ch = studentChallenge(st);
                   return `
                     <tr class="hover:bg-[#FFF6EE]/50">
                       <td class="py-2.5 px-3 font-bold whitespace-nowrap">${escapeHtml(st.grade)} ${escapeHtml(st.classNum)}반 ${escapeHtml(st.number)}번</td>
                       <td class="py-2.5 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">${escapeHtml(st.name)}</td>
                       <td class="py-2.5 px-3 font-mono">${rows.length}회</td>
                       <td class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014]">${avg === null ? '-' : avg + '점'}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'def'))}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'dict'))}</td>
                       <td class="py-2.5 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${rows.length ? escapeHtml(rows[0].timestamp) : '-'}</td>
                       <td class="py-2.5 px-3 text-right">
                         <button
@@ -9429,7 +9457,7 @@ ${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(
                             <div class="flex items-start px-1">
                               ${renderWordStageButtons(set, p)}
                             </div>
-                            ${readonly ? '' : challengeRow(set, p)}
+                            ${challengeRow(set, p)}
                           </div>
                         </div>
                       `;
@@ -11940,7 +11968,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.8';
+    const APP_BUILD = '2027-01-01.9';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
