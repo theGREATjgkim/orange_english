@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.17" />
+  <meta name="app-build" content="2027-01-01.18" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -457,12 +457,12 @@
     .gm-pt > p small { margin-left: 5px; color: #78675E; font-size: 0.75rem; font-weight: 700; }
     /* 세 단계는 맞물린 퍼즐 조각: 초록 = 완료, 진한 오렌지 = 할 차례, 옅은 색 = 다음 */
     .gm-steps { display: flex; gap: 3px; }
-    .gm-steps button { position: relative; flex: 1 1 0; min-width: 0; min-height: 68px; padding: 6px 2px 6px 12px; border: 0; background: #F8E4CF; color: #3A1C08; font-size: min(1rem, 20px); font-weight: 900; line-height: 1.3; word-break: keep-all; }
+    .gm-steps button { position: relative; flex: 1 1 0; min-width: 0; min-height: 3.25rem; padding: 4px 2px 4px 10px; border: 0; background: #F8E4CF; color: #3A1C08; font-size: .875rem; font-weight: 700; line-height: 1.3; word-break: keep-all; }
     .gm-steps button:nth-child(1) { z-index: 3; padding-left: 2px; border-radius: 16px 0 0 16px; }
     .gm-steps button:nth-child(2) { z-index: 2; }
     .gm-steps button:nth-child(3) { z-index: 1; border-radius: 0 16px 16px 0; }
-    .gm-steps button:not(:last-child)::after { content: ''; position: absolute; right: -16px; top: 50%; width: 25px; height: 25px; margin-top: -12.5px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 3px #FFF6EE; clip-path: inset(-4px -4px -4px 9px); pointer-events: none; }
-    .gm-steps button small { display: block; color: #5F4330; font-size: min(0.75rem, 15px); font-weight: 800; }
+    .gm-steps button:not(:last-child)::after { content: ''; position: absolute; right: -13px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 3px #FFF6EE; clip-path: inset(-4px -4px -4px 7px); pointer-events: none; }
+    .gm-steps button small { display: block; color: #5F4330; font-size: .6875rem; font-weight: 600; }
     .gm-steps .is-now { background: #FFBC80; } .gm-steps .is-now small { color: #4A2208; }
     .gm-steps .is-done { background: #CBE5AE; color: #24420C; } .gm-steps .is-done small { color: #2F5410; }
     @container (min-width: 640px) { .gm-pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -12598,7 +12598,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.17';
+    const APP_BUILD = '2027-01-01.18';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
