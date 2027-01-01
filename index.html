@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.15" />
+  <meta name="app-build" content="2027-01-01.16" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -1828,7 +1828,7 @@ window.FB = (function () {
     ];
     // 영작2 단계는 삭제됨(학습-빈칸-배열-영작 4단계). 이전 기록 호환을 위해 내부 저장 이름(stageLabel)은 그대로 둠
     const SENTENCE_REQUIRED_STAGES = SENTENCE_STAGES.filter(st => !st.optional);
-    const STAGE_DISPLAY_NAME = { '문장 영작(하)': '문장 빈칸', '문장 재배열': '문장 배열', '문장 영작(중)': '문장 영작', '문장 영작(상)': '문장 영작2', '리콜학습': '선택학습', '스펠학습': '쓰기학습', '테스트': '퀴즈' };
+    const STAGE_DISPLAY_NAME = { '문장 영작(하)': '문장 빈칸', '문장 재배열': '문장 배열', '문장 영작(중)': '문장 영작', '문장 영작(상)': '문장 영작2', '리콜학습': '선택학습', '스펠학습': '쓰기학습', '테스트': '퀴즈', '문법 고르기': '문법 선택', '문법 드릴': '문법 배열', '문법 쓰기': '문법 영작' };
     function stageDisplay(label) { return STAGE_DISPLAY_NAME[label] || label; }
     function getSentenceStageDef(id) { return SENTENCE_STAGES.find(x => x.id === id) || null; }
 
@@ -4353,7 +4353,7 @@ window.FB = (function () {
           <div class="th-g">
             <article class="th-c">${homeHeadHtml('words', '단어 관리', '쓰는 단어 세트', usedSets('word').length, '세트')}${homeLinks([['세트 할당', 'words:assign'], ['추가·수정', 'words:manage'], ['기준점수', 'words:pass'], ...(def ? [['기본 세트', 'words:default']] : [])])}</article>
             <article class="th-c">${homeHeadHtml('sentences', '문장 관리', '본문과 대화문', usedSets('sentence').length, '세트')}${homeLinks([['세트 할당', 'sentences:assign'], ['추가·수정', 'sentences:manage'], ...(def ? [['기본 세트', 'sentences:default']] : []), ['기준점수', 'sentences:pass'], ['빈칸 제외', 'sentences:blank']])}</article>
-            <article class="th-c">${homeHeadHtml('grammar', '문법 관리', '고르기·드릴·쓰기', usedSets('grammar').length, '세트')}${homeLinks([['세트 할당', 'grammar:assign'], ['추가·수정', 'grammar:manage']])}</article>
+            <article class="th-c">${homeHeadHtml('grammar', '문법 관리', '선택·배열·영작', usedSets('grammar').length, '세트')}${homeLinks([['세트 할당', 'grammar:assign'], ['추가·수정', 'grammar:manage']])}</article>
             <article class="th-c">${homeHeadHtml('students', '학생 관리', '등록된 학생 명단', (state.students || []).length, '명')}${homeLinks([['전체 명단', 'st:list'], ['학생 등록', 'st:add'], ['명단 붙여넣기', 'st:paste']])}</article>
             <article class="th-c is-wide">${homeHeadHtml('results', '결과 리포트', '최근 7일 학습 기록', sum, '건')}<div class="th-res">
               <div class="th-days">${week.map((d, i) => `<div class="${i === 6 ? 'is-today' : ''}"><i style="height:${Math.round(d.n / top * 100)}%"></i><span>${d.n}</span><span>${d.label}</span></div>`).join('')}</div>
@@ -8151,7 +8151,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     }
 
     // ---------- 학생별 학습 결과 리포트 ----------
-    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '영영 고르기', '영영 쓰기', '영영 빈칸', '받아쓰기', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2', '문법 고르기', '문법 드릴', '문법 쓰기'];
+    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '영영 고르기', '영영 쓰기', '영영 빈칸', '받아쓰기', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2', '문법 선택', '문법 배열', '문법 영작'];
 
     function resultMatchesStudent(r, stu) {
       if (!stu) return false;
@@ -9672,11 +9672,12 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       ]
     }];
     var GRAMMAR_ASSIGN_KEY = 'oefb_grammar_assign_v1';
-    var GRAMMAR_GUIDE = '고르기, 패턴 드릴, 문장 쓰기 순서로 풀어요. 틀린 문제는 마지막에 다시 나와요.';
+    var GRAMMAR_GUIDE = '선택, 배열, 영작 순서로 풀어요. 틀린 문제는 마지막에 다시 나와요.';
+    // log는 서버에 저장되는 이름이라 바꾸지 않음 (보이는 이름은 STAGE_DISPLAY_NAME)
     var GM_STAGES = [
-      { key: 'gpick', data: 'pick', label: '고르기', log: '문법 고르기', unit: '문제' },
-      { key: 'gdrill', data: 'drill', label: '패턴 드릴', log: '문법 드릴', unit: '문장' },
-      { key: 'gwrite', data: 'write', label: '문장 쓰기', log: '문법 쓰기', unit: '문장' }
+      { key: 'gpick', data: 'pick', label: '선택', log: '문법 고르기', unit: '문제' },
+      { key: 'gdrill', data: 'drill', label: '배열', log: '문법 드릴', unit: '문장' },
+      { key: 'gwrite', data: 'write', label: '영작', log: '문법 쓰기', unit: '문장' }
     ];
     // 기본 문법 세트에 선생님이 추가·수정·삭제한 내용을 덮어 씀
     var GRAMMAR_SETS_KEY = 'oefb_grammar_sets_v1', _gramOwn = {}, GRAMMAR_SETS = [];
@@ -10070,9 +10071,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             <label>세트 제목<input type="text" value="${escapeHtml(d.title)}" placeholder="예: 2학년 2과 문법" oninput="geSet(-1,'title',this.value)"></label></div>
           ${d.points.map((p, i) => `<section class="ge-pt"><div><h4>${i + 1}번 문법</h4>${d.points.length > 1 ? `<button type="button" class="btn-tap ge-sub" onclick="geDropPoint(${i})">빼기</button>` : ''}</div>
             ${line(i, 'name', '문법 이름', '예: 조건의 if')}${line(i, 'form', '문장 형태', '예: if + 주어 + 현재형')}${line(i, 'tip', '짧은 설명', '예: ‘만약 ~하면’이라고 말할 때 써요.')}
-            ${area(i, 'pick', '고르기', '한 줄에 하나: 문장(빈칸은 ___) | 정답 | 오답 | 오답 | 설명', 6, 'If it ___ tomorrow, I will stay home. | rains | will rain | rained | if 뒤에는 현재형을 써요.')}
-            ${area(i, 'drill', '패턴 드릴', '한 줄에 하나: 우리말 | 영어 문장 | 섞을 낱말(없어도 돼요)', 6, '비가 오면 나는 집에 있을 것이다. | If it rains, I will stay home. | rained')}
-            ${area(i, 'write', '문장 쓰기', '한 줄에 하나: 우리말 | 쓸 낱말 | 정답 | 다른 정답(여러 개 가능)', 5, '네가 바쁘면 내가 도와줄게. | if, busy, help | If you are busy, I will help you. | I will help you if you are busy.')}</section>`).join('')}
+            ${area(i, 'pick', '선택', '한 줄에 하나: 문장(빈칸은 ___) | 정답 | 오답 | 오답 | 설명', 6, 'If it ___ tomorrow, I will stay home. | rains | will rain | rained | if 뒤에는 현재형을 써요.')}
+            ${area(i, 'drill', '배열', '한 줄에 하나: 우리말 | 영어 문장 | 섞을 낱말(없어도 돼요)', 6, '비가 오면 나는 집에 있을 것이다. | If it rains, I will stay home. | rained')}
+            ${area(i, 'write', '영작', '한 줄에 하나: 우리말 | 쓸 낱말 | 정답 | 다른 정답(여러 개 가능)', 5, '네가 바쁘면 내가 도와줄게. | if, busy, help | If you are busy, I will help you. | I will help you if you are busy.')}</section>`).join('')}
           <button type="button" class="btn-tap ge-sub" onclick="geAddPoint()">+ 문법 항목 추가</button>
           ${d.id ? '' : `<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="w-5 h-5 accent-[#D9560B]" ${d.assign ? 'checked' : ''} onchange="geSet(-1,'assign',this.checked)">저장하면서 그 학년 전체 반에 할당</label>`}
           ${d.err.length ? `<div class="ge-err" role="alert">${d.err.slice(0, 6).map(x => `<p>${escapeHtml(x)}</p>`).join('')}${d.err.length > 6 ? `<p>그 밖에 ${d.err.length - 6}곳이 더 있어요.</p>` : ''}</div>` : ''}
@@ -12592,7 +12593,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.15';
+    const APP_BUILD = '2027-01-01.16';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
