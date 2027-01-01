@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.18" />
+  <meta name="app-build" content="2027-01-01.19" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -334,6 +334,8 @@
     .wcard { container-type: inline-size; padding: 9px 12px 10px; }
     .wc-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; margin-bottom: 7px; }
     .wc-main { display: grid; gap: 7px; }
+    /* 휴대폰: 달성도와 슬라이드·전체보기·오답 단추를 한 줄에 */
+    @container (max-width: 539.9px) { .wc-info { column-gap: 5px; } .wc-info p { letter-spacing: -.02em; } #app .wc-info p { font-size: min(0.75rem, 4.5cqw) !important; } #app .wc-info button { font-size: min(0.6875rem, 4.15cqw) !important; } .wc-info > div { gap: 3px; } .wc-info button { padding-left: 6px; padding-right: 6px; white-space: nowrap; } }
     @container (max-width: 539.9px) { .wc-main .ws-ring { width: 42px; height: 42px; } .wc-main .ws-ring > span { width: 32px; height: 32px; font-size: min(0.75rem, 14px); } .wc-main .ws-line { margin-top: 19px; } .wc-main .ws-btn { gap: 2px; } }
     .chal { display: flex; align-items: center; gap: 8px; padding: 3px 3px 3px 10px; border-radius: 13px; background: #EDF5E0; color: #3F6B14; }
     .chal > b { flex: none; font-size: min(0.75rem, 15px); font-weight: 800; white-space: nowrap; }
@@ -451,17 +453,17 @@
     #modal-card .ck-go { flex: none; padding: 6px 12px; border: 1px solid #FF8A3D; border-radius: 10px; background: #FF8A3D; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
     #modal-card .chunk-row-done .ck-go { border-color: #A7E3C6; background: #FFFFFF; color: #047857; }
     /* 문법: 세트 카드 */
-    .gm-pts { display: grid; gap: 9px; }
-    .gm-pt { padding: 9px 10px 10px; border-radius: 14px; background: #FFF6EE; }
-    .gm-pt > p { margin: 0 2px 7px; color: #2A221E; font-size: 0.9375rem; font-weight: 800; line-height: 1.4; }
+    .gm-pts { display: grid; gap: 11px; }
+    .gm-pt { padding: 11px 12px; border-radius: 14px; background: #FFF6EE; }
+    .gm-pt > p { margin: 0 2px 7px; color: #B54708; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
     .gm-pt > p small { margin-left: 5px; color: #78675E; font-size: 0.75rem; font-weight: 700; }
     /* 세 단계는 맞물린 퍼즐 조각: 초록 = 완료, 진한 오렌지 = 할 차례, 옅은 색 = 다음 */
-    .gm-steps { display: flex; gap: 3px; }
-    .gm-steps button { position: relative; flex: 1 1 0; min-width: 0; min-height: 3.25rem; padding: 4px 2px 4px 10px; border: 0; background: #F8E4CF; color: #3A1C08; font-size: .875rem; font-weight: 700; line-height: 1.3; word-break: keep-all; }
+    .gm-steps { display: flex; gap: 5px; }
+    .gm-steps button { position: relative; flex: 1 1 0; min-width: 0; min-height: 3.25rem; padding: 4px 2px 4px 13px; border: 0; background: #F8E4CF; color: #3A1C08; font-size: .875rem; font-weight: 700; line-height: 1.3; word-break: keep-all; }
     .gm-steps button:nth-child(1) { z-index: 3; padding-left: 2px; border-radius: 16px 0 0 16px; }
     .gm-steps button:nth-child(2) { z-index: 2; }
     .gm-steps button:nth-child(3) { z-index: 1; border-radius: 0 16px 16px 0; }
-    .gm-steps button:not(:last-child)::after { content: ''; position: absolute; right: -13px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 3px #FFF6EE; clip-path: inset(-4px -4px -4px 7px); pointer-events: none; }
+    .gm-steps button:not(:last-child)::after { content: ''; position: absolute; right: -14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 4px #FFF6EE; clip-path: inset(-5px -5px -5px 6px); pointer-events: none; }
     .gm-steps button small { display: block; color: #5F4330; font-size: .6875rem; font-weight: 600; }
     .gm-steps .is-now { background: #FFBC80; } .gm-steps .is-now small { color: #4A2208; }
     .gm-steps .is-done { background: #CBE5AE; color: #24420C; } .gm-steps .is-done small { color: #2F5410; }
@@ -670,6 +672,32 @@
     .td .ex-tab .ex-sub { padding: 3px; gap: 3px; border-radius: 13px; } .td .ex-tab .ex-sub button { min-height: 42px; border-radius: 10px; color: #2A221E; } .td .ex-tab .ex-sub button.on { color: #B54708; }
     @media (max-width: 900px) { .td { padding: 16px 20px 0; } }
     @media (max-width: 600px) { .td { padding: 14px 14px 0; } .td .flex.items-center.gap-2, .td .flex.items-center.gap-1\.5 { flex-wrap: wrap; } .td .flex-wrap > * { min-width: 0; max-width: 100%; } }
+    /* ----- 결과 리포트 표: 칸이 글자 하나 너비로 눌리지 않게, 휴대폰과 세로 태블릿에서는 기록 한 건을 한 묶음으로 ----- */
+    .td .rp-t th, .td .rp-t td, .td .rp-s th, .td .rp-s td { white-space: nowrap; overflow-wrap: normal; }
+    .td .rp-t td.rp-w { min-width: 160px; white-space: normal; overflow-wrap: break-word; }
+    .td .rp-one td:nth-child(2) { min-width: 170px; white-space: normal; }
+    .td .rp-x { display: block; width: 100%; text-align: left; font: inherit; color: inherit; }
+    .td .rp-x span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: break-word; }
+    .td .rp-x.is-open span { display: block; }
+    .td .rp-x em { font-style: normal; font-weight: 800; color: #B54708; } .td .rp-x em::after { content: '모두 보기'; } .td .rp-x.is-open em::after { content: '접기'; }
+    @media (min-width: 641px) and (max-width: 960px) { .td .rp-x { pointer-events: none; } .td .rp-x span { display: block; } .td .rp-x em { display: none; } }
+    .td .rp-cards { display: none; }
+    @media (max-width: 960px) {
+      .td .rp-cards { display: block; } .td .rp-wide { display: none; }
+      .td .rp-s th, .td .rp-s td { padding-left: 8px; padding-right: 4px; }
+      .td .rp-t, .td .rp-t tbody { display: block; } .td .rp-t thead { display: none; }
+      .td .rp-t tr { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; padding: 11px 12px; }
+      .td .rp-t td { display: block; order: 2; min-width: 0; padding: 0; }
+      .td .rp-t td[colspan] { flex: 1 1 100%; padding: 20px 0; white-space: normal; }
+      .td .rp-t td:not([data-l=""])[data-l]::before { content: attr(data-l) ' '; color: #6B5A50; font-weight: 600; }
+      .td .rp-one td:nth-child(1), .td .rp-log td:nth-child(2) { flex: 1 1 100%; order: 0; white-space: normal; overflow-wrap: break-word; font-size: min(0.875rem, 18px); font-weight: 800; }
+      .td .rp-one td:nth-child(2) { flex: 1 1 100%; order: 1; min-width: 0; }
+      .td .rp-log td:nth-child(1) { order: 3; } .td .rp-log td.rp-w { flex: 1 1 100%; order: 4; min-width: 0; }
+      .td .rp-two tr::after { content: ''; flex: 1 1 100%; order: 1; margin-top: -5px; }
+      .td .rp-two td:nth-child(1), .td .rp-two td.text-right { order: 0; }
+      .td .rp-two td:nth-child(2) { flex: 1 1 4.5em; order: 0; white-space: normal; overflow-wrap: break-word; font-size: min(0.875rem, 18px); }
+      .td .rp-set td:nth-child(2) { flex-basis: 8em; }
+    }
     /* 홈 화면 윗줄: 제목 + 가± + 선생님 (높이 통일). '다시 연결'은 연결에 문제가 있을 때만, 휴대폰에서는 아랫줄에 */
     .home-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
     .home-head .app-logo { margin-right: auto; line-height: 1; }
@@ -812,6 +840,12 @@
     #studio-bottom-nav > .nav-card button { flex-direction: column; gap: 2px; min-height: 54px; padding: 3px 4px; border: 0; border-radius: 15px; box-shadow: none; font-size: min(1.0625rem, 21px); font-weight: 900; line-height: 1.25; background: transparent !important; color: #FFFFFF !important; }
     #studio-bottom-nav > .nav-card button svg { width: 24px; height: 24px; stroke-width: 2.5; }
     #studio-bottom-nav > .nav-card button[class*="text-white"] { background: #FFE3C7 !important; color: #4A2208 !important; }
+    /* 휴대폰: 아이콘·글자를 조금 작게, 세 탭은 가운데로 모음 */
+    @media (max-width: 640px) {
+      #studio-bottom-nav > .nav-card { max-width: 312px; gap: 4px; }
+      #studio-bottom-nav > .nav-card button { font-size: min(.875rem, 15px) !important; font-weight: 800; }
+      #studio-bottom-nav > .nav-card button svg { width: 21px; height: 21px; stroke-width: 2.3; }
+    }
     #learning-studio-scroll { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px) !important; }
     /* ===== 가로 보기(휴대폰·태블릿·PC): 헤더 가운데 단어/문장 전환 ===== */
     /* 홈 화면에 추가한 아이폰 앱: 홈 막대 높이가 0으로 와서 둥근 모서리와 겹치지 않게 아래 여백을 직접 넣음 (홈 버튼이 있는 짧은 아이폰은 제외) */
@@ -8193,6 +8227,13 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       exportResultsToCsv(getStudentResults(stu), `학습리포트_${stu.name || stu.number}`);
     }
 
+    // 오답이 길면 두 줄만 보여 주고, 누르면 모두 펼침
+    function wrongMore(v, pre = '') {
+      const t = pre + String(v || '').trim();
+      if (t.length <= 80) return escapeHtml(t);
+      return `<button type="button" class="rp-x" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.classList.toggle('is-open'))"><span>${escapeHtml(t)}</span><em></em></button>`;
+    }
+
     function summarizeWrongItems(rows) {
       const counter = new Map();
       rows.forEach(r => {
@@ -8431,7 +8472,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div>
               <h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">학습 단계별 요약</h4>
               <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-                <table class="w-full text-left border-collapse text-xs">
+                <table class="rp-s w-full text-left border-collapse text-xs">
                   <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                     <th class="py-2 px-3 font-extrabold">단계</th>
                     <th class="py-2 px-3 font-extrabold">횟수</th>
@@ -8460,7 +8501,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div>
               <h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">세트별 학습 현황</h4>
               <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-                <table class="w-full text-left border-collapse text-xs">
+                <table class="rp-t rp-one w-full text-left border-collapse text-xs">
                   <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                     <th class="py-2 px-3 font-extrabold">세트</th>
                     <th class="py-2 px-3 font-extrabold">진행 단계</th>
@@ -8478,12 +8519,12 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                         return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
                       });
                       return `<tr>
-                        <td class="py-2 px-3 font-semibold whitespace-nowrap">${escapeHtml(title)}</td>
-                        <td class="py-2 px-3"><div class="flex flex-wrap gap-1">${stages.map(st => `<span class="px-1.5 py-0.5 rounded bg-[#FFF6EE] border border-[#F5DEC8] text-[10px] font-bold text-[#78675E]">${escapeHtml(st)}</span>`).join('')}</div></td>
-                        <td class="py-2 px-3 font-mono">${list.length}회</td>
-                        <td class="py-2 px-3 font-mono font-extrabold">${a}점</td>
-                        <td class="py-2 px-3 font-mono font-extrabold text-[#FF7014]">${b}점</td>
-                        <td class="py-2 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${escapeHtml(list[0].timestamp)}</td>
+                        <td data-l="" class="py-2 px-3 font-semibold whitespace-nowrap">${escapeHtml(title)}</td>
+                        <td data-l="" class="py-2 px-3"><div class="flex flex-wrap gap-1">${stages.map(st => `<span class="px-1.5 py-0.5 rounded bg-[#FFF6EE] border border-[#F5DEC8] text-[10px] font-bold text-[#78675E]">${escapeHtml(st)}</span>`).join('')}</div></td>
+                        <td data-l="횟수" class="py-2 px-3 font-mono">${list.length}회</td>
+                        <td data-l="평균" class="py-2 px-3 font-mono font-extrabold">${a}점</td>
+                        <td data-l="최고" class="py-2 px-3 font-mono font-extrabold text-[#FF7014]">${b}점</td>
+                        <td data-l="최근" class="py-2 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${escapeHtml(list[0].timestamp)}</td>
                       </tr>`;
                     }).join('')}
                   </tbody>
@@ -8507,7 +8548,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div>
               <h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">최근 학습 기록 (최대 20건)</h4>
               <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-                <table class="w-full text-left border-collapse text-xs">
+                <table class="rp-t rp-log w-full text-left border-collapse text-xs">
                   <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                     <th class="py-2 px-3 font-extrabold">일시</th>
                     <th class="py-2 px-3 font-extrabold">세트</th>
@@ -8519,12 +8560,12 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   <tbody class="divide-y divide-[#FFF6EE]">
                     ${recent.map(r => `
                       <tr class="hover:bg-[#FFF6EE]/50">
-                        <td class="py-2 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${escapeHtml(r.timestamp)}</td>
-                        <td class="py-2 px-3 font-semibold whitespace-nowrap">${escapeHtml(r.setTitle)}${(r.chunkLabel && !String(r.setTitle).includes(r.chunkLabel)) ? ` <span class="text-[10px] font-bold text-[#78675E]">· ${escapeHtml(r.chunkLabel)}</span>` : ''}</td>
-                        <td class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#FFE8D4] text-[#FF7014] font-bold">${escapeHtml(stageDisplay(r.stage))}</span></td>
-                        <td class="py-2 px-3 font-mono font-extrabold text-[#FF7014] whitespace-nowrap">${escapeHtml(r.score)}점</td>
-                        <td class="py-2 px-3 font-mono text-[#78675E] whitespace-nowrap">${escapeHtml(r.durationSec)}초</td>
-                        <td class="py-2 px-3 text-[#78675E] max-w-[200px] truncate" title="${escapeHtml(r.wrongWords)}">${escapeHtml(r.wrongWords)}</td>
+                        <td data-l="" class="py-2 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${escapeHtml(r.timestamp)}</td>
+                        <td data-l="" class="py-2 px-3 font-semibold whitespace-nowrap">${escapeHtml(r.setTitle)}${(r.chunkLabel && !String(r.setTitle).includes(r.chunkLabel)) ? ` <span class="text-[10px] font-bold text-[#78675E]">· ${escapeHtml(r.chunkLabel)}</span>` : ''}</td>
+                        <td data-l="" class="py-2 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#FFE8D4] text-[#FF7014] font-bold">${escapeHtml(stageDisplay(r.stage))}</span></td>
+                        <td data-l="" class="py-2 px-3 font-mono font-extrabold text-[#FF7014] whitespace-nowrap">${escapeHtml(r.score)}점</td>
+                        <td data-l="" class="py-2 px-3 font-mono text-[#78675E] whitespace-nowrap">${escapeHtml(r.durationSec)}초</td>
+                        <td data-l="오답" class="py-2 px-3 text-[#78675E] rp-w">${wrongMore(r.wrongWords)}</td>
                       </tr>
                     `).join('')}
                   </tbody>
@@ -8572,7 +8613,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           </div>
 
           <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="rp-t rp-two w-full text-left border-collapse text-xs">
               <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                 <th class="py-2.5 px-3 font-extrabold">학년/반/번</th>
                 <th class="py-2.5 px-3 font-extrabold">이름</th>
@@ -8592,14 +8633,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   const ch = studentChallenge(st);
                   return `
                     <tr class="hover:bg-[#FFF6EE]/50">
-                      <td class="py-2.5 px-3 font-bold whitespace-nowrap">${escapeHtml(st.grade)} ${escapeHtml(st.classNum)}반 ${escapeHtml(st.number)}번</td>
-                      <td class="py-2.5 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">${escapeHtml(st.name)}</td>
-                      <td class="py-2.5 px-3 font-mono">${rows.length}회</td>
-                      <td class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014]">${avg === null ? '-' : avg + '점'}</td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'def'))}</td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'dict'))}</td>
-                      <td class="py-2.5 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${rows.length ? escapeHtml(rows[0].timestamp) : '-'}</td>
-                      <td class="py-2.5 px-3 text-right">
+                      <td data-l="" class="py-2.5 px-3 font-bold whitespace-nowrap">${escapeHtml(st.grade)} ${escapeHtml(st.classNum)}반 ${escapeHtml(st.number)}번</td>
+                      <td data-l="" class="py-2.5 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">${escapeHtml(st.name)}</td>
+                      <td data-l="횟수" class="py-2.5 px-3 font-mono">${rows.length}회</td>
+                      <td data-l="평균" class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014]">${avg === null ? '-' : avg + '점'}</td>
+                      <td data-l="영영" class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'def'))}</td>
+                      <td data-l="받아쓰기" class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'dict'))}</td>
+                      <td data-l="최근" class="py-2.5 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${rows.length ? escapeHtml(rows[0].timestamp) : '-'}</td>
+                      <td data-l="" class="py-2.5 px-3 text-right">
                         <button
                           type="button"
                           data-g="${escapeHtml(st.grade)}" data-c="${escapeHtml(st.classNum)}" data-n="${escapeHtml(st.number)}" data-name="${escapeHtml(st.name)}"
@@ -8713,7 +8754,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         <div class="space-y-3">
           ${reportFilterBar(extra)}
           <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="rp-t rp-two rp-set w-full text-left border-collapse text-xs">
               <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                 <th class="py-2.5 px-3 font-extrabold">구분</th>
                 <th class="py-2.5 px-3 font-extrabold">세트</th>
@@ -8732,13 +8773,13 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   const stuCount = new Set(g.rows.map(r => `${normalizeGradeLabel(r.grade)}|${r.classNum}|${r.number}|${r.name}`)).size;
                   return `
                     <tr class="hover:bg-[#FFF6EE]/50">
-                      <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded ${g.kind === 'word' ? 'bg-[#FFE8D4] text-[#FF7014]' : 'bg-violet-100 text-violet-700'} font-bold">${setKindName(g.kind)}</span></td>
-                      <td class="py-2.5 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">${escapeHtml(g.title)}${g.level ? ` <span class="text-[10px] font-bold text-[#78675E]">· ${escapeHtml(g.level)}</span>` : ''}</td>
-                      <td class="py-2.5 px-3 font-mono">${stuCount}명</td>
-                      <td class="py-2.5 px-3 font-mono">${n}회</td>
-                      <td class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014]">${avg === null ? '-' : avg + '점'}</td>
-                      <td class="py-2.5 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${n ? escapeHtml(g.rows[0].timestamp) : '-'}</td>
-                      <td class="py-2.5 px-3 text-right">
+                      <td data-l="" class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded ${g.kind === 'word' ? 'bg-[#FFE8D4] text-[#FF7014]' : 'bg-violet-100 text-violet-700'} font-bold">${setKindName(g.kind)}</span></td>
+                      <td data-l="" class="py-2.5 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">${escapeHtml(g.title)}${g.level ? ` <span class="text-[10px] font-bold text-[#78675E]">· ${escapeHtml(g.level)}</span>` : ''}</td>
+                      <td data-l="학생" class="py-2.5 px-3 font-mono">${stuCount}명</td>
+                      <td data-l="기록" class="py-2.5 px-3 font-mono">${n}회</td>
+                      <td data-l="평균" class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014]">${avg === null ? '-' : avg + '점'}</td>
+                      <td data-l="최근" class="py-2.5 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${n ? escapeHtml(g.rows[0].timestamp) : '-'}</td>
+                      <td data-l="" class="py-2.5 px-3 text-right">
                         <button type="button" data-kind="${g.kind}" data-id="${escapeHtml(g.id)}" onclick="openSetReportFromEl(this)" class="btn-tap px-2.5 py-1 rounded-lg bg-[#FFE8D4] text-[#FF7014] font-extrabold whitespace-nowrap">기록 보기</button>
                       </td>
                     </tr>`;
@@ -8806,7 +8847,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div>
               <h4 class="text-xs font-extrabold text-[#2A221E] mb-2">단계별 현황</h4>
               <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-                <table class="w-full text-left border-collapse text-xs">
+                <table class="rp-s w-full text-left border-collapse text-xs">
                   <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                     <th class="py-2 px-3 font-extrabold">단계</th><th class="py-2 px-3 font-extrabold">횟수</th><th class="py-2 px-3 font-extrabold">평균</th><th class="py-2 px-3 font-extrabold">최고</th>
                   </tr></thead>
@@ -8825,20 +8866,20 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div>
               <h4 class="text-xs font-extrabold text-[#2A221E] mb-2">학생별 현황</h4>
               <div class="overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-                <table class="w-full text-left border-collapse text-xs">
+                <table class="rp-t rp-two w-full text-left border-collapse text-xs">
                   <thead><tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                     <th class="py-2 px-3 font-extrabold">학년/반/번</th><th class="py-2 px-3 font-extrabold">이름</th><th class="py-2 px-3 font-extrabold">횟수</th><th class="py-2 px-3 font-extrabold">평균</th><th class="py-2 px-3 font-extrabold">최고</th><th class="py-2 px-3 font-extrabold">최근 학습</th>
                   </tr></thead>
                   <tbody class="divide-y divide-[#FFF6EE]">
                     ${students.map(st => `<tr class="hover:bg-[#FFF6EE]/50">
-                      <td class="py-2 px-3 font-bold whitespace-nowrap">${escapeHtml(st.grade)} ${escapeHtml(st.classNum)}반 ${escapeHtml(st.number)}번</td>
-                      <td class="py-2 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">
+                      <td data-l="" class="py-2 px-3 font-bold whitespace-nowrap">${escapeHtml(st.grade)} ${escapeHtml(st.classNum)}반 ${escapeHtml(st.number)}번</td>
+                      <td data-l="" class="py-2 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">
                         <button type="button" data-g="${escapeHtml(st.grade)}" data-c="${escapeHtml(st.classNum)}" data-n="${escapeHtml(st.number)}" data-name="${escapeHtml(st.name)}" onclick="openStudentReportFromEl(this)" title="이 학생의 기록 보기" class="underline decoration-dotted underline-offset-2 hover:text-[#FF7014]">${escapeHtml(st.name)}</button>
                       </td>
-                      <td class="py-2 px-3 font-mono">${st.rows.length}회</td>
-                      <td class="py-2 px-3 font-mono font-extrabold">${mean(st.rows)}점</td>
-                      <td class="py-2 px-3 font-mono font-extrabold text-[#FF7014]">${Math.max(...st.rows.map(r => Number(r.score || 0)))}점</td>
-                      <td class="py-2 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${escapeHtml(st.rows[0].timestamp)}</td>
+                      <td data-l="횟수" class="py-2 px-3 font-mono">${st.rows.length}회</td>
+                      <td data-l="평균" class="py-2 px-3 font-mono font-extrabold">${mean(st.rows)}점</td>
+                      <td data-l="최고" class="py-2 px-3 font-mono font-extrabold text-[#FF7014]">${Math.max(...st.rows.map(r => Number(r.score || 0)))}점</td>
+                      <td data-l="최근" class="py-2 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${escapeHtml(st.rows[0].timestamp)}</td>
                     </tr>`).join('')}
                   </tbody>
                 </table>
@@ -9540,7 +9581,7 @@ ${readonly ? '' : `<button type="button" onclick="confirmResetWordSet('${escapeH
                           <div class="wc-info flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
                             <p class="whitespace-nowrap text-[11px] font-bold text-[#78675E]"><span class="font-mono">${set.words.length}</span>단어${reqScore !== 100 ? ` · 기준 ${reqScore}점` : ''} · 달성 ${pct}%</p>
                             <div class="flex items-center gap-1 shrink-0 ml-auto">
-                              <button type="button" onclick="openSlides('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">▶ 슬라이드</button>
+                              <button type="button" onclick="openSlides('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">슬라이드</button>
                               <button
                                 type="button"
                                 onclick="openFullWordListModal('${escapeHtml(set.id)}')"
@@ -9588,7 +9629,7 @@ ${readonly ? '' : `<button type="button" onclick="confirmResetSentenceSet('${esc
                       <div class="flex items-center justify-between gap-2">
                         <p class="min-w-0 truncate text-[11px] font-bold text-[#78675E]"><span class="font-mono">${ss.sentences.length}</span>문장</p>
                         <div class="flex items-center gap-1 shrink-0">
-                          <button type="button" onclick="openSlides('${escapeHtml(ss.id)}', true)" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">▶ 슬라이드</button>
+                          <button type="button" onclick="openSlides('${escapeHtml(ss.id)}', true)" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">슬라이드</button>
                           <button
                             type="button"
                             onclick="openFullSentenceListModal('${escapeHtml(ss.id)}')"
@@ -12294,7 +12335,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             />
           </div>
 
-          <div class="sm:hidden space-y-2">
+          <div class="rp-cards space-y-2">
             ${filtered.length === 0 ? '<p class="py-6 text-center text-xs text-[#78675E]">조건에 맞는 학습 기록이 없습니다.</p>' : filtered.map(r => `
               <div class="p-3 rounded-2xl border border-[#F5DEC8] bg-white space-y-1">
                 <div class="flex items-center justify-between gap-2">
@@ -12303,12 +12344,12 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                 </div>
                 <div class="text-xs font-bold text-[#4A3F38]"><span class="px-1.5 py-0.5 rounded bg-[#FFE8D4] text-[#FF7014]">${escapeHtml(stageDisplay(r.stage))}</span> ${escapeHtml(r.setTitle)}${(r.chunkLabel && !String(r.setTitle).includes(r.chunkLabel)) ? ` · ${escapeHtml(r.chunkLabel)}` : ''}</div>
                 <div class="text-[11px] text-[#78675E]">${escapeHtml(r.grade)} ${escapeHtml(r.classNum)}반 ${escapeHtml(r.number)}번 · ${escapeHtml(r.timestamp)} · ${escapeHtml(r.durationSec)}초</div>
-                ${r.wrongWords ? `<div class="text-[11px] text-[#78675E] truncate">오답: ${escapeHtml(r.wrongWords)}</div>` : ''}
+                ${r.wrongWords ? `<div class="text-[11px] text-[#78675E]">${wrongMore(r.wrongWords, '오답: ')}</div>` : ''}
               </div>`).join('')}
           </div>
 
-          <div class="hidden sm:block overflow-x-auto border border-[#F5DEC8] rounded-2xl">
-            <table class="w-full text-left border-collapse text-xs">
+          <div class="rp-wide overflow-x-auto border border-[#F5DEC8] rounded-2xl">
+            <table class="rp-t w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-[#FFF6EE] text-[#78675E] border-b border-[#F5DEC8]">
                   <th class="py-2.5 px-3 font-extrabold">일시</th>
@@ -12340,7 +12381,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                     <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#FFE8D4] text-[#FF7014] font-bold">${escapeHtml(stageDisplay(r.stage))}</span></td>
                     <td class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014] whitespace-nowrap">${escapeHtml(r.score)}점</td>
                     <td class="py-2.5 px-3 font-mono text-[#78675E] whitespace-nowrap">${escapeHtml(r.durationSec)}초</td>
-                    <td class="py-2.5 px-3 text-[#78675E] max-w-[200px] truncate" title="${escapeHtml(r.wrongWords)}">${escapeHtml(r.wrongWords)}</td>
+                    <td class="py-2.5 px-3 text-[#78675E] rp-w">${wrongMore(r.wrongWords)}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -12598,7 +12639,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.18';
+    const APP_BUILD = '2027-01-01.19';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
