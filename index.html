@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.11" />
+  <meta name="app-build" content="2027-01-01.12" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -499,6 +499,21 @@
     .gm-end { padding: 40px 0 10px; text-align: center; } .gm-end h2 { margin: 0; color: #2A221E; font-size: 1.5rem; font-weight: 800; line-height: 1.35; word-break: keep-all; }
     .gm-end strong { display: block; margin: 16px 0 2px; color: #C2500A; font-size: 2.75rem; font-weight: 800; line-height: 1.1; } .gm-end p { margin: 4px 0 0; color: #78675E; font-size: 0.9375rem; font-weight: 600; line-height: 1.6; word-break: keep-all; }
     .gm-miss { margin: 18px 0 0; padding: 13px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F5DEC8; text-align: left; } .gm-miss b { display: block; color: #78675E; font-size: 0.8125rem; } .gm-miss span { display: block; margin-top: 5px; color: #2A221E; font-size: 0.9375rem; font-weight: 700; line-height: 1.45; }
+    /* 선생님: 문법 세트 추가·수정 */
+    .ge { display: grid; gap: 14px; }
+    .ge label { display: block; color: #5F4A3E; font-size: 0.8125rem; font-weight: 700; line-height: 1.45; }
+    .ge label small { display: block; color: #78675E; font-size: 0.75rem; font-weight: 600; word-break: keep-all; }
+    .ge input:not([type=checkbox]), .ge select, .ge textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 10px 12px; border: 1px solid #F5DEC8; border-radius: 12px; background: #FFF6EE; color: #2A221E; font-size: max(16px, 0.875rem); font-weight: 600; line-height: 1.5; }
+    .ge textarea { resize: vertical; } .ge input:focus, .ge select:focus, .ge textarea:focus { outline: 2px solid #FF8A3D; outline-offset: -1px; }
+    .ge-row { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: 8px; }
+    .ge-pt { display: grid; gap: 11px; padding: 13px; border: 1px solid #F5DEC8; border-radius: 16px; }
+    .ge-pt > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ge-pt h4 { margin: 0; color: #2A221E; font-size: 0.9375rem; font-weight: 800; }
+    .ge-sub { min-height: 42px; padding: 6px 13px; border: 1px solid #F0CDAE; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: 0.8125rem; font-weight: 800; }
+    .ge-main { min-height: 50px; border-radius: 14px; background: #D9560B; color: #FFFFFF; font-size: 1rem; font-weight: 800; } .ge-main:disabled { background: #EADCD0; color: #7A6A5E; }
+    .ge-err { padding: 11px 14px; border-radius: 13px; background: #FDECEE; color: #9C1B29; font-size: 0.8125rem; font-weight: 700; line-height: 1.6; word-break: keep-all; } .ge-err p { margin: 0; }
+    .ge-see { padding: 4px 13px 13px; background: #FFFFFF; border-top: 1px solid #F5DEC8; } .ge-see h5 { margin: 12px 0 2px; color: #2A221E; font-size: 0.875rem; font-weight: 800; } .ge-see h6 { margin: 9px 0 3px; color: #A84300; font-size: 0.75rem; font-weight: 800; }
+    .ge-see p { margin: 0; color: #4A3F38; font-size: 0.8125rem; line-height: 1.6; } .ge-see li { margin: 0 0 3px 1.2em; list-style: decimal; color: #2A221E; font-size: 0.8125rem; line-height: 1.5; } .ge-see li span { color: #78675E; }
+    @container (max-width: 600px) { .td-menu.is-many { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     /* 학생별 기록: 영영·받아쓰기 도전 현황 */
     .rc-wrap { overflow-x: auto; border: 1px solid #D5E6BC; border-radius: 16px; }
     .rc-tb { width: 100%; border-collapse: collapse; color: #2A221E; font-size: 0.75rem; }
@@ -1821,7 +1836,7 @@ window.FB = (function () {
     function canSeeFamily() { return !FB.scopedTeacher() || FB.allowsGrade(FAMILY_GRADE); }
     function visibleGrades() { return ALL_GRADE_LIST.filter(g => g !== FAMILY_GRADE || canSeeFamily()); }
     function teacherCanSeeSet(set) { return canSeeFamily() || !isFamilyOnlySet(set); }
-    function teacherSets(kind) { return (kind === 'word' ? state.wordSets : state.sentenceSets).filter(teacherCanSeeSet); }
+    function teacherSets(kind) { return (kind === 'grammar' ? GRAMMAR_SETS : kind === 'word' ? state.wordSets : state.sentenceSets).filter(teacherCanSeeSet); }
     // ---------- 세트 숨기기: 선생님마다 따로 저장, 학생 화면·할당·기록에는 영향 없음 ----------
     const HIDDEN_SETS_KEY = 'oefb_hidden_sets_v1';
     let _hiddenSets = null;   // { 교사 uid: [세트 id] }
@@ -3594,6 +3609,10 @@ window.FB = (function () {
       Object.keys(tSettings).forEach(k => { if (k.startsWith('gram:') && Array.isArray(tSettings[k])) gm[k.slice(5)] = tSettings[k].map(String); });
       state.grammarAssign = gm;
       saveData(GRAMMAR_ASSIGN_KEY, gm);
+      // 선생님이 추가·수정·삭제한 문법 세트 (세트마다 따로 저장: gramset:세트ID)
+      const gs = {};
+      Object.keys(tSettings).forEach(k => { if (k.startsWith('gramset:')) gs[k.slice(8)] = tSettings[k]; });
+      keepGrammarSets(gs);
 
       // 문장 빈칸 제외 단어
       if (Array.isArray(tSettings.blankExclusions)) {
@@ -3701,7 +3720,7 @@ window.FB = (function () {
       return stableStr([
         state.students, state.wordSets.map(w => `${w.id}:${w.words.length}:${w.passScore}:${(w.levels || []).join('')}`),
         state.sentenceSets.map(x => `${x.id}:${x.sentences.length}:${x.passScore || 0}:${(x.levels || []).join('')}`),
-        state.classAssignments, state.sentenceAssignments, state.grammarAssign || {}, state.blankExclusions, state.results.length,
+        state.classAssignments, state.sentenceAssignments, state.grammarAssign || {}, GRAMMAR_SETS.map(x => x.id + ':' + (x.u || 0)), state.blankExclusions, state.results.length,
         setsReady()
       ]);
     }
@@ -4198,6 +4217,7 @@ window.FB = (function () {
       students: '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 14c3 1 4 3 4 6"/>',
       words: '<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>',
       sentences: '<path d="M4 6h16M4 12h16M4 18h9"/>',
+      grammar: '<path d="M9 4a2 2 0 0 1 4 0v2h5v5h-2a2 2 0 0 0 0 4h2v5H6v-5H4a2 2 0 0 1 0-4h2V6h3z"/>',
       results: '<path d="M4 20V4M4 20h16M9 16v-5M14 16V8M19 16v-3"/>',
       admin: '<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6zM9 12l2 2 4-4"/>'
     };
@@ -4324,11 +4344,12 @@ window.FB = (function () {
           <div class="th-g">
             <article class="th-c">${homeHeadHtml('words', '단어 관리', '쓰는 단어 세트', usedSets('word').length, '세트')}${homeLinks([['세트 할당', 'words:assign'], ['추가·수정', 'words:manage'], ['기준점수', 'words:pass'], ...(def ? [['기본 세트', 'words:default']] : [])])}</article>
             <article class="th-c">${homeHeadHtml('sentences', '문장 관리', '본문과 대화문', usedSets('sentence').length, '세트')}${homeLinks([['세트 할당', 'sentences:assign'], ['추가·수정', 'sentences:manage'], ...(def ? [['기본 세트', 'sentences:default']] : []), ['기준점수', 'sentences:pass'], ['빈칸 제외', 'sentences:blank']])}</article>
+            <article class="th-c">${homeHeadHtml('grammar', '문법 관리', '고르기·드릴·쓰기', usedSets('grammar').length, '세트')}${homeLinks([['세트 할당', 'grammar:assign'], ['추가·수정', 'grammar:manage']])}</article>
             <article class="th-c">${homeHeadHtml('students', '학생 관리', '등록된 학생 명단', (state.students || []).length, '명')}${homeLinks([['전체 명단', 'st:list'], ['학생 등록', 'st:add'], ['명단 붙여넣기', 'st:paste']])}</article>
-            <article class="th-c is-wide ${admin ? '' : 'is-all'}">${homeHeadHtml('results', '결과 리포트', '최근 7일 학습 기록', sum, '건')}<div class="th-res">
+            <article class="th-c is-wide">${homeHeadHtml('results', '결과 리포트', '최근 7일 학습 기록', sum, '건')}<div class="th-res">
               <div class="th-days">${week.map((d, i) => `<div class="${i === 6 ? 'is-today' : ''}"><i style="height:${Math.round(d.n / top * 100)}%"></i><span>${d.n}</span><span>${d.label}</span></div>`).join('')}</div>
               ${homeLinks([['학생별 기록', 'results:student'], ['세트별 기록', 'results:set'], ['전체 기록', 'results:list'], ['CSV 내려받기', 'csv']])}</div></article>
-            ${admin ? `<article class="th-c">${homeHeadHtml('admin', '배정·계정', '관리자에게만 보여요')}<p class="th-info">선생님마다 담당 학급을 정하고 계정을 관리해요.</p>${homeLinks([['학급 배정', 'admin:top'], ['교사 계정', 'admin:add']])}</article>` : ''}
+            ${admin ? `<article class="th-c is-all">${homeHeadHtml('admin', '배정·계정', '관리자에게만 보여요')}<p class="th-info">선생님마다 담당 학급을 정하고 계정을 관리해요.</p>${homeLinks([['학급 배정', 'admin:top'], ['교사 계정', 'admin:add']])}</article>` : ''}
           </div></section>`;
     }
     function renderTeacherHome() { return `<div class="th" id="t-home">${homeInner()}</div>`; }
@@ -4368,8 +4389,8 @@ window.FB = (function () {
         b.view = menu === 'battleR' ? 'result' : 'new';
         return open('battle');
       }
-      if (menu === 'words' || menu === 'sentences') {
-        state[menu === 'words' ? 'wordSub' : 'sentSub'] = sub;
+      if (menu === 'words' || menu === 'sentences' || menu === 'grammar') {
+        state[{ words: 'wordSub', sentences: 'sentSub', grammar: 'gramSub' }[menu]] = sub;
         if (sub === 'assign') Object.assign(state, { assignGrade: grade, assignClass: cls, assignAll: false });
         return open(menu);
       }
@@ -4392,14 +4413,14 @@ window.FB = (function () {
       const lesson = LESSON_TABS.includes(state.teacherTab);
       const info = {
         status: ['실시간 현황', '지금 공부하는 모습을 지켜봐요'], slides: ['슬라이드', '화면에 띄워 함께 봐요'], exam: ['단어시험', '시작부터 채점까지'], battle: ['퀴즈 대결', '반 전체가 함께 겨뤄요'],
-        words: ['단어 관리', '단어 세트를 만들고 반에 할당해요'], sentences: ['문장 관리', '본문과 대화문 세트를 관리해요'], students: ['학생 관리', '비밀번호와 명단을 관리해요'], results: ['결과 리포트', '학생이 남긴 학습 기록이에요'], admin: ['배정·계정', '선생님의 담당 학급과 계정을 관리해요']
+        words: ['단어 관리', '단어 세트를 만들고 반에 할당해요'], sentences: ['문장 관리', '본문과 대화문 세트를 관리해요'], grammar: ['문법 관리', '문법 세트를 만들고 반에 할당해요'], students: ['학생 관리', '비밀번호와 명단을 관리해요'], results: ['결과 리포트', '학생이 남긴 학습 기록이에요'], admin: ['배정·계정', '선생님의 담당 학급과 계정을 관리해요']
       };
-      const ids = (lesson ? LESSON_TABS : ['words', 'sentences', 'students', 'results', 'admin']).filter(id => tabs.some(t => t.id === id));
+      const ids = (lesson ? LESSON_TABS : ['words', 'sentences', 'grammar', 'students', 'results', 'admin']).filter(id => tabs.some(t => t.id === id));
       const [title, desc] = info[state.teacherTab] || ['', ''];
       return `<div class="td-top ${lesson ? 'is-les' : ''}"><div class="td-in">
         <button type="button" class="btn-tap td-back" onclick="selectTeacherTab('home');homeLand()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>첫 화면</button>
         <div class="td-title"><span class="th-i"><svg viewBox="0 0 24 24" aria-hidden="true">${HOME_ICONS[state.teacherTab] || ''}</svg></span><div><h2>${title}</h2><p>${desc}</p></div></div>
-        <nav class="td-menu" aria-label="${lesson ? '수업' : '설정'} 메뉴">${ids.map(id => `<button type="button" class="btn-tap" ${state.teacherTab === id ? 'aria-current="page"' : ''} onclick="openSibling('${id}')">${info[id][0]}</button>`).join('')}</nav>
+        <nav class="td-menu ${ids.length > 4 ? 'is-many' : ''}" aria-label="${lesson ? '수업' : '설정'} 메뉴">${ids.map(id => `<button type="button" class="btn-tap" ${state.teacherTab === id ? 'aria-current="page"' : ''} onclick="openSibling('${id}')">${info[id][0]}</button>`).join('')}</nav>
       </div></div>`;
     }
 
@@ -8597,7 +8618,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         return { kind: 'sentence', id: set ? set.id : `unk:${stripped}`, title: set ? set.title : stripped, level: set ? setLevelsLabel(set) : '' };
       }
       if (String(r.stage || '').startsWith('문법')) {
-        const gt = rawTitle.split(' · ')[0].trim(), gs = GRAMMAR_SETS.find(x => x.title === gt);
+        const gs = GRAMMAR_SETS.find(x => rawTitle.startsWith(x.title + ' · ')), gt = gs ? gs.title : rawTitle.split(' · ')[0].trim();
         return { kind: 'grammar', id: gs ? gs.id : `unk:${gt}`, title: gt, level: gs ? gs.grade : '' };
       }
       const wordTitle = rawTitle.replace(/\s*·\s*\d+\/\d+구간$/, '').trim();
@@ -8620,7 +8641,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       };
       teacherSets('word').forEach(w => ensure('word', w.id, w.title, setLevelsLabel(w)));
       teacherSets('sentence').forEach(ss => ensure('sentence', ss.id, ss.title, setLevelsLabel(ss)));
-      GRAMMAR_SETS.filter(x => visibleGrades().includes(x.grade)).forEach(x => ensure('grammar', x.id, x.title, x.grade));
+      teacherSets('grammar').forEach(x => ensure('grammar', x.id, x.title, x.grade));
       state.results.forEach(r => {
         if (!reportRowPassesFilters(r)) return;
         const ref = resultSetRef(r);
@@ -9591,7 +9612,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
     // ======================= 문법 =======================
     // pick: [문장, 정답, 오답, 오답, 이유] · drill: [우리말, 문장, 섞는 조각] · write: [우리말, 쓸 낱말, 정답, 다른 정답...]
-    var GRAMMAR_SETS = [{
+    var GRAMMAR_BASE = [{
       id: 'gram-2-1', title: '2학년 1과 문법', grade: '2학년', points: [
         { name: '최상급', form: 'the + 형용사-est / the most + 형용사', tip: '셋 이상 중에서 ‘가장 ~한’이라고 말할 때 써요.',
           pick: [
@@ -9648,6 +9669,17 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       { key: 'gdrill', data: 'drill', label: '패턴 드릴', log: '문법 드릴', unit: '문장' },
       { key: 'gwrite', data: 'write', label: '문장 쓰기', log: '문법 쓰기', unit: '문장' }
     ];
+    // 기본 문법 세트에 선생님이 추가·수정·삭제한 내용을 덮어 씀
+    var GRAMMAR_SETS_KEY = 'oefb_grammar_sets_v1', _gramOwn = {}, GRAMMAR_SETS = [];
+    function keepGrammarSets(own, skipSave) {
+      _gramOwn = own || {};
+      const good = v => v && v.title && v.grade && Array.isArray(v.points) && v.points.length && v.points.every(p => p && GM_STAGES.every(s => Array.isArray(p[s.data]) && p[s.data].length));
+      const list = GRAMMAR_BASE.filter(x => _gramOwn[x.id] !== 'deleted').map(x => ({ ...(good(_gramOwn[x.id]) ? { ..._gramOwn[x.id], edited: true } : x), id: x.id, base: true }));
+      Object.keys(_gramOwn).forEach(id => { if (!GRAMMAR_BASE.some(x => x.id === id) && good(_gramOwn[id])) list.push({ ..._gramOwn[id], id }); });
+      GRAMMAR_SETS = list.map(x => ({ ...x, levels: [x.grade] }));
+      if (!skipSave) saveData(GRAMMAR_SETS_KEY, _gramOwn);
+    }
+    { let own = {}; try { own = JSON.parse(localStorage.getItem(GRAMMAR_SETS_KEY)) || {}; } catch (e) {} keepGrammarSets(own, true); }
     var SET_KINDS = ['word', 'sentence', 'grammar'];
     function setKindName(k) { return { word: '단어', sentence: '문장', grammar: '문법' }[k] || '문장'; }
     function grammarAssign() {
@@ -9656,13 +9688,14 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     }
     function grammarSetsFor(grade, cls) {
       const ids = grammarAssign()[getClassKey(grade, cls)] || [];
-      return GRAMMAR_SETS.filter(x => ids.includes(x.id));
+      return GRAMMAR_SETS.filter(x => ids.includes(x.id) && x.grade === normalizeGradeLabel(grade));
     }
     // 진행 기록은 단어 세트와 같은 칸에 저장: wchunks[단계][문법 번호]
+    const gmKey = (set, i) => (set.points[i].k == null ? i : set.points[i].k); // 항목을 빼거나 더해도 점수가 섞이지 않게 하는 고유 번호
     const gmCell = (p, st, pt) => ((p.wchunks || {})[GM_STAGES[st].key] || {})[pt] || {};
     function grammarPct(set, prog) {
       const p = prog || getWordProg(set.id);
-      const n = set.points.reduce((a, _, pt) => a + GM_STAGES.filter((_, st) => gmCell(p, st, pt).done).length, 0);
+      const n = set.points.reduce((a, _, pt) => a + GM_STAGES.filter((_, st) => gmCell(p, st, gmKey(set, pt)).done).length, 0);
       return Math.round(n / (set.points.length * GM_STAGES.length) * 100);
     }
     const grammarAvgPct = sets => sets.length ? Math.round(sets.reduce((a, x) => a + grammarPct(x), 0) / sets.length) : 0;
@@ -9677,7 +9710,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           ${readonly ? '' : `<button type="button" onclick="confirmResetGrammar('${set.id}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C]"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
         </div>
         <div class="gm-pts">${set.points.map((pt, i) => `<div class="gm-pt"><p>${escapeHtml(pt.name)}</p><div class="gm-steps">${GM_STAGES.map((s, st) => {
-          const c = gmCell(p, st, i), next = !c.done && !now;
+          const c = gmCell(p, st, gmKey(set, i)), next = !c.done && !now;
           if (next) now = true;
           return `<button type="button" class="btn-tap ${c.done ? 'is-done' : next ? 'is-now' : ''}" onclick="startGrammar('${set.id}', ${i}, ${st})">${s.label}<small>${c.done ? `${c.best}점 ✓` : `${pt[s.data].length}${s.unit}`}</small></button>`;
         }).join('')}</div></div>`).join('')}</div>
@@ -9723,22 +9756,25 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     const gmNow = () => {
       const s = state.session;
       if (!s || s.mode !== 'grammar') return null;
-      const set = GRAMMAR_SETS.find(x => x.id === s.setId), pt = set.points[s.pt], list = pt[GM_STAGES[s.st].data];
+      const set = s.set, pt = set.points[s.pt], list = pt[GM_STAGES[s.st].data]; // 푸는 도중 선생님이 고쳐도 그대로
       return { s, set, pt, list, q: list[s.queue[s.at]] };
     };
-    const gmRight = (st, q) => st === 0 ? q[0].replace('___', q[1]) : st === 1 ? q[1] : q[2];
-    const gmTiles = q => [...q[1].replace(/[.?!]$/, '').split(' '), q[2]];
+    const gmRight = (st, q) => st === 0 ? q[0].replace('___', () => q[1]) : st === 1 ? q[1] : q[2];
+    const gmExtra = q => String(q[2] || '').split(',').map(x => x.trim()).filter(Boolean);
+    const gmTiles = q => [...q[1].replace(/[.?!]$/, '').split(' '), ...gmExtra(q)];
+    function gmSay() { const g = gmNow(); if (g) speakEnglish(gmRight(g.s.st, g.q)); }
     // 대소문자·문장부호·줄임꼴은 채점에서 보지 않음
     function gmNorm(text) {
       return String(text || '').toLowerCase().replace(/[’‘`´]/g, "'")
-        .replace(/\b(i)'m\b/g, '$1 am').replace(/\b(it|he|she|that|today|math|this)'s\b/g, '$1 is').replace(/\b(we|you|they)'re\b/g, '$1 are').replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
+        .replace(/\b(can't|cannot)\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/([a-z])n't\b/g, '$1 not').replace(/\b(i|you|we|they|it|he|she|that|this|there)'ll\b/g, '$1 will')
+        .replace(/\b(i)'m\b/g, '$1 am').replace(/\b(it|he|she|that|today|math|this|there|here|what|who|where|how)'s\b/g, '$1 is').replace(/\b(we|you|they)'re\b/g, '$1 are').replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
         .replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
     }
     function startGrammar(setId, pt, st) {
       const set = GRAMMAR_SETS.find(x => x.id === setId);
       if (!set || !set.points[pt] || !GM_STAGES[st]) return;
       const n = set.points[pt][GM_STAGES[st].data].length;
-      state.session = { mode: 'grammar', setId, pt, st, queue: Array.from({ length: n }, (_, i) => i), at: 0, total: n, wrong: [], startedAt: Date.now(), done: false };
+      state.session = { mode: 'grammar', setId, set, pt, st, queue: Array.from({ length: n }, (_, i) => i), at: 0, total: n, wrong: [], startedAt: Date.now(), done: false };
       gmFresh();
       state.screen = 'grammar';
       render();
@@ -9847,8 +9883,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const key = `${u.grade}_${u.classNum}_${u.number}_${set.id}`;
       const p = state.progress[key] || { memorized: false, recalled: false, spelled: false, bestScore: null, testCompleted: false };
       p.wchunks = p.wchunks || {};
-      const bucket = p.wchunks[stage.key] = p.wchunks[stage.key] || {}, old = bucket[s.pt] || {};
-      bucket[s.pt] = { done: true, best: Math.max(Number(old.best) || 0, s.score), count: (Number(old.count) || 0) + 1, at: formatNow() };
+      const bucket = p.wchunks[stage.key] = p.wchunks[stage.key] || {}, key2 = gmKey(set, s.pt), old = bucket[key2] || {};
+      bucket[key2] = { done: true, best: Math.max(Number(old.best) || 0, s.score), count: (Number(old.count) || 0) + 1, at: formatNow() };
       touchProgress(p);
       state.progress[key] = p;
       saveData(STORAGE_KEYS.PROGRESS, state.progress);
@@ -9878,10 +9914,10 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       let body = '';
       if (s.st === 0) {
         body = `<p class="gm-ask">빈칸에 알맞은 말을 고르세요</p><p class="gm-en">${escapeHtml(q[0]).replace('___', `<span class="gm-gap">${s.res ? escapeHtml(q[1]) : '&nbsp;'}</span>`)}</p>
-          <div class="gm-opts">${s.order.map(k => `<button type="button" onclick="gmPick(${k})" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : ''}">${escapeHtml(q[k + 1])}</button>`).join('')}</div>`;
+          <div class="gm-opts">${s.order.filter(k => q[k + 1]).map(k => `<button type="button" onclick="gmPick(${k})" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : ''}">${escapeHtml(q[k + 1])}</button>`).join('')}</div>`;
       } else if (s.st === 1) {
         const t = gmTiles(q);
-        body = `<p class="gm-ask">낱말을 누르거나 끌어서 문장을 만드세요 (안 쓰는 낱말이 하나 있어요)</p><p class="gm-ko">${escapeHtml(q[0])}</p>
+        body = `<p class="gm-ask">낱말을 누르거나 끌어서 문장을 만드세요${gmExtra(q).length ? ` (안 쓰는 낱말이 ${['', '하나', '둘', '셋'][gmExtra(q).length] || gmExtra(q).length + '개'} 있어요)` : ''}</p><p class="gm-ko">${escapeHtml(q[0])}</p>
           <div class="gm-line" aria-label="만든 문장">${s.line.map(k => `<button type="button" class="gm-tile order-chip" onpointerdown="gmDown(event, ${k})" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>
           <div class="gm-bank">${s.order.map(k => `<button type="button" class="gm-tile order-chip ${s.line.includes(k) ? 'off' : ''}" onpointerdown="gmDown(event, ${k})" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>`;
       } else {
@@ -9890,17 +9926,168 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           <form onsubmit="event.preventDefault(); gmCheck();"><input id="gm-input" class="gm-write" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="영어 문장" placeholder="여기에 문장을 쓰세요" value="${escapeHtml(s.typed)}" oninput="gmType(this)" ${s.res ? 'readonly' : ''}></form>
           ${s.res ? '' : `<button type="button" class="btn-tap gm-hint" onclick="gmHint()">${s.hint ? '힌트 닫기' : '첫 글자 보기'}</button>${s.hint ? `<p class="gm-mask">${mask}</p>` : ''}`}`;
       }
-      const right = gmRight(s.st, q), why = s.st === 0 ? q[4] : pt.tip;
+      const right = gmRight(s.st, q), why = (s.st === 0 && q[4]) || pt.tip;
       const ready = s.st === 1 ? s.line.length > 0 : s.typed.trim();
       const foot = s.res
-        ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${escapeHtml(why)}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="speakEnglish('${escapeHtml(right.replace(/'/g, "\\'"))}')">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
+        ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${escapeHtml(why)}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="gmSay()">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
         : s.st === 0 ? '' : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>확인</button></div></div>`;
       return `<div class="gm">${top}<div class="gm-body"><div class="gm-tip"><b>${escapeHtml(pt.form)}</b>${escapeHtml(pt.tip)}</div>${body}</div>${foot}</div>`;
     }
     // ----- 선생님: 할당과 학생별 현황 -----
+    function renderTeacherGrammarTab() {
+      const sub = state.gramSub === 'manage' ? 'manage' : 'assign';
+      return `<div class="space-y-4">${teacherSubNav('gramSub', sub, [{ id: 'assign', label: '세트 할당' }, { id: 'manage', label: '추가·수정' }])}
+        ${sub === 'manage' ? renderGrammarManageView() : `<div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3"><h3 class="text-sm font-extrabold text-[#2A221E]">어느 반에 할당할까요?</h3>${renderGradeClassPicker()}</div>${renderGrammarAssignView()}`}</div>`;
+    }
+    // ----- 문법 세트 추가·수정 -----
+    const geNewPoint = () => ({ k: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: '', form: '', tip: '', pick: '', drill: '', write: '' });
+    function geDraft() {
+      return state.gramDraft || (state.gramDraft = { id: '', title: '', grade: visibleGrades().includes(state.assignGrade) ? state.assignGrade : '2학년', points: [geNewPoint()], assign: false, err: [], dirty: false });
+    }
+    function geSet(i, key, val) { const d = geDraft(); (i < 0 ? d : d.points[i])[key] = val; d.dirty = true; }
+    function geAddPoint() { const d = geDraft(); d.points.push(geNewPoint()); d.dirty = true; render(); const h = [...document.querySelectorAll('.ge-pt')].pop(); if (h) h.scrollIntoView({ block: 'center' }); }
+    function geDropPoint(i) {
+      const d = geDraft(), p = d.points[i], go = () => { d.points.splice(i, 1); d.dirty = true; render(); };
+      if (!['name', 'form', 'tip', 'pick', 'drill', 'write'].some(k => p[k].trim())) return go();
+      openModal({ title: '문법 항목 빼기', bodyHtml: `<b>${escapeHtml(p.name || `${i + 1}번 문법`)}</b> 항목과 문제를 이 세트에서 뺄까요?<br/><br/>‘저장’을 눌러야 실제로 반영됩니다.`, confirmText: '빼기', danger: true, onConfirm: go });
+    }
+    function geLeave(go) {
+      const d = state.gramDraft;
+      if (!d || !d.dirty) return go();
+      openModal({ title: '저장하지 않은 내용이 있어요', bodyHtml: '지금 쓰고 있는 내용을 지우고 계속할까요?', confirmText: '지우고 계속', danger: true, onConfirm: go });
+    }
+    function geCancel() { geLeave(() => { state.gramDraft = null; render(); }); }
+    function geEdit(id) {
+      const x = GRAMMAR_SETS.find(v => v.id === id);
+      if (!x) return;
+      geLeave(() => {
+        const text = list => list.map(q => q.join(' | ')).join('\n');
+        state.gramDraft = { id, title: x.title, grade: x.grade, assign: false, err: [], dirty: false, points: x.points.map((p, i) => ({ k: gmKey(x, i), name: p.name, form: p.form || '', tip: p.tip || '', pick: text(p.pick), drill: text(p.drill), write: text(p.write) })) };
+        render(); homeLand();
+      });
+    }
+    // 적은 내용을 문제로 바꾸고, 잘못된 줄은 몇 번째 줄인지 알려 줌
+    function geRead(d) {
+      const err = [], clean = t => String(t || '').replace(/\s+/g, ' ').trim(), title = clean(d.title);
+      if (!title) err.push('세트 제목을 써 주세요.');
+      else if (GRAMMAR_SETS.some(x => x.id !== d.id && x.title === title)) err.push('같은 제목의 문법 세트가 있어요. 제목을 바꿔 주세요.');
+      if (!d.points.length) err.push('문법 항목을 하나 이상 넣어 주세요.');
+      const points = d.points.map((p, i) => {
+        const at = clean(p.name) || `${i + 1}번 문법`, out = { k: p.k, name: clean(p.name), form: clean(p.form), tip: clean(p.tip) };
+        if (!out.name) err.push(`${i + 1}번 문법의 이름을 써 주세요.`);
+        GM_STAGES.forEach(s => {
+          out[s.data] = [];
+          String(p[s.data] || '').split('\n').forEach((line, n) => {
+            if (!line.trim()) return;
+            const c = line.split('|').map(clean), bad = why => err.push(`${at} · ${s.label} ${n + 1}번째 줄: ${why}`);
+            if (s.data === 'pick') {
+              c[0] = c[0].replace(/_{2,}/g, '___');
+              if (c[0].split('___').length !== 2) return bad('문장에 빈칸(___)을 하나 넣어 주세요.');
+              if (c.length < 4 || c.length > 5 || !c[1] || !c[2] || !c[3]) return bad('문장 | 정답 | 오답 | 오답 | 설명 순서로 써 주세요.');
+              if (new Set([c[1], c[2], c[3]]).size < 3) return bad('정답과 오답이 서로 달라야 해요.');
+            } else if (s.data === 'drill') {
+              if (c.length < 2 || c.length > 3 || !c[0] || !c[1]) return bad('우리말 | 영어 문장 | 섞을 낱말 순서로 써 주세요.');
+              if (!c[1].includes(' ')) return bad('영어 문장은 두 낱말 이상이어야 해요.');
+            } else {
+              while (c.length > 3 && !c[c.length - 1]) c.pop();
+              if (c.length < 3 || c.some(v => !v)) return bad('우리말 | 쓸 낱말 | 정답 순서로 써 주세요.');
+            }
+            if (!/[A-Za-z]/.test(s.data === 'write' ? c[2] : s.data === 'drill' ? c[1] : c[0] + c[1])) return bad('영어 문장이 없어요. 순서를 확인해 주세요.');
+            out[s.data].push(c);
+          });
+          if (!out[s.data].length && !err.some(x => x.startsWith(`${at} · ${s.label}`))) err.push(`${at} · ${s.label}: 문제를 하나 이상 써 주세요.`);
+        });
+        return out;
+      });
+      return { err, set: { title, grade: d.grade, points, u: Date.now() } };
+    }
+    async function geStore(id, val) {
+      const res = await postToServer({ action: 'saveTeacherSettings', settings: { ['gramset:' + id]: val } });
+      if (!res || !res.ok) return false;
+      keepGrammarSets({ ..._gramOwn, [id]: val });
+      return true;
+    }
+    async function geSave(e) {
+      e.preventDefault();
+      const d = geDraft();
+      if (d.busy) return;
+      const { err, set } = geRead(d);
+      d.err = err;
+      if (err.length) { render(); const b = document.querySelector('.ge-err'); if (b) b.scrollIntoView({ block: 'center' }); return; }
+      const id = d.id || `gram_${Date.now()}`, isNew = !d.id;
+      d.busy = true; render();
+      const ok = await geStore(id, set);
+      d.busy = false;
+      if (!ok) { d.err = ['저장하지 못했습니다. 연결을 확인하고 다시 눌러 주세요. 쓴 내용은 그대로 있어요.']; render(); return; }
+      const put = isNew && d.assign ? await setGrammarAssign(id, set.grade, classListForGrade(set.grade), true) : null;
+      state.gramDraft = null;
+      showToast(put === false ? '세트는 저장했지만 할당은 하지 못했습니다. ‘세트 할당’에서 다시 눌러 주세요.' : `'${set.title}' 세트를 저장했습니다.${put ? ` ${set.grade} 전체 반에 할당했어요.` : ''}`);
+      render(); homeLand();
+    }
+    function geDelete(id) {
+      const x = GRAMMAR_SETS.find(v => v.id === id);
+      if (!x) return;
+      openModal({ title: '문법 세트 삭제', confirmText: '삭제', danger: true,
+        bodyHtml: `<b>${escapeHtml(x.title)}</b> 세트를 삭제할까요?<br/><br/>할당한 반의 문법 탭에서도 바로 사라집니다. 학생이 남긴 학습 기록은 그대로 있어요.${x.base ? '' : '<br/>삭제한 세트는 되살릴 수 없습니다.'}`,
+        onConfirm: async () => {
+          const ok = await geStore(id, 'deleted');
+          if (ok && state.gramDraft && state.gramDraft.id === id) state.gramDraft = null;
+          showToast(ok ? '문법 세트를 삭제했습니다.' : '삭제하지 못했습니다. 연결을 확인해 주세요.');
+          render();
+        } });
+    }
+    function geRestore(id) {
+      const x = GRAMMAR_BASE.find(v => v.id === id);
+      openModal({ title: '처음 내용으로 되돌리기', confirmText: '되돌리기', danger: true, bodyHtml: `<b>${escapeHtml(x.title)}</b> 세트를 앱에 처음 들어 있던 내용으로 되돌릴까요?<br/><br/>고친 내용은 사라집니다.`,
+        onConfirm: async () => {
+          const ok = await geStore(id, '');
+          if (ok && state.gramDraft && state.gramDraft.id === id) state.gramDraft = null;
+          showToast(ok ? '처음 내용으로 되돌렸습니다.' : '되돌리지 못했습니다. 연결을 확인해 주세요.');
+          render();
+        } });
+    }
+    function geSeeHtml(x) {
+      const li = { pick: q => `${escapeHtml(q[0])} <span>정답 ${escapeHtml(q[1])} · 오답 ${escapeHtml(q[2])}, ${escapeHtml(q[3])}</span>`, drill: q => `${escapeHtml(q[1])} <span>${escapeHtml(q[0])}</span>`, write: q => `${q.slice(2).map(escapeHtml).join(' / ')} <span>${escapeHtml(q[0])}</span>` };
+      return `<div class="ge-see">${x.points.map(p => `<h5>${escapeHtml(p.name)}</h5><p>${escapeHtml([p.form, p.tip].filter(Boolean).join(' · '))}</p>${GM_STAGES.map(s => `<h6>${s.label} ${p[s.data].length}${s.unit}</h6><ol>${p[s.data].map(q => `<li>${li[s.data](q)}</li>`).join('')}</ol>`).join('')}`).join('')}</div>`;
+    }
+    function renderGrammarManageView() {
+      const d = geDraft(), gone = GRAMMAR_BASE.filter(x => _gramOwn[x.id] === 'deleted');
+      const area = (i, key, label, help, rows, ph) => `<label>${label}<small>${help}</small><textarea rows="${rows}" spellcheck="false" placeholder="${ph}" oninput="geSet(${i},'${key}',this.value)">${escapeHtml(d.points[i][key])}</textarea></label>`;
+      const line = (i, key, label, ph) => `<label>${label}<input type="text" value="${escapeHtml(d.points[i][key])}" placeholder="${ph}" oninput="geSet(${i},'${key}',this.value)"></label>`;
+      return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <form onsubmit="geSave(event)" class="ge lg:col-span-7 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card" novalidate>
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-[#2A221E]">${d.id ? '문법 세트 수정' : '새 문법 세트 추가'}</h3>${d.id || d.dirty ? `<button type="button" class="btn-tap ge-sub" onclick="geCancel()">${d.id ? '수정 취소' : '비우기'}</button>` : ''}</div>
+          <div class="ge-row"><label>학년<select onchange="geSet(-1,'grade',this.value)">${visibleGrades().map(g => `<option value="${g}" ${d.grade === g ? 'selected' : ''}>${gradeLabelForDisplay(g)}</option>`).join('')}</select></label>
+            <label>세트 제목<input type="text" value="${escapeHtml(d.title)}" placeholder="예: 2학년 2과 문법" oninput="geSet(-1,'title',this.value)"></label></div>
+          ${d.points.map((p, i) => `<section class="ge-pt"><div><h4>${i + 1}번 문법</h4>${d.points.length > 1 ? `<button type="button" class="btn-tap ge-sub" onclick="geDropPoint(${i})">빼기</button>` : ''}</div>
+            ${line(i, 'name', '문법 이름', '예: 조건의 if')}${line(i, 'form', '문장 형태', '예: if + 주어 + 현재형')}${line(i, 'tip', '짧은 설명', '예: ‘만약 ~하면’이라고 말할 때 써요.')}
+            ${area(i, 'pick', '고르기', '한 줄에 하나: 문장(빈칸은 ___) | 정답 | 오답 | 오답 | 설명', 6, 'If it ___ tomorrow, I will stay home. | rains | will rain | rained | if 뒤에는 현재형을 써요.')}
+            ${area(i, 'drill', '패턴 드릴', '한 줄에 하나: 우리말 | 영어 문장 | 섞을 낱말(없어도 돼요)', 6, '비가 오면 나는 집에 있을 것이다. | If it rains, I will stay home. | rained')}
+            ${area(i, 'write', '문장 쓰기', '한 줄에 하나: 우리말 | 쓸 낱말 | 정답 | 다른 정답(여러 개 가능)', 5, '네가 바쁘면 내가 도와줄게. | if, busy, help | If you are busy, I will help you. | I will help you if you are busy.')}</section>`).join('')}
+          <button type="button" class="btn-tap ge-sub" onclick="geAddPoint()">+ 문법 항목 추가</button>
+          ${d.id ? '' : `<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="w-5 h-5 accent-[#D9560B]" ${d.assign ? 'checked' : ''} onchange="geSet(-1,'assign',this.checked)">저장하면서 그 학년 전체 반에 할당</label>`}
+          ${d.err.length ? `<div class="ge-err" role="alert">${d.err.slice(0, 6).map(x => `<p>${escapeHtml(x)}</p>`).join('')}${d.err.length > 6 ? `<p>그 밖에 ${d.err.length - 6}곳이 더 있어요.</p>` : ''}</div>` : ''}
+          <button type="submit" class="btn-tap ge-main" ${d.busy ? 'disabled' : ''}>${d.busy ? '저장 중' : '저장'}</button>
+        </form>
+        <div class="lg:col-span-5 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+          <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문법 세트 (${teacherSets('grammar').filter(inSetScope).length}개)</h3>
+          ${setScopeBar()}${shelfBar('grammar')}
+          <div class="space-y-2.5">${shelfSets('grammar').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 문법 세트가 없어요.' : '쓰는 문법 세트가 없어요.'}</p>`}
+          ${shelfSets('grammar').sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true })).map(x => {
+            const open = state.gramOpen === x.id, n = classListForGrade(x.grade).filter(c => grammarSetsFor(x.grade, c).some(v => v.id === x.id)).length;
+            return `<div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden"><div class="p-3 space-y-2">
+              <div class="flex items-center gap-2">${shelfCheck(x)}<div class="min-w-0"><p class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}${x.edited ? ' <span class="text-[11px] text-[#A84300]">수정함</span>' : ''}</p><p class="text-xs text-[#78675E] mt-0.5">${escapeHtml(x.points.map(p => p.name).join(', '))} · ${n ? `${n}개 반에 할당` : '할당 안 함'}</p></div></div>
+              <div class="flex flex-wrap gap-1.5"><button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" aria-expanded="${open}" onclick="state.gramOpen=${open ? "''" : `'${x.id}'`};render()">${open ? '접기' : '문제 보기'}</button>
+                <button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#FF8A3D] text-xs font-bold text-[#A84300]" onclick="geEdit('${x.id}')">수정</button>${shelfBtn(x)}
+                ${x.base && x.edited ? `<button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" onclick="geRestore('${x.id}')">처음 내용으로</button>` : ''}
+                <button type="button" aria-label="세트 삭제" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]" onclick="geDelete('${x.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>${open ? geSeeHtml(x) : ''}</div>`;
+          }).join('')}</div>
+          ${gone.length ? `<div class="flex flex-wrap gap-2">${gone.map(x => `<button type="button" class="btn-tap ge-sub" onclick="geRestore('${x.id}')">${escapeHtml(x.title)} 되살리기</button>`).join('')}</div>` : ''}
+        </div></div>`;
+    }
     function renderGrammarAssignView() {
-      const sets = GRAMMAR_SETS.filter(x => x.grade === state.assignGrade);
-      if (!sets.length) return '';
+      const sets = usedSets('grammar').filter(x => x.grade === state.assignGrade);
+      if (!sets.length) return `<div class="bg-white rounded-[22px] p-6 border border-[#F5DEC8] text-center text-sm font-bold text-[#2A221E]">${escapeHtml(gradeLabelForDisplay(state.assignGrade))} 문법 세트가 아직 없어요.<br><button type="button" class="btn-tap ge-sub" style="margin-top:12px" onclick="state.gramSub='manage';render()">새 세트 만들기</button></div>`;
       const classes = assignTargetClasses(), cntOf = id => classes.filter(c => grammarSetsFor(state.assignGrade, c).some(x => x.id === id)).length;
       return `<div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
         <div><h3 class="text-sm font-extrabold text-[#2A221E]">학급별 문법 세트 할당</h3><p class="text-xs text-[#78675E] mt-0.5">위에서 고른 ${escapeHtml(assignTargetLabel())} 학생들의 문법 탭에 나옵니다. (서버 자동 저장)</p></div>
@@ -9932,7 +10119,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const sets = grammarSetsFor(stu.grade, stu.classNum);
       if (!sets.length) return '';
       const rp = getStudentRemoteProgress(stu).word;
-      const rows = sets.map(x => { const p = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${x.id}`] || {}; return x.points.map((pt, i) => `<tr><td>${escapeHtml(x.title)}<br>${escapeHtml(pt.name)}</td>${GM_STAGES.map((_, st) => { const c = gmCell(p, st, i); return `<td>${c.done ? `<span class="rc-n is-done">${Number(c.best) || 0}점</span>` : '–'}</td>`; }).join('')}</tr>`).join(''); }).join('');
+      const rows = sets.map(x => { const p = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${x.id}`] || {}; return x.points.map((pt, i) => `<tr><td>${escapeHtml(x.title)}<br>${escapeHtml(pt.name)}</td>${GM_STAGES.map((_, st) => { const c = gmCell(p, st, gmKey(x, i)); return `<td>${c.done ? `<span class="rc-n is-done">${Number(c.best) || 0}점</span>` : '–'}</td>`; }).join('')}</tr>`).join(''); }).join('');
       return `<div><h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">문법 학습 현황 <span class="text-[10px] font-bold text-[#78675E]">· 마친 단계의 최고 점수</span></h4>
         <div class="rc-wrap"><table class="rc-tb"><thead><tr><th>문법</th>${GM_STAGES.map(s => `<th>${s.label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }
@@ -10724,6 +10911,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
         { id: 'battle', label: '퀴즈 대결', icon: 'swords' },
         { id: 'words', label: '단어 관리', icon: 'book-open' },
         { id: 'sentences', label: '문장 관리', icon: 'align-left' },
+        { id: 'grammar', label: '문법 관리', icon: 'puzzle' },
         { id: 'results', label: '학습 결과 리포트', icon: 'clipboard-list' }
       ];
       const _ti = FB.teacherInfo();
@@ -10770,6 +10958,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             ${state.teacherTab === 'status' ? renderTeacherStatusTab() : ''}
             ${state.teacherTab === 'battle' ? renderTeacherBattleTab() : ''}
             ${state.teacherTab === 'sentences' ? renderTeacherSentencesTab() : ''}
+            ${state.teacherTab === 'grammar' ? renderTeacherGrammarTab() : ''}
             ${state.teacherTab === 'results' ? renderTeacherResultsTab() : ''}
             ${state.teacherTab === 'admin' ? renderTeacherAdminTab() : ''}
             ${LESSON_TABS.includes(state.teacherTab) ? '' : `<div class="order-last text-center pt-2">${(function () { const b = FB.bundleBytes(); const si = FB.setInfo(); const kb = Math.round(b / 1024); const warn = b > FB.BUNDLE_WARN, near = b > 200000; const ver = ' · 버전 ' + APP_BUILD; let head; if (si.split === true) head = `세트 ${si.count}개(세트별 저장) · 설정 ${kb}KB`; else if (si.split === false) head = `세트·설정 데이터 ${kb}KB / 권장 250KB 이하 (옛 저장 방식)`; else head = '데이터 확인 중'; return `<p class="text-[11px] font-bold ${warn ? 'text-rose-600' : (near ? 'text-amber-600' : 'text-[#A8978C]')}">${head}${warn ? (si.split ? ' · 설정 데이터가 커졌어요. 정리가 필요합니다' : ' · 세트가 많아졌어요. 문서 분리가 필요합니다') : ''}${ver}</p>`; })()}</div>`}
@@ -11285,7 +11474,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           ])}
           ${sub === 'manage' ? renderWordManageView() : ''}
           ${sub === 'pass' ? renderWordPassView() : ''}
-          ${sub === 'assign' ? renderWordAssignView() + renderGrammarAssignView() : ''}
+          ${sub === 'assign' ? renderWordAssignView() : ''}
           ${sub === 'default' ? renderDefaultSetView('word') : ''}
         </div>
       `;
@@ -11546,7 +11735,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           ])}
           ${sub === 'manage' ? renderSentenceManageView() : ''}
           ${sub === 'pass' ? renderSentencePassView() : ''}
-          ${sub === 'assign' ? renderSentenceAssignView() + renderGrammarAssignView() : ''}
+          ${sub === 'assign' ? renderSentenceAssignView() : ''}
           ${sub === 'default' ? renderDefaultSetView('sentence') : ''}
           ${sub === 'blank' ? renderBlankExclusionView() : ''}
         </div>
@@ -12394,7 +12583,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.11';
+    const APP_BUILD = '2027-01-01.12';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
