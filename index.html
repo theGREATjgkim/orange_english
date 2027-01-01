@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.7" />
+  <meta name="app-build" content="2027-01-01.8" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -4187,7 +4187,7 @@ window.FB = (function () {
         ${family ? '' : `<div class="th-seats" aria-hidden="true">${seats}</div>`}
         ${on ? `<div class="th-key"><span class="is-on">학습 중 ${count.on}</span><span class="is-idle">멈춤 ${count.idle}</span><span class="is-off">미접속 ${count.off}</span></div>`
           : `<p class="th-info">${family ? '가정 학급에서는 쓰지 않는 기능이에요.' : people.length ? `켜면 ${people.length}명의 상태가 2분마다 바뀌어요.` : '이 반에 등록된 학생이 없어요.'}</p>`}
-        ${family || (!on && !people.length) ? '' : `<div class="th-act is-row">${homeBtn(on ? '현황 끄기' : '현황 켜기', 'live', 'th-main')}${on ? homeBtn('학생별 보기', 'status', 'th-sub') : ''}</div>`}`;
+        ${family || (!on && !people.length) ? '' : `<div class="th-act is-row">${homeBtn(on ? '현황 끄기' : '현황 켜기', 'live', 'th-main')}${on ? homeBtn('자세히 보기', 'status', 'th-sub') : ''}</div>`}`;
     }
 
     // 지난 시험·대결 한 줄: 학급마다 한 번만 읽음
@@ -4342,7 +4342,7 @@ window.FB = (function () {
     }
 
 function selectTeacherTab(id) {
-      state.teacherTab = id;
+      state.teacherTab = id; state.backTab = '';
       if (id === 'home') _homeLast = {};
       render();
       if (id === 'results') refreshResultsFromServer();
@@ -10398,6 +10398,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     async function openStatusStudent(el) {
       if (!await askBox(`${el.dataset.name} 학생의 화면을 볼까요?`, true)) return;
       selectTeacherTab('results');
+      state.backTab = 'status'; // 뒤로가기를 누르면 보던 현황으로
       openStudentReportFromEl(el);
     }
 
@@ -10421,7 +10422,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           <div style="height:3px;margin-top:3px;border-radius:2px;background:#FFE8D4;overflow:hidden"><div style="width:${pct}%;height:100%;background:#5E9E22"></div></div></div>`;
       }).join('');
       return `<div id="status-tab" class="space-y-2"><div class="bg-white rounded-2xl border border-[#F5DEC8] ${w.on ? 'p-2 flex flex-wrap items-center gap-2' : 'p-4 space-y-2.5'}"><h3 class="${w.on ? 'text-sm' : 'text-base'} font-extrabold">${w.on ? `${escapeHtml(w.grade)} ${escapeHtml(w.cls)}반을 지켜보는 중` : '학년/반 선택'}</h3>
-        ${w.on ? '<span class="flex-1"></span>' : classPick('status', w.grade, w.cls, GRADE_LIST)}
+        ${w.on ? '<p class="text-xs font-bold text-[#78675E]" style="flex:1 1 200px;min-width:0;line-height:1.5;word-break:keep-all">학생을 누르면 학습현황을 학생의 화면으로 볼 수 있어요.</p>' : classPick('status', w.grade, w.cls, GRADE_LIST)}
         ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap rounded-xl font-extrabold ${w.on ? 'px-3 py-2 text-xs' : 'w-full py-3'} ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
         <p class="${w.on ? 'hidden' : ''} text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 화면을 벗어나거나 5분 이상 멈춘 학생이 오늘 푼 문제가 30개 이하이면 경고음과 팝업으로 알립니다. 30분 뒤 자동으로 꺼집니다.</p></div>
         ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">${cards}</div>` : ''}</div>`;
@@ -11909,7 +11910,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         if (studying()) return exitSessionToDashboard();
         if (state.previewMode) return exitPreview();
         if (state.screen !== 'teacher') return;
-        if (base() === 2) { selectTeacherTab('home'); return homeLand(); }
+        if (base() === 2) { selectTeacherTab(state.backTab || 'home'); return homeLand(); }
         if (state.teacherUnlocked) return saveAndExitTeacher();
         state.screen = 'login'; render();
       };
@@ -11939,7 +11940,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.7';
+    const APP_BUILD = '2027-01-01.8';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
