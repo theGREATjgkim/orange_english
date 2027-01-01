@@ -8,6 +8,7 @@
   <meta name="darkreader-lock" />
   <meta name="theme-color" content="#FF8A3D" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <script>if (navigator.standalone === true && /iPhone/.test(navigator.userAgent)) document.documentElement.classList.add('ios-app');</script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="orange" />
@@ -18,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.14" />
+  <meta name="app-build" content="2027-01-01.15" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -802,17 +803,23 @@
     /* ===== 하단바: 학습현황과 같은 주황 바탕 · 선택한 탭은 연한 오렌지 둥근 칸 ===== */
     #studio-bottom-nav { padding: 0 0 env(safe-area-inset-bottom, 0px) !important; background: linear-gradient(135deg, #FF9A45, #F47721); border-top: 0; }
     #studio-bottom-nav.nav-hidden { transform: translateY(101%); }
-    #studio-bottom-nav > .nav-card { max-width: none; gap: 6px; padding: 7px 8px; background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none !important; }
-    #studio-bottom-nav > .nav-card button { flex-direction: column; gap: 4px; min-height: 62px; padding: 4px; border: 0; border-radius: 16px; box-shadow: none; font-size: min(1.0625rem, 21px); font-weight: 900; line-height: 1.25; background: transparent !important; color: #4A2208 !important; }
-    #studio-bottom-nav > .nav-card button svg { width: 26px; height: 26px; stroke-width: 2.5; }
-    #studio-bottom-nav > .nav-card button[class*="text-white"] { background: #FFE3C7 !important; }
+    #studio-bottom-nav > .nav-card { max-width: none; gap: 10px; padding: 11px 14px; background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none !important; }
+    #studio-bottom-nav > .nav-card button { flex-direction: column; gap: 2px; min-height: 54px; padding: 3px 4px; border: 0; border-radius: 15px; box-shadow: none; font-size: min(1.0625rem, 21px); font-weight: 900; line-height: 1.25; background: transparent !important; color: #FFFFFF !important; }
+    #studio-bottom-nav > .nav-card button svg { width: 24px; height: 24px; stroke-width: 2.5; }
+    #studio-bottom-nav > .nav-card button[class*="text-white"] { background: #FFE3C7 !important; color: #4A2208 !important; }
     #learning-studio-scroll { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px) !important; }
     /* ===== 가로 보기(휴대폰·태블릿·PC): 헤더 가운데 단어/문장 전환 ===== */
+    /* 홈 화면에 추가한 아이폰 앱: 홈 막대 높이가 0으로 와서 둥근 모서리와 겹치지 않게 아래 여백을 직접 넣음 (홈 버튼이 있는 짧은 아이폰은 제외) */
+    @media (orientation: portrait) and (max-aspect-ratio: 11/20) {
+      html.ios-app #studio-bottom-nav { padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)) !important; }
+      html.ios-app #studio-bottom-nav > .nav-card { padding: 8px 14px 4px; }
+      html.ios-app #learning-studio-scroll { padding-bottom: 118px !important; }
+    }
     .top-tabs { display: none; }
     @media (orientation: landscape) {
       .top-tabs { display: flex; flex-shrink: 0; gap: 2px; margin: 0 auto; padding: 4px; background: linear-gradient(135deg, #FF9A45, #F47721); border: 0; border-radius: 999px; }
-      .top-tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 24px; border: 0; border-radius: 999px; background: transparent; color: #4A2208; font-size: 1rem; font-weight: 800; white-space: nowrap; }
-      .top-tabs button[aria-selected="true"] { background: #FFE3C7; }
+      .top-tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 24px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; font-size: 1rem; font-weight: 800; white-space: nowrap; }
+      .top-tabs button[aria-selected="true"] { background: #FFE3C7; color: #4A2208; }
       .top-tabs svg { width: 19px; height: 19px; }
       #studio-bottom-nav { display: none !important; }
       #learning-studio-scroll { padding-bottom: 1.5rem !important; }
@@ -12585,7 +12592,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.14';
+    const APP_BUILD = '2027-01-01.15';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
