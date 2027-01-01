@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.5" />
+  <meta name="app-build" content="2027-01-01.6" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -378,7 +378,7 @@
     .def-gap.on { min-width: 0; color: #3F6B14; font-weight: 800; }
     .def-text { margin: 10px 0 0; color: #2A221E; font-size: clamp(1.15rem, 4.6vw, 1.6rem); font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
     .def-ko { min-height: 1.5em; margin: 8px 0 0; color: #4C7A1C; font-size: 1rem; font-weight: 800; line-height: 1.5; word-break: keep-all; }
-    .def-hint { flex: none; padding: 8px 10px; border-radius: 12px; border: 1px solid #B9D78F; background: #EDF5E0; color: #3F6B14; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .def-hint { min-height: 38px; padding: 6px 18px; border-radius: 99px; border: 1px solid #B9D78F; background: #EDF5E0; color: #3F6B14; font-size: min(0.875rem, 17px); font-weight: 800; white-space: nowrap; }
     .def-hint:disabled { opacity: .45; }
     #modal-card:has(.def-hero) { padding: 0 !important; overflow: hidden; border-color: #2F4A1A; }
     .def-scroll { overflow-y: auto; min-height: 0; border-radius: 22px; }
@@ -5581,7 +5581,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                 <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'}">${s.def === 'dictate' ? '도전 · 받아쓰기' : (s.def ? `영영 도전 · ${WORD_STAGES[s.def].short}` : '쓰기학습')}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">완료 ${s.completedCount} / ${s.totalWords}</div>
               </div>
-              ${s.def ? `<button type="button" onmousedown="event.preventDefault()" onclick="showDefHint()" ${s.hintShown || s.feedback !== null ? 'disabled' : ''} class="btn-tap def-hint">첫 글자</button>` : `<div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#F5DEC8]">
+              ${s.def ? `<span class="w-9 shrink-0" aria-hidden="true"></span>` : `<div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#F5DEC8]">
                 <button
                   type="button"
                   onclick="switchSpellInputMode('choice4')"
@@ -5637,6 +5637,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   }).join('')}</div>
                 </div>
               ` : renderTypedSlots(spellTarget(s, cur), s.inputValue, s.feedback === null ? '' : (s.feedback === 'correct' ? 'ok' : 'no'), 'spell-input', 'spell-form', 'state.session.inputValue = this.value;')}
+              ${s.def ? `<button type="button" onmousedown="event.preventDefault()" onclick="showDefHint()" ${s.hintShown || s.feedback !== null ? 'disabled' : ''} class="btn-tap def-hint">첫 글자 보기</button>` : ''}
             </div>
 
             ${isChoice4 ? `
@@ -11877,7 +11878,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     // 실패 시 재시도는 syncFromServer 내부의 scheduleSyncRetry가 담당
     syncFromServer(true, { background: state.studentsSynced });
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.5';
+    const APP_BUILD = '2027-01-01.6';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
