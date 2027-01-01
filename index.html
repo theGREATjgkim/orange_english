@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.9" />
+  <meta name="app-build" content="2027-01-01.10" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -449,6 +449,55 @@
     #modal-card .ck-row.chunk-row-done small { color: #047857; }
     #modal-card .ck-go { flex: none; padding: 6px 12px; border: 1px solid #FF8A3D; border-radius: 10px; background: #FF8A3D; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
     #modal-card .chunk-row-done .ck-go { border-color: #A7E3C6; background: #FFFFFF; color: #047857; }
+    /* 문법: 세트 카드 */
+    .gm-pts { display: grid; gap: 9px; }
+    .gm-pt { padding: 9px 10px 10px; border-radius: 14px; background: #FFF6EE; }
+    .gm-pt > p { margin: 0 2px 7px; color: #2A221E; font-size: 0.9375rem; font-weight: 800; line-height: 1.4; }
+    .gm-pt > p small { margin-left: 5px; color: #78675E; font-size: 0.75rem; font-weight: 700; }
+    .gm-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .gm-steps button { min-height: 46px; padding: 4px 2px; border: 1px solid #F7C9A0; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: min(0.8125rem, 16px); font-weight: 800; line-height: 1.3; word-break: keep-all; }
+    .gm-steps button small { display: block; color: #78675E; font-size: min(0.6875rem, 13px); font-weight: 700; }
+    .gm-steps .is-now { border-color: #FF8A3D; background: #FFE8D4; } .gm-steps .is-now small { color: #A84300; }
+    .gm-steps .is-done { border-color: #A9D672; background: #EFF8DF; color: #2F5410; } .gm-steps .is-done small { color: #3F6B14; }
+    @container (min-width: 640px) { .gm-pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* 문법: 푸는 화면 */
+    .gm { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 44rem; margin: 0 auto; }
+    .gm-top { padding: 14px 18px 10px; }
+    .gm-bar { display: flex; align-items: center; gap: 10px; }
+    .gm-bar > button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #F5DEC8; border-radius: 12px; background: #FFFFFF; color: #78675E; }
+    .gm-bar > p { flex: 1; min-width: 0; margin: 0; color: #2A221E; font-size: 0.9375rem; font-weight: 800; line-height: 1.35; text-align: center; word-break: keep-all; }
+    .gm-bar > p small { display: block; color: #78675E; font-size: 0.75rem; font-weight: 700; }
+    .gm-bar > b { flex: none; min-width: 40px; color: #78675E; font-size: 0.8125rem; text-align: right; }
+    .gm-prog { height: 9px; margin-top: 11px; border-radius: 99px; background: #FFE8D4; overflow: hidden; } .gm-prog i { display: block; height: 100%; border-radius: 99px; background: #FF8A3D; transition: width .3s; }
+    .gm-body { flex: 1; padding: 6px 18px 18px; }
+    .gm-tip { padding: 11px 14px; border-radius: 15px; background: #EDF5E0; color: #2F5410; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-tip b { display: block; font-size: 0.9375rem; font-weight: 800; }
+    .gm-ask { margin: 18px 0 5px; color: #78675E; font-size: 0.8125rem; font-weight: 700; }
+    .gm-ko { margin: 0; color: #2A221E; font-size: 1.1875rem; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+    .gm-en { margin: 0; color: #2A221E; font-size: 1.3125rem; font-weight: 700; line-height: 1.6; }
+    .gm-gap { display: inline-block; min-width: 74px; padding: 0 4px; border-bottom: 3px solid #FF8A3D; color: #C2500A; line-height: 1.3; text-align: center; }
+    .gm-opts { display: grid; gap: 9px; margin-top: 18px; }
+    .gm-opts button, .gm-tile { border: 1.5px solid #F0CDAE; border-radius: 14px; background: #FFFFFF; color: #2A221E; font-weight: 700; }
+    .gm-opts button { min-height: 52px; padding: 8px 14px; font-size: 1.0625rem; }
+    .gm-opts .ok { border-color: #6FA32B; background: #EDF5E0; } .gm-opts .no { border-color: #D93A4A; background: #FDECEE; }
+    .gm-line, .gm-bank { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; }
+    .gm-line { min-height: 112px; margin-top: 12px; padding: 10px; border: 2px dashed #F0CDAE; border-radius: 16px; background: #FFFFFF; }
+    .gm-bank { min-height: 100px; margin-top: 14px; }
+    .gm-tile { min-height: 44px; padding: 5px 13px; font-size: 1rem; } .gm-line .gm-tile { border-color: #F4A261; background: #FFE8D4; } .gm-tile.off { visibility: hidden; }
+    .gm-write { width: 100%; min-height: 56px; margin-top: 14px; padding: 10px 14px; border: 2px solid #FF8A3D; border-radius: 15px; background: #FFFFFF; color: #2A221E; font-size: max(16px, 1.0625rem); font-weight: 700; box-sizing: border-box; }
+    .gm-words { margin: 9px 0 0; color: #78675E; font-size: 0.875rem; font-weight: 700; }
+    .gm-hint { min-height: 44px; margin-top: 10px; padding: 6px 15px; border: 1.5px solid #F0CDAE; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: 0.875rem; font-weight: 700; }
+    .gm-mask { margin: 9px 0 0; color: #A84300; font-size: 1rem; font-weight: 700; line-height: 1.7; }
+    .gm-foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 14px); border-top: 1px solid #F5DEC8; background: #FFFFFF; }
+    .gm-foot.ok { background: #E3F1CC; } .gm-foot.no { background: #FDECEE; }
+    .gm-foot p { margin: 0 0 10px; color: #2A221E; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-foot p b { display: block; font-size: 1.0625rem; font-weight: 800; }
+    .gm-foot.ok p b { color: #2F5410; } .gm-foot.no p b { color: #B3202F; }
+    .gm-acts { display: flex; gap: 8px; }
+    .gm-acts button { flex: 1; min-height: 52px; padding: 6px 12px; border: 0; border-radius: 16px; background: #F4731C; color: #FFFFFF; font-size: 1.0625rem; font-weight: 800; }
+    .gm-acts button:disabled { background: #EADCD0; color: #7A6A5E; } .gm-acts .is-sub { flex: 0 1 auto; border: 1.5px solid #E0CDBB; background: #FFFFFF; color: #2A221E; font-size: 0.9375rem; }
+    .gm-foot.ok .gm-acts button:not(.is-sub) { background: #4C7A16; } .gm-foot.no .gm-acts button:not(.is-sub) { background: #B3202F; }
+    .gm-end { padding: 40px 0 10px; text-align: center; } .gm-end h2 { margin: 0; color: #2A221E; font-size: 1.5rem; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+    .gm-end strong { display: block; margin: 16px 0 2px; color: #C2500A; font-size: 2.75rem; font-weight: 800; line-height: 1.1; } .gm-end p { margin: 4px 0 0; color: #78675E; font-size: 0.9375rem; font-weight: 600; line-height: 1.6; word-break: keep-all; }
+    .gm-miss { margin: 18px 0 0; padding: 13px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F5DEC8; text-align: left; } .gm-miss b { display: block; color: #78675E; font-size: 0.8125rem; } .gm-miss span { display: block; margin-top: 5px; color: #2A221E; font-size: 0.9375rem; font-weight: 700; line-height: 1.45; }
     /* 학생별 기록: 영영·받아쓰기 도전 현황 */
     .rc-wrap { overflow-x: auto; border: 1px solid #D5E6BC; border-radius: 16px; }
     .rc-tb { width: 100%; border-collapse: collapse; color: #2A221E; font-size: 0.75rem; }
@@ -3264,7 +3313,7 @@ window.FB = (function () {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
       state.session = null;
-      if (targetStudioTab === 'words' || targetStudioTab === 'sentences') {
+      if (['words', 'sentences', 'grammar'].includes(targetStudioTab)) {
         state.studioTab = targetStudioTab;
       }
       state.bottomTabVisible = true;
@@ -3284,7 +3333,7 @@ window.FB = (function () {
         state.session.mode === 'sentence_order' ||
         state.session.mode === 'sentence_complete'
       );
-      closePracticeScreen(isSentenceMode ? 'sentences' : 'words');
+      closePracticeScreen(state.session && state.session.mode === 'grammar' ? 'grammar' : isSentenceMode ? 'sentences' : 'words');
     }
 
     // 화면이 다시 그려지는 동안 키보드가 닫히지 않도록 잠시 잡아 두는 숨은 입력칸
@@ -3539,6 +3588,12 @@ window.FB = (function () {
         saveData(STORAGE_KEYS.SENTENCE_ASSIGNMENTS, state.sentenceAssignments);
       }
 
+      // 문법 세트 학급 할당 (학급마다 따로 저장: gram:2학년-4)
+      const gm = {};
+      Object.keys(tSettings).forEach(k => { if (k.startsWith('gram:') && Array.isArray(tSettings[k])) gm[k.slice(5)] = tSettings[k].map(String); });
+      state.grammarAssign = gm;
+      saveData(GRAMMAR_ASSIGN_KEY, gm);
+
       // 문장 빈칸 제외 단어
       if (Array.isArray(tSettings.blankExclusions)) {
         state.blankExclusions = tSettings.blankExclusions.map(x => String(x)).filter(Boolean);
@@ -3645,7 +3700,7 @@ window.FB = (function () {
       return stableStr([
         state.students, state.wordSets.map(w => `${w.id}:${w.words.length}:${w.passScore}:${(w.levels || []).join('')}`),
         state.sentenceSets.map(x => `${x.id}:${x.sentences.length}:${x.passScore || 0}:${(x.levels || []).join('')}`),
-        state.classAssignments, state.sentenceAssignments, state.blankExclusions, state.results.length,
+        state.classAssignments, state.sentenceAssignments, state.grammarAssign || {}, state.blankExclusions, state.results.length,
         setsReady()
       ]);
     }
@@ -4435,7 +4490,7 @@ function selectTeacherTab(id) {
     }
     // 쓰기 화면에서 실제로 써야 하는 낱말 (빈칸 단계는 풀이 속 낱말)
     const spellTarget = (s, w) => (s && s.blanks && s.blanks.get(w.word)) || w.word;
-    const isDefStage = label => String(label || '').startsWith('영영') || label === '받아쓰기';
+    const isDefStage = label => String(label || '').startsWith('영영') || String(label || '').startsWith('문법') || label === '받아쓰기';
     // 평균 점수: 영영 도전과 받아쓰기 기록은 빼고 계산 (영영 기록만 있는 목록이면 그 기록의 평균)
     function scoreAvg(list) {
       const core = list.filter(r => !isDefStage(r.stage));
@@ -8065,7 +8120,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     }
 
     // ---------- 학생별 학습 결과 리포트 ----------
-    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '영영 고르기', '영영 쓰기', '영영 빈칸', '받아쓰기', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2'];
+    const REPORT_STAGE_ORDER = ['암기학습', '선택학습', '쓰기학습', '퀴즈', '영영 고르기', '영영 쓰기', '영영 빈칸', '받아쓰기', '문장 학습', '문장 빈칸', '문장 배열', '문장 영작', '문장 영작2', '문법 고르기', '문법 드릴', '문법 쓰기'];
 
     function resultMatchesStudent(r, stu) {
       if (!stu) return false;
@@ -8107,7 +8162,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       rows.forEach(r => {
         const raw = String(r.wrongWords || '').trim();
         if (!raw || raw === '없음') return;
-        const sep = String(r.stage || '').includes('문장') ? ' / ' : ',';
+        const sep = /문장|문법/.test(String(r.stage || '')) ? ' / ' : ',';
         raw.split(sep).map(x => x.trim()).filter(Boolean).forEach(w => {
           counter.set(w, (counter.get(w) || 0) + 1);
         });
@@ -8169,7 +8224,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     }
 
     function renderStudentScreenPreview(stu) {
-      const tab = state.reportPreviewTab === 'sentences' ? 'sentences' : 'words';
+      const tab = ['sentences', 'grammar'].includes(state.reportPreviewTab) ? state.reportPreviewTab : 'words';
       const rp = getStudentRemoteProgress(stu);
       const saved = { cu: state.currentUser, p: state.progress, sp: state.sentenceProgress };
       let body = '';
@@ -8208,7 +8263,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>${guide}</p>
             </div>
           </div>`;
-        if (tab === 'words') {
+        if (tab === 'grammar') {
+          const gSets = grammarSetsFor(user.grade, user.classNum);
+          body = `${statBox(gSets.filter(x => grammarPct(x) === 100).length, gSets.length, grammarAvgPct(gSets), grammarAvgScore(myResults), GRAMMAR_GUIDE)}${grammarListHtml(gSets, true)}`;
+        } else if (tab === 'words') {
           const isDone = (set) => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`]);
           const active = wSets.filter(x => !isDone(x));
           const done = wSets.filter(x => isDone(x));
@@ -8249,8 +8307,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       return `
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <h4 class="text-xs font-extrabold text-[#2A221E]">학생 화면 보기 <span class="text-[10px] font-bold text-[#78675E]">· 학생이 보는 ${tab === 'words' ? '단어' : '문장'} 세트 화면 (읽기 전용)</span></h4>
-            <div class="inline-flex rounded-xl overflow-hidden border border-[#F5DEC8]">${tabBtn('words', '단어 세트')}${tabBtn('sentences', '문장 세트')}</div>
+            <h4 class="text-xs font-extrabold text-[#2A221E]">학생 화면 보기 <span class="text-[10px] font-bold text-[#78675E]">· 학생이 보는 ${{ words: '단어', sentences: '문장', grammar: '문법' }[tab]} 세트 화면 (읽기 전용)</span></h4>
+            <div class="inline-flex rounded-xl overflow-hidden border border-[#F5DEC8]">${tabBtn('words', '단어')}${tabBtn('sentences', '문장')}${tabBtn('grammar', '문법')}</div>
           </div>
           <div class="rounded-[22px] border border-[#F5DEC8] bg-[#FFF6EE] p-3 sm:p-4 max-h-[75vh] overflow-y-auto">
             <div class="dash-col space-y-4 pointer-events-none select-none" aria-readonly="true">${body}</div>
@@ -8309,6 +8367,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           ${total === 0 ? `
             <div class="py-10 text-center text-xs text-[#78675E] bg-[#FFF6EE] rounded-2xl border border-[#F5DEC8]">이 학생의 학습 기록이 아직 없습니다.</div>
             ${renderStudentChallenge(stu)}
+            ${renderStudentGrammar(stu)}
             ${renderStudentScreenPreview(stu)}
           ` : `
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -8328,6 +8387,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             </div>
 
             ${renderStudentChallenge(stu)}
+
+            ${renderStudentGrammar(stu)}
 
             ${renderStudentScreenPreview(stu)}
 
@@ -8534,6 +8595,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         const set = cands.find(x => setHasLevel(x, g)) || cands[0] || null;
         return { kind: 'sentence', id: set ? set.id : `unk:${stripped}`, title: set ? set.title : stripped, level: set ? setLevelsLabel(set) : '' };
       }
+      if (String(r.stage || '').startsWith('문법')) {
+        const gt = rawTitle.split(' · ')[0].trim(), gs = GRAMMAR_SETS.find(x => x.title === gt);
+        return { kind: 'grammar', id: gs ? gs.id : `unk:${gt}`, title: gt, level: gs ? gs.grade : '' };
+      }
       const wordTitle = rawTitle.replace(/\s*·\s*\d+\/\d+구간$/, '').trim();
       const set = state.wordSets.find(x => String(x.title).trim() === wordTitle) || null;
       return { kind: 'word', id: set ? set.id : `unk:${wordTitle}`, title: set ? set.title : wordTitle, level: set ? setLevelsLabel(set) : '' };
@@ -8554,6 +8619,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       };
       teacherSets('word').forEach(w => ensure('word', w.id, w.title, setLevelsLabel(w)));
       teacherSets('sentence').forEach(ss => ensure('sentence', ss.id, ss.title, setLevelsLabel(ss)));
+      GRAMMAR_SETS.filter(x => visibleGrades().includes(x.grade)).forEach(x => ensure('grammar', x.id, x.title, x.grade));
       state.results.forEach(r => {
         if (!reportRowPassesFilters(r)) return;
         const ref = resultSetRef(r);
@@ -8596,13 +8662,13 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     function renderSetReportOverview() {
       const q = state.reportSetQuery.trim().toLowerCase();
       const groups = buildSetGroups()
-        .filter(g => state.reportSetKind === '전체' || (state.reportSetKind === '단어' ? g.kind === 'word' : g.kind === 'sentence'))
+        .filter(g => state.reportSetKind === '전체' || g.kind === { '단어': 'word', '문장': 'sentence', '문법': 'grammar' }[state.reportSetKind])
         .filter(g => !q || String(g.title).toLowerCase().includes(q))
-        .sort((a, b) => (a.kind === b.kind ? 0 : (a.kind === 'word' ? -1 : 1)) || String(a.level).localeCompare(String(b.level)) || String(a.title).localeCompare(String(b.title)));
+        .sort((a, b) => (SET_KINDS.indexOf(a.kind) - SET_KINDS.indexOf(b.kind)) || String(a.level).localeCompare(String(b.level)) || String(a.title).localeCompare(String(b.title)));
 
       const extra = `
         <select onchange="state.reportSetKind = this.value; render();" class="px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold">
-          ${['전체', '단어', '문장'].map(k => `<option value="${k}" ${state.reportSetKind === k ? 'selected' : ''}>${k === '전체' ? '단어+문장 세트' : k + ' 세트'}</option>`).join('')}
+          ${['전체', '단어', '문장', '문법'].map(k => `<option value="${k}" ${state.reportSetKind === k ? 'selected' : ''}>${k + ' 세트'}</option>`).join('')}
         </select>
         <input type="text" value="${escapeHtml(state.reportSetQuery)}" onchange="state.reportSetQuery = this.value; render();" placeholder="세트 이름 검색"
           class="px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold focus:outline-none focus:border-[#FF8A3D]" />`;
@@ -8630,7 +8696,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   const stuCount = new Set(g.rows.map(r => `${normalizeGradeLabel(r.grade)}|${r.classNum}|${r.number}|${r.name}`)).size;
                   return `
                     <tr class="hover:bg-[#FFF6EE]/50">
-                      <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded ${g.kind === 'word' ? 'bg-[#FFE8D4] text-[#FF7014]' : 'bg-violet-100 text-violet-700'} font-bold">${g.kind === 'word' ? '단어' : '문장'}</span></td>
+                      <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded ${g.kind === 'word' ? 'bg-[#FFE8D4] text-[#FF7014]' : 'bg-violet-100 text-violet-700'} font-bold">${setKindName(g.kind)}</span></td>
                       <td class="py-2.5 px-3 font-extrabold text-[#2A221E] whitespace-nowrap">${escapeHtml(g.title)}${g.level ? ` <span class="text-[10px] font-bold text-[#78675E]">· ${escapeHtml(g.level)}</span>` : ''}</td>
                       <td class="py-2.5 px-3 font-mono">${stuCount}명</td>
                       <td class="py-2.5 px-3 font-mono">${n}회</td>
@@ -8680,7 +8746,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               <button type="button" onclick="state.reportSet = null; render();" class="btn-tap px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-extrabold text-[#78675E]">‹ 세트 목록</button>
               <div>
                 <h3 class="text-base font-extrabold text-[#2A221E]">${escapeHtml(ref.title)} 기록</h3>
-                <p class="text-[11px] text-[#78675E]">${ref.kind === 'word' ? '단어 세트' : '문장 세트'}${state.reportGradeFilter !== '전체' || state.reportClassFilter !== '전체' ? ` · 필터: ${state.reportGradeFilter === '전체' ? '전체 학년' : state.reportGradeFilter} ${state.reportClassFilter === '전체' ? '전체 반' : state.reportClassFilter + '반'}` : ''}</p>
+                <p class="text-[11px] text-[#78675E]">${setKindName(ref.kind)} 세트${state.reportGradeFilter !== '전체' || state.reportClassFilter !== '전체' ? ` · 필터: ${state.reportGradeFilter === '전체' ? '전체 학년' : state.reportGradeFilter} ${state.reportClassFilter === '전체' ? '전체 반' : state.reportClassFilter + '반'}` : ''}</p>
               </div>
             </div>
             <button type="button" onclick="exportSetReportCsv()" class="btn-tap px-3 py-2 rounded-xl bg-[#FF8A3D] hover:bg-[#FF7014] text-white text-xs font-extrabold flex items-center gap-1.5">
@@ -9402,12 +9468,9 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       const minSwipeX = swipeSource === 'nav' ? 35 : 58;
 
       if (Math.abs(dx) >= minSwipeX && Math.abs(dx) > Math.abs(dy) * 1.35) {
-        if (dx < 0 && state.studioTab === 'words') {
-          state.studioTab = 'sentences';
-          state.bottomTabVisible = true;
-          render();
-        } else if (dx > 0 && state.studioTab === 'sentences') {
-          state.studioTab = 'words';
+        const tabs = ['words', 'sentences', 'grammar'], next = tabs[tabs.indexOf(state.studioTab) + (dx < 0 ? 1 : -1)];
+        if (next) {
+          state.studioTab = next;
           state.bottomTabVisible = true;
           render();
         }
@@ -9525,6 +9588,294 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       return { renderWordSetCard, renderSentenceSetCard, renderDoneSection };
     }
 
+    // ======================= 문법 =======================
+    // pick: [문장, 정답, 오답, 오답, 이유] · drill: [우리말, 문장, 섞는 조각] · write: [우리말, 쓸 낱말, 정답, 다른 정답...]
+    var GRAMMAR_SETS = [{
+      id: 'gram-2-1', title: '2학년 1과 문법', grade: '2학년', points: [
+        { name: '최상급', form: 'the + 형용사-est / the most + 형용사', tip: '셋 이상 중에서 ‘가장 ~한’이라고 말할 때 써요.',
+          pick: [
+            ['Mina is ___ student in our class.', 'the tallest', 'taller', 'the most tall', 'tall처럼 짧은 말은 뒤에 -est를 붙이고, 앞에 the를 써요.'],
+            ['This is ___ movie of the year.', 'the most interesting', 'the interestingest', 'more interesting', 'interesting처럼 긴 말은 -est를 붙이지 않고 앞에 the most를 써요.'],
+            ['Today is ___ day of the week.', 'the hottest', 'the hotest', 'hotter', 'hot은 마지막 글자 t를 한 번 더 쓰고 -est를 붙여요.'],
+            ['He is ___ singer in Korea.', 'the best', 'the goodest', 'better', 'good의 최상급은 모양이 완전히 바뀌어 best가 돼요.'],
+            ['It was ___ day of my life.', 'the happiest', 'the happyest', 'happier', 'happy처럼 y로 끝나면 y를 i로 바꾸고 -est를 붙여요.'],
+            ['This is the longest river ___ the world.', 'in', 'than', 'as', '‘~에서 가장’이라고 할 때 장소 앞에는 in을 써요. than은 둘을 비교할 때 써요.']
+          ],
+          drill: [
+            ['이것은 공원에서 가장 오래된 나무이다.', 'This is the oldest tree in the park.', 'older'],
+            ['이것은 공원에서 가장 큰 나무이다.', 'This is the biggest tree in the park.', 'bigger'],
+            ['이것은 공원에서 가장 아름다운 나무이다.', 'This is the most beautiful tree in the park.', 'more'],
+            ['수지는 우리 반에서 가장 빠른 학생이다.', 'Suji is the fastest student in our class.', 'faster'],
+            ['수지는 우리 반에서 가장 친절한 학생이다.', 'Suji is the kindest student in our class.', 'kinder'],
+            ['수지는 우리 반에서 가장 유명한 학생이다.', 'Suji is the most famous student in our class.', 'more']
+          ],
+          write: [
+            ['수학은 나에게 가장 어려운 과목이다.', 'math, difficult, subject, for', 'Math is the most difficult subject for me.', 'For me, math is the most difficult subject.'],
+            ['이것은 우리 집에서 가장 작은 방이다.', 'this, small, room, our house', 'This is the smallest room in our house.', 'This is the smallest room of our house.'],
+            ['그는 우리 팀에서 가장 강한 선수이다.', 'strong, player, our team', 'He is the strongest player on our team.', 'He is the strongest player in our team.', 'He is the strongest player of our team.'],
+            ['오늘은 내 인생에서 가장 행복한 날이다.', 'today, happy, day, my life', 'Today is the happiest day of my life.', 'Today is the happiest day in my life.']
+          ] },
+        { name: 'to부정사 (~할)', form: '명사 + to + 동사원형', tip: 'to부정사가 뒤에서 앞의 명사를 꾸며 ‘~할, ~하는’이라는 뜻이 돼요.',
+          pick: [
+            ['I have a lot of homework ___.', 'to do', 'do', 'did', 'homework를 꾸미려면 뒤에 to + 동사원형이 와야 해요.'],
+            ['Do you have anything ___?', 'to eat', 'eat', 'ate', 'anything, something 같은 말도 to부정사가 뒤에서 꾸며요.'],
+            ['It is time ___ to bed.', 'to go', 'go', 'went', '‘~할 시간’은 time + to + 동사원형으로 써요.'],
+            ['He has many books ___.', 'to read', 'to reads', 'reads', 'to 뒤에는 주어가 he여도 항상 동사원형이 와요.'],
+            ['I want something ___.', 'cold to drink', 'to drink cold', 'drink cold', 'something + 형용사 + to부정사 순서로 써요.'],
+            ['She needs a friend ___.', 'to talk with', 'to talk', 'talk with', '‘친구와 함께(with) 말하는’ 것이므로 with까지 써야 해요.']
+          ],
+          drill: [
+            ['나는 읽을 책이 필요하다.', 'I need a book to read.', 'reading'],
+            ['나는 마실 것이 필요하다.', 'I need something to drink.', 'drinking'],
+            ['나는 쉴 시간이 필요하다.', 'I need time to rest.', 'resting'],
+            ['그는 해야 할 일이 많다.', 'He has a lot of work to do.', 'does'],
+            ['그는 돌봐야 할 개가 있다.', 'He has a dog to take care of.', 'takes'],
+            ['그는 방문할 친구가 있다.', 'He has a friend to visit.', 'visits']
+          ],
+          write: [
+            ['우리는 먹을 음식이 필요하다.', 'need, food, eat', 'We need food to eat.', 'We need some food to eat.'],
+            ['나는 너에게 말할 것이 있다.', 'have, something, tell', 'I have something to tell you.', 'I have something to tell to you.'],
+            ['집에 갈 시간이다.', 'it, time, go home', 'It is time to go home.'],
+            ['그녀는 입을 재킷을 샀다.', 'buy, a jacket, wear', 'She bought a jacket to wear.']
+          ] }
+      ]
+    }];
+    var GRAMMAR_ASSIGN_KEY = 'oefb_grammar_assign_v1';
+    var GRAMMAR_GUIDE = '고르기, 패턴 드릴, 문장 쓰기 순서로 풀어요. 틀린 문제는 마지막에 다시 나와요.';
+    var GM_STAGES = [
+      { key: 'gpick', data: 'pick', label: '고르기', log: '문법 고르기', unit: '문제' },
+      { key: 'gdrill', data: 'drill', label: '패턴 드릴', log: '문법 드릴', unit: '문장' },
+      { key: 'gwrite', data: 'write', label: '문장 쓰기', log: '문법 쓰기', unit: '문장' }
+    ];
+    var SET_KINDS = ['word', 'sentence', 'grammar'];
+    function setKindName(k) { return { word: '단어', sentence: '문장', grammar: '문법' }[k] || '문장'; }
+    function grammarAssign() {
+      if (!state.grammarAssign) { try { state.grammarAssign = JSON.parse(localStorage.getItem(GRAMMAR_ASSIGN_KEY)) || {}; } catch (e) { state.grammarAssign = {}; } }
+      return state.grammarAssign;
+    }
+    function grammarSetsFor(grade, cls) {
+      const ids = grammarAssign()[getClassKey(grade, cls)] || [];
+      return GRAMMAR_SETS.filter(x => ids.includes(x.id));
+    }
+    // 진행 기록은 단어 세트와 같은 칸에 저장: wchunks[단계][문법 번호]
+    const gmCell = (p, st, pt) => ((p.wchunks || {})[GM_STAGES[st].key] || {})[pt] || {};
+    function grammarPct(set, prog) {
+      const p = prog || getWordProg(set.id);
+      const n = set.points.reduce((a, _, pt) => a + GM_STAGES.filter((_, st) => gmCell(p, st, pt).done).length, 0);
+      return Math.round(n / (set.points.length * GM_STAGES.length) * 100);
+    }
+    const grammarAvgPct = sets => sets.length ? Math.round(sets.reduce((a, x) => a + grammarPct(x), 0) / sets.length) : 0;
+    function grammarAvgScore(rows) { const g = rows.filter(r => String(r.stage || '').startsWith('문법')); return g.length ? scoreAvg(g) : 0; }
+    function grammarCard(set, readonly) {
+      const p = getWordProg(set.id), pct = grammarPct(set, p);
+      let now = false;
+      return `<div class="wcard bg-white rounded-[18px] border border-[#F5DEC8] shadow-card">
+        <div class="wc-name flex items-center justify-between gap-2" style="margin-bottom:8px">
+          <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(set.title)}</h3>
+          <span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${pct === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-[#FFE8D4] text-[#C2500A]'}">${pct === 100 ? '학습완료' : `달성 ${pct}%`}</span>
+          ${readonly ? '' : `<button type="button" onclick="confirmResetGrammar('${set.id}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C]"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
+        </div>
+        <div class="gm-pts">${set.points.map((pt, i) => `<div class="gm-pt"><p>${escapeHtml(pt.name)}</p><div class="gm-steps">${GM_STAGES.map((s, st) => {
+          const c = gmCell(p, st, i), next = !c.done && !now;
+          if (next) now = true;
+          return `<button type="button" class="btn-tap ${c.done ? 'is-done' : next ? 'is-now' : ''}" onclick="startGrammar('${set.id}', ${i}, ${st})">${s.label}<small>${c.done ? `${c.best}점 ✓` : `${pt[s.data].length}${s.unit}`}</small></button>`;
+        }).join('')}</div></div>`).join('')}</div>
+      </div>`;
+    }
+    function grammarListHtml(sets, readonly) {
+      return `<div class="space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문법</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${sets.length}개 세트</span></h2>
+        ${sets.length ? `<div class="grid grid-cols-1 gap-3">${sets.map(x => grammarCard(x, readonly)).join('')}</div>` : '<div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center text-sm font-extrabold text-[#2A221E]">아직 할당된 문법 세트가 없어요.</div>'}
+      </div>`;
+    }
+    function renderGrammarTab(myResults) {
+      const u = state.currentUser, sets = grammarSetsFor(u.grade, u.classNum);
+      const box = (label, val) => `<div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]"><div class="text-[10px] font-bold text-[#78675E]">${label}</div><div class="font-mono text-sm font-extrabold text-[#2A221E]">${val}</div></div>`;
+      return `<div class="px-5 md:px-7 pt-4 dash-col space-y-4">
+        <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
+          <div class="stat-row flex items-center justify-between gap-2">
+            <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
+            <div class="flex items-center gap-1.5 text-right">${box('완료', `${sets.filter(x => grammarPct(x) === 100).length}<span class="text-[10px] font-bold text-[#78675E]">/${sets.length}</span>`)}${box('달성도', `<span class="text-[#FF7014]">${grammarAvgPct(sets)}%</span>`)}${box('평균', `${grammarAvgScore(myResults)}점`)}</div>
+          </div>
+          <div class="rounded-xl bg-white border border-white px-3 py-2"><p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>${GRAMMAR_GUIDE}</p></div>
+        </div>
+        ${grammarListHtml(sets, false)}
+      </div>`;
+    }
+    function confirmResetGrammar(setId) {
+      const u = state.currentUser, set = GRAMMAR_SETS.find(x => x.id === setId);
+      if (!u || !set) return;
+      openModal({
+        title: '학습 현황 초기화', confirmText: '초기화', danger: true,
+        bodyHtml: `<b>${escapeHtml(set.title)}</b> 세트의 진행 현황과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. (선생님께 전송된 학습 기록은 유지됩니다.)<br/>정말 초기화할까요?`,
+        onConfirm: () => {
+          const key = `${u.grade}_${u.classNum}_${u.number}_${set.id}`;
+          markProgressReset(key);
+          delete state.progress[key];
+          saveData(STORAGE_KEYS.PROGRESS, state.progress);
+          showToast(`'${set.title}' 학습 현황이 초기화되었습니다.`);
+          render();
+        }
+      });
+    }
+    // ----- 푸는 화면 -----
+    const gmNow = () => {
+      const s = state.session;
+      if (!s || s.mode !== 'grammar') return null;
+      const set = GRAMMAR_SETS.find(x => x.id === s.setId), pt = set.points[s.pt], list = pt[GM_STAGES[s.st].data];
+      return { s, set, pt, list, q: list[s.queue[s.at]] };
+    };
+    const gmRight = (st, q) => st === 0 ? q[0].replace('___', q[1]) : st === 1 ? q[1] : q[2];
+    const gmTiles = q => [...q[1].replace(/[.?!]$/, '').split(' '), q[2]];
+    // 대소문자·문장부호·줄임꼴은 채점에서 보지 않음
+    function gmNorm(text) {
+      return String(text || '').toLowerCase().replace(/[’‘`´]/g, "'")
+        .replace(/\b(i)'m\b/g, '$1 am').replace(/\b(it|he|she|that|today|math|this)'s\b/g, '$1 is').replace(/\b(we|you|they)'re\b/g, '$1 are').replace(/\b(i|you|we|they)'ve\b/g, '$1 have')
+        .replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function startGrammar(setId, pt, st) {
+      const set = GRAMMAR_SETS.find(x => x.id === setId);
+      if (!set || !set.points[pt] || !GM_STAGES[st]) return;
+      const n = set.points[pt][GM_STAGES[st].data].length;
+      state.session = { mode: 'grammar', setId, pt, st, queue: Array.from({ length: n }, (_, i) => i), at: 0, total: n, wrong: [], startedAt: Date.now(), done: false };
+      gmFresh();
+      state.screen = 'grammar';
+      render();
+      window.scrollTo(0, 0);
+    }
+    function gmFresh() {
+      const { s, q } = gmNow();
+      const n = s.st === 0 ? 3 : s.st === 1 ? gmTiles(q).length : 0;
+      Object.assign(s, { pick: null, line: [], typed: '', hint: false, res: '', order: shuffleArray(Array.from({ length: n }, (_, i) => i)) });
+    }
+    function gmGrade(ok) {
+      const { s } = gmNow(), idx = s.queue[s.at];
+      s.res = ok ? 'ok' : 'no';
+      if (ok) playCorrectChime();
+      else { if (!s.wrong.includes(idx)) s.wrong.push(idx); s.queue.push(idx); }
+      render();
+    }
+    function gmPick(k) { const { s } = gmNow(); if (s.res) return; s.pick = k; gmGrade(k === 0); }
+    function gmTile(k) {
+      const { s } = gmNow(); if (s.res) return;
+      s.line = s.line.includes(k) ? s.line.filter(x => x !== k) : [...s.line, k];
+      render();
+    }
+    function gmType(el) { const { s } = gmNow(); s.typed = el.value; const b = document.getElementById('gm-go'); if (b) b.disabled = !s.typed.trim(); }
+    function gmHint() { const { s } = gmNow(); if (s.res) return; s.hint = !s.hint; render(); gmFocus(); }
+    function gmFocus() { const x = document.getElementById('gm-input'); if (x && !x.readOnly) { x.focus({ preventScroll: true }); x.setSelectionRange(x.value.length, x.value.length); } }
+    function gmCheck() {
+      const { s, q } = gmNow();
+      if (s.res) return;
+      if (s.st === 1) { if (s.line.length) gmGrade(gmNorm(s.line.map(k => gmTiles(q)[k]).join(' ')) === gmNorm(q[1])); return; }
+      if (s.typed.trim()) gmGrade(q.slice(2).some(a => gmNorm(a) === gmNorm(s.typed)));
+    }
+    function gmNext() {
+      const { s } = gmNow();
+      if (!s.res) return;
+      if (s.at + 1 < s.queue.length) { s.at++; gmFresh(); render(); if (s.st === 2) gmFocus(); window.scrollTo(0, 0); return; }
+      saveGrammarResult();
+      s.done = true;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function saveGrammarResult() {
+      const { s, set, pt, list } = gmNow(), u = state.currentUser, stage = GM_STAGES[s.st];
+      s.score = Math.round((s.total - s.wrong.length) / s.total * 100);
+      if (!u) return;
+      const key = `${u.grade}_${u.classNum}_${u.number}_${set.id}`;
+      const p = state.progress[key] || { memorized: false, recalled: false, spelled: false, bestScore: null, testCompleted: false };
+      p.wchunks = p.wchunks || {};
+      const bucket = p.wchunks[stage.key] = p.wchunks[stage.key] || {}, old = bucket[s.pt] || {};
+      bucket[s.pt] = { done: true, best: Math.max(Number(old.best) || 0, s.score), count: (Number(old.count) || 0) + 1, at: formatNow() };
+      touchProgress(p);
+      state.progress[key] = p;
+      saveData(STORAGE_KEYS.PROGRESS, state.progress);
+      state.results.unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, timestamp: formatNow(),
+        grade: u.grade, classNum: u.classNum, number: u.number, name: u.name,
+        setTitle: `${set.title} · ${pt.name}`, stage: stage.log, score: s.score, maxScore: 100, accuracyText: `${s.score}%`,
+        durationSec: Math.max(1, Math.round((Date.now() - s.startedAt) / 1000)),
+        wrongWords: s.wrong.length ? s.wrong.map(i => gmRight(s.st, list[i])).join(' / ') : '없음', passed: true, synced: false
+      });
+      saveData(STORAGE_KEYS.RESULTS, state.results);
+      flushPendingResults();
+    }
+    function renderGrammarPlay() {
+      const g = gmNow();
+      if (!g) return renderDashboard();
+      const { s, set, pt, list, q } = g, stage = GM_STAGES[s.st], again = s.at >= s.total;
+      const pct = s.done ? 100 : Math.round((s.at + (s.res === 'ok' ? 1 : 0)) / s.queue.length * 100);
+      const top = `<div class="gm-top"><div class="gm-bar"><button type="button" class="btn-tap" onclick="exitSessionToDashboard()" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <p>${escapeHtml(pt.name)} · ${stage.label}<small>${again && !s.done ? '틀린 문제 다시 풀기' : escapeHtml(set.title)}</small></p><b>${s.done ? '' : `${s.at + 1}/${s.queue.length}`}</b></div><div class="gm-prog"><i style="width:${pct}%"></i></div></div>`;
+      if (s.done) {
+        const nextSt = s.st < 2 ? [s.pt, s.st + 1] : s.pt + 1 < set.points.length ? [s.pt + 1, 0] : null;
+        return `<div class="gm">${top}<div class="gm-body"><div class="gm-end"><h2>${escapeHtml(pt.name)}<br>${stage.label} 완료!</h2><strong>${s.score}점</strong><p>${s.wrong.length ? `처음에 ${s.total - s.wrong.length}개를 맞히고, 틀린 ${s.wrong.length}개도 끝까지 맞혔어요.` : '한 번에 모두 맞혔어요!'}</p>
+          ${s.wrong.length ? `<div class="gm-miss"><b>다시 볼 문장</b>${s.wrong.map(i => `<span>${escapeHtml(gmRight(s.st, list[i]))}</span>`).join('')}</div>` : ''}</div></div>
+          <div class="gm-foot"><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="exitSessionToDashboard()">목록으로</button>${nextSt ? `<button type="button" class="btn-tap" onclick="startGrammar('${set.id}', ${nextSt[0]}, ${nextSt[1]})">다음: ${nextSt[1] === 0 ? escapeHtml(set.points[nextSt[0]].name) + ' ' : ''}${GM_STAGES[nextSt[1]].label}</button>` : ''}</div></div></div>`;
+      }
+      let body = '';
+      if (s.st === 0) {
+        body = `<p class="gm-ask">빈칸에 알맞은 말을 고르세요</p><p class="gm-en">${escapeHtml(q[0]).replace('___', `<span class="gm-gap">${s.res ? escapeHtml(q[1]) : '&nbsp;'}</span>`)}</p>
+          <div class="gm-opts">${s.order.map(k => `<button type="button" onclick="gmPick(${k})" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : ''}">${escapeHtml(q[k + 1])}</button>`).join('')}</div>`;
+      } else if (s.st === 1) {
+        const t = gmTiles(q);
+        body = `<p class="gm-ask">낱말을 순서대로 눌러 문장을 만드세요 (안 쓰는 낱말이 하나 있어요)</p><p class="gm-ko">${escapeHtml(q[0])}</p>
+          <div class="gm-line" aria-label="만든 문장">${s.line.map(k => `<button type="button" class="gm-tile" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>
+          <div class="gm-bank">${s.order.map(k => `<button type="button" class="gm-tile ${s.line.includes(k) ? 'off' : ''}" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>`;
+      } else {
+        const mask = q[2].split(' ').map(w => w.replace(/[A-Za-z]+/g, x => x[0] + ' _'.repeat(x.length - 1))).map(w => `<span style="white-space:nowrap">${escapeHtml(w)}</span>`).join(' &nbsp; ');
+        body = `<p class="gm-ask">우리말을 영어 문장으로 쓰세요</p><p class="gm-ko">${escapeHtml(q[0])}</p><p class="gm-words">쓸 낱말: ${escapeHtml(q[1])} <span style="white-space:nowrap">(모양을 바꿔도 돼요)</span></p>
+          <form onsubmit="event.preventDefault(); gmCheck();"><input id="gm-input" class="gm-write" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="영어 문장" placeholder="여기에 문장을 쓰세요" value="${escapeHtml(s.typed)}" oninput="gmType(this)" ${s.res ? 'readonly' : ''}></form>
+          ${s.res ? '' : `<button type="button" class="btn-tap gm-hint" onclick="gmHint()">${s.hint ? '힌트 닫기' : '첫 글자 보기'}</button>${s.hint ? `<p class="gm-mask">${mask}</p>` : ''}`}`;
+      }
+      const right = gmRight(s.st, q), why = s.st === 0 ? q[4] : pt.tip;
+      const ready = s.st === 1 ? s.line.length > 0 : s.typed.trim();
+      const foot = s.res
+        ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${escapeHtml(why)}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="speakEnglish('${escapeHtml(right.replace(/'/g, "\\'"))}')">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
+        : s.st === 0 ? '' : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>확인</button></div></div>`;
+      return `<div class="gm">${top}<div class="gm-body"><div class="gm-tip"><b>${escapeHtml(pt.form)}</b>${escapeHtml(pt.tip)}</div>${body}</div>${foot}</div>`;
+    }
+    // ----- 선생님: 할당과 학생별 현황 -----
+    function renderGrammarAssignView() {
+      const sets = GRAMMAR_SETS.filter(x => x.grade === state.assignGrade);
+      if (!sets.length) return '';
+      const classes = assignTargetClasses(), cntOf = id => classes.filter(c => grammarSetsFor(state.assignGrade, c).some(x => x.id === id)).length;
+      return `<div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+        <div><h3 class="text-sm font-extrabold text-[#2A221E]">학급별 문법 세트 할당</h3><p class="text-xs text-[#78675E] mt-0.5">위에서 고른 ${escapeHtml(assignTargetLabel())} 학생들의 문법 탭에 나옵니다. (서버 자동 저장)</p></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${sets.map(x => {
+          const n = cntOf(x.id), on = n === classes.length, part = !on && n > 0;
+          return `<button type="button" onclick="toggleGrammarAssign('${x.id}')" aria-pressed="${on}" class="btn-tap p-3 rounded-[16px] border-2 text-left flex items-center justify-between gap-3 ${on ? 'bg-[#FFF6EE] border-[#FF8A3D]' : (part ? 'bg-[#FFF6EE] border-[#FFB27D] border-dashed' : 'bg-white border-[#F5DEC8]')}">
+            <span class="min-w-0"><span class="block text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}</span><span class="block text-xs text-[#78675E] mt-0.5">${x.points.map(p => escapeHtml(p.name)).join(', ')}${part ? ` · <b class="text-[#FF7014]">${n}/${classes.length}반</b>` : ''}</span></span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${on ? 'bg-[#FF8A3D] text-white' : (part ? 'bg-[#FFE8D4] border border-[#FFB27D] text-[#FF7014]' : 'bg-[#FFF6EE] border border-[#F5DEC8] text-transparent')}"><i data-lucide="${part ? 'minus' : 'check'}" class="w-4 h-4"></i></span></button>`;
+        }).join('')}</div></div>`;
+    }
+    async function setGrammarAssign(setId, grade, classes, on) {
+      const map = grammarAssign(), before = { ...map }, settings = {};
+      classes.forEach(c => {
+        const k = getClassKey(grade, c), rest = (map[k] || []).filter(id => id !== setId);
+        map[k] = settings['gram:' + k] = on ? [...rest, setId] : rest;
+      });
+      const res = await postToServer({ action: 'saveTeacherSettings', settings });
+      if (!res || !res.ok) state.grammarAssign = before;
+      saveData(GRAMMAR_ASSIGN_KEY, state.grammarAssign);
+      return Boolean(res && res.ok);
+    }
+    async function toggleGrammarAssign(setId) {
+      const classes = assignTargetClasses(), all = classes.every(c => grammarSetsFor(state.assignGrade, c).some(x => x.id === setId));
+      const ok = await setGrammarAssign(setId, state.assignGrade, classes, !all);
+      showToast(ok ? `${assignTargetLabel()} 문법 세트 할당이 저장되었습니다.` : '저장하지 못했습니다. 연결을 확인해 주세요.');
+      render();
+    }
+    function renderStudentGrammar(stu) {
+      const sets = grammarSetsFor(stu.grade, stu.classNum);
+      if (!sets.length) return '';
+      const rp = getStudentRemoteProgress(stu).word;
+      const rows = sets.map(x => { const p = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${x.id}`] || {}; return x.points.map((pt, i) => `<tr><td>${escapeHtml(x.title)}<br>${escapeHtml(pt.name)}</td>${GM_STAGES.map((_, st) => { const c = gmCell(p, st, i); return `<td>${c.done ? `<span class="rc-n is-done">${Number(c.best) || 0}점</span>` : '–'}</td>`; }).join('')}</tr>`).join(''); }).join('');
+      return `<div><h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">문법 학습 현황 <span class="text-[10px] font-bold text-[#78675E]">· 마친 단계의 최고 점수</span></h4>
+        <div class="rc-wrap"><table class="rc-tb"><thead><tr><th>문법</th>${GM_STAGES.map(s => `<th>${s.label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    }
+
     function renderDashboard() {
       const user = state.currentUser;
       if (!user) return renderLogin();
@@ -9574,7 +9925,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           </div>
 
           <div class="top-tabs" role="tablist" aria-label="학습 탭 전환">
-            ${[['words', '단어', 'book-open'], ['sentences', '문장', 'align-left']].map(([k, t, icon]) => `<button type="button" role="tab" aria-selected="${state.studioTab === k}" onclick="state.studioTab = '${k}'; state.bottomTabVisible = true; render();" class="btn-tap"><i data-lucide="${icon}"></i>${t}</button>`).join('')}
+            ${[['words', '단어', 'book-open'], ['sentences', '문장', 'align-left'], ['grammar', '문법', 'puzzle']].map(([k, t, icon]) => `<button type="button" role="tab" aria-selected="${state.studioTab === k}" onclick="state.studioTab = '${k}'; state.bottomTabVisible = true; render();" class="btn-tap"><i data-lucide="${icon}"></i>${t}</button>`).join('')}
           </div>
 
           <div class="dash-btns flex items-center gap-1.5 shrink-0">
@@ -9619,7 +9970,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           class="flex-1 overflow-y-auto pb-24 animate-pop">
 
 
-          ${state.studioTab === 'words' ? `
+          ${state.studioTab === 'grammar' ? renderGrammarTab(myResults) : state.studioTab === 'words' ? `
             <div class="px-5 md:px-7 pt-4 space-y-4 dash-col">
               <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
                 <div class="stat-row flex items-center justify-between gap-2">
@@ -9737,7 +10088,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           class="fixed sm:sticky bottom-0 left-0 right-0 z-30 px-3 pt-1 pointer-events-none transition-transform duration-200 ${
             state.bottomTabVisible ? '' : 'nav-hidden'
           }">
-          <div class="nav-card pointer-events-auto max-w-[22rem] mx-auto grid grid-cols-2 gap-1.5 p-1.5 bg-white border border-[#F5DEC8] rounded-[18px] shadow-card">
+          <div class="nav-card pointer-events-auto max-w-[22rem] mx-auto grid grid-cols-3 gap-1.5 p-1.5 bg-white border border-[#F5DEC8] rounded-[18px] shadow-card">
             <button
               type="button"
               onclick="state.studioTab = 'words'; state.bottomTabVisible = true; render();"
@@ -9759,6 +10110,17 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               }">
               <i data-lucide="align-left" class="w-4 h-4"></i>
               <span>문장</span>
+            </button>
+            <button
+              type="button"
+              onclick="state.studioTab = 'grammar'; state.bottomTabVisible = true; render();"
+              class="btn-tap py-2.5 rounded-[13px] text-[15px] sm:text-base font-extrabold flex items-center justify-center gap-1.5 ${
+                state.studioTab === 'grammar'
+                  ? 'bg-[#FF8A3D] text-white shadow-sm'
+                  : 'bg-[#FFF6EE] text-[#78675E] hover:text-[#2A221E]'
+              }">
+              <i data-lucide="puzzle" class="w-4 h-4"></i>
+              <span>문법</span>
             </button>
           </div>
         </nav>
@@ -10862,7 +11224,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           ])}
           ${sub === 'manage' ? renderWordManageView() : ''}
           ${sub === 'pass' ? renderWordPassView() : ''}
-          ${sub === 'assign' ? renderWordAssignView() : ''}
+          ${sub === 'assign' ? renderWordAssignView() + renderGrammarAssignView() : ''}
           ${sub === 'default' ? renderDefaultSetView('word') : ''}
         </div>
       `;
@@ -11123,7 +11485,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           ])}
           ${sub === 'manage' ? renderSentenceManageView() : ''}
           ${sub === 'pass' ? renderSentencePassView() : ''}
-          ${sub === 'assign' ? renderSentenceAssignView() : ''}
+          ${sub === 'assign' ? renderSentenceAssignView() + renderGrammarAssignView() : ''}
           ${sub === 'default' ? renderDefaultSetView('sentence') : ''}
           ${sub === 'blank' ? renderBlankExclusionView() : ''}
         </div>
@@ -11822,6 +12184,9 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         case 'sentence_complete':
           html = renderSentenceComplete();
           break;
+        case 'grammar':
+          html = renderGrammarPlay();
+          break;
         case 'complete':
           html = renderComplete();
           break;
@@ -11890,7 +12255,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       setTimeout(() => { if (!window.lucide) loadLucideFallback(); fixIcons(); }, 3000);
     })();
 
-    const STUDY_SCREENS = ['memorize', 'recall', 'spell', 'test', 'sentence_learn', 'sentence_order', 'sentence_complete'];
+    const STUDY_SCREENS = ['memorize', 'recall', 'spell', 'test', 'sentence_learn', 'sentence_order', 'sentence_complete', 'grammar'];
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
@@ -11968,7 +12333,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.9';
+    const APP_BUILD = '2027-01-01.10';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
