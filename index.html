@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.20" />
+  <meta name="app-build" content="2027-01-02.21" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -30,11 +30,11 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Pretendard, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Google Fonts: Pretendard, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link
@@ -56,7 +56,7 @@
           fontFamily: {
             sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
             en: ['Plus Jakarta Sans', 'Pretendard', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
+            mono: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
           },
           colors: {
             voca: {
@@ -344,6 +344,9 @@
     .is-dict .def-head i { color: #A8480A; }
     #modal-card:has(.is-dict) { border-color: #7A3410 !important; }
     .def-title { color: #4C7A1C; }
+    .font-mono { font-variant-numeric: tabular-nums; }
+    .q-ask { display: block; color: #2A221E; font-size: 1.125rem; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
+    .btn-close { display: block; width: 100%; min-height: 44px; padding: 9px 16px; border: 1px solid #F5DEC8; border-radius: 14px; background: #FFF6EE; color: #5F4A3E; font-size: min(0.875rem, 18px); font-weight: 800; text-align: center; }
     .def-word { margin: 8px 0 0; color: #C2500A; font-size: clamp(1.6rem, 7vw, 2.25rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
     .def-gap { display: inline-block; min-width: 3.2em; padding: 0 6px; border-radius: 8px; background: #E4F0D2; border-bottom: 2.5px solid #7DAE45; line-height: 1.3; }
     .def-gap.on { min-width: 0; color: #3F6B14; font-weight: 800; }
@@ -472,7 +475,7 @@
     .gm-fix { display: block; margin-top: 3px; } .gm-fix em { display: inline-block; margin-right: 3px; color: #9C1B29; font-style: normal; font-weight: 800; }
     .gm-foot.ok p b { color: #2F5410; } .gm-foot.no p b { color: #B3202F; }
     .gm-acts { display: flex; gap: 8px; }
-    .gm-acts button { flex: 1; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 17px; background: #D9560B; color: #FFFFFF; font-size: 1.125rem; font-weight: 800; }
+    .gm-acts button { flex: 1; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 17px; background: #FF8A3D; color: #FFFFFF; font-size: 1.125rem; font-weight: 800; }
     .gm-acts button:disabled { background: #EADCD0; color: #7A6A5E; } .gm-acts .is-sub { flex: 0 1 auto; border: 1.5px solid #E0CDBB; background: #FFFFFF; color: #2A221E; font-size: 1rem; }
     /* 문법: 학습 슬라이드 */
     .gl-seg { flex: 1; display: flex; gap: 5px; } .gl-seg i { flex: 1; height: 5px; border-radius: 99px; background: #F3DFCB; } .gl-seg .on { background: #F4731C; }
@@ -499,7 +502,7 @@
     /* 선생님: 추가·수정 화면의 등록된 세트 목록 */
     .mg-list { display: grid; gap: 10px; align-items: start; max-height: min(640px, 65vh); overflow-y: auto; padding-right: 4px; } .mg-list > * { min-width: 0; }
     @media (min-width: 1024px) { .mg-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mg-list > p { grid-column: 1 / -1; } }
-    .mg-new { flex: none; min-height: 40px; padding: 6px 13px; border-radius: 12px; background: #D9560B; color: #FFFFFF; font-size: 0.8125rem; font-weight: 800; }
+    .mg-new { flex: none; min-height: 40px; padding: 6px 13px; border-radius: 12px; background: #2A221E; color: #FFFFFF; font-size: 0.8125rem; font-weight: 800; }
     /* 선생님: 문법 세트 추가·수정 */
     .ge { display: grid; gap: 14px; }
     .ge label { display: block; color: #5F4A3E; font-size: 0.8125rem; font-weight: 700; line-height: 1.45; }
@@ -510,7 +513,7 @@
     .ge-pt { display: grid; gap: 11px; padding: 13px; border: 1px solid #F5DEC8; border-radius: 16px; }
     .ge-pt > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ge-pt h4 { margin: 0; color: #2A221E; font-size: 0.9375rem; font-weight: 800; }
     .ge-sub { min-height: 42px; padding: 6px 13px; border: 1px solid #F0CDAE; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: 0.8125rem; font-weight: 800; }
-    .ge-main { min-height: 50px; border-radius: 14px; background: #D9560B; color: #FFFFFF; font-size: 1rem; font-weight: 800; } .ge-main:disabled { background: #EADCD0; color: #7A6A5E; }
+    .ge-main { min-height: 50px; border-radius: 14px; background: #2A221E; color: #FFFFFF; font-size: 1rem; font-weight: 800; } .ge-main:disabled { background: #EADCD0; color: #7A6A5E; }
     .ge-err { padding: 11px 14px; border-radius: 13px; background: #FDECEE; color: #9C1B29; font-size: 0.8125rem; font-weight: 700; line-height: 1.6; word-break: keep-all; } .ge-err p { margin: 0; }
     .ge-see { padding: 4px 13px 13px; background: #FFFFFF; border-top: 1px solid #F5DEC8; } .ge-see h5 { margin: 12px 0 2px; color: #2A221E; font-size: 0.875rem; font-weight: 800; } .ge-see h6 { margin: 9px 0 3px; color: #A84300; font-size: 0.75rem; font-weight: 800; }
     .ge-see p { margin: 0; color: #4A3F38; font-size: 0.8125rem; line-height: 1.6; } .ge-see li { margin: 0 0 3px 1.2em; list-style: decimal; color: #2A221E; font-size: 0.8125rem; line-height: 1.5; } .ge-see li span { color: #78675E; }
@@ -690,10 +693,7 @@
     .td .text-\[\#78675E\], .td .text-\[\#A8978C\] { color: #6B5A50; }
     .td button.bg-\[\#FF8A3D\].text-white, .td button.bg-\[\#FF7014\].text-white, .td .ex-p { background: #2A221E; border-color: #2A221E; color: #FFFFFF; }
     .td button.bg-\[\#FF8A3D\].text-white.border-\[\#FF8A3D\], .td button.bg-\[\#FF7014\].text-white.border-\[\#FF7014\] { background: #FFE8D4; border-color: #E0762A; color: #8A3606; }
-    .td #exam-tab .ex-head { padding: 0; background: none; justify-content: stretch; }
-    .td #exam-tab .ex-head > div { display: none; }
-    .td #exam-tab .ex-pick { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .td #exam-tab .ex-pick select { width: 100%; min-height: 45px; padding: 0 12px; border: 1px solid #F0D9C4; border-radius: 13px; background: #FFFFFF; color: #2A221E; font-size: min(0.9375rem, 18px); font-weight: 800; }
+
     .td .ex-tab .ex-sub { padding: 3px; gap: 3px; border-radius: 13px; } .td .ex-tab .ex-sub button { min-height: 42px; border-radius: 10px; color: #2A221E; } .td .ex-tab .ex-sub button.on { color: #B54708; }
     @media (max-width: 900px) { .td { padding: 16px 20px 0; } }
     @media (max-width: 600px) { .td { padding: 14px 14px 0; } .td .flex.items-center.gap-2, .td .flex.items-center.gap-1\.5 { flex-wrap: wrap; } .td .flex-wrap > * { min-width: 0; max-width: 100%; } }
@@ -2049,9 +2049,9 @@ window.FB = (function () {
     function renderSetSortBar(small) {
       const cur = state.setSort || { key: 'time', dir: 'asc' };
       const arrow = cur.dir === 'asc' ? '↑' : '↓';
-      // small: 학생 화면용 80% 축소판
-      const btnCls = small ? 'px-2 py-[3px] rounded-[8px] text-[8.8px]' : 'px-2.5 py-1 rounded-lg text-[11px]';
-      const lblCls = small ? 'text-[8px]' : 'text-[10px]';
+      // small: 학생 화면용 (누르기 쉬운 크기, 짧은 설명)
+      const btnCls = small ? 'px-3 py-1.5 rounded-[10px] text-xs' : 'px-2.5 py-1 rounded-lg text-[11px]';
+      const lblCls = small ? 'text-xs' : 'text-[10px]';
       const btn = (key, label) => {
         const on = cur.key === key;
         return `<button type="button" onclick="setSetSort('${key}')" class="btn-tap ${btnCls} font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#78675E] border-[#F5DEC8]'}">${label}${on ? ' ' + arrow : ''}</button>`;
@@ -2059,10 +2059,10 @@ window.FB = (function () {
       const hint = cur.key === 'title'
         ? (cur.dir === 'asc' ? '가나다·숫자 순' : '역순')
         : (cur.dir === 'asc' ? '오래된 순' : '최신 순');
-      return `<div class="flex items-center ${small ? 'gap-1' : 'gap-1.5'}">
+      return `<div class="flex items-center gap-1.5">
         <span class="${lblCls} font-extrabold text-[#78675E]">정렬</span>
         ${btn('title', '제목순')}${btn('time', '시간순')}
-        <span class="${lblCls} text-[#A8978C]">${hint} · 다시 누르면 방향 전환</span>
+        <span class="${lblCls} ${small ? 'text-[#78675E]' : 'text-[#A8978C]'}">${hint}${small ? '' : ' · 다시 누르면 방향 전환'}</span>
       </div>`;
     }
     // 할당 화면: 모든 세트를 보여 주되, 선택한 학년(가정 포함)이 대상인 세트를 먼저 정렬
@@ -2099,7 +2099,7 @@ window.FB = (function () {
           <label class="${chip}"><input id="${prefix}-level-all" type="checkbox" ${allOn ? 'checked' : ''} onchange="toggleAllLevels('${prefix}', this.checked)" />전체</label>
           ${ALL_GRADE_LIST.filter(g => levels.includes(g) || visibleGrades().includes(g)).map(g => `<label class="${chip}"><input type="checkbox" class="${prefix}-level-cb" value="${g}" ${levels.includes(g) ? 'checked' : ''} onchange="syncLevelAll('${prefix}')" />${gradeLabelForDisplay(g)}</label>`).join('')}
         </div>
-        <p class="mt-1 text-[10px] text-[#78675E]">여러 학년을 함께 선택할 수 있어요. 선택한 학년의 모든 반에 자동 배정됩니다.</p>`;
+        <p class="mt-1 text-[10px] text-[#78675E]">여러 학년을 함께 선택할 수 있어요. 선택한 학년의 모든 반에 자동으로 할당됩니다.</p>`;
     }
 
     function normalizeGradeLabel(raw) {
@@ -2778,15 +2778,15 @@ window.FB = (function () {
             <button
               type="button"
               id="modal-cancel-btn"
-              class="btn-tap px-4 py-2.5 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold text-[#78675E] hover:text-[#2A221E]">
+              class="btn-tap ${confirmText ? 'px-4 py-2.5 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold text-[#78675E] hover:text-[#2A221E]' : 'btn-close'}">
               ${escapeHtml(cancelText)}
             </button>
           ` : ''}
           <button
             type="button"
             id="modal-confirm-btn"
-            style="background:${danger ? '#E11D48' : '#FF8A3D'};color:#FFFFFF;border:1px solid ${danger ? '#BE123C' : '#E5701A'};"
-            class="modal-btn-confirm btn-tap px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-sm ${danger ? 'is-danger' : ''}">
+            ${!cancelText && confirmText === '닫기' ? 'class="btn-tap btn-close">' : `style="background:${danger ? '#E11D48' : '#FF8A3D'};color:#FFFFFF;border:1px solid ${danger ? '#BE123C' : '#E5701A'};"
+            class="modal-btn-confirm btn-tap px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-sm ${danger ? 'is-danger' : ''}">`}
             ${escapeHtml(confirmText)}
           </button>
         </div>
@@ -2934,7 +2934,7 @@ window.FB = (function () {
           <button
             type="button"
             onclick="closeModal()"
-            class="btn-tap w-full py-1.5 rounded-lg bg-[#FF8A3D] hover:bg-[#FF7014] text-white text-xs font-extrabold">
+            class="btn-tap btn-close">
             닫기
           </button>
         </div>
@@ -3044,7 +3044,7 @@ window.FB = (function () {
           <button
             type="button"
             onclick="closeModal()"
-            class="btn-tap w-full py-1.5 rounded-lg bg-[#FF8A3D] hover:bg-[#FF7014] text-white text-xs font-extrabold">
+            class="btn-tap btn-close">
             닫기
           </button>
         </div>
@@ -3083,7 +3083,7 @@ window.FB = (function () {
       const sets = getAssignedSetsForStudent(user);
       openModal({
         title: '단어 학습 현황 전체 초기화',
-        bodyHtml: `${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반에 배정된 <b>단어 세트 ${sets.length}개</b>의 학습 현황과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. 정말 초기화할까요?`,
+        bodyHtml: `${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반에 할당된 <b>단어 세트 ${sets.length}개</b>의 학습 현황과 최고 점수가 모두 초기화됩니다.<br/><br/>이 작업은 되돌릴 수 없습니다. 정말 초기화할까요?`,
         confirmText: '전체 초기화',
         danger: true,
         onConfirm: () => {
@@ -4590,14 +4590,14 @@ window.FB = (function () {
           <div class="th-g">
             <article class="th-c th-prog">${homeProgHtml()}</article>
             <article class="th-c is-big" id="th-status">${homeStatusHtml()}</article>
-            <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">배정된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-main is-unit')}</div></article>
+            <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">할당된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-main is-unit')}</div></article>
             <article class="th-c">${homeHeadHtml('exam', '시험', '시작부터 채점까지')}<p class="th-info" id="th-last-exam">${homeLastHtml('exam')}</p>${family ? '' : `<div class="th-act">${homeBtn('단어시험', 'exam', 'th-main')}${homeBtn('단원평가', 'unit', 'th-main is-unit')}</div>`}</article>
             <article class="th-c">${homeHeadHtml('battle', '퀴즈 대결', '반 전체가 함께 겨뤄요')}<p class="th-info" id="th-last-battle">${homeLastHtml('battle')}</p><div class="th-act">${homeBtn('대결 준비', 'battle', 'th-main')}${homeBtn('지난 결과', 'battleR', 'th-sub')}</div></article>
           </div></section>
         <section class="th-z th-set"><div class="th-zh"><h2>설정</h2><span>세트와 학생, 기록을 관리해요</span></div>
           <div class="th-g">
             <article class="th-c">${homeHeadHtml('words', '단어 관리', '쓰는 단어 세트', usedSets('word').length, '세트')}${homeLinks([['세트 할당', 'words:assign'], ['추가·수정', 'words:manage'], ['기준점수', 'words:pass'], ...(def ? [['기본 세트', 'words:default']] : [])])}</article>
-            <article class="th-c">${homeHeadHtml('sentences', '문장 관리', '본문과 대화문', usedSets('sentence').length, '세트')}${homeLinks([['세트 할당', 'sentences:assign'], ['추가·수정', 'sentences:manage'], ...(def ? [['기본 세트', 'sentences:default']] : []), ['기준점수', 'sentences:pass'], ['빈칸 제외', 'sentences:blank']])}</article>
+            <article class="th-c">${homeHeadHtml('sentences', '문장 관리', '본문과 대화문', usedSets('sentence').length, '세트')}${homeLinks([['세트 할당', 'sentences:assign'], ['추가·수정', 'sentences:manage'], ['기준점수', 'sentences:pass'], ...(def ? [['기본 세트', 'sentences:default']] : []), ['빈칸 제외', 'sentences:blank']])}</article>
             <article class="th-c">${homeHeadHtml('grammar', '문법 관리', '선택·배열·영작', usedSets('grammar').length, '세트')}${homeLinks([['세트 할당', 'grammar:assign'], ['추가·수정', 'grammar:manage']])}</article>
             <article class="th-c">${homeHeadHtml('students', '학생 관리', '등록된 학생 명단', (state.students || []).length, '명')}${homeLinks([['전체 명단', 'st:list'], ['학생 등록', 'st:add'], ['명단 붙여넣기', 'st:paste']])}</article>
             <article class="th-c is-wide">${homeHeadHtml('results', '결과 리포트', '최근 7일 학습 기록', sum, '건')}<div class="th-res">
@@ -4722,7 +4722,7 @@ function selectTeacherTab(id) {
       memorize: { label: '암기학습', short: '암기', field: 'memorized', next: 'recall', info: '카드를 보고 뜻을 떠올려 외우기' },
       recall: { label: '선택학습', short: '선택', field: 'recalled', next: 'spell', info: '영어 단어를 보고 뜻 고르기' },
       spell: { label: '쓰기학습', short: '쓰기', field: 'spelled', next: 'test', info: '뜻을 보고 철자 맞추기' },
-      test: { label: '퀴즈', short: '퀴즈', field: 'testCompleted', next: null, info: '객관식·철자 혼합 실전 퀴즈' },
+      test: { label: '퀴즈', short: '퀴즈', field: 'testCompleted', next: null, info: '고르기와 쓰기를 섞은 실전 퀴즈' },
       // 영영 도전: 선택 과제. 학습완료·달성률·평균 점수에는 넣지 않음
       defpick: { label: '영영 고르기', short: '고르기', field: 'defPicked', next: 'defwrite', info: '영영풀이를 읽고 단어 고르기' },
       defwrite: { label: '영영 쓰기', short: '쓰기', field: 'defWritten', next: 'defblank', info: '영영풀이를 읽고 단어 쓰기' },
@@ -4839,7 +4839,7 @@ function selectTeacherTab(id) {
         <div class="def-body">
           <p class="def-note"><b>${escapeHtml(set.title)}</b> · 번호 하나에 10단어씩</p>
           ${stages.map(block).join('')}
-          <button type="button" class="btn-tap def-close" onclick="closeModal()">닫기</button>
+          <button type="button" class="btn-tap btn-close" style="margin-top:10px" onclick="closeModal()">닫기</button>
         </div>
       </div>`;
       backdrop.classList.remove('hidden');
@@ -5317,6 +5317,11 @@ function selectTeacherTab(id) {
       return next;
     }
 
+    // 학습 화면 위 제목: 단계 이름 · 세트 이름
+    function sessTitle(step) {
+      const s = state.session || {}, set = s.review ? null : state.wordSets.find(x => x.id === state.activeSetId);
+      return escapeHtml(set ? `${step} · ${set.title}` : step);
+    }
     // --- STAGE 1: 암기학습 ---
     function startMemorize(setId, chunkIdx = null) {
       noteStudy('memorize', setId, chunkIdx);
@@ -5428,9 +5433,9 @@ function selectTeacherTab(id) {
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center">
-                <div class="text-xs font-extrabold text-[#FF7014]">암기학습 · ${s.round}회독</div>
-                <div class="text-xs font-mono font-bold text-[#78675E]">완료 ${s.knownCount} / ${s.totalWords}</div>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-xs font-extrabold text-[#FF7014] truncate">${sessTitle('암기')}</div>
+                <div class="text-xs font-mono font-bold text-[#78675E]">${s.round > 1 ? `${s.round}회독 · ` : ''}완료 ${s.knownCount} / ${s.totalWords}</div>
               </div>
               <button
                 type="button"
@@ -5644,8 +5649,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center">
-                <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'}">${s.def ? '영영 도전 · 고르기' : '선택학습 · 의미 선택'}</div>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'} truncate">${sessTitle(s.def ? '영영 고르기' : '선택')}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">완료 ${s.completedCount} / ${s.totalWords}</div>
               </div>
               <button type="button" ${s.def ? `aria-label="영영풀이 듣기" onclick="speakEnglish(maskDefinition(state.session.queue[0].wordObj).replace(/_+/g, 'blank'))"` : `onclick="speakEnglish('${escapeHtml(cur.wordObj.word)}')"`} class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#FF7014]">
@@ -5658,7 +5663,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           </div>
 
           <div class="my-4 bg-white rounded-[24px] p-6 md:p-8 border border-[#F5DEC8] shadow-card text-center max-w-3xl w-full mx-auto">
-            <span class="text-xs font-bold text-[#78675E]">${s.def ? '풀이에 맞는 단어를 고르세요' : '영어 단어의 알맞은 뜻을 고르세요'}</span>
+            <span class="q-ask">${s.def ? '풀이에 맞는 단어를 고르세요' : '알맞은 뜻을 고르세요'}</span>
             ${s.def ? `<p class="def-text font-en">${escapeHtml(maskDefinition(cur.wordObj))}</p>
             <p class="def-ko" aria-live="polite">${s.answered ? escapeHtml(cur.wordObj.meaning) : ''}</p>`
             : `<h2 class="font-en text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#2A221E] mt-2">${escapeHtml(cur.wordObj.word)}</h2>`}
@@ -5967,8 +5972,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center">
-                <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'}">${s.def === 'dictate' ? '도전 · 받아쓰기' : (s.def ? `영영 도전 · ${WORD_STAGES[s.def].short}` : '쓰기학습')}</div>
+              <div class="text-center min-w-0 px-1">
+                <div class="text-xs font-extrabold ${s.def ? 'def-title' : 'text-[#FF7014]'} truncate">${sessTitle(s.def ? WORD_STAGES[s.def].label : '쓰기')}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">완료 ${s.completedCount} / ${s.totalWords}</div>
               </div>
               ${s.def ? `<span class="w-9 shrink-0" aria-hidden="true"></span>` : `<div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#F5DEC8]">
@@ -5993,7 +5998,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
 
           <div class="my-auto py-4 max-w-2xl w-full mx-auto space-y-4">
             <div class="bg-white rounded-[24px] p-6 border border-[#F5DEC8] shadow-card text-center space-y-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-[#FFF6EE] text-xs font-bold text-[#FF7014]">${s.def === 'dictate' ? '잘 듣고 단어를 쓰세요' : s.blanks ? '풀이의 빈칸에 들어갈 낱말을 쓰세요' : (s.def ? '풀이에 맞는 단어를 쓰세요' : '뜻에 맞는 영어 철자 완성')}</span>
+              <span class="q-ask">${s.def === 'dictate' ? '잘 듣고 단어를 쓰세요' : s.blanks ? '풀이의 빈칸에 들어갈 낱말을 쓰세요' : (s.def ? '풀이에 맞는 단어를 쓰세요' : '뜻에 맞는 단어를 쓰세요')}</span>
               ${s.blanks ? `<h2 class="def-word font-en">${escapeHtml(cur.word)}</h2>` : ''}
               ${s.def === 'dictate' ? `<div class="dict-play">
                 <button type="button" onmousedown="event.preventDefault()" onclick="speakDict()" class="btn-tap"><i data-lucide="volume-2"></i><span>다시 듣기</span></button>
@@ -6062,7 +6067,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   type="submit"
                   ${s.feedback !== null ? 'disabled' : ''}
                   class="btn-tap w-full py-4 rounded-2xl bg-[#FF8A3D] hover:bg-[#FF7014] disabled:opacity-50 text-white font-extrabold text-base shadow-warm">
-                  정답 확인하기
+                  정답 확인
                 </button>
               </form>
             `}
@@ -6496,6 +6501,15 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       return false;
     }
 
+    // 세트 달성도: 마친 구간 수 / 전체 구간 수 (다 마치기 전에는 99%까지)
+    function sentenceSetPct(set, prog) {
+      if (isSentenceSetFullyDone(set, prog)) return 100;
+      const total = getSentenceChunkCount(set), all = total * SENTENCE_REQUIRED_STAGES.length;
+      const n = SENTENCE_REQUIRED_STAGES.reduce((a, st) => a + (isSentenceStageDone(set, prog, st.id) ? total : countChunksDone(prog, st.chunkKey, total)), 0);
+      return all ? Math.min(99, Math.round(n / all * 100)) : 0;
+    }
+    const sentenceAvgPct = sets => sets.length ? Math.round(sets.reduce((a, x) => a + sentenceSetPct(x, getSentenceProg(x.id)), 0) / sets.length) : 0;
+
     function isSentenceSetFullyDone(set, prog) {
       return SENTENCE_REQUIRED_STAGES.every(st => isSentenceStageDone(set, prog, st.id));
     }
@@ -6633,8 +6647,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center">
-                <div class="text-xs font-extrabold text-[#FF7014]">문장 학습 · ${escapeHtml(s.setTitle)}</div>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-xs font-extrabold text-[#FF7014] truncate">학습 · ${escapeHtml(s.setTitle)}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">${s.chunkCount ? `${s.chunkIndex + 1}/${s.chunkCount}구간 · ` : ''}${s.index + 1} / ${s.items.length}</div>
               </div>
               <button
@@ -7760,7 +7774,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       state.session = null;
       state.completeSummary = {
         setId: sentenceSetId,
-        setTitle: chunkLabel ? `${displaySetTitle} · ${chunkLabel}` : displaySetTitle,
+        setTitle: chunkLabel ? `${setTitleLabel} · ${chunkLabel}` : setTitleLabel,
         stageName: stageLabel,
         score,
         passScore: sentencePassScoreUsed,
@@ -8651,7 +8665,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         } else {
           const doneS = sSets.filter(x => isSentenceSetFullyDone(x, getSentenceProg(x.id)));
           const activeS = sSets.filter(x => !isSentenceSetFullyDone(x, getSentenceProg(x.id)));
-          const pct = sSets.length ? Math.round(sSets.reduce((sum, ss) => { const pg = getSentenceProg(ss.id); return sum + SENTENCE_REQUIRED_STAGES.filter(st => isSentenceStageDone(ss, pg, st.id)).length; }, 0) / (sSets.length * SENTENCE_REQUIRED_STAGES.length) * 100) : 0;
+          const pct = sentenceAvgPct(sSets);
           body = `
             ${statBox(doneS.length, sSets.length, pct, avgSentenceScore, '단계별로 연습하며 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리도 들어보세요.')}
             <div class="space-y-3">
@@ -9738,15 +9752,17 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       if (t && t.role !== 'admin' && t.classIds?.length) list = t.classIds.map(k => k.match(/\d+/g).join('|'));
       list.sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }));
       if (!list.length) return askBox('체험할 학급이 없어요.');
-      const label = v => { const [g, c] = v.split('|').map(x => parseInt(String(x).replace(/\D/g, ''), 10)); return `${g}학년 ${c}반`; };
-      const d = document.createElement('dialog'); d.className = 'ex-dlg';
-      d.innerHTML = `<b>학생 화면 체험</b><p>기록은 저장되지 않아요.</p><form method="dialog"><select name="k" style="width:100%;padding:10px;margin-bottom:12px;border:2px solid #F5DEC8;border-radius:12px">${list.map(v => `<option value="${escapeHtml(v)}">${label(v)}</option>`).join('')}</select><div><button value="">취소</button><button value="go">시작</button></div></form>`;
-      d.onclose = () => {
-        const v = d.querySelector('select').value, go = d.returnValue === 'go';
-        d.remove();
-        if (go) startPreview(...v.split('|'));
-      };
-      document.body.append(d); d.showModal();
+      const key = v => v.split('|').map(x => String(x).replace(/\D/g, '') || x).join('|');
+      const label = v => { const [g, c] = key(v).split('|'); return `${/^\d+$/.test(g) ? g + '학년' : g} ${c}반`; };
+      // 보고 있던 반을 먼저 골라 둠
+      const now = key(`${state.homeGrade}|${state.homeCls}`);
+      state.previewPick = list.find(v => key(v) === now) || list[0];
+      openModal({
+        title: '학생 화면 체험', confirmText: '체험 시작',
+        bodyHtml: `<p>학생에게 보이는 화면을 그대로 볼 수 있어요. 기록은 저장되지 않아요.</p>
+          <select id="pv-class" aria-label="체험할 반" onchange="state.previewPick=this.value" class="w-full mt-3 p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-sm font-extrabold text-[#2A221E]">${list.map(v => `<option value="${escapeHtml(v)}" ${v === state.previewPick ? 'selected' : ''}>${escapeHtml(label(v))}</option>`).join('')}</select>`,
+        onConfirm: () => startPreview(...state.previewPick.split('|'))
+      });
     }
     function startPreview(grade, classNum) {
       const stu = (state.students || []).find(s => String(s.grade) === grade && String(s.classNum) === classNum);
@@ -9860,6 +9876,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                   const reqS = Number(ss.passScore) > 0 ? Number(ss.passScore) : 0;
                   const stageDone = (id) => isSentenceStageDone(ss, spFull, id);
                   const doneStageCnt = SENTENCE_REQUIRED_STAGES.filter(st => stageDone(st.id)).length;
+                  const nowStage = (SENTENCE_STAGES.find(st => !stageDone(st.id)) || {}).id; // 지금 할 단계
                   const wcS = wrongSentList.filter(n => n.setId === ss.id).length;
                   const stepCls = (done) => done
                     ? 'bg-[#EFF8DF] border-[#A9D672] text-[#44780F]'
@@ -9878,7 +9895,7 @@ ${readonly ? '' : `<button type="button" onclick="confirmResetSentenceSet('${esc
                       </div>
 
                       <div class="flex items-center justify-between gap-2">
-                        <p class="min-w-0 truncate text-[11px] font-bold text-[#78675E]"><span class="font-mono">${ss.sentences.length}</span>문장</p>
+                        <p class="min-w-0 truncate text-xs font-bold text-[#78675E]">${ss.sentences.length}문장 · 달성 <b class="text-[#B54700]">${sentenceSetPct(ss, spFull)}%</b></p>
                         <div class="flex items-center gap-1 shrink-0">
                           <button type="button" onclick="openSlides('${escapeHtml(ss.id)}', true)" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">슬라이드</button>
                           <button
@@ -9895,7 +9912,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                         ${SENTENCE_STAGES.map(st => {
                           const done = stageDone(st.id);
                           const n = done ? chunkTotal : countChunksDone(spFull, st.chunkKey, chunkTotal);
-                          return `<button type="button" onclick="openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')" class="btn-tap sent-step ${done ? 'is-done' : (n > 0 ? 'is-now' : '')}">
+                          return `<button type="button" onclick="openSentenceChunkModal('${escapeHtml(ss.id)}', '${st.id}')" class="btn-tap sent-step ${done ? 'is-done' : (st.id === nowStage ? 'is-now' : '')}">
                             <span>${st.label}</span>
                             <span class="font-mono text-[10px] leading-none">${done ? '완료' : `${n}/${chunkTotal}`}</span>
                           </button>`;
@@ -11489,9 +11506,10 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       return `<div class="wcard bg-white rounded-[18px] border border-[#F5DEC8] shadow-card">
         <div class="wc-name flex items-center justify-between gap-2" style="margin-bottom:8px">
           <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(set.title)}</h3>
-          <span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${pct === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-[#FFE8D4] text-[#C2500A]'}">${pct === 100 ? '학습완료' : `달성 ${pct}%`}</span>
+          ${pct === 100 ? '<span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-700">학습완료</span>' : ''}
           ${readonly ? '' : `<button type="button" onclick="confirmResetGrammar('${set.id}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C]"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
         </div>
+        <p class="text-xs font-bold text-[#78675E]" style="margin:-4px 0 8px">문법 ${set.points.length}개 · 달성 <b class="text-[#B54700]">${pct}%</b></p>
         <div class="gm-pts">${set.points.map((pt, i) => `<div class="gm-pt"><p>${escapeHtml(pt.name)}</p><div class="gm-steps">${pt.learn ? (() => { const ok = gmLearned(p, set, i); if (!ok) now = i; return `<button type="button" class="btn-tap ${ok ? 'is-done' : 'is-now'}" onclick="startGmLearn('${set.id}', ${i})">학습<small>${ok ? '완료 ✓' : `${pt.learn.length}장`}</small></button>`; })() : ''}${GM_STAGES.map((s, st) => {
           const c = gmCell(p, st, gmKey(set, i)), next = !c.done && now !== i;
           if (next) now = i; // 문법 항목마다 할 차례를 하나씩 표시
@@ -11723,9 +11741,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const ready = s.st === 0 ? s.pick != null : s.st === 1 ? s.line.length > 0 : s.typed.trim();
       const foot = s.res
         ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${fit.why}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="gmSay()">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
-        : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>확인</button></div></div>`;
+        : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>정답 확인</button></div></div>`;
       const hasTip = pt.form || pt.tip;
-      return `<div class="gm">${top}<div class="gm-body"><div class="gm-meta"><span>${escapeHtml(pt.name)} · ${stage.label}${again ? ' · 틀린 문제 다시' : ''}</span>${hasTip ? `<button type="button" class="btn-tap" aria-expanded="${!!s.tip}" onclick="gmTipToggle()">${s.tip ? '설명 접기' : '문법 설명'}</button>` : ''}</div>
+      return `<div class="gm">${top}<div class="gm-body"><div class="gm-meta"><span>${stage.label} · ${escapeHtml(pt.name)}${again ? ' · 틀린 문제 다시' : ''}</span>${hasTip ? `<button type="button" class="btn-tap" aria-expanded="${!!s.tip}" onclick="gmTipToggle()">${s.tip ? '설명 접기' : '문법 설명'}</button>` : ''}</div>
         ${s.tip && hasTip ? `<div class="gm-tip"><b>${escapeHtml(pt.form)}</b>${escapeHtml(pt.tip)}</div>` : ''}<h2 class="gm-ask">${ask}</h2>${sub ? `<p class="gm-sub">${sub}</p>` : ''}${body}</div>${foot}</div>`;
     }
     // ----- 틀린 답에 맞는 설명 -----
@@ -11978,14 +11996,14 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     function renderGmLearn() {
       const s = state.session, pt = s.set.points[s.pt], p = pt.learn[s.at], n = pt.learn.length, last = s.at === n - 1;
       return `<div class="gm gl"><div class="gm-bar"><button type="button" class="btn-tap" onclick="exitSessionToDashboard()" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button><div class="gl-seg" aria-hidden="true">${pt.learn.map((_, i) => `<i class="${i <= s.at ? 'on' : ''}"></i>`).join('')}</div><b>${s.at + 1}/${n}</b></div>
-        <div class="gm-body" ontouchstart="glTouch(event)" ontouchend="glTouchEnd(event)"><div class="gm-meta"><span>${escapeHtml(pt.name)} · 학습</span></div><h2>${glText(p[1])}</h2>${p[2] ? `<p class="gl-lead">${glText(p[2])}</p>` : ''}${GL_BODY[p[0]](p, s)}</div>
+        <div class="gm-body" ontouchstart="glTouch(event)" ontouchend="glTouchEnd(event)"><div class="gm-meta"><span>학습 · ${escapeHtml(pt.name)}</span></div><h2>${glText(p[1])}</h2>${p[2] ? `<p class="gl-lead">${glText(p[2])}</p>` : ''}${GL_BODY[p[0]](p, s)}</div>
         <div class="gm-foot"><div class="gm-acts">${s.at ? '<button type="button" class="btn-tap gl-back" aria-label="이전" onclick="glGo(-1)">‹</button>' : ''}<button type="button" class="btn-tap" onclick="glGo(1)">${last ? '선택 문제 풀기' : '다음'}</button></div></div></div>`;
     }
     // ----- 선생님: 할당과 학생별 현황 -----
     function renderTeacherGrammarTab() {
       const sub = state.gramSub === 'manage' ? 'manage' : 'assign';
       return `<div class="space-y-4">${teacherSubNav('gramSub', sub, [{ id: 'assign', label: '세트 할당' }, { id: 'manage', label: '추가·수정' }])}
-        ${sub === 'manage' ? renderGrammarManageView() : `<div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3"><h3 class="text-sm font-extrabold text-[#2A221E]">어느 반에 할당할까요?</h3>${renderGradeClassPicker()}</div>${renderGrammarAssignView()}`}</div>`;
+        ${sub === 'manage' ? renderGrammarManageView() : renderGrammarAssignView()}</div>`;
     }
     // ----- 문법 세트 추가·수정 -----
     const geNewPoint = () => ({ k: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: '', form: '', tip: '', pick: '', drill: '', write: '' });
@@ -12119,7 +12137,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             return `<div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden"><div class="p-3 space-y-2">
               <div class="flex items-center gap-2">${shelfCheck(x)}<div class="min-w-0"><p class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}${x.edited ? ' <span class="text-[11px] text-[#A84300]">수정함</span>' : ''}</p><p class="text-xs text-[#78675E] mt-0.5">${escapeHtml(x.points.map(p => p.name).join(', '))} · ${n ? `${n}개 반에 할당` : '할당 안 함'}</p></div></div>
               <div class="flex flex-wrap gap-1.5"><button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" aria-expanded="${open}" onclick="state.gramOpen=${open ? "''" : `'${x.id}'`};render()">${open ? '접기' : '문제 보기'}</button>
-                <button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#FF8A3D] text-xs font-bold text-[#A84300]" onclick="geEdit('${x.id}')">수정</button>${shelfBtn(x)}
+                <button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" onclick="geEdit('${x.id}')">수정</button>${shelfBtn(x)}
                 ${x.base && x.edited ? `<button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" onclick="geRestore('${x.id}')">처음 내용으로</button>` : ''}
                 <button type="button" aria-label="세트 삭제" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]" onclick="geDelete('${x.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>${open ? geSeeHtml(x) : ''}</div>`;
           }).join('')}</div>
@@ -12142,11 +12160,14 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       </div>`;
     }
     function renderGrammarAssignView() {
-      const sets = usedSets('grammar').filter(x => x.grade === state.assignGrade);
-      if (!sets.length) return `<div class="bg-white rounded-[22px] p-6 border border-[#F5DEC8] text-center text-sm font-bold text-[#2A221E]">${escapeHtml(gradeLabelForDisplay(state.assignGrade))} 문법 세트가 아직 없어요.<br><button type="button" class="btn-tap ge-sub" style="margin-top:12px" onclick="state.gramSub='manage';render()">새 세트 만들기</button></div>`;
+      const sets = sortSetsByPref(usedSets('grammar').filter(x => x.grade === state.assignGrade));
+      const head = `<div><h3 class="text-sm font-extrabold text-[#2A221E]">학급별 문법 세트 할당</h3><p class="text-xs text-[#78675E] mt-0.5">선택한 학년·반 학생들이 문법 탭에서 학습할 세트를 지정합니다. (서버 자동 저장)</p></div>${renderGradeClassPicker()}`;
+      if (!sets.length) return `<div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">${head}<div class="p-4 text-center text-sm font-bold text-[#2A221E]">${escapeHtml(gradeLabelForDisplay(state.assignGrade))} 문법 세트가 아직 없어요.<br><button type="button" class="btn-tap ge-sub" style="margin-top:12px" onclick="state.gramSub='manage';render()">새 세트 만들기</button></div></div>`;
       const classes = assignTargetClasses(), cntOf = id => classes.filter(c => grammarSetsFor(state.assignGrade, c).some(x => x.id === id)).length;
       return `<div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
-        <div><h3 class="text-sm font-extrabold text-[#2A221E]">학급별 문법 세트 할당</h3><p class="text-xs text-[#78675E] mt-0.5">위에서 고른 ${escapeHtml(assignTargetLabel())} 학생들의 문법 탭에 나옵니다. (서버 자동 저장)</p></div>
+        ${head}
+        ${renderSetSortBar()}
+        <div class="text-xs font-extrabold text-[#2A221E]">${escapeHtml(assignTargetLabel())} 할당 문법 세트 (${sets.filter(x => cntOf(x.id) === classes.length).length}개 선택됨)</div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${sets.map(x => {
           const n = cntOf(x.id), on = n === classes.length, part = !on && n > 0;
           return `<button type="button" onclick="toggleGrammarAssign('${x.id}')" aria-pressed="${on}" class="btn-tap p-3 rounded-[16px] border-2 text-left flex items-center justify-between gap-3 ${on ? 'bg-[#FFF6EE] border-[#FF8A3D]' : (part ? 'bg-[#FFF6EE] border-[#FFB27D] border-dashed' : 'bg-white border-[#F5DEC8]')}">
@@ -12303,7 +12324,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                 ${assignedSets.length === 0 ? `
                   <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
                     ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>
-                    <p class="text-xs text-[#78675E]">선생님 화면 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>`}
+                    <p class="text-xs text-[#78675E]">선생님 화면 [학급별 세트 할당]에서 세트를 할당해 주세요.</p>`}
                   </div>
                 ` : `
                   ${wordSetsHtml(sortSetsByPref(assignedSets), wrongWordList)}
@@ -12326,7 +12347,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                     </div>
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
                       <div class="text-[10px] font-bold text-[#78675E]">달성도</div>
-                      <div class="font-mono text-sm font-extrabold text-[#FF7014]">${sSets.length ? Math.round(sSets.reduce((sum, ss) => { const pg = getSentenceProg(ss.id); return sum + SENTENCE_REQUIRED_STAGES.filter(st => isSentenceStageDone(ss, pg, st.id)).length; }, 0) / (sSets.length * SENTENCE_REQUIRED_STAGES.length) * 100) : 0}%</div>
+                      <div class="font-mono text-sm font-extrabold text-[#FF7014]">${sentenceAvgPct(sSets)}%</div>
                     </div>
                     <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
                       <div class="text-[10px] font-bold text-[#78675E]">평균</div>
@@ -12349,7 +12370,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               ${orderedSentenceSets.length === 0 ? `
                 <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
                   ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 문장 세트가 없습니다.</div>
-                  <p class="text-xs text-[#78675E]">선생님 화면 [문장 관리 &gt; 세트 할당]에서 세트를 배정해 주세요.</p>`}
+                  <p class="text-xs text-[#78675E]">선생님 화면 [문장 관리 &gt; 세트 할당]에서 세트를 할당해 주세요.</p>`}
                 </div>
               ` : `
               <div class="card-grid grid grid-cols-1 gap-3">
@@ -12465,9 +12486,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center">
-                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'}">${s.review ? '오답복습' : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `퀴즈 (통과기준 ${set.passScore || 100}점)`)}</div>
-                <div class="text-xs font-mono font-bold text-[#2A221E]">${s.index + 1} / ${total}</div>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'} truncate">${s.review ? '오답복습' : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : sessTitle('퀴즈'))}</div>
+                <div class="text-xs font-mono font-bold text-[#78675E]">${s.review ? '' : `기준 ${set.passScore || 100}점 · `}${s.index + 1} / ${total}</div>
               </div>
               <div id="test-timer-label" class="px-2.5 py-1 rounded-xl bg-white border border-[#F5DEC8] font-mono text-xs font-extrabold text-[#FF7014]">
                 ${s.timeLeft.toFixed(1)}s
@@ -12483,8 +12504,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           </div>
 
           <div class="my-4 bg-white rounded-[24px] p-6 md:p-8 border border-[#F5DEC8] shadow-card text-center max-w-3xl w-full mx-auto">
-            <span class="px-2.5 py-0.5 rounded-md bg-[#FFF6EE] text-xs font-bold text-[#FF7014]">
-              ${q.type === 'mc' ? '객관식 · 알맞은 뜻 고르기' : '스펠링 · 키보드로 직접 입력'}
+            <span class="q-ask">
+              ${q.type === 'mc' ? '알맞은 뜻을 고르세요' : '뜻에 맞는 단어를 쓰세요'}
             </span>
             ${q.type === 'mc' ? `
               <h2 class="font-en text-3xl sm:text-4xl font-extrabold text-[#2A221E] mt-3">${escapeHtml(q.wordObj.word)}</h2>
@@ -12534,7 +12555,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                 type="submit"
                 ${s.locked ? 'disabled' : ''}
                 class="btn-tap w-full py-4 rounded-2xl bg-[#FF8A3D] hover:bg-[#FF7014] disabled:opacity-50 text-white font-extrabold text-base shadow-warm">
-                정답 확인하기
+                정답 확인
               </button>
             </form>
           `}
@@ -12562,8 +12583,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center">
-                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'}">${s.review ? `오답복습 · 배열 (${escapeHtml(s.setTitle || '오답 노트')})` : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `문장 배열 · ${escapeHtml(s.setTitle || '문장 목록')}`)}</div>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'} truncate">${s.review ? `오답복습 · 배열 (${escapeHtml(s.setTitle || '오답 노트')})` : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `배열 · ${escapeHtml(s.setTitle || '문장 목록')}`)}</div>
                 <div class="text-xs font-mono font-bold text-[#78675E]">${s.review ? '' : `${s.chunkIndex + 1}/${s.chunkCount}구간 · `}${s.index + 1} / ${s.items.length}</div>
               </div>
               <button type="button" onclick="speakEnglish(state.session.items[state.session.index].sentence)" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#FF7014]">
@@ -12578,8 +12599,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           <div class="my-auto py-4 max-w-2xl w-full mx-auto space-y-4">
             <div class="bg-white rounded-[24px] p-5 border border-[#F5DEC8] shadow-card space-y-3">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#FFF6EE] text-xs font-bold text-[#FF7014]">한글 해석</span>
-                <div class="flex items-center gap-3">
+                <span class="q-ask min-w-0">순서대로 배열하세요</span>
+                <div class="flex items-center gap-3 shrink-0">
                   <button type="button" onclick="clearOrderPicked()" class="text-xs font-bold text-[#78675E] underline">초기화</button>
                   <button type="button" onclick="speakEnglish(state.session.items[state.session.index].sentence)"
                     class="btn-tap px-3 py-1.5 rounded-2xl bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] flex items-center gap-1.5">
@@ -12632,7 +12653,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               onclick="checkSentenceRearrange()"
               ${s.checked ? 'disabled' : ''}
               class="btn-tap w-full py-4 rounded-2xl bg-[#FF8A3D] hover:bg-[#FF7014] disabled:opacity-50 text-white font-extrabold text-base shadow-warm">
-              문장 완성 확인
+              정답 확인
             </button>
 
             ${s.checked && !s.isCorrect ? renderWrongWaitBar(REARRANGE_WRONG_REVEAL_MS) : ''}
@@ -12648,7 +12669,6 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const cur = s.items[s.index];
       const diff = s.difficulty;
       const pct = Math.round(((s.index + (s.checked ? 1 : 0)) / s.items.length) * 100);
-      const diffLabelMap = { '상': '모든 단어 입력', '중': '첫 글자 힌트', '하': '단어 끌어넣기' };
       const diffStageName = { '하': '빈칸', '중': '영작', '상': '영작' };
 
       const wordsHtml = cur.words.map((origWord, idx) => {
@@ -12713,9 +12733,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               <button type="button" onclick="exitSessionToDashboard()" class="btn-tap p-2.5 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-              <div class="text-center min-w-0">
-                <div class="text-[13px] font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'} truncate">${s.review ? '오답복습 · 영작' : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `${escapeHtml(diffStageName[diff] || '문장 영작')} · ${escapeHtml(diffLabelMap[diff] || diff)}`)}</div>
-                <div class="text-[13px] font-mono font-bold text-[#78675E]">${s.review ? '' : `${s.chunkIndex + 1}/${s.chunkCount}구간 · `}${s.index + 1} / ${s.items.length}</div>
+              <div class="text-center min-w-0 px-2">
+                <div class="text-xs font-extrabold ${s.retryPhase && s.index >= s.retryStart ? 'text-rose-600' : 'text-[#FF7014]'} truncate">${s.review ? '오답복습 · 영작' : (s.retryPhase && s.index >= s.retryStart ? '오답 재도전 · 100점에 도전!' : `${escapeHtml(diffStageName[diff] || '문장 영작')} · ${escapeHtml(s.setTitle || '문장 목록')}`)}</div>
+                <div class="text-xs font-mono font-bold text-[#78675E]">${s.review ? '' : `${s.chunkIndex + 1}/${s.chunkCount}구간 · `}${s.index + 1} / ${s.items.length}</div>
               </div>
               <button type="button" onclick="speakEnglish(state.session.items[state.session.index].sentence)" class="btn-tap p-2.5 rounded-xl bg-white border border-[#F5DEC8] text-[#FF7014]">
                 <i data-lucide="volume-2" class="w-5 h-5"></i>
@@ -12730,8 +12750,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             <div class="bg-white rounded-[24px] p-4 sm:p-6 border border-[#F5DEC8] shadow-card space-y-4">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <span class="px-2.5 py-0.5 rounded-md bg-[#FFF6EE] text-[13px] font-bold text-[#FF7014]">한글 해석</span>
-                  <div class="flex items-center gap-3">
+                  <span class="q-ask min-w-0">${diff === '하' ? '빈칸을 채우세요' : '영어 문장으로 쓰세요'}</span>
+                  <div class="flex items-center gap-3 shrink-0">
                     ${diff === '하' && !s.checked ? `<button type="button" onclick="resetSentenceCompleteBlanks()" class="text-[13px] font-bold text-[#78675E] underline">초기화</button>` : ''}
                     <button type="button" onclick="speakEnglish(state.session.items[state.session.index].sentence)"
                     class="btn-tap px-3 py-1.5 rounded-2xl bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014] flex items-center gap-1.5">
@@ -12763,7 +12783,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
             <button type="button" onclick="checkSentenceComplete()" ${s.checked ? 'disabled' : ''}
               class="btn-tap w-full py-4 rounded-2xl bg-[#FF8A3D] hover:bg-[#FF7014] disabled:opacity-50 text-white font-extrabold text-base shadow-warm">
-              ${diff === '하' ? '정답 확인' : '영작 확인'}
+              정답 확인
             </button>
 
             ${s.checked && !s.isCorrect ? renderWrongWaitBar(COMPLETE_WRONG_REVEAL_MS) : ''}
@@ -12873,7 +12893,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               type="button"
               onclick="closePracticeScreen('${c.isSentenceSummary ? 'sentences' : 'words'}')"
               class="btn-tap w-full py-3.5 rounded-2xl bg-white border border-[#F5DEC8] text-[#2A221E] font-bold text-sm">
-              세트목록으로 돌아가기
+              세트 목록으로 돌아가기
             </button>
             <div class="pt-3 text-sm sm:text-base font-bold text-[#78675E]">${promoRotator('', 'center')}</div>
           </div>
@@ -13016,7 +13036,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     }
 
     const battleTotal = b => Object.values(b.counts[b.kind]).reduce((n, v) => n + (+v || 0), 0);
-    // 슬라이더: 지금 비율을 유지하며 총 문항 수를 맞춤
+    // 슬라이더: 지금 비율을 유지하며 총 문제 수를 맞춤
     function scaleBattle(n) {
       const counts = state.battle.counts[state.battle.kind], keys = Object.keys(counts);
       const c = state.battle, set = (c.kind === 'sentence' ? state.sentenceSets : state.wordSets).find(x => x.id === c.set);
@@ -13053,10 +13073,10 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         ${consolePick(b, ['grade', 'cls'], 'state.battle')}
         <div class="ex-tab space-y-3 ${view === 'new' ? '' : 'hidden'}">
         <div class="ex-sec"><h3>2. 세트 선택</h3>${consoleSeg([['word', '단어'], ['sentence', '문장']], b.kind, "state.battle.set='';state.battle.kind")}
-          ${b.cls ? `<div class="ex-list" style="margin-top:10px">${sets.map(x => battleSetCard(b, x)).join('') || '<p class="text-xs font-bold text-[#78675E]">배정된 세트가 없어요.</p>'}</div>` : '<p class="mt-3 text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}</div>
-        <div class="ex-sec"><h3>3. 유형별 문항 수 <span class="ex-pill">총 ${battleTotal(b)}문항${battleTotal(b) > 50 ? ' (50문항까지)' : ''}</span></h3>
-          <label class="ex-range">10<input type="range" min="10" max="50" value="${Math.max(10, Math.min(50, battleTotal(b)))}" aria-label="총 문항 수" onchange="scaleBattle(+this.value)">50</label>
-          <div class="ex-grid">${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기'], ['def', '영영→단어 고르기'], ['defw', '영영→단어 쓰기']]).map(([v, t]) => `<label class="ex-tile">${t}<input type="number" inputmode="numeric" min="0" max="50" value="${b.counts[b.kind][v]}" onchange="state.battle.counts[state.battle.kind].${v}=Math.max(0,Math.min(50,+this.value||0));render()" class="ex-i"></label>`).join('')}</div></div>
+          ${b.cls ? `<div class="ex-list" style="margin-top:10px">${sets.map(x => battleSetCard(b, x)).join('') || '<p class="text-xs font-bold text-[#78675E]">할당된 세트가 없어요.</p>'}</div>` : '<p class="mt-3 text-xs font-bold text-center text-[#78675E]">위에서 학년과 반을 선택해 주세요.</p>'}</div>
+        <div class="ex-sec"><h3>3. 유형별 문제 수 <span class="ex-pill">총 ${battleTotal(b)}문제${battleTotal(b) > 50 ? ' (50문제까지)' : ''}</span></h3>
+          <label class="ex-range">10<input type="range" min="10" max="50" value="${Math.max(10, Math.min(50, battleTotal(b)))}" aria-label="총 문제 수" onchange="scaleBattle(+this.value)">50</label>
+          <div class="ex-grid">${(b.kind === 'sentence' ? [['choose', '빈칸 고르기'], ['fill', '빈칸 쓰기'], ['write', '영작']] : [['mean', '뜻 고르기'], ['pick', '단어 고르기'], ['spell', '철자 쓰기'], ['def', '영영 보고 고르기'], ['defw', '영영 보고 쓰기']]).map(([v, t]) => `<label class="ex-tile">${t}<input type="number" inputmode="numeric" min="0" max="50" value="${b.counts[b.kind][v]}" onchange="state.battle.counts[state.battle.kind].${v}=Math.max(0,Math.min(50,+this.value||0));render()" class="ex-i"></label>`).join('')}</div></div>
         <div class="ex-sec space-y-2.5"><h3>4. 진행 설정</h3>
         <div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="text-xs font-extrabold mr-1">진행 방식</span>${chip(b.auto, '자동 진행', 'state.battle.auto=!state.battle.auto')}</div>
           <p class="text-[11px] font-bold leading-relaxed text-[#78675E]">${b.auto ? '제한 시간이 끝나거나 모두 제출하면 정답을 공개하고, 2초 뒤 다음 문제로 넘어갑니다.' : '선생님이 버튼을 눌러 정답을 공개하고 다음 문제로 넘깁니다.'}</p></div>
@@ -13105,7 +13125,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       }).join('');
       return `<div id="status-tab" class="space-y-2"><div class="bg-white rounded-2xl border border-[#F5DEC8] ${w.on ? 'p-2 flex flex-wrap items-center gap-2' : 'p-4 space-y-2.5'}"><h3 class="${w.on ? 'text-sm' : 'text-base'} font-extrabold">${w.on ? `${escapeHtml(w.grade)} ${escapeHtml(w.cls)}반을 지켜보는 중` : '학년/반 선택'}</h3>
         ${w.on ? '<p class="text-xs font-bold text-[#78675E]" style="flex:1 1 200px;min-width:0;line-height:1.5;word-break:keep-all">학생을 누르면 학습현황을 학생의 화면으로 볼 수 있어요.</p>' : classPick('status', w.grade, w.cls, GRADE_LIST)}
-        ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap rounded-xl font-extrabold ${w.on ? 'px-3 py-2 text-xs' : 'w-full py-3'} ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 지켜보기 끄기' : '▶ 지켜보기 켜기'}</button>` : ''}
+        ${w.cls ? `<button type="button" onclick="__watch.${w.on ? 'stop' : 'start'}()" class="btn-tap rounded-xl font-extrabold ${w.on ? 'px-3 py-2 text-xs' : 'w-full py-3'} ${w.on ? 'bg-white border-2 border-[#FF8A3D] text-[#FF7014]' : 'bg-[#FF7014] text-white'}">${w.on ? '■ 현황 끄기' : '▶ 현황 켜기'}</button>` : ''}
         <p class="${w.on ? 'hidden' : ''} text-[11px] font-bold text-[#78675E]">켠 학급의 학생만 2분마다 학습 상태를 보냅니다. 화면을 벗어나거나 5분 이상 멈춘 학생이 오늘 푼 문제가 30개 이하이면 경고음과 팝업으로 알립니다. 30분 뒤 자동으로 꺼집니다.</p></div>
         ${w.on ? `<div class="text-xs font-extrabold text-[#78675E]">학습 중 ${count.on} · 멈춤 ${count.idle} · 미접속 ${count.off}</div><div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">${cards}</div>` : ''}</div>`;
     }
@@ -13142,7 +13162,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       return `<div class="space-y-3">
         ${consoleSeg([['word', '단어'], ['sentence', '문장']], kind, 'state.slideKind')}
         ${consolePick(state, ['slideGrade', 'slideClassNum'], 'state')}
-        ${cards || `<p class="p-6 rounded-2xl bg-white border border-[#F5DEC8] text-center text-xs font-bold text-[#78675E]">${picked ? '이 학급에 배정된 세트가 없어요.' : '위에서 학년과 반을 선택해 주세요.'}</p>`}</div>`;
+        ${cards || `<p class="p-6 rounded-2xl bg-white border border-[#F5DEC8] text-center text-xs font-bold text-[#78675E]">${picked ? '이 학급에 할당된 세트가 없어요.' : '위에서 학년과 반을 선택해 주세요.'}</p>`}</div>`;
     }
 
     // 비밀번호 초기화: 반을 고르고 학생 이름을 누르면 끝
@@ -13781,8 +13801,8 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       return `
         <div class="space-y-4">
           ${teacherSubNav('sentSub', sub, [
-            { id: 'assign', label: '세트 할당' }, { id: 'manage', label: '추가·수정' }, ...(canManageDefaults() ? [{ id: 'default', label: '기본 세트' }] : []),
-            { id: 'pass', label: '기준점수' }, { id: 'blank', label: '빈칸 제외' }
+            { id: 'assign', label: '세트 할당' }, { id: 'manage', label: '추가·수정' }, { id: 'pass', label: '기준점수' },
+            ...(canManageDefaults() ? [{ id: 'default', label: '기본 세트' }] : []), { id: 'blank', label: '빈칸 제외' }
           ])}
           ${sub === 'manage' ? renderSentenceManageView() : ''}
           ${sub === 'pass' ? renderSentencePassView() : ''}
@@ -13917,7 +13937,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               <button type="button" onclick="applyBulkPassScore('sentence')" class="btn-tap px-3 py-2 rounded-xl bg-[#FFE8D4] text-[#FF7014] text-xs font-extrabold">표시된 목록 일괄 적용</button>
             </div>
           </div>
-          <div class="grid grid-cols-4 gap-1.5">
+          <div class="grid grid-cols-5 gap-1.5">
             ${grades.map(g => `<button type="button" onclick="state.sentPassGradeFilter='${g}'; render();" class="btn-tap py-2 rounded-xl text-xs font-extrabold border ${f === g ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#2A221E] border-[#F5DEC8]'}">${g}</button>`).join('')}
           </div>
           <div class="space-y-2">
@@ -14044,7 +14064,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const explicitCount = classes.filter(c => state.sentenceAssignments && Array.isArray(state.sentenceAssignments[getClassKey(state.assignGrade, c)])).length;
       const cntOf = id => classes.filter(c => sentenceEffectiveIds(state.assignGrade, c).includes(id)).length;
       const fullCount = teacherSets('sentence').filter(x => cntOf(x.id) === classes.length).length;
-      const badge = explicitCount === classes.length ? '직접 지정' : (explicitCount === 0 ? '학년 자동 배정' : '일부 직접 지정');
+      const badge = explicitCount === classes.length ? '직접 지정' : (explicitCount === 0 ? '학년 자동 할당' : '일부 직접 지정');
       return `
         <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -14052,7 +14072,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               <h3 class="text-sm font-extrabold text-[#2A221E]">학급별 문장 세트 할당</h3>
               <p class="text-xs text-[#78675E] mt-0.5">선택한 학년·반 학생들이 문장 탭에서 학습할 세트를 지정합니다. (서버 자동 저장)</p>
             </div>
-            <button type="button" onclick="resetSentenceAssignmentToDefault()" class="btn-tap px-3 py-2 rounded-xl bg-[#FFE8D4] text-[#FF7014] text-xs font-extrabold">${assignAllActive() ? '전체 학급 ' : ''}학년 자동 배정으로 되돌리기</button>
+            <button type="button" onclick="resetSentenceAssignmentToDefault()" class="btn-tap px-3 py-2 rounded-xl bg-[#FFE8D4] text-[#FF7014] text-xs font-extrabold">${assignAllActive() ? '전체 학급 ' : ''}학년 자동 할당으로 되돌리기</button>
           </div>
           ${renderGradeClassPicker()}
           ${renderSetSortBar()}
@@ -14104,7 +14124,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       if (state.sentenceAssignments) assignTargetClasses().forEach(c => { delete state.sentenceAssignments[getClassKey(state.assignGrade, c)]; });
       saveData(STORAGE_KEYS.SENTENCE_ASSIGNMENTS, state.sentenceAssignments);
       await saveTeacherConfigToServer(true);
-      showToast('학년 자동 배정으로 되돌렸습니다.');
+      showToast('학년 자동 할당으로 되돌렸습니다.');
       render();
     }
 
@@ -14291,7 +14311,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             <div class="flex items-center gap-2">
               <button type="button" onclick="exportResultsToCsv()" class="btn-tap px-3 py-2 rounded-xl bg-[#FF8A3D] hover:bg-[#FF7014] text-white text-xs font-extrabold flex items-center gap-1.5">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>CSV 다운로드</span>
+                <span>CSV 내려받기</span>
               </button>
               <button type="button" onclick="clearResultsHistory()" class="btn-tap px-3 py-2 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-bold text-rose-600">
                 기록 삭제
@@ -14645,7 +14665,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.20';
+    const APP_BUILD = '2027-01-02.21';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -14850,7 +14870,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 const num = (v) => String(v ?? '').replace(/\D/g, '');
 const mix = (a) => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 const norm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
-const TYPES = { ek: '영→한 객관식', ke: '한→영 객관식', sp: '철자 쓰기', bl: '예문 빈칸', dc: '영영→단어 고르기', ds: '영영→단어 쓰기' };
+const TYPES = { ek: '영→한 고르기', ke: '한→영 고르기', sp: '철자 쓰기', bl: '예문 빈칸', dc: '영영 보고 고르기', ds: '영영 보고 쓰기' };
 const klabel = (k) => k.replace(/^g(\w+)-c(\d+)/, '$1학년 $2반');
 // 앱 전용 확인창 (cancel=true면 확인/취소)
 const askBox = window.askBox = (msg, cancel) => new Promise(done => {
@@ -14906,6 +14926,8 @@ function make(words, counts) {
 // 문제마다 어느 과의 무엇인지(g: grp 번호)를 붙여 두고, 채점할 때 영역별로 맞은 수를 셈
 let U = false;   // 지금 탭이 단원평가인지
 const ALL = { ...TYPES, sb: '문장 빈칸', so: '문장 배열', gp: '문법 선택', go: '문법 배열', gw: '문법 영작' };
+// 학생 시험 화면의 지시문
+const EX_ASK = { ek: '알맞은 뜻을 고르세요', ke: '뜻에 맞는 단어를 고르세요', sp: '뜻에 맞는 단어를 쓰세요', bl: '빈칸에 들어갈 단어를 쓰세요', dc: '풀이에 맞는 단어를 고르세요', ds: '풀이에 맞는 단어를 쓰세요', sb: '빈칸에 들어갈 단어를 쓰세요', so: '낱말을 골라 문장을 완성하세요', gp: '빈칸에 알맞은 말을 고르세요', go: '낱말을 골라 문장을 완성하세요', gw: '영어 문장으로 쓰세요' };
 const AREA = { w: ['단어', '는'], s: ['문장', '은'], g: ['문법', '은'] };
 const UN_T = { w: { ek: '영→한 고르기', ke: '한→영 고르기', sp: '철자 쓰기', bl: '예문 빈칸', dc: '영영 보고 고르기', ds: '영영 보고 쓰기' }, s: { sb: '빈칸', so: '배열' }, g: { gp: '선택', go: '배열', gw: '영작' } };
 const UN_KEYS = Object.keys(ALL), UN_MIN = 10, UN_MAX = 50;
@@ -14924,7 +14946,7 @@ function unPool(p, nos) {
 }
 // 같은 단어·문장은 한 번만 내므로 영역 합계도 넘지 않게 함
 const unRoom = (c, max, t) => { const a = Object.keys(UN_T).find(k => t in UN_T[k]); return c[t] < max[t] && Object.keys(UN_T[a]).reduce((n, k) => n + (c[k] || 0), 0) < max[a]; };
-// 묶음으로 고른 문항 수를 실제로 낼 수 있는 만큼으로 맞추고, 모자란 만큼 다른 유형에 더함
+// 묶음으로 고른 문제 수를 실제로 낼 수 있는 만큼으로 맞추고, 모자란 만큼 다른 유형에 더함
 function unPlan(name, max) {
   const c = {}; let rest = 0;
   UN_KEYS.forEach((t, i) => { const want = UN_SET[name][i]; c[t] = 0; while (c[t] < want && unRoom(c, max, t)) c[t]++; rest += want - c[t]; });
@@ -14972,8 +14994,8 @@ let unForm = null;   // 만들던 시험: { K, nos, c, min, name }
 function unCompose(exams) {
   listed = setKey();
   const p = progInfo(unOf()), has = (no) => PROG_STEPS.some(s => (p.book.lessons[no][s] || {}).on);
-  const open = p.book ? p.nos.filter(has) : [], pick = panel.querySelector('.ex-pick');
-  if (!open.length) { $('#body').innerHTML = '<div class="ex-sec"><h3>1. 시험 범위</h3><div id="clsbox"></div><p>이 반에 할당된 교과서 세트가 없어요. 첫 화면의 진도 카드에서 먼저 할당해 주세요.</p></div><div id="saved"></div><div id="pv"></div><input id="m" type="hidden" value="20">'; if (pick) $('#clsbox').append(pick); return; }
+  const open = p.book ? p.nos.filter(has) : [];
+  if (!open.length) { $('#body').innerHTML = '<div class="ex-sec"><h3>1. 시험 범위</h3><div id="clsbox"></div><p>이 반에 할당된 교과서 세트가 없어요. 첫 화면의 진도 카드에서 먼저 할당해 주세요.</p></div><div id="saved"></div><div id="pv"></div><input id="m" type="hidden" value="20">'; movePick(); return; }
   if (!unForm || unForm.K !== K) unForm = { K, nos: [open.includes(p.now) ? p.now : open[0]], min: 20, name: '골고루' };
   unForm.nos = unForm.nos.filter(n => open.includes(n)); if (!unForm.nos.length) unForm.nos = [open[0]];
   let pool = unPool(p, unForm.nos);
@@ -14982,7 +15004,7 @@ function unCompose(exams) {
   $('#body').innerHTML = `<div class="ex-sec"><h3>1. 시험 범위 <small>할당된 과만 고를 수 있어요. 여러 과를 함께 골라도 돼요</small></h3><div id="clsbox"></div><div class="un-r" id="un-l"></div></div><div id="saved"></div>
     <div class="ex-sec"><h3>2. 문제 구성 <small>한 번에 고르거나 하나씩 조절하세요</small></h3><div class="un-r" id="un-p"></div><div class="un-3" id="un-a"></div></div>
     <div class="un-f"><span>총 <b id="un-n"></b>문제</span><label>시험 시간 <input id="m" type="number" min="1" max="100" value="${unForm.min}"> 분</label><button type="button" id="mk">문제 미리보기</button><p id="un-w" role="status"></p></div><div id="pv"></div>`;
-  if (pick) $('#clsbox').append(pick);
+  movePick();
   const total = () => UN_KEYS.reduce((n, t) => n + unForm.c[t], 0);
   const draw = () => {
     $('#un-l').innerHTML = p.nos.map(n => `<button type="button" class="un-c" aria-pressed="${unForm.nos.includes(n)}" data-l="${n}" ${open.includes(n) ? '' : 'disabled'}>${n}과</button>`).join('');
@@ -15105,12 +15127,11 @@ async function teacher() {
   const [G, C] = K.match(/\d+/g);
   const grades = [...new Set(classes.map(k => k.match(/\d+/g)[0]))];
   const bans = classes.filter(k => k.startsWith(`g${G}-`)).map(k => k.match(/\d+/g)[1]);
-  const opts = (list, on, unit) => list.map(v => `<option value="${v}" ${v === on ? 'selected' : ''}>${v}${unit}</option>`).join('');
-  panel.innerHTML = `<div class="ex-head"><div><b>${U ? '단원평가' : '단어시험'}</b><small>출제하고 결과를 확인해요</small></div><span class="ex-pick"><select id="gr1" aria-label="학년 선택">${opts(grades, G, '학년')}</select><select id="cl1" aria-label="반 선택">${opts(bans, C, '반')}</select></span></div>
-    <div class="ex-sub">${['출제', '결과 조회'].map(t => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div><div id="body"><div class="ex-sec">불러오는 중</div></div>`;
+  const opts = (name, list, on, unit) => `<div role="group" aria-label="${unit}">${list.map(v => `<button type="button" data-${name}="${v}" aria-pressed="${v === on}">${v}${unit}</button>`).join('')}</div>`;
+  panel.innerHTML = `<div class="ex-sub">${['출제', '결과 조회'].map(t => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div><div class="ex-sec" id="ex-cls"><h3>학년/반 선택</h3><div class="td-pick ex-pick">${opts('gr', grades, G, '학년')}${opts('cl', bans, C, '반')}</div></div><div id="body"><div class="ex-sec">불러오는 중</div></div>`;
   const keepClass = () => { const [g, c] = K.match(/\d+/g); setLessonClass('exam', g + '학년', c); };
-  $('#gr1').onchange = (e) => { K = classes.find(k => k.startsWith(`g${e.target.value}-`)); keepClass(); teacher(); };
-  $('#cl1').onchange = (e) => { K = `g${G}-c${e.target.value}`; keepClass(); teacher(); };
+  all('[data-gr]').forEach(b => b.onclick = () => { K = classes.find(k => k.startsWith(`g${b.dataset.gr}-`)); keepClass(); teacher(); });
+  all('[data-cl]').forEach(b => b.onclick = () => { K = `g${G}-c${b.dataset.cl}`; keepClass(); teacher(); });
   all('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; teacher(); });
   try {
     const list = (await F.M.getDoc(indexRef())).data()?.list || {};
@@ -15133,18 +15154,18 @@ async function teacher() {
 let listed = '';
 const assigned = () => { const [g, c] = K.match(/\d+/g); return getAssignedSetsForStudent({ grade: g + '학년', classNum: c }); };
 const setKey = () => U ? ['word', 'sentence', 'grammar'].map(k => { const { grade, cls } = unOf(); return progIds(k, grade, cls).slice().sort().join(); }).join('|') : assigned().map(s => s.id).sort().join();
+const movePick = () => { const pick = panel.querySelector('.ex-pick'); if (!pick) return; $('#clsbox').append(pick); const box = $('#ex-cls'); if (box) box.remove(); };
 function compose(exams) {
   const sets = assigned().slice().sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
   listed = setKey();
   $('#body').innerHTML = `<div class="ex-sec"><h3>1. 학년/반 선택</h3><div id="clsbox"></div></div><div id="saved"></div><div class="ex-sec"><h3>2. 세트 선택</h3><div class="ex-list">${sets.map((s, i) => { const e = exams.find(x => x.set === s.id); return `<label class="ex-set"><input type="radio" name="set" value="${i}"><span><b>${esc(s.title)}</b><small>${s.words.length}단어${e ? `, ${day(e.at)} 실시` : ''}</small></span><em class="${e ? (e.rows ? 'done' : 'wait') : ''}">${e ? (e.rows ? `평균 ${avg(e.rows)}점` : '채점 전') : '미실시'}</em></label>`; }).join('') || '<p>이 학급에 할당된 단어 세트가 없어요. 단어 관리의 세트 할당에서 먼저 골라 주세요.</p>'}</div></div>
-    <div class="ex-sec"><h3>3. 유형별 문항 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문항 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="${k === 'dc' || k === 'ds' ? 0 : 5}" class="ex-i"></label>`).join('')}</div></div>
+    <div class="ex-sec"><h3>3. 유형별 문제 수 <span id="sum" class="ex-pill"></span></h3><label class="ex-range">20<input id="tot" type="range" min="20" max="50" value="20" aria-label="총 문제 수">50</label><div class="ex-grid">${Object.entries(TYPES).map(([k, v], i) => `<label class="ex-tile">${v}<input id="${k}" type="number" min="0" max="50" value="${k === 'dc' || k === 'ds' ? 0 : 5}" class="ex-i"></label>`).join('')}</div></div>
     <div class="ex-sec"><h3>4. 시험 시간</h3><input id="m" type="number" min="1" value="10" class="ex-i"> 분</div><button id="mk" class="ex-b ex-p ex-w">문제 미리보기 (재출제)</button><div id="pv"></div>`;
-  // 학년/반 선택을 헤더에서 1번 항목으로 이동(결과 조회·진행 화면은 헤더 유지)
-  const pick = panel.querySelector('.ex-pick');
-  if (pick) $('#clsbox').append(pick);
+  // 학년/반 선택을 1번 항목으로 이동(결과 조회·진행 화면은 탭 아래 그대로)
+  movePick();
   const ids = Object.keys(TYPES), total = () => ids.reduce((n, k) => n + (+$('#' + k).value || 0), 0);
   let ratio = [5, 5, 5, 5, 0, 0];
-  const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문항${n < 20 || n > 50 ? ' (20~50문항으로 맞춰 주세요)' : ''}`; };
+  const sum = () => { const n = total(); $('#sum').textContent = `총 ${n}문제${n < 20 || n > 50 ? ' (20~50문제로 맞춰 주세요)' : ''}`; };
   ids.forEach(k => $('#' + k).oninput = () => { if (total()) ratio = ids.map(x => +$('#' + x).value || 0); $('#tot').value = total(); sum(); });
   $('#tot').oninput = () => {
     const n = +$('#tot').value, all4 = ratio.reduce((a, b) => a + b, 0);
@@ -15157,7 +15178,7 @@ function compose(exams) {
   $('#mk').onclick = () => {
     const set = sets[$('[name=set]:checked')?.value];
     if (!set) return askBox('세트를 선택해 주세요.');
-    if (total() < 20 || total() > 50) return askBox('총 문항 수를 20~50으로 맞춰 주세요.');
+    if (total() < 20 || total() > 50) return askBox('총 문제 수를 20~50으로 맞춰 주세요.');
     const counts = Object.fromEntries(Object.keys(TYPES).map(k => [k, +$('#' + k).value || 0]));
     const list = make(set.words, counts), want = Object.values(counts).reduce((a, b) => a + b, 0);
     preview(exams, set, list, want);
@@ -15166,7 +15187,7 @@ function compose(exams) {
 
 function preview(exams, set, list, want) {
     const draw = () => {
-      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${ALL[x.q.t]}] ${esc(x.q.p)}${x.q.h ? ` (${esc(x.q.h)})` : ''} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
+      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문제${list.length < want ? ` (요청 ${want}문제)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${ALL[x.q.t]}] ${esc(x.q.p)}${x.q.h ? ` (${esc(x.q.h)})` : ''} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
       all('[data-del]').forEach(b => b.onclick = () => { list.splice(+b.dataset.del, 1); draw(); });
       $('#save').onclick = async () => {
         if (!list.length) return askBox('저장할 문제가 없어요.');
@@ -15198,7 +15219,7 @@ async function savedBox(exams, classes, me) {
   const docs = await Promise.all(classes.map(k => F.M.getDoc(F.M.doc(F.dbT, 'exams', k + '_index')).then(d => [k, d.data()?.saved || {}]).catch(() => [k, {}])));
   const rows = docs.flatMap(([k, v]) => Object.entries(v).map(([id, e]) => ({ k, id, ...e }))).filter(e => Boolean(e.unit) === U).sort((a, b) => b.at - a.at);
   if (me !== tok || !$('#saved') || !rows.length) return;
-  $('#saved').innerHTML = `<div class="ex-sec"><h3>저장한 문제</h3><select id="sv" class="ex-b ex-w">${rows.map((e, i) => `<option value="${i}">${day(e.at)} ${esc(e.title)} (${e.list.length}문항, ${klabel(e.k)} 저장)</option>`).join('')}</select><button id="load" class="ex-b ex-p">불러오기</button> <button id="drop" class="ex-b">삭제</button></div>`;
+  $('#saved').innerHTML = `<div class="ex-sec"><h3>저장한 문제</h3><select id="sv" class="ex-b ex-w">${rows.map((e, i) => `<option value="${i}">${day(e.at)} ${esc(e.title)} (${e.list.length}문제, ${klabel(e.k)} 저장)</option>`).join('')}</select><button id="load" class="ex-b ex-p">불러오기</button> <button id="drop" class="ex-b">삭제</button></div>`;
   $('#load').onclick = () => {
     const e = rows[$('#sv').value];
     $('#m').value = e.min;
@@ -15284,9 +15305,9 @@ function records(exams) {
     const rows = people.map(p => { const r = e.rows.find(x => x.sid === p.sid); return [p.n, p.name, r ? `${r.score}/${r.total}` : '미응시', pct(r)]; });
     const items = e.q.map((q, i) => [i + 1, TYPES[q.t], q.w, Math.round((1 - e.miss[i] / (e.rows.length || 1)) * 100) + '%']);
     $('#d').innerHTML = `<h3>${esc(e.title)}</h3><div class="ex-grid">${[['응시', e.rows.length + '명'], ['평균', (avg(e.rows) ?? '-') + '점']].map(([a, b]) => `<div class="ex-tile">${a}<b>${b}</b></div>`).join('')}</div>
-      ${table(['번호', '이름', '맞은 수', '점수'], rows)}<h3>문항별 정답률</h3>${table(['문항', '유형', '단어', '정답률'], items)}
+      ${table(['번호', '이름', '맞은 수', '점수'], rows)}<h3>문제별 정답률</h3>${table(['문제', '유형', '단어', '정답률'], items)}
       <button id="csv" class="ex-b">엑셀용 저장</button> <button id="gr" class="ex-b">다시 채점</button> <button id="del" class="ex-b">시험 결과 삭제</button>`;
-    $('#csv').onclick = () => csv(`${klabel(K)}_${e.title}`, [['번호', '이름', '맞은 수', '점수'], ...rows, [], ['문항', '유형', '단어', '정답률'], ...items]);
+    $('#csv').onclick = () => csv(`${klabel(K)}_${e.title}`, [['번호', '이름', '맞은 수', '점수'], ...rows, [], ['문제', '유형', '단어', '정답률'], ...items]);
     const act = (id, msg, fn) => $(id).onclick = async () => { if (!await askBox(msg, true)) return; try { await fn(e); teacher(); } catch (x) { fail(x); } };
     act('#gr', '다시 채점할까요?', grade);
     act('#del', '이 시험 결과를 삭제할까요? 다시 출제할 수 있습니다.', remove);
@@ -15381,13 +15402,13 @@ async function join() {
       let a = L.q.map(() => '');
       try { a = JSON.parse(localStorage.getItem(draft)) || a; } catch (e) {}
       const N = L.q.length;
-      show(`<div class="ex-top"><b id="p"></b><b id="t"></b></div><div class="ex-view"><div id="tr">` + L.q.map((q, i) =>
-        `<section class="ex-q-${q.t === 'sb' ? 'bl' : q.t}${/^(so|g.)$/.test(q.t) ? ' ex-long' : ''}"><small>${ALL[q.t]}</small><h2>${esc(q.p)}</h2>` + (q.h ? `<p class="${q.t === 'go' || q.t === 'gw' ? 'ex-hh' : 'ex-h'}">${esc(q.h)}</p>` : '') +
-        (q.tl ? `<div class="ex-ar" data-ar="${i}"><div class="ex-line" aria-label="만든 문장"></div><div class="ex-bank"></div></div>` : '') +
-        (q.o ? q.o.map(o => `<label class="ex-o"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')
-             : q.tl ? '' : q.m ? renderTypedSlots(q.m.replace(/_/g, 'x'), a[i], '', 'ex-sp' + i, '', '').replace('<input ', `<input data-i="${i}" `)
-          : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.t === 'gw' ? '영어 문장을 쓰세요' : '영어 철자 입력'}">`)+ '</section>').join('') +
-        `<section><h2>답안 확인</h2><p id="left"></p><div class="ex-g">${L.q.map((q, i) => `<button class="ex-b" data-go="${i}">${i + 1}</button>`).join('')}</div><button id="send" class="ex-b ex-p ex-w">답안 제출</button></section></div></div>
+      show(`<div class="ex-top"><b id="p"></b><span class="ex-pb"><i></i></span><b id="t"></b></div><div class="ex-view"><div id="tr">` + L.q.map((q, i) =>
+        `<section class="ex-q-${q.t === 'sb' ? 'bl' : q.t}${/^(so|g.)$/.test(q.t) ? ' ex-long' : ''}"><div class="ex-bcard ex-qb">${q.t === 'gp' && /^어법에/.test(q.p) ? '' : `<small class="q-ask">${EX_ASK[q.t]}</small>`}<h2>${esc(q.p)}</h2>` + (q.h ? `<p class="${q.t === 'go' || q.t === 'gw' ? 'ex-hh' : 'ex-h'}">${esc(q.h)}</p>` : '') +
+        (q.tl ? `</div><div class="ex-ar" data-ar="${i}"><div class="ex-line" aria-label="만든 문장"></div><div class="ex-bank"></div></div>` : '') +
+        (q.o ? '</div>' + q.o.map((o, k) => `<label class="ex-o"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}><span><i>${k + 1}</i>${esc(o)}</span></label>`).join('')
+             : q.tl ? '' : (q.m ? renderTypedSlots(q.m.replace(/_/g, 'x'), a[i], '', 'ex-sp' + i, '', '').replace('<input ', `<input data-i="${i}" `)
+          : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.t === 'gw' ? '영어 문장을 쓰세요' : '영어 철자 입력'}">`) + '</div>') + '</section>').join('') +
+        `<section><div class="ex-bcard ex-qb"><h2>답안 확인</h2><p id="left"></p></div><div class="ex-g">${L.q.map((q, i) => `<button class="ex-b" data-go="${i}">${i + 1}</button>`).join('')}</div><button id="send" class="ex-b ex-p ex-w">답안 제출</button></section></div></div>
         <div class="ex-nav"><button id="pr" class="ex-b">이전</button><button id="nx" class="ex-b ex-p">다음</button></div>`);
       let at = 0, sx = 0;
       const go = (n) => {
@@ -15400,9 +15421,10 @@ async function join() {
           if (field) focusAtEnd(field, { preventScroll: true });
           else if (document.activeElement) document.activeElement.blur();
           $('.ex-view').scrollLeft = 0;
-        $('#p').textContent = at < N ? `${at + 1} / ${N}` : '제출';
+        $('#p').textContent = at < N ? `${at + 1} / ${N}` : '답안 확인'; $('.ex-pb i').style.width = Math.min(N, at + 1) / N * 100 + '%';
         $('#pr').disabled = !at; $('#nx').style.visibility = at < N ? '' : 'hidden';
-        $('#left').textContent = `안 푼 문제 ${a.filter(v => !v).length}개. 번호를 누르면 돌아가서 고칠 수 있어요.`;
+        const blank = a.filter(v => !v).length;
+        $('#left').innerHTML = `<b>${blank ? `안 푼 문제가 ${blank}개 있어요` : '모든 문제를 풀었어요'}</b>번호를 누르면 그 문제로 돌아가요. 주황색 번호는 답을 쓴 문제예요.`;
         all('[data-go]').forEach(b => b.classList.toggle('ex-done', !!a[b.dataset.go]));
       };
       $('#pr').onclick = () => go(at - 1); $('#nx').onclick = () => go(at + 1);
@@ -15444,7 +15466,7 @@ async function join() {
         } catch (e) { clearInterval(timer); fail(e); }
         busy = false;
       };
-      $('#send').onclick = async () => (await askBox(`안 푼 문제 ${a.filter(v => !v).length}개. 제출할까요?`, true)) && submit();
+      $('#send').onclick = async () => { const n = a.filter(v => !v).length; (await askBox(n ? `안 푼 문제가 ${n}개 있어요. 그래도 제출할까요?` : '모든 문제를 풀었어요. 답안을 제출할까요?', true)) && submit(); };
       clearInterval(timer);
       timer = setInterval(() => {
         if (!$('#t')) return;
@@ -15485,18 +15507,20 @@ async function join() {
 .ex-b{border:1px solid #F5DEC8;border-radius:14px;padding:9px 14px;margin:4px 2px;background:#fff;color:#2A221E;font-weight:700}
 .ex-b:disabled{opacity:.4}.ex-p,.ex-done{background:#FF8A3D;border-color:#FF8A3D;color:#fff}.ex-w{width:100%;padding:15px;margin-top:16px}
 .ex-i{border:1px solid #F5DEC8;border-radius:10px;width:64px;padding:6px;background:#fff}
-.ex-top{display:flex;justify-content:space-between;color:#FF7014;font-size:17px}
+.ex-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:520px;margin:0 auto 8px;color:#C2540A;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}.ex-top b{white-space:nowrap}.ex-pb{flex:1;height:6px;border-radius:6px;background:#F4ECE5;overflow:hidden}.ex-pb i{display:block;height:6px;border-radius:6px;background:#F4731C}.ex-kb .ex-pb{display:none}
+#tr section>*{max-width:512px;margin-left:auto;margin-right:auto}.ex-qb{margin-bottom:14px}.ex-m .ex-qb h2{margin:12px 0 4px;overflow-wrap:anywhere;word-break:keep-all}.ex-m .ex-qb .ex-h,.ex-m .ex-qb .ex-hh{margin:4px 0 8px}.ex-qb small+h2:last-child,.ex-qb>h2:first-child{margin-bottom:4px}.ex-qb>h2:first-child{margin-top:0}#left{margin:0;font-size:14px;line-height:1.55;color:#6B5A50;word-break:keep-all}#left b{display:block;margin:6px 0 2px;font-size:16px;color:#C2540A}
+.ex-kb .ex-top{max-width:none;margin:0}.ex-kb .ex-m .ex-nav{width:auto}.ex-kb .ex-qb{padding:4px 10px;margin-bottom:6px;border-radius:12px;box-shadow:none}.ex-kb .ex-m .ex-qb h2{margin:2px 0}
 .ex-m main>.ex-view{flex:1 0 0;min-height:0;overflow:hidden}#tr{display:flex;height:100%;transition:transform .25s}
 #tr section{flex:0 0 100%;overflow:auto;padding:8px 4px;text-align:center}
 .ex-o{display:block;margin:10px 0}.ex-o input{position:absolute;opacity:0}
-.ex-o span{display:block;padding:14px;border-radius:16px;background:#fff;border:2px solid #F5DEC8;font-weight:700}
+.ex-o span{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:#fff;border:2px solid #F5DEC8;font-weight:700;text-align:left}.ex-o i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F4ECE5;color:#8C7B70;font-style:normal;font-size:12px;font-weight:800}.ex-o input:checked+span i{background:#FF8A3D;color:#fff}
 .ex-o input:checked+span{background:#FFEBD9;border-color:#FF8A3D}.ex-o input:focus-visible+span{outline:2px solid #2A221E}
 .ex-t{width:100%;padding:12px 4px;font-size:20px;text-align:center;border:0;border-bottom:3px solid #E3C7AE;border-radius:0;background:transparent}
-.ex-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ex-nav{display:flex;justify-content:space-between;padding-top:8px}.ex-nav button{min-width:110px}
+.ex-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ex-nav{display:flex;justify-content:space-between;width:100%;max-width:520px;margin:0 auto;padding-top:8px}.ex-nav button{min-width:110px}
 
 .ex-tab{font-size:.875rem;line-height:1.45}.ex-tab h3{font-size:1rem;margin:0 0 8px}
 .ex-tab .ex-head{padding:11px 14px;border-radius:16px}.ex-tab .ex-head b{font-size:1.0625rem}.ex-tab .ex-head small{font-size:.75rem}
-.ex-pick{display:flex;gap:6px}.ex-tab .ex-head select{font-size:.875rem;padding:6px 8px;border-radius:10px}
+.ex-tab .ex-head select{font-size:.875rem;padding:6px 8px;border-radius:10px}
 .ex-tab .ex-sub{margin:8px 0;padding:4px;border-radius:14px}.ex-tab .ex-sub button{font-size:.875rem;padding:7px}
 .ex-tab .ex-sec,.ex-tab #d{padding:12px 14px;border-radius:16px;margin:8px 0}
 .ex-tab .ex-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
@@ -15518,19 +15542,22 @@ async function join() {
 .ex-m main>.ex-play{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin:0 auto}.ex-play>*{flex-shrink:0}
 .ex-bcard{background:#fff;border:1px solid #F1E4D8;border-radius:20px;box-shadow:0 8px 24px -14px rgba(120,60,20,.28);padding:18px}
 .ex-state{padding:34px 18px}.ex-state>span{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#FFF1E4;color:#F4731C;font-size:28px;font-weight:800}.ex-state h3{margin:14px 0 0;font-size:20px;font-weight:800}.ex-state p{margin:6px 0 0;font-size:14px;font-weight:600;color:#8C7B70}
-.ex-rules{text-align:left}.ex-play .ex-rules>div{font-size:20px!important;margin:0 0 4px!important;text-align:center}.ex-play .ex-rules>p{background:none!important;border-radius:0!important;margin:0!important;padding:13px 2px!important;font-size:15px!important;font-weight:700!important;border-top:1px solid #F1E4D8}
+.ex-rules{text-align:left}.ex-rules>div{font-size:20px!important;margin:0 0 4px!important;text-align:center}.bt-rules.ex-rules>div{font-size:clamp(22px,3vw,30px)!important;margin-bottom:10px!important}.bt-rules.ex-rules>p{font-size:clamp(16px,2.2vw,21px)!important}.ex-rules>p{background:none!important;border-radius:0!important;margin:0!important;padding:13px 2px!important;font-size:15px!important;font-weight:700!important;border-top:1px solid #F1E4D8}
 .ex-prog{display:flex;align-items:center;gap:12px}.ex-prog span{flex:1;height:6px;border-radius:6px;background:#F4ECE5;overflow:hidden}.ex-prog i{display:block;height:6px;border-radius:6px;background:#F4731C}.ex-prog b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.ex-prog small{color:#8C7B70;font-size:12px}
-.ex-qc>div:first-child{display:inline-block;margin:0!important;padding:4px 12px;border-radius:99px;background:#FFF1E4;font-size:12px!important}.ex-qc>div+div{margin:14px 0 4px!important}.ex-qc>p{margin:6px 0 0;font-size:14px!important}
+.bt-ask{font-size:clamp(1.125rem,2vw,1.5rem);font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}.ex-qc>div+div{margin:12px 0 4px!important}
+.bt-q{display:flex;flex-direction:column;gap:12px}.bt-q .ex-opts button{font-size:clamp(16px,2vw,22px)}.bt-q .ex-qc>p{font-size:clamp(14px,1.8vw,18px)!important}
+.bt-now{display:flex;justify-content:space-between;gap:8px}.bt-now span{padding:6px 16px;border-radius:99px;background:#FFE8D4;color:#8A3606;font-size:clamp(14px,1.8vw,20px);font-weight:700}.bt-now b{font-weight:800;color:#2A221E;font-variant-numeric:tabular-nums}
+.bt-ans{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 24px;padding:12px 18px}.bt-ans p{margin:0!important;font-size:clamp(15px,2vw,20px)!important;color:#3D5A47!important}.bt-ans strong{font-size:clamp(20px,2.6vw,30px)!important}.ex-qc>p{margin:6px 0 0;font-size:14px!important}
 .ex-opts{display:flex;flex-direction:column;gap:8px}.ex-opts button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:1.5px solid #F1E4D8;border-radius:16px;background:#fff;color:#2A221E;font-size:16px;font-weight:700;text-align:left}.ex-opts button i{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F4ECE5;color:#8C7B70;font-style:normal;font-size:12px;font-weight:800}.ex-opts button span{min-width:0;overflow-wrap:anywhere}
 .ex-opts button.me{border-color:#F4731C;background:#FFF4EA}.ex-opts button.me i{background:#F4731C;color:#fff}.ex-opts button.ok{border-color:#2F9E5B;background:#EEF8F1}.ex-opts button.ok i{background:#2F9E5B;color:#fff}.ex-opts button.no{border-color:#E0705A;background:#FFF0ED}.ex-opts button.no i{background:#E0705A;color:#fff}
-.ex-type{display:block;text-align:left}.ex-type span{display:block;margin:0 0 6px 4px;font-size:13px;font-weight:800;color:#8C7B70}.ex-type input{width:100%;box-sizing:border-box;padding:16px 12px;border:1.5px solid #F4731C;border-radius:16px;background:#fff;text-align:center;font-size:18px;font-weight:800}.ex-type input[readonly]{border-color:#F1E4D8}.ex-play form button{max-width:none!important;background:#FF8A3D!important;font-size:16px!important}
+.ex-type{display:block}.ex-type input:focus{outline:none;box-shadow:0 0 0 3px #FFD9B8}.ex-type input{width:100%;box-sizing:border-box;padding:16px 12px;border:1.5px solid #F4731C;border-radius:16px;background:#fff;text-align:center;font-size:18px;font-weight:800}.ex-type input[readonly]{border-color:#F1E4D8}.ex-play form button{max-width:none!important;background:#FF8A3D!important;font-size:16px!important}
 .ex-sent{margin:0;font-size:15px;font-weight:800;color:#2F9E5B}
 .ex-verdict b{display:block;font-size:18px;font-weight:800}.ex-verdict p{margin:6px 0 0;font-size:14px;font-weight:700;color:#8C7B70}.ex-verdict strong{display:inline-block;margin-left:4px;font-size:18px;color:#2A221E}.ex-verdict.ok{border-color:#BFE3CB;background:#EEF8F1}.ex-verdict.ok b{color:#2F9E5B}.ex-verdict.no{border-color:#F6CFC6;background:#FFF5F3}.ex-verdict.no b{color:#D0533B}
 .ex-empty{text-align:center;background:#fff;border:2px dashed #F5C99E;border-radius:20px;padding:24px 12px;margin:6px 0}.ex-empty span{display:block;font-size:40px}.ex-empty b{display:block}.ex-empty small{color:#78675E}
 .ex-now{text-align:center;font-weight:800;color:#E8590C;min-height:24px;margin-top:6px}
 .ex-beat{animation:ex-beat 1.1s ease-in-out infinite}@keyframes ex-beat{0%,40%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,138,61,.5)}15%{transform:scale(1.04)}30%{transform:scale(.99)}60%{box-shadow:0 0 0 12px rgba(255,138,61,0)}}
 @media (prefers-reduced-motion:reduce){.ex-beat{animation:none;outline:4px solid #FFC999}}
-.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-bg{box-sizing:border-box}.ex-view section>small{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:99px;background:#FFEBD9;color:#E8630A;border:1px solid #FFD2AC;font-size:13px;font-weight:800}.ex-q-bl h2{line-height:1.4;margin:8px 0}.ex-q-bl .ex-h{font-size:16px;line-height:1.4;color:#78675E;margin:0 0 8px;word-break:keep-all}.ex-q-bl .ex-t{margin:0}
+.ex-wr{margin-top:12px;text-align:left;background:#fff;border:2px solid #F5DEC8;border-radius:16px;overflow:hidden}.ex-wr summary{cursor:pointer;padding:13px 16px;font-weight:800;color:#FF7014}.ex-wr>div{border-top:1px solid #F5DEC8;padding:12px 14px}.ex-wr p{margin:6px 0 0;padding:6px 10px;border-radius:10px;font-weight:700;font-size:14px}.ex-bell{position:fixed;left:50%;translate:-50% 0;z-index:9000;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:99px;background:#2A221E;color:#fff;font-size:14px;font-weight:700}.ex-bell[hidden]{display:none}.ex-bell b{background:#FF8A3D;border-radius:99px;padding:6px 12px;white-space:nowrap}.ex-m details.ex-wr summary{font-size:.8125rem;padding:7px 12px;min-height:0}.ex-m details.ex-wr>div{font-size:.75rem;padding:7px 10px;margin:4px 0;line-height:1.4}.ex-m details.ex-wr>div b{font-size:.8125rem}.ex-m details.ex-wr p{font-size:.75rem;padding:2px 8px;margin:2px 0 0}.ex-bg{box-sizing:border-box}.ex-q-bl h2{line-height:1.4;margin:8px 0}.ex-q-bl .ex-h{font-size:16px;line-height:1.4;color:#78675E;margin:0 0 8px;word-break:keep-all}.ex-q-bl .ex-t{margin:0}
 .ex-kb.ex-bg{padding:0}.ex-kb .ex-m{border-radius:0}.ex-kb .ex-m:focus-within header{display:none}.ex-kb .ex-m header{padding:6px 12px;border-radius:0}.ex-kb .ex-m header small{display:none}
 .ex-kb .ex-m main{position:relative;padding:6px 10px}.ex-kb .ex-top{justify-content:flex-start;gap:12px;min-height:30px;align-items:center}.ex-kb .ex-nav{position:absolute;top:5px;right:8px;display:flex;gap:6px;margin:0;padding:0}.ex-kb .ex-nav button{flex:none;width:auto;min-height:0;margin:0;padding:5px 14px;font-size:15px}
 .ex-kb .ex-view section{overflow-y:auto}.ex-kb .ex-view small{display:none}.ex-kb .ex-view h2{line-height:1.3;margin:2px 0}.ex-kb .ex-q-bl .ex-h{line-height:1.3;margin:0 0 4px}.ex-kb .ex-view .ex-t{padding-top:5px;padding-bottom:5px}
@@ -15561,7 +15588,7 @@ async function join() {
 .ex-hh{margin:-6px 0 14px;font-size:15px;font-weight:600;line-height:1.5;color:#6B5A50;word-break:keep-all}.ex-long h2{font-size:20px;line-height:1.45;word-break:keep-all}.ex-long .ex-t{font-size:18px;text-align:left}
 .ex-un{display:block;width:calc(100% - 36px);margin:0 18px 16px;min-height:46px;border-radius:13px;background:#2A221E;color:#fff;font-size:15px;font-weight:800}
 @media(max-width:760px){.un-g{grid-template-columns:minmax(0,1fr)}.un-k{grid-template-columns:repeat(2,minmax(0,1fr))}.un-f button{margin:0;width:100%}.un-row>button{grid-template-columns:minmax(0,1fr) auto}.un-v,.un-m{grid-column:1/-1}}
-#clsbox .ex-pick{display:flex;gap:8px;width:100%}#clsbox select{flex:1;min-width:0;background:#fff;color:#2A221E;border:2px solid #F5DEC8;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.875rem}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
+.ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
   document.body.append(box);
@@ -15727,15 +15754,18 @@ async function join() {
       document.body.append(ui); return ui.querySelector('main > div');
     }
     ui.style.cssText = 'position:fixed;inset:0;z-index:9998;background:#FFF9F3;color:#2A221E;overflow:auto;text-align:center';
-    ui.innerHTML = '<div style="position:sticky;top:0;z-index:1;background:#FF7014;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 56px 12px;font-weight:900;letter-spacing:.02em;font-size:clamp(22px,3.4vw,34px)">퀴즈 대결<button aria-label="닫기" style="position:absolute;right:12px;bottom:9px;width:38px;height:38px;border-radius:12px;border:0;background:#fff;color:#FF7014;font-size:18px;font-weight:900">✕</button></div><main style="max-width:760px;margin:4vh auto 0;padding:0 16px 32px"></main>';
+    ui.innerHTML = '<div style="position:sticky;top:0;z-index:1;background:linear-gradient(120deg,#FF7A1F,#FFA24C);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 56px 12px;font-weight:800;letter-spacing:-.02em;font-size:clamp(20px,3vw,30px)"><div style="position:relative">퀴즈 대결<button aria-label="닫기" style="position:absolute;right:-42px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.22);color:#fff;font-size:15px;font-weight:700">✕</button></div></div><main style="max-width:760px;margin:clamp(14px,3vh,32px) auto 0;padding:0 16px 32px"></main>';
     ui.querySelector('button').onclick = async () => { if (onClose && await onClose() === false) return; stop(); ui.remove(); ui = null; };
     ui.dataset.back = 'x'; document.body.append(ui); return ui.querySelector('main');
   };
   const big = (t, size = 'clamp(32px,7vw,72px)') => `<div style="font-size:${size};font-weight:900;margin:12px 0;overflow-wrap:anywhere;word-break:keep-all">${t}</div>`;
-  const button = (id, t) => `<button id="${id}" style="width:100%;max-width:360px;padding:15px;margin-top:14px;border:0;border-radius:16px;background:#FF7014;color:#fff;font-weight:900;font-size:18px">${t}</button>`;
-  const choice = (t, attr, bg) => `<button ${attr} style="display:block;width:100%;padding:12px;margin-top:8px;border-radius:14px;border:2px solid #F5DEC8;background:${bg};font-weight:800;font-size:16px;color:#2A221E">${esc(t)}</button>`;
+  const button = (id, t) => `<button id="${id}" style="width:100%;max-width:360px;padding:15px;margin-top:14px;border:0;border-radius:16px;background:#FF8A3D;color:#fff;font-weight:800;font-size:18px">${t}</button>`;
+  // 선생님 화면 위쪽: 문제 번호·진행 막대
+  const prog = (i, n) => `<div class="ex-prog"><span><i style="width:${(i + 1) / n * 100}%"></i></span><b>${i + 1}<small> / ${n}</small></b></div>`;
   const same = (x, y) => { const k = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); return k(x) !== '' && k(x) === k(y); };
-  const question = (q) => `<div style="font-size:14px;font-weight:800;color:#FF7014;margin-top:8px">${q.t}</div>` + big(esc(q.w), q.w.length > 30 ? 'clamp(18px,2.4vw,28px)' : 'clamp(24px,3.2vw,36px)') + (q.h ? `<p style="font-size:clamp(14px,1.8vw,18px);font-weight:700;color:#78675E">${esc(q.h)}</p>` : '');
+  // 저장된 문제의 유형 이름(q.t)은 그대로 두고, 화면에는 지시문으로 바꿔 보여 줌
+  const ASKS = { '뜻 고르기': '알맞은 뜻을 고르세요', '단어 고르기': '뜻에 맞는 단어를 고르세요', '영영풀이 → 단어 고르기': '풀이에 맞는 단어를 고르세요', '철자 쓰기': '뜻에 맞는 단어를 쓰세요', '철자 쓰기 (영영풀이)': '풀이에 맞는 단어를 쓰세요', '빈칸 고르기': '빈칸에 들어갈 단어를 고르세요', '빈칸 쓰기': '빈칸에 들어갈 단어를 쓰세요', '영작하기 (직접 쓰기)': '영어 문장으로 쓰세요' };
+  const question = (q) => `<div class="bt-ask">${ASKS[q.t] || esc(q.t)}</div>` + big(esc(q.w), q.w.length > 30 ? 'clamp(18px,2.4vw,28px)' : 'clamp(24px,3.2vw,36px)') + (q.h ? `<p style="font-size:clamp(14px,1.8vw,18px);font-weight:700;color:#78675E">${esc(q.h)}</p>` : '');
   const rules = () => big('📢 대결 규칙', '30px') + ['정답을 맞히면 100점, 빨리 맞힐수록 최대 30점을 더해요.', '한 번 낸 답은 바꿀 수 없어요. 직접 쓰는 문제는 [제출]을 눌러야 해요.', '시간이 끝나거나 모두 제출하면 정답이 공개돼요.', '대소문자, 띄어쓰기, 문장부호는 채점하지 않아요.']
     .map((t, j) => `<p style="text-align:left;background:#FFE8D4;border-radius:14px;padding:14px;margin:10px 0;font-size:18px;font-weight:800;word-break:keep-all">${j + 1}. ${t}</p>`).join('');
   const drum = () => big('🥁', '90px') + big('두구두구두구…', '40px');
@@ -15771,7 +15801,7 @@ async function join() {
 
   // 문제 만들기 (반환: 문제와 정답)
   function makeQuestions(set, kind, count, sec, counts) {
-    // counts: 유형별 문항 수. 영영 유형은 풀이가 있는 단어에 먼저 배정
+    // counts: 유형별 문제 수. 영영 유형은 풀이가 있는 단어에 먼저 배정
     const plan = Object.entries(counts).flatMap(([t, n]) => Array(Math.max(0, +n || 0)).fill(t)).slice(0, 50);
     if (kind === 'word') {
       const words = (set.words || []).filter(w => w.meaning), ms = [...new Set(words.map(w => w.meaning))];
@@ -15876,7 +15906,7 @@ async function join() {
       const all = [...roster, ...players.filter(p => !roster.some(r => r.sid === p.sid)).map(p => ({ sid: p.sid, n: p.sid.split('-n')[1], name: name(p.sid) }))];
       return all.map(r => { const on = inSet.has(r.sid); return `<div style="padding:8px 4px;border-radius:12px;border:2px solid ${on ? '#5E9E22' : '#F5DEC8'};background:${on ? '#C5E693' : '#fff'};color:${on ? '#2A4509' : '#A8978C'};font-weight:800;font-size:clamp(12px,1.6vw,18px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.n)} ${esc(r.name)}</div>`; }).join('');
     };
-    const main = shell(async () => { if (!await askBox('대결을 끝낼까요?', true)) return false; history(); await push({ state: 'end' }).catch(fail); });
+    const main = shell(async () => { if (b.state !== 'end' && !await askBox('대결을 끝낼까요?', true)) return false; history(); await push({ state: 'end' }).catch(fail); });
     const name = (sid) => { const n = +sid.split('-n')[1]; return (state.students || []).find(x => `g${num(x.grade)}-c${num(x.classNum)}` === K && +num(x.number) === n)?.name || `${n}번`; };
     const rank = () => players.map(p => ({ sid: p.sid, a: p.a || [], n: name(p.sid), pts: (p.a || []).reduce((sum, v, j) => {
       const cut = String(v || '').lastIndexOf('|');
@@ -15919,7 +15949,7 @@ async function join() {
     };
     const board = (top = 5) => {
       const rows = rank().slice(0, top), wide = top > 5 && innerWidth >= 640;
-      return `<div style="display:grid;gap:6px 12px;margin-top:8px;text-align:left;${wide ? `grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(${Math.ceil(rows.length / 2) || 1},auto)` : ''}">${rows.map((r, j) => `<div style="display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:12px;background:${j < 3 ? '#FFE8D4' : '#fff'};border:1px solid ${j < 3 ? '#FFC794' : '#F5DEC8'};font-size:clamp(14px,1.6vw,19px);font-weight:800"><span style="width:28px;text-align:center;color:#C2540A">${['🥇', '🥈', '🥉'][j] || j + 1}</span><span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.n)}</span><span>${r.pts}점</span></div>`).join('')}</div>`;
+      return `<div style="display:grid;gap:6px 12px;margin-top:8px;text-align:left;${wide ? `grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(${Math.ceil(rows.length / 2) || 1},auto)` : ''}">${rows.map((r, j) => `<div style="display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:12px;background:${j < 3 && r.pts ? '#FFE8D4' : '#fff'};border:1px solid ${j < 3 && r.pts ? '#FFC794' : '#F5DEC8'};font-size:clamp(14px,1.6vw,19px);font-weight:800"><span style="width:28px;text-align:center;color:#C2540A">${r.pts ? ['🥇', '🥈', '🥉'][j] || j + 1 : '–'}</span><span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(r.n)}</span><span>${r.pts}점</span></div>`).join('')}</div>`;
     };
     // 버튼 둘레를 도는 녹색 선 (화면을 다시 그려도 이어짐)
     const ring = (go) => {
@@ -15940,12 +15970,13 @@ async function join() {
           <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #FFE8D4;font-weight:800;font-size:clamp(16px,2.2vw,22px)"><span>참여 현황</span><span style="background:#FFE8D4;color:#C2540A;border-radius:999px;padding:4px 14px">참여 ${players.length} / ${Math.max(roster.length, players.length)}명 · 미참여 ${roster.filter(r => !players.some(p => p.sid === r.sid)).length}</span></div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding-top:14px">${seats() || '<span style="grid-column:1/-1;color:#A8978C;font-weight:700">학생들의 참여를 기다리고 있어요</span>'}</div>
         </section>` + button('go', '▶ 대결 시작');
-      else if (b.state === 'rules') main.innerHTML = rules() + button('go', '첫 문제 시작');
-      else if (b.state === 'q') main.innerHTML = `<b>${b.i + 1} / ${q.length} · 남은 시간 ${left}초 · 제출 ${sent()}/${players.length}</b>` + question(q[b.i]) + (q[b.i].o || []).map(o => choice(o, 'disabled', '#fff')).join('') + button('go', '지금 정답 공개');
-      else if (b.state === 'a') main.innerHTML = question(q[b.i]) + big(`정답: ${esc(key[b.i])}`, 'clamp(18px,2.4vw,28px)') + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표');
+      else if (b.state === 'rules') main.innerHTML = `<div class="ex-bcard ex-rules bt-rules">${rules()}</div>` + button('go', '첫 문제 시작');
+      else if (b.state === 'q') main.innerHTML = `<div class="bt-q">${prog(b.i, q.length)}<div class="bt-now"><span>남은 시간 <b>${left}초</b></span><span>제출 <b>${sent()} / ${players.length}명</b></span></div><div class="ex-bcard ex-qc">${question(q[b.i])}</div>${q[b.i].o ? `<div class="ex-opts">${q[b.i].o.map((o, k) => `<button type="button" disabled><i>${k + 1}</i><span>${esc(o)}</span></button>`).join('')}</div>` : ''}</div>` + button('go', '지금 정답 공개');
+      else if (b.state === 'a') main.innerHTML = `<div class="bt-q">${prog(b.i, q.length)}<div class="ex-bcard ex-qc">${question(q[b.i])}</div><div class="ex-bcard ex-verdict ok bt-ans"><p>정답 <strong>${esc(key[b.i])}</strong></p><p>맞힌 학생 ${players.filter(p => { const v = String(p.a?.[b.i] || ''); return same(v.slice(0, Math.max(0, v.lastIndexOf('|'))), key[b.i]); }).length} / ${players.length}명</p></div></div>` + board() + button('go', b.i + 1 < q.length ? '다음 문제' : '최종 순위 발표');
       else if (b.state === 'drum') main.innerHTML = drum();
       else {
-        main.innerHTML = big('🏆 최종 순위', 'clamp(20px,2.6vw,30px)') + board(10) + (saved?.id ? big('반별 대항', '18px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)'));
+        main.innerHTML = big('🏆 최종 순위', 'clamp(20px,2.6vw,30px)') + board(10) + (saved?.id ? big('반별 대항', '18px') + classBoard(saved.results) : button('keep', '이 문제 저장 (다른 반과 대결)')) + '<button id="quit" class="btn-close" style="max-width:360px;margin:10px auto 0">닫기</button>';
+        main.querySelector('#quit').onclick = () => ui.querySelector('button[aria-label="닫기"]').click();
         const k = main.querySelector('#keep');
         if (k) k.onclick = async () => {
           k.disabled = true;
@@ -16048,7 +16079,7 @@ async function join() {
         main.innerHTML = `<div class="ex-prog"><span><i style="width:${(b.i + 1) / b.q.length * 100}%"></i></span><b>${b.i + 1}<small> / ${b.q.length}</small></b></div>
           <div class="ex-bcard ex-qc">${question(q)}</div>`
           + (q.o ? `<div class="ex-opts">${q.o.map((o, k) => `<button type="button" data-k="${k}" class="${tone(o)}" ${open ? '' : 'disabled'}><i>${k + 1}</i><span>${esc(o)}</span></button>`).join('')}</div>`
-            : `<form><label class="ex-type"><span>${q.t.startsWith('빈칸') ? '빈칸 정답' : q.t.startsWith('철자') ? '철자' : '영작'}</span><input enterkeyhint="go" aria-label="답 입력" value="${esc(mine)}" ${open ? '' : 'readonly'} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></label>${open ? button('send', '제출') : ''}</form>`)
+            : `<form><label class="ex-type"><input enterkeyhint="go" aria-label="답 입력" value="${esc(mine)}" ${open ? '' : 'readonly'} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></label>${open ? button('send', '제출') : ''}</form>`)
           + (shownAns ? `<div class="ex-bcard ex-verdict ${right ? 'ok' : 'no'}"><b>${right ? '정답!' : '아쉬워요'}</b><p>정답 <strong>${esc(b.ans)}</strong></p></div>` : raw ? '<p class="ex-sent">✓ 제출 완료</p>' : '');
         main.querySelectorAll('[data-k]').forEach(el => el.onclick = () => send(q.o[el.dataset.k]));
         const form = main.querySelector('form');
@@ -16067,7 +16098,7 @@ async function join() {
     const box = document.createElement('div');
     box.style.cssText = 'position:fixed;inset:0;z-index:9997;background:#FFF9F3;color:#2A221E;overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 12px 40px';
     const inp = 'style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #F5DEC8;border-radius:10px;background:#fff;font-size:16px"';
-    const btn = (a, t, main) => `<button type="button" data-a="${a}" style="padding:10px 16px;border-radius:12px;border:1px solid ${main ? '#FF7014' : '#F5DEC8'};background:${main ? '#FF7014' : '#fff'};color:${main ? '#fff' : '#2A221E'};font-weight:800">${t}</button>`;
+    const btn = (a, t, main) => `<button type="button" data-a="${a}" style="padding:10px 16px;border-radius:12px;border:1px solid ${main ? '#FF8A3D' : '#F5DEC8'};background:${main ? '#FF8A3D' : '#fff'};color:${main ? '#fff' : '#2A221E'};font-weight:800">${t}</button>`;
     let changed = false;
     const draw = () => {
       box.innerHTML = `<div style="max-width:720px;margin:0 auto"><b style="font-size:20px;color:#FF7014">${d.id ? '저장한 문제 편집' : '문제 미리보기'}</b> <span style="font-weight:800">${d.q.length}문제</span>
@@ -16177,7 +16208,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .sl-tg{display:flex;width:100%;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;background:#fff;font-weight:800;font-size:14px;color:#2A221E}
 .sl-tg span{position:relative;width:44px;height:26px;border-radius:999px;background:#E9DDD3;transition:background .2s}
 .sl-tg span::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
-.sl-tg.on span{background:#FF7014}
+.sl-tg.on span{background:#FF8A3D}
 .sl-tg.on span::after{left:21px}
 .sl-stage{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,70px)}
 .sl-word{position:relative;min-width:0;transition:color .3s}
@@ -16281,7 +16312,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
       else if (!on && lock) await lock.release();
     } catch (e) {}
   }
-  const btn = (act, label, on, cls = '') => `<button type="button" data-a="${act}" class="${cls}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF7014' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
+  const btn = (act, label, on, cls = '') => `<button type="button" data-a="${act}" class="${cls}" style="padding:10px 14px;border-radius:14px;border:1px solid #F5DEC8;font-weight:800;font-size:14px;background:${on ? '#FF8A3D' : '#fff'};color:${on ? '#fff' : '#2A221E'}">${label}</button>`;
   const icon = (act, symbol, name) => `<button type="button" data-a="${act}" aria-label="${name}" title="${name}" style="width:48px;height:44px;border-radius:14px;border:1px solid #F5DEC8;background:#fff;color:#2A221E;font-size:${act === 'say' ? 18 : 28}px;font-weight:800;line-height:1">${symbol}</button>`;
   function draw() {
     const w = words[i], ex = isSent ? null : getEffectiveWordExample(w);
