@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.22" />
+  <meta name="app-build" content="2027-01-02.23" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -345,6 +345,12 @@
     #modal-card:has(.is-dict) { border-color: #7A3410 !important; }
     .def-title { color: #4C7A1C; }
     .font-mono { font-variant-numeric: tabular-nums; }
+    /* 학생 세트 목록 머리줄: 제목 · 정렬 · 오답 노트를 한 줄에 */
+    .set-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; } .set-hd h2, .set-hd button { white-space: nowrap; }
+    .set-hd > div { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+    .sort-s { position: relative; padding: 4px 8px; border: 1px solid #F5DEC8; border-radius: 9px; background: #FFFFFF; color: #78675E; font-size: 0.6875rem; line-height: 1.35; font-weight: 800; }
+    .sort-s::after { content: ''; position: absolute; inset: -8px -2px; }
+    .sort-s.is-on { background: #FFE8D4; border-color: #FFC794; color: #A84300; }
     .q-ask { display: block; color: #2A221E; font-size: 1.125rem; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
     .btn-close { display: block; width: 100%; min-height: 44px; padding: 9px 16px; border: 1px solid #F5DEC8; border-radius: 14px; background: #FFF6EE; color: #5F4A3E; font-size: min(0.875rem, 18px); font-weight: 800; text-align: center; }
     .def-word { margin: 8px 0 0; color: #C2500A; font-size: clamp(1.6rem, 7vw, 2.25rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
@@ -2049,20 +2055,21 @@ window.FB = (function () {
     function renderSetSortBar(small) {
       const cur = state.setSort || { key: 'time', dir: 'asc' };
       const arrow = cur.dir === 'asc' ? '↑' : '↓';
-      // small: 학생 화면용 (누르기 쉬운 크기, 짧은 설명)
-      const btnCls = small ? 'px-3 py-1.5 rounded-[10px] text-xs' : 'px-2.5 py-1 rounded-lg text-[11px]';
-      const lblCls = small ? 'text-xs' : 'text-[10px]';
-      const btn = (key, label) => {
-        const on = cur.key === key;
-        return `<button type="button" onclick="setSetSort('${key}')" class="btn-tap ${btnCls} font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#78675E] border-[#F5DEC8]'}">${label}${on ? ' ' + arrow : ''}</button>`;
-      };
+      // small: 학생 화면용 (세트 제목과 같은 줄에 들어가는 작은 버튼만)
+      const btnCls = 'px-2.5 py-1 rounded-lg text-[11px]', lblCls = 'text-[10px]';
       const hint = cur.key === 'title'
         ? (cur.dir === 'asc' ? '가나다·숫자 순' : '역순')
         : (cur.dir === 'asc' ? '오래된 순' : '최신 순');
+      const btn = (key, label) => {
+        const on = cur.key === key;
+        if (small) return `<button type="button" onclick="setSetSort('${key}')" class="btn-tap sort-s ${on ? 'is-on' : ''}" aria-pressed="${on}" ${on ? `title="${hint} · 다시 누르면 방향 전환" aria-label="${label}, ${hint}"` : ''}>${label}${on ? ' ' + arrow : ''}</button>`;
+        return `<button type="button" onclick="setSetSort('${key}')" class="btn-tap ${btnCls} font-extrabold border ${on ? 'bg-[#FF8A3D] text-white border-[#FF8A3D]' : 'bg-white text-[#78675E] border-[#F5DEC8]'}">${label}${on ? ' ' + arrow : ''}</button>`;
+      };
+      if (small) return btn('title', '제목순') + btn('time', '시간순');
       return `<div class="flex items-center gap-1.5">
         <span class="${lblCls} font-extrabold text-[#78675E]">정렬</span>
         ${btn('title', '제목순')}${btn('time', '시간순')}
-        <span class="${lblCls} ${small ? 'text-[#78675E]' : 'text-[#A8978C]'}">${hint}${small ? '' : ' · 다시 누르면 방향 전환'}</span>
+        <span class="${lblCls} text-[#A8978C]">${hint} · 다시 누르면 방향 전환</span>
       </div>`;
     }
     // 할당 화면: 모든 세트를 보여 주되, 선택한 학년(가정 포함)이 대상인 세트를 먼저 정렬
@@ -8659,7 +8666,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           body = `
             ${statBox(ws.done, wSets.length, ws.pct, avgScore, WS_GUIDE)}
             <div class="space-y-3">
-              <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${wSets.length}개 세트</span></h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${wSets.length}개</span></h2>
               ${wSets.length ? wordSetsHtml(wSets, [], true) : '<div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>'}
             </div>`;
         } else {
@@ -8669,7 +8676,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           body = `
             ${statBox(doneS.length, sSets.length, pct, avgSentenceScore, '단계별로 연습하며 문장을 정복하세요. <i data-lucide="volume-2" class="inline w-3.5 h-3.5 align-text-bottom text-[#FF8A3D]"></i>을 눌러 소리도 들어보세요.')}
             <div class="space-y-3">
-              <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${sSets.length}개 세트</span></h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${sSets.length}개</span></h2>
               ${sSets.length === 0
                 ? `<div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 문장 세트가 없습니다.</div>`
                 : `<div class="card-grid grid grid-cols-1 gap-3">${activeS.map(R.renderSentenceSetCard).join('')}</div>`}
@@ -11519,7 +11526,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     }
     function grammarListHtml(sets, readonly) {
       return `<div class="space-y-3">
-        <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문법</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${sets.length}개 세트</span></h2>
+        <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문법</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${sets.length}개</span></h2>
         ${sets.length ? `<div class="grid grid-cols-1 gap-3">${sets.map(x => grammarCard(x, readonly)).join('')}</div>` : '<div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center text-sm font-extrabold text-[#2A221E]">아직 할당된 문법 세트가 없어요.</div>'}
       </div>`;
     }
@@ -12310,16 +12317,12 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
               </div>
 
               <div class="space-y-3">
-                <div class="flex items-center justify-between">
+                <div class="set-hd">
                   <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">
-                    <span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${assignedSets.length}개 세트</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${assignedSets.length}개</span>
                   </h2>
-                  <div class="flex items-center gap-2">
-                    <button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button>
-                    
-                  </div>
+                  <div>${assignedSets.length > 1 ? renderSetSortBar(true) : ''}<button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button></div>
                 </div>
-                ${assignedSets.length > 1 ? renderSetSortBar(true) : ''}
 
                 ${assignedSets.length === 0 ? `
                   <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
@@ -12361,11 +12364,10 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
                 </div>
               </div>
 
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${orderedSentenceSets.length}개 세트</span></h2>
-                <div class="flex items-center gap-2"><button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button></div>
+              <div class="set-hd">
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF7014] text-white">문장</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${orderedSentenceSets.length}개</span></h2>
+                <div>${orderedSentenceSets.length > 1 ? renderSetSortBar(true) : ''}<button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button></div>
               </div>
-              ${orderedSentenceSets.length > 1 ? renderSetSortBar(true) : ''}
 
               ${orderedSentenceSets.length === 0 ? `
                 <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
@@ -14665,7 +14667,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.22';
+    const APP_BUILD = '2027-01-02.23';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
