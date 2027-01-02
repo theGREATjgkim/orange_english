@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.7" />
+  <meta name="app-build" content="2027-01-02.8" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -3451,14 +3451,25 @@ window.FB = (function () {
       _kbKeeper.focus({ preventScroll: true });
     }
 
-    function focusInputById(id) {
-      const now = document.getElementById(id);
-      if (now && !now.readOnly && !now.disabled) now.focus();
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el && !el.readOnly && !el.disabled) el.focus();
-      }, 60);
+    // 글자가 이미 있는 입력칸은 포커스만 주면 커서가 맨 앞에 놓임 -> 늘 맨 끝으로
+    function focusAtEnd(el, opts) {
+      if (!el || el.readOnly || el.disabled || document.activeElement === el) return;
+      el.focus(opts);
+      try { el.setSelectionRange(el.value.length, el.value.length); } catch (_) {}
     }
+
+    function focusInputById(id) {
+      focusAtEnd(document.getElementById(id));
+      setTimeout(() => focusAtEnd(document.getElementById(id)), 60);
+    }
+
+    // 철자 밑줄칸은 커서가 보이지 않으므로, 칸을 눌러도 커서를 맨 끝에 둠
+    document.addEventListener('selectionchange', () => {
+      const el = document.activeElement;
+      if (!el || el.readOnly || !el.matches('.kb-slots input')) return;
+      const n = el.value.length;
+      if (el.selectionStart === el.selectionEnd && el.selectionStart !== n) el.setSelectionRange(n, n);
+    });
 
     /***************************************************************************
      * 4. GOOGLE SHEETS SYNC, SHARED TEACHER SETTINGS & RESULT RECORDING
@@ -5649,9 +5660,9 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       const s = state.session;
       if (!s || !s.def || s.mode !== 'spell' || s.feedback !== null || !s.queue[0]) return;
       const first = (spellTarget(s, s.queue[0]).match(/[a-z]/i) || [''])[0];
+      holdKeyboard(); // 쓰던 글자가 여기서 확정되며 inputValue 를 바꾸므로 먼저 부름
       s.hintShown = true;
       s.inputValue = first;
-      holdKeyboard();
       render();
       focusInputById('spell-input');
     }
@@ -6945,7 +6956,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         if (!s || s.mode !== 'sentence_complete' || s.difficulty === '하' || s.checked) return;
         const list = getBlankInputs();
         const target = list.find(el => !el.value) || list[0];
-        if (target) target.focus({ preventScroll: true });
+        focusAtEnd(target, { preventScroll: true });
       }, 60);
     }
 
@@ -6974,14 +6985,14 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       if (hadSpace || (need > 0 && v.length >= need)) scFocusSibling(el, 1);
     }
 
-    function scFocusSibling(el, dir) {
+    function scFocusSibling(el, dir, atStart) {
       const list = getBlankInputs();
       const pos = list.indexOf(el);
       const next = list[pos + dir];
       if (next) {
         next.focus({ preventScroll: true });
-        const len = next.value.length;
-        try { next.setSelectionRange(dir > 0 ? 0 : len, dir > 0 ? 0 : len); } catch (_) {}
+        const len = atStart ? 0 : next.value.length;
+        try { next.setSelectionRange(len, len); } catch (_) {}
       } else if (dir > 0) {
         el.blur();
       }
@@ -6999,7 +7010,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       } else if (e.key === 'ArrowLeft' && el.selectionStart === 0) {
         scFocusSibling(el, -1);
       } else if (e.key === 'ArrowRight' && el.selectionStart === el.value.length) {
-        scFocusSibling(el, 1);
+        e.preventDefault();
+        scFocusSibling(el, 1, true);
       }
     }
 
@@ -14425,7 +14437,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.7';
+    const APP_BUILD = '2027-01-02.8';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -14986,7 +14998,7 @@ async function join() {
         all('section').forEach((e, i) => e.inert = i !== at);
           // 철자 문제면 키보드를 바로 열고, 아니면 닫기 (누른 순간에 포커스해야 아이폰에서 열림)
           const field = all('section')[at].querySelector('input[data-i]:not([type=radio])');
-          if (field) field.focus({ preventScroll: true });
+          if (field) focusAtEnd(field, { preventScroll: true });
           else if (document.activeElement) document.activeElement.blur();
           $('.ex-view').scrollLeft = 0;
         $('#p').textContent = at < N ? `${at + 1} / ${N}` : '제출';
