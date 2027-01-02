@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.15" />
+  <meta name="app-build" content="2027-01-02.16" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -816,7 +816,7 @@
     .sent-step { flex: 1; min-width: 0; height: 3.9rem; margin-left: -6px; padding-left: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: #FFEBD9; color: #2A221E; font-size: .875rem; font-weight: 800; line-height: 1.2; white-space: nowrap; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%); }
     .sent-step:first-child { margin-left: 0; padding-left: 0; border-radius: 14px 0 0 14px; clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); }
     .sent-step.is-now { background: #FFC696; }
-    .sent-step.is-done { background: #6FB52C; color: #FFFFFF; }
+    .sent-step.is-done { background: #CBE5AE; color: #24420C; }
     .sent-step:focus-visible { outline: 3px solid #C25200; outline-offset: -6px; }
     /* 오답 노트: 오른쪽 아래 모서리가 살짝 들린 노란 메모지 */
     .memo-note { position: relative; isolation: isolate; margin-top: 10px; margin-bottom: 14px; }
@@ -974,16 +974,16 @@
     .ws-info button { min-height: 30px; padding: 4px min(8px, 2.4cqw); border: 1px solid #F5DEC8; border-radius: 8px; background: #FFF6EE; color: #C2540A; font-size: min(0.6875rem, 5cqw); font-weight: 800; white-space: nowrap; }
     .ws-info .is-slide { border-color: #F7C9A0; background: #FFE8D4; } .ws-info .is-none { color: #8A7869; } .ws-info .is-wrong { border-color: #FECDD3; background: #FFF1F2; color: #BE123C; }
     .ws-steps { display: flex; align-items: flex-start; margin-top: 12px; --d: min(3.1rem, 17cqw); }
-    .ws-steps > i { flex: 1; height: 4px; margin: calc(var(--d) / 2 - 2px) 4px 0; border-radius: 2px; background: #F3E3D3; } .ws-steps > i.is-done { background: #8CC152; }
+    .ws-steps > i { flex: 1; height: 4px; margin: calc(var(--d) / 2 - 2px) 4px 0; border-radius: 2px; background: #F3E3D3; } .ws-steps > i.is-done { background: #CBE5AE; }
     .ws-steps button { flex: none; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #2A221E; }
     .ws-steps b { font-size: 0.875rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
     .ws-dot { flex: none; width: var(--d); height: var(--d); display: grid; place-items: center; border-radius: 50%; background: radial-gradient(closest-side, var(--in, #FFFFFF) 77%, transparent 79%), conic-gradient(var(--on, #FF7A1F) var(--p), var(--off, #F3E3D3) 0); font-size: min(0.8125rem, 4.8cqw); font-weight: 800; }
     .ws-dot svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
     .ws-steps .is-next .ws-dot { --in: #FFF0E0; --on: #E8640F; --off: #FFD3AC; color: #A84300; } .ws-steps .is-next b { color: #B54700; }
-    .ws-steps .is-done .ws-dot { background: #5F9C28; color: #FFFFFF; }
+    .ws-steps .is-done .ws-dot { background: #CBE5AE; color: #24420C; }
     .ws-duo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: min(10px, 2cqw); margin-top: 8px; --d: min(3.1rem, 16cqw); }
     .ws-duo button { min-width: 0; display: flex; align-items: center; gap: min(12px, 2.4cqw); padding: 5px min(10px, 2cqw) 5px 6px; border-radius: 99px; background: #F2F8EA; color: #2F560C; text-align: left; }
-    .ws-duo .ws-dot { --on: #5A9E22; --off: #D5E5C3; } .ws-duo .is-done .ws-dot { background: #5F9C28; color: #FFFFFF; }
+    .ws-duo .ws-dot { --on: #5A9E22; --off: #D5E5C3; } .ws-duo .is-done .ws-dot { background: #CBE5AE; color: #24420C; }
     .ws-duo b { display: block; font-size: min(0.875rem, 5.4cqw); font-weight: 800; line-height: 1.3; white-space: nowrap; } .ws-duo small { display: block; font-size: min(0.75rem, 4.6cqw); font-weight: 600; line-height: 1.35; white-space: nowrap; }
     /* 선생님이 보는 학생 화면: 기본/심화 탭만 눌림 */
     .wset[data-k="ro"] .ws-tabs button { pointer-events: auto; }
@@ -9826,7 +9826,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                     : 'bg-[#FFEBD9] border-[#F7C9A0] text-[#2A221E] hover:border-[#FF8A3D]';
 
                   return `
-                    <div class="sent-card bg-white rounded-[18px] p-3 border border-[#F5DEC8] shadow-card transition-opacity ${isSentenceSetCompleted ? 'opacity-70' : ''}">
+                    <div class="sent-card bg-white rounded-[18px] p-3 border border-[#F5DEC8] shadow-card">
                       <div class="flex items-center justify-between gap-2">
                         <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(ss.title)}</h3>
                         ${isSentenceSetCompleted ? `
@@ -9871,7 +9871,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             <span class="text-xs font-extrabold text-[#78675E]">✓ 학습 완료 ${kindLabel} 세트 (${cards.length}개)</span>
             <span class="flex-1 h-px bg-[#F5DEC8]"></span>
           </div>
-          <div class="card-grid grid grid-cols-1 gap-3 opacity-60">${cards.join('')}</div>
+          <div class="card-grid grid grid-cols-1 gap-3">${cards.join('')}</div>
         </div>`;
       return { renderSentenceSetCard, renderDoneSection };
     }
@@ -14593,7 +14593,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.15';
+    const APP_BUILD = '2027-01-02.16';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
