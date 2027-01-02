@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.11" />
+  <meta name="app-build" content="2027-01-02.13" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -595,6 +595,37 @@
       .th-les .th-act:not(.is-row) { grid-template-columns: 1.4fr 1fr; }
     }
     /* 선생님 세부 화면: 첫 화면과 같은 머리·버튼·글자 크기 */
+    /* 수업할 학년·반: 가운데에 크게 */
+    .th-zh .th-my { margin-left: auto; }
+    .th-pick { margin: 0; justify-content: center; gap: 10px 12px; }
+    .th-pick div { gap: 4px; padding: 5px; border-radius: 19px; background: #FFF3E6; }
+    .th-pick button { min-width: 72px; height: 54px; padding: 0 12px; border-radius: 15px; font-size: min(1.1875rem, 24px); color: #6B3A14; }
+    .th-pick [aria-pressed="true"] { background: #2A221E; color: #FFFFFF; }
+    /* 진도 카드 */
+    .th-les .th-prog { grid-column: 1 / -1; gap: 13px; padding: 16px 18px; }
+    .pg-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    .pg-h .th-ch { flex: 1 1 230px; }
+    .pg-book { min-height: 48px; max-width: 100%; display: inline-flex; align-items: center; padding: 0 14px; border: 0; border-radius: 13px; background: #FFF6EE; color: #8A3606; font-size: min(0.875rem, 17px); font-weight: 800; }
+    .pg-les { display: flex; align-items: center; padding: 3px; border-radius: 14px; background: #FFE8D4; }
+    .pg-les button { width: 44px; height: 42px; display: grid; place-items: center; border-radius: 11px; color: #8A3606; }
+    .pg-les button:disabled { opacity: .3; }
+    .pg-les svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    .pg-les b { min-width: 3em; text-align: center; font-size: min(1.125rem, 23px); font-weight: 800; }
+    .pg-st { display: flex; align-items: stretch; }
+    .pg-st > i { flex: none; align-self: center; width: 18px; height: 4px; background: #F3E3D3; }
+    .pg-st > i.is-on { background: #8CC152; }
+    .pg-st button { flex: 1 1 0; min-width: 0; min-height: 74px; display: grid; align-content: center; gap: 3px; padding: 7px 4px; border: 2px solid #EAD3BE; border-radius: 16px; background: #FFFFFF; color: #2A221E; text-align: center; }
+    .pg-st b { font-size: min(1.0625rem, 22px); font-weight: 800; }
+    .pg-st small { font-size: min(0.8125rem, 17px); font-weight: 700; color: #6B5A50; }
+    .pg-st .is-done { background: #EAF4DD; border-color: #A9CF7C; } .pg-st .is-done small { color: #35600E; }
+    .pg-st .is-now { background: #FF8A3D; border-color: #FF8A3D; } .pg-st .is-now small { color: #2A221E; }
+    .pg-st .is-none { border-style: dashed; background: #FCF9F6; } .pg-st .is-none b, .pg-st .is-none small { color: #7D6C60; }
+    @container (max-width: 560px) {
+      .th-pick div { flex: 1 1 100%; } .th-pick button { flex: 1; min-width: 0; padding: 0 4px; height: 50px; font-size: min(1.0625rem, 20px); }
+      .th-les .th-prog { padding: 14px 12px; }
+      .pg-book { flex: 1 1 auto; } .pg-st > i { width: 6px; }
+      .pg-st button { padding: 7px 1px; } .pg-st b { font-size: min(0.9375rem, 17px); } .pg-st small { font-size: min(0.75rem, 13px); }
+    }
     .td-top { container-type: inline-size; color: #2A221E; word-break: keep-all; background: #FFEFE0; }
     .td-top.is-les { background: #FF8A3D; }
     .td-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 28px; }
@@ -1338,10 +1369,8 @@ window.FB = (function () {
         upd[encKey(k)] = typeof v === 'string' ? v : JSON.stringify(v);
         any = true;
       });
-      // 담당 학급이 정해진 교사는 자기 학급 칸만 저장(다른 교사가 바꾼 학급 값을 덮어쓰지 않음)
-      ['classAssignments', 'sentenceAssignments'].forEach(k => {
-        if (k in entries && entries[k] && typeof entries[k] === 'object' && scopedTeacher()) upd[encKey(k)] = JSON.stringify(scopeObjKeys(entries[k]));
-      });
+      // 학급별 할당표는 받은 학급 칸만 서버의 최신 표에 합쳐 저장(다른 학급 값은 그대로 둠, null은 그 칸을 지움)
+      const maps = ['classAssignments', 'sentenceAssignments'].filter(k => entries[k] && typeof entries[k] === 'object');
       // 세트: 분리 방식이면 sets/{문서ID} + 인덱스, 옛 방식이면 묶음 안에 저장
       if (setWrites.length) {
         if (splitMode === null) {
@@ -1371,9 +1400,22 @@ window.FB = (function () {
       }
       const doc = { updatedAt: Date.now() };
       if (any) doc.settings = upd;
-      if (entries.classAssignments && typeof entries.classAssignments === 'object') doc.classAssignments = scopeObjKeys(entries.classAssignments);
       const bref = M.doc(dbT, 'public', 'bundle');
-      if (any || doc.classAssignments) await M.setDoc(bref, doc, { merge: true });
+      if (maps.length) {
+        await M.runTransaction(dbT, async tx => {
+          const snap = await tx.get(bref), cur = snap.exists() ? snap.data() : {};
+          maps.forEach(k => {
+            let base = (cur.settings || {})[encKey(k)];
+            if (typeof base === 'string') base = JSON.parse(base);
+            if (k === 'classAssignments') base = { ...(cur.classAssignments || {}), ...(base || {}) };
+            const out = { ...(base || {}) }, part = scopeObjKeys(entries[k]);
+            Object.keys(part).forEach(c => { if (part[c] === null) delete out[c]; else out[c] = part[c]; });
+            upd[encKey(k)] = JSON.stringify(out);
+            if (k === 'classAssignments') doc.classAssignments = out;
+          });
+          tx.set(bref, doc, { merge: true });
+        });
+      } else if (any) await M.setDoc(bref, doc, { merge: true });
       try { const after = await M.getDoc(bref); if (after.exists()) lastBundleBytes = byteLen(after.data()); } catch (e) { /* ignore */ }
       return { status: 'ok', action, bundleBytes: lastBundleBytes };
     }
@@ -3513,15 +3555,27 @@ window.FB = (function () {
       return map;
     }
 
+    // 서버와 마지막으로 맞춘 학급 할당: 이것과 달라진 학급만 저장함
+    let _assignBase = null;
+    const ASSIGN_MAPS = ['classAssignments', 'sentenceAssignments'];
+    function keepAssignBase(k) {
+      _assignBase = _assignBase || {};
+      _assignBase[k] = Object.fromEntries(Object.entries(state[k] || {}).map(([c, v]) => [c, JSON.stringify(v)]));
+    }
+    function changedAssign(k) {
+      const now = state[k] || {}, was = (_assignBase || {})[k] || {}, out = {};
+      new Set([...Object.keys(now), ...Object.keys(was)]).forEach(c => { if (JSON.stringify(now[c]) !== was[c]) out[c] = now[c] === undefined ? null : [...now[c]]; });
+      return out;
+    }
     async function saveTeacherConfigToServer(silent = true) {
       const payload = {
         action: 'saveTeacherSettings',
         settings: {
-          classAssignments: state.classAssignments,
-          sentenceAssignments: state.sentenceAssignments,
           blankExclusions: state.blankExclusions
         }
       };
+      const sent = {};
+      ASSIGN_MAPS.forEach(k => { const c = changedAssign(k); if (Object.keys(c).length) payload.settings[k] = sent[k] = c; });
       // 세트를 일부만 받은 상태에서는 기준점수표를 보내지 않음(받지 않은 세트의 점수가 지워지지 않도록)
       if (state._setsFull) {
         payload.settings.passScores = buildPassScoresMap();
@@ -3529,6 +3583,10 @@ window.FB = (function () {
       }
       const res = await postToServer(payload);
       if (res.ok) {
+        ASSIGN_MAPS.forEach(k => {
+          const b = (_assignBase = _assignBase || {})[k] = (_assignBase[k] || {});
+          Object.entries(sent[k] || {}).forEach(([c, v]) => { if (v === null) delete b[c]; else b[c] = JSON.stringify(v); });
+        });
         state.serverHealthy = true;
         if (!silent) showToast('교사 설정이 서버에 저장되었습니다.');
       } else if (!silent) {
@@ -3711,6 +3769,7 @@ window.FB = (function () {
       // 문장 세트 학급 할당
       if (tSettings.sentenceAssignments && typeof tSettings.sentenceAssignments === 'object' && !Array.isArray(tSettings.sentenceAssignments)) {
         state.sentenceAssignments = tSettings.sentenceAssignments;
+        keepAssignBase('sentenceAssignments');
         saveData(STORAGE_KEYS.SENTENCE_ASSIGNMENTS, state.sentenceAssignments);
       }
 
@@ -3878,6 +3937,7 @@ window.FB = (function () {
             );
             if (hasAny) {
               state.classAssignments = ensureClassAssignmentsShape(tSettings.classAssignments, state.wordSets);
+              keepAssignBase('classAssignments');
               saveData(STORAGE_KEYS.CLASS_ASSIGNMENTS, state.classAssignments);
             }
           }
@@ -4005,6 +4065,7 @@ window.FB = (function () {
           const hasAny = Object.keys(data.classAssignments).some(k => Array.isArray(data.classAssignments[k]) && data.classAssignments[k].length > 0);
           if (hasAny) {
             state.classAssignments = ensureClassAssignmentsShape(data.classAssignments, state.wordSets);
+            keepAssignBase('classAssignments');
             saveData(STORAGE_KEYS.CLASS_ASSIGNMENTS, state.classAssignments);
           }
         }
@@ -4128,6 +4189,7 @@ window.FB = (function () {
           if (isWordSetAllDone(set, p)) ids.add('w:' + set.id);
         });
         getSentenceSetsForStudent(u).forEach(ss => { if (isSentenceSetFullyDone(ss, getSentenceProg(ss.id))) ids.add('s:' + ss.id); });
+        grammarSetsFor(u.grade, u.classNum).forEach(x => { if (grammarPct(x, state.progress[`${progressPrefix(u)}${x.id}`]) === 100) ids.add('g:' + x.id); });
       } catch (e) { /* ignore */ }
       return ids;
     }
@@ -4308,6 +4370,8 @@ window.FB = (function () {
 
     async function refreshResultsFromServer() {
       try {
+        state._fbForce = Date.now() - (state._resAt || 0) > 180000;
+        if (state._fbForce) state._resAt = Date.now();
         const data = await fetchServerData();
         const progChanged = captureRemoteStudentProgress(data);
         if ((mergeRemoteResults(data) || progChanged) && state.screen === 'teacher' && state.teacherTab === 'results') render();
@@ -4320,6 +4384,7 @@ window.FB = (function () {
     // ---------- 선생님 화면의 첫 화면(대시보드): 위는 수업, 아래는 설정 ----------
     var _homeLast = {};   // 학급별 지난 시험·대결 (첫 화면으로 돌아올 때 새로 확인)
     const HOME_ICONS = {
+      prog: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>',
       status: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
       slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 8 4 2-4 2zM12 16v4M8 20h8"/>',
       exam: '<path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="m18 3 3 3-8 8-4 1 1-4z"/>',
@@ -4435,6 +4500,90 @@ window.FB = (function () {
       return days;
     }
 
+    // ---------- 진도 카드: 한 과를 단어 → 대화문 → 본문 → 문법 순서로 누르면 그 세트가 반에 할당됨 ----------
+    // 세트 제목(예: [별가람] 1학년 2과 대화문)에서 교과서·과·단계를 읽음. 진도는 따로 저장하지 않고 할당된 세트로 알아냄
+    const PROG_STEPS = ['단어', '대화문', '본문', '문법'];
+    const PROG_BOOKS = { '1학년': 'YBM 박준언 1', '2학년': 'YBM 박준언 2', '3학년': 'YBM 박준언 3', '[별가람] 1학년': '별가람 · 능률 김기택 1', '[솔빛] 1학년': '솔빛 · 동아 윤정미 1' };
+    const _progBook = {}, _progLesson = {};
+    let _progBusy = false;
+    function progIds(kind, grade, cls) {
+      const k = getClassKey(grade, cls), raw = kind === 'word' ? state.classAssignments[k] : (state.sentenceAssignments || {})[k];
+      if (kind === 'grammar') return [...(grammarAssign()[k] || [])];
+      if (Array.isArray(raw) && raw.length) return [...raw];
+      // 아직 할당하지 않은 반: 학생에게 지금 보이는 기본 세트를 그대로 둔 채 더함
+      const now = kind === 'word' || Array.isArray(raw) ? defaultSetsFor(kind, grade).map(x => x.id) : sentenceEffectiveIds(grade, cls);
+      return [...now];
+    }
+    function progInfo() {
+      const { grade, cls } = homeClass(), key = getClassKey(grade, cls), books = new Map();
+      ['word', 'sentence', 'grammar'].forEach(kind => {
+        const ids = progIds(kind, grade, cls);
+        teacherSets(kind).forEach(set => {
+          const m = /^\s*((?:\[[^\]]+\]\s*)?\d학년)\s*(\d+)과\s*(단어|대화문|본문|문법)\s*$/.exec(set.title || '');
+          if (!m || !setHasLevel(set, grade) || (kind === 'grammar') !== (m[3] === '문법') || (kind === 'word') !== (m[3] === '단어')) return;
+          const name = m[1].replace(/\]\s*/, '] '), book = books.get(name) || { name, n: 0, lessons: {} }, no = Number(m[2]);
+          const row = book.lessons[no] = book.lessons[no] || {};
+          if (row[m[3]]) return;
+          row[m[3]] = { id: set.id, kind, title: set.title, on: ids.includes(set.id) };
+          if (row[m[3]].on) book.n++;
+          books.set(name, book);
+        });
+      });
+      const list = [...books.values()], book = list.find(b => b.name === _progBook[key]) || [...list].sort((a, b) => b.n - a.n)[0];
+      if (!book) return { grade, cls, key, list };
+      const nos = Object.keys(book.lessons).map(Number).sort((a, b) => a - b);
+      const now = [...nos].reverse().find(n => PROG_STEPS.some(s => (book.lessons[n][s] || {}).on));
+      const last = now === undefined ? '' : [...PROG_STEPS].reverse().find(s => (book.lessons[now][s] || {}).on);
+      const picked = _progLesson[key + book.name], no = nos.includes(picked) ? picked : now === undefined ? nos[0] : now;
+      return { grade, cls, key, list, book, nos, now, last, no };
+    }
+    function homeProgHtml() {
+      const p = progInfo(), icon = 'prog';
+      if (!setsReady()) return homeHeadHtml(icon, '진도', '세트를 불러오는 중이에요');
+      if (!p.book) return homeHeadHtml(icon, '진도', '이 학년에는 과별로 나뉜 교과서 세트가 아직 없어요');
+      const at = p.nos.indexOf(p.no), row = p.book.lessons[p.no], label = b => escapeHtml(PROG_BOOKS[b.name] || b.name);
+      const arrow = (to, name, d) => `<button type="button" class="btn-tap" aria-label="${name}" ${p.nos[to] === undefined ? 'disabled' : ''} onclick="progLesson(${p.nos[to]})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
+      const steps = PROG_STEPS.map((s, i) => {
+        const x = row[s], now = x && x.on && p.no === p.now && s === p.last;
+        const cls = !x ? 'is-none' : now ? 'is-now' : x.on ? 'is-done' : '';
+        return `${i ? `<i class="${x && x.on && (row[PROG_STEPS[i - 1]] || {}).on ? 'is-on' : ''}"></i>` : ''}<button type="button" class="btn-tap ${cls}" ${x ? `aria-pressed="${x.on}"` : 'disabled'} onclick="progPress('${s}')"><b>${x && x.on && !now ? '✓ ' : ''}${s}</b><small>${!x ? '세트 없음' : now ? '지금 하는 중' : x.on ? '할당됨' : '누르면 할당'}</small></button>`;
+      }).join('');
+      return `<div class="pg-h">${homeHeadHtml(icon, '진도', p.now === undefined ? '누르면 그 세트가 이 반에 바로 할당돼요' : `지금 ${p.now}과 ${p.last}까지 할당했어요`)}
+        ${p.list.length > 1 ? `<select class="pg-book" aria-label="교과서" onchange="progBook(this.value)">${p.list.map(b => `<option value="${escapeHtml(b.name)}" ${b === p.book ? 'selected' : ''}>${label(b)}</option>`).join('')}</select>` : `<span class="pg-book">${label(p.book)}</span>`}
+        <div class="pg-les">${arrow(at - 1, '이전 과', 'm15 5-7 7 7 7')}<b aria-live="polite">${p.no}과</b>${arrow(at + 1, '다음 과', 'm9 5 7 7-7 7')}</div></div>
+        <div class="pg-st" role="group" aria-label="${p.no}과 진도">${steps}</div>
+        <p class="th-info">앞 단계 세트는 복습할 수 있게 그대로 남아요. 할당된 단계를 다시 누르면 할당이 풀려요.</p>`;
+    }
+    function progBook(name) { _progBook[progInfo().key] = name; paintHome(); }
+    function progLesson(no) { const p = progInfo(); _progLesson[p.key + p.book.name] = no; paintHome(); }
+    async function progPress(step) {
+      const p = progInfo(), x = p.book && (p.book.lessons[p.no] || {})[step];
+      if (!x || _progBusy) return;
+      _progBusy = true;
+      _progLesson[p.key + p.book.name] = p.no;
+      const on = !x.on; let ok = false;
+      try {
+        if (x.kind === 'grammar') {
+          const saving = setGrammarAssign(x.id, p.grade, [p.cls], on);
+          paintHome();
+          ok = await saving;
+        } else {
+          const word = x.kind === 'word', store = word ? STORAGE_KEYS.CLASS_ASSIGNMENTS : STORAGE_KEYS.SENTENCE_ASSIGNMENTS;
+          if (!word && !state.sentenceAssignments) state.sentenceAssignments = {};
+          const map = () => (word ? state.classAssignments : state.sentenceAssignments), before = map()[p.key];
+          const rest = progIds(x.kind, p.grade, p.cls).filter(id => id !== x.id);
+          map()[p.key] = on ? [...rest, x.id] : rest;
+          saveData(store, map());
+          paintHome();
+          ok = await saveTeacherConfigToServer(true);
+          if (!ok) { if (before === undefined) delete map()[p.key]; else map()[p.key] = before; saveData(store, map()); }
+        }
+      } catch (e) { ok = false; }
+      _progBusy = false;
+      showToast(!ok ? '저장하지 못했습니다. 연결을 확인해 주세요.' : `${p.grade} ${p.cls}반: ${p.no}과 ${step} ${on ? '할당했어요.' : '할당을 풀었어요.'}`);
+      if (document.getElementById('t-home')) paintHome();
+    }
+
     function homeInner() {
       const { grade, cls } = homeClass(), who = { grade, classNum: cls }, people = homePeople(grade, cls);
       const family = grade === FAMILY_GRADE, admin = (FB.teacherInfo() || {}).role === 'admin', def = canManageDefaults();
@@ -4443,8 +4592,9 @@ window.FB = (function () {
       return `
         <section class="th-z th-les"><div class="th-zh"><h2>수업</h2><span>${escapeHtml(grade)} ${escapeHtml(cls)}반 · ${people.length}명</span>
           ${admin ? `<div class="th-my"><button type="button" class="btn-tap" onclick="openMyClasses()">${savedMyClasses().length ? '담당 학급 바꾸기' : '담당 학급 고르기'}</button>${savedMyClasses().length ? `<button type="button" class="btn-tap" onclick="toggleAllClasses()">${state.showAllClasses ? '담당 학급만 보기' : '전체 학급 보기'}</button>` : ''}</div>` : ''}
-          <div class="th-pick">${seg('학년', ALL_GRADE_LIST.filter(g => lessonClasses(g).length).map(g => [g, g]), grade, v => `pickHomeClass('${v}')`)}${seg('반', lessonClasses(grade).map(c => [c, c + '반']), cls, v => `pickHomeClass('${grade}','${v}')`)}</div></div>
+          </div><div class="th-pick">${seg('학년', ALL_GRADE_LIST.filter(g => lessonClasses(g).length).map(g => [g, g]), grade, v => `pickHomeClass('${v}')`)}${seg('반', lessonClasses(grade).map(c => [c, c + '반']), cls, v => `pickHomeClass('${grade}','${v}')`)}</div>
           <div class="th-g">
+            <article class="th-c th-prog">${homeProgHtml()}</article>
             <article class="th-c is-big" id="th-status">${homeStatusHtml()}</article>
             <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">배정된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-sub')}</div></article>
             <article class="th-c">${homeHeadHtml('exam', '단어시험', '시작부터 채점까지')}<p class="th-info" id="th-last-exam">${homeLastHtml('exam')}</p>${family ? '' : `<div class="th-act">${homeBtn('시험 준비', 'exam', 'th-main')}${homeBtn('지난 결과', 'examR', 'th-sub')}</div>`}</article>
@@ -8719,12 +8869,13 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                 <th class="py-2.5 px-3 font-extrabold">평균 점수</th>
                 <th class="py-2.5 px-3 font-extrabold whitespace-nowrap">영영</th>
                 <th class="py-2.5 px-3 font-extrabold whitespace-nowrap">받아쓰기</th>
+                <th class="py-2.5 px-3 font-extrabold whitespace-nowrap">문법</th>
                 <th class="py-2.5 px-3 font-extrabold">최근 학습</th>
                 <th class="py-2.5 px-3 font-extrabold"></th>
               </tr></thead>
               <tbody class="divide-y divide-[#FFF6EE]">
                 ${students.length === 0 ? `
-                  <tr><td colspan="8" class="py-8 text-center text-[#78675E]">조건에 맞는 학생이 없습니다.</td></tr>
+                  <tr><td colspan="9" class="py-8 text-center text-[#78675E]">조건에 맞는 학생이 없습니다.</td></tr>
                 ` : students.map(st => {
                   const rows = getStudentResults(st);
                   const avg = rows.length ? scoreAvg(rows) : null;
@@ -8737,6 +8888,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
                       <td data-l="평균" class="py-2.5 px-3 font-mono font-extrabold text-[#FF7014]">${avg === null ? '-' : avg + '점'}</td>
                       <td data-l="영영" class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'def'))}</td>
                       <td data-l="받아쓰기" class="py-2.5 px-3 whitespace-nowrap">${challengeChip(challengeSum(ch, 'dict'))}</td>
+                      <td data-l="문법" class="py-2.5 px-3 whitespace-nowrap">${challengeChip(studentGrammarSum(st))}</td>
                       <td data-l="최근" class="py-2.5 px-3 font-mono text-[11px] text-[#78675E] whitespace-nowrap">${rows.length ? escapeHtml(rows[0].timestamp) : '-'}</td>
                       <td data-l="" class="py-2.5 px-3 text-right">
                         <button
@@ -11376,6 +11528,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     function gmGrade(ok) {
       const { s } = gmNow(), idx = s.queue[s.at];
       s.res = ok ? 'ok' : 'no';
+      tally(ok);
       if (ok) playCorrectChime();
       else { if (!s.wrong.includes(idx)) s.wrong.push(idx); s.queue.push(idx); }
       render();
@@ -11973,6 +12126,20 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const ok = await setGrammarAssign(setId, state.assignGrade, classes, !all);
       showToast(ok ? `${assignTargetLabel()} 문법 세트 할당이 저장되었습니다.` : '저장하지 못했습니다. 연결을 확인해 주세요.');
       render();
+    }
+    // 학생별 기록 목록: 할당된 문법 세트에서 마친 단계 수
+    function studentGrammarSum(stu) {
+      const sets = grammarSetsFor(stu.grade, stu.classNum), out = { n: 0, total: 0 };
+      if (!sets.length) return out;
+      const rp = getStudentRemoteProgress(stu).word;
+      sets.forEach(x => {
+        const p = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${x.id}`] || {};
+        x.points.forEach((pt, i) => {
+          out.total += GM_STAGES.length + (pt.learn ? 1 : 0);
+          out.n += GM_STAGES.filter((_, st) => gmCell(p, st, gmKey(x, i)).done).length + (pt.learn && gmLearned(p, x, i) ? 1 : 0);
+        });
+      });
+      return out;
     }
     function renderStudentGrammar(stu) {
       const sets = grammarSetsFor(stu.grade, stu.classNum);
@@ -14103,6 +14270,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               <option value="문장 빈칸" ${state.reportStageFilter === '문장 빈칸' ? 'selected' : ''}>문장 빈칸</option>
               <option value="문장 배열" ${state.reportStageFilter === '문장 배열' ? 'selected' : ''}>문장 배열</option>
               <option value="문장 영작" ${state.reportStageFilter === '문장 영작' ? 'selected' : ''}>문장 영작</option>
+              ${GM_STAGES.map(s => '문법 ' + s.label).map(v => `<option value="${v}" ${state.reportStageFilter === v ? 'selected' : ''}>${v}</option>`).join('')}
             </select>
 
             <input
@@ -14421,7 +14589,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.11';
+    const APP_BUILD = '2027-01-02.13';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -15248,6 +15416,7 @@ async function join() {
   const label = () => {
     const x = state.session;
     if (!x || ['dashboard', 'login', 'result'].includes(state.screen)) return '화면 둘러보는 중';
+    if (x.mode === 'grammar') return `${x.set.title} · ${x.learn ? '학습' : GM_STAGES[x.st].label}`;
     const set = [...(state.wordSets || []), ...(state.sentenceSets || [])].find(v => v.id === state.activeSetId);
     const mode = { memorize: '암기', recall: '선택', spell: '쓰기', test: '퀴즈' }[x.mode] || '문장';
     return `${set ? set.title + ' · ' : ''}${mode}`;
