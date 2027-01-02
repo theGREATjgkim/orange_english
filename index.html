@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.5" />
+  <meta name="app-build" content="2027-01-02.6" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -528,6 +528,10 @@
     .gm-end { padding: 40px 0 10px; text-align: center; } .gm-end h2 { margin: 0; color: #2A221E; font-size: 1.5rem; font-weight: 800; line-height: 1.35; word-break: keep-all; }
     .gm-end strong { display: block; margin: 16px 0 2px; color: #C2500A; font-size: 2.75rem; font-weight: 800; line-height: 1.1; } .gm-end p { margin: 4px 0 0; color: #78675E; font-size: 0.9375rem; font-weight: 600; line-height: 1.6; word-break: keep-all; }
     .gm-miss { margin: 18px 0 0; padding: 13px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #F5DEC8; text-align: left; } .gm-miss b { display: block; color: #78675E; font-size: 0.8125rem; } .gm-miss span { display: block; margin-top: 5px; color: #2A221E; font-size: 0.9375rem; font-weight: 700; line-height: 1.45; }
+    /* 선생님: 추가·수정 화면의 등록된 세트 목록 */
+    .mg-list { display: grid; gap: 10px; align-items: start; max-height: min(640px, 65vh); overflow-y: auto; padding-right: 4px; } .mg-list > * { min-width: 0; }
+    @media (min-width: 1024px) { .mg-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mg-list > p { grid-column: 1 / -1; } }
+    .mg-new { flex: none; min-height: 40px; padding: 6px 13px; border-radius: 12px; background: #D9560B; color: #FFFFFF; font-size: 0.8125rem; font-weight: 800; }
     /* 선생님: 문법 세트 추가·수정 */
     .ge { display: grid; gap: 14px; }
     .ge label { display: block; color: #5F4A3E; font-size: 0.8125rem; font-weight: 700; line-height: 1.45; }
@@ -7950,11 +7954,13 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       state.teacherTab = 'words';
       state.wordSub = 'manage';
       render();
+      mgLand();
     }
 
     function cancelEditWordSet() {
       state.editingSetId = null;
       render();
+      homeLand();
     }
 
     async function saveWordSetForm(event) {
@@ -8060,6 +8066,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       await pushManagedSet('word', setId, state.wordSets.find(w => w.id === setId));
       await saveTeacherConfigToServer(true);
       render();
+      homeLand();
     }
 
     function deleteWordSet(setId) {
@@ -11576,14 +11583,21 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       if (!d || !d.dirty) return go();
       openModal({ title: '저장하지 않은 내용이 있어요', bodyHtml: '지금 쓰고 있는 내용을 지우고 계속할까요?', confirmText: '지우고 계속', danger: true, onConfirm: go });
     }
-    function geCancel() { geLeave(() => { state.gramDraft = null; render(); }); }
+    function geCancel() { const back = Boolean(geDraft().id); geLeave(() => { state.gramDraft = null; render(); if (back) homeLand(); }); }
+    // 추가·수정 화면: 목록 아래에 있는 쓰는 칸으로 내려가기
+    function mgLand() { const f = document.getElementById('mg-form'); if (f) { f.style.scrollMarginTop = '130px'; f.scrollIntoView({ block: 'start' }); } }
+    function mgNew(kind) {
+      if (kind === 'grammar') { if (geDraft().id) return geLeave(() => { state.gramDraft = null; render(); mgLand(); }); }
+      else { const k = kind === 'word' ? 'editingSetId' : 'editingSentenceSetId'; if (state[k]) { state[k] = null; render(); } }
+      mgLand();
+    }
     function geEdit(id) {
       const x = GRAMMAR_SETS.find(v => v.id === id);
       if (!x) return;
       geLeave(() => {
         const text = list => list.map(q => q.join(' | ')).join('\n');
         state.gramDraft = { id, title: x.title, grade: x.grade, assign: false, err: [], dirty: false, points: x.points.map((p, i) => ({ k: gmKey(x, i), name: p.name, form: p.form || '', tip: p.tip || '', pick: text(p.pick), drill: text(p.drill), write: text(p.write) })) };
-        render(); homeLand();
+        render(); mgLand();
       });
     }
     // 적은 내용을 문제로 바꾸고, 잘못된 줄은 몇 번째 줄인지 알려 줌
@@ -11674,8 +11688,23 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const d = geDraft(), gone = GRAMMAR_BASE.filter(x => _gramOwn[x.id] === 'deleted' && (x.grade !== FAMILY_GRADE || canSeeFamily()));
       const area = (i, key, label, help, rows, ph) => `<label>${label}<small>${help}</small><textarea rows="${rows}" spellcheck="false" placeholder="${ph}" oninput="geSet(${i},'${key}',this.value)">${escapeHtml(d.points[i][key])}</textarea></label>`;
       const line = (i, key, label, ph) => `<label>${label}<input type="text" value="${escapeHtml(d.points[i][key])}" placeholder="${ph}" oninput="geSet(${i},'${key}',this.value)"></label>`;
-      return `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <form onsubmit="geSave(event)" class="ge lg:col-span-7 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card" novalidate>
+      return `<div class="space-y-4">
+        <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+          <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문법 세트 (${teacherSets('grammar').filter(inSetScope).length}개)</h3><button type="button" class="btn-tap mg-new" onclick="mgNew('grammar')">+ 새 세트</button></div>
+          ${setScopeBar()}${shelfBar('grammar')}
+          <div class="mg-list">${shelfSets('grammar').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 문법 세트가 없어요.' : '쓰는 문법 세트가 없어요.'}</p>`}
+          ${shelfSets('grammar').sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true })).map(x => {
+            const open = state.gramOpen === x.id, n = classListForGrade(x.grade).filter(c => grammarSetsFor(x.grade, c).some(v => v.id === x.id)).length;
+            return `<div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden"><div class="p-3 space-y-2">
+              <div class="flex items-center gap-2">${shelfCheck(x)}<div class="min-w-0"><p class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}${x.edited ? ' <span class="text-[11px] text-[#A84300]">수정함</span>' : ''}</p><p class="text-xs text-[#78675E] mt-0.5">${escapeHtml(x.points.map(p => p.name).join(', '))} · ${n ? `${n}개 반에 할당` : '할당 안 함'}</p></div></div>
+              <div class="flex flex-wrap gap-1.5"><button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" aria-expanded="${open}" onclick="state.gramOpen=${open ? "''" : `'${x.id}'`};render()">${open ? '접기' : '문제 보기'}</button>
+                <button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#FF8A3D] text-xs font-bold text-[#A84300]" onclick="geEdit('${x.id}')">수정</button>${shelfBtn(x)}
+                ${x.base && x.edited ? `<button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" onclick="geRestore('${x.id}')">처음 내용으로</button>` : ''}
+                <button type="button" aria-label="세트 삭제" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]" onclick="geDelete('${x.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>${open ? geSeeHtml(x) : ''}</div>`;
+          }).join('')}</div>
+          ${gone.length ? `<div class="flex flex-wrap gap-2">${gone.map(x => `<button type="button" class="btn-tap ge-sub" onclick="geRestore('${x.id}')">${escapeHtml(x.title)} 되살리기</button>`).join('')}</div>` : ''}
+        </div>
+        <form id="mg-form" onsubmit="geSave(event)" class="ge bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card" novalidate>
           <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-[#2A221E]">${d.id ? '문법 세트 수정' : '새 문법 세트 추가'}</h3>${d.id || d.dirty ? `<button type="button" class="btn-tap ge-sub" onclick="geCancel()">${d.id ? '수정 취소' : '비우기'}</button>` : ''}</div>
           <div class="ge-row"><label>학년<select onchange="geSet(-1,'grade',this.value)">${visibleGrades().map(g => `<option value="${g}" ${d.grade === g ? 'selected' : ''}>${gradeLabelForDisplay(g)}</option>`).join('')}</select></label>
             <label>세트 제목<input type="text" value="${escapeHtml(d.title)}" placeholder="예: 2학년 2과 문법" oninput="geSet(-1,'title',this.value)"></label></div>
@@ -11689,21 +11718,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           ${d.err.length ? `<div class="ge-err" role="alert">${d.err.slice(0, 6).map(x => `<p>${escapeHtml(x)}</p>`).join('')}${d.err.length > 6 ? `<p>그 밖에 ${d.err.length - 6}곳이 더 있어요.</p>` : ''}</div>` : ''}
           <button type="submit" class="btn-tap ge-main" ${d.busy ? 'disabled' : ''}>${d.busy ? '저장 중' : '저장'}</button>
         </form>
-        <div class="lg:col-span-5 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
-          <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문법 세트 (${teacherSets('grammar').filter(inSetScope).length}개)</h3>
-          ${setScopeBar()}${shelfBar('grammar')}
-          <div class="space-y-2.5">${shelfSets('grammar').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 문법 세트가 없어요.' : '쓰는 문법 세트가 없어요.'}</p>`}
-          ${shelfSets('grammar').sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true })).map(x => {
-            const open = state.gramOpen === x.id, n = classListForGrade(x.grade).filter(c => grammarSetsFor(x.grade, c).some(v => v.id === x.id)).length;
-            return `<div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden"><div class="p-3 space-y-2">
-              <div class="flex items-center gap-2">${shelfCheck(x)}<div class="min-w-0"><p class="text-sm font-extrabold text-[#2A221E]">${escapeHtml(x.title)}${x.edited ? ' <span class="text-[11px] text-[#A84300]">수정함</span>' : ''}</p><p class="text-xs text-[#78675E] mt-0.5">${escapeHtml(x.points.map(p => p.name).join(', '))} · ${n ? `${n}개 반에 할당` : '할당 안 함'}</p></div></div>
-              <div class="flex flex-wrap gap-1.5"><button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" aria-expanded="${open}" onclick="state.gramOpen=${open ? "''" : `'${x.id}'`};render()">${open ? '접기' : '문제 보기'}</button>
-                <button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#FF8A3D] text-xs font-bold text-[#A84300]" onclick="geEdit('${x.id}')">수정</button>${shelfBtn(x)}
-                ${x.base && x.edited ? `<button type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] text-xs font-bold text-[#2A221E]" onclick="geRestore('${x.id}')">처음 내용으로</button>` : ''}
-                <button type="button" aria-label="세트 삭제" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E]" onclick="geDelete('${x.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>${open ? geSeeHtml(x) : ''}</div>`;
-          }).join('')}</div>
-          ${gone.length ? `<div class="flex flex-wrap gap-2">${gone.map(x => `<button type="button" class="btn-tap ge-sub" onclick="geRestore('${x.id}')">${escapeHtml(x.title)} 되살리기</button>`).join('')}</div>` : ''}
-        </div></div>`;
+      </div>`;
     }
     function renderGrammarAssignView() {
       const sets = usedSets('grammar').filter(x => x.grade === state.assignGrade);
@@ -13112,9 +13127,55 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const quickId = usedSets('word').some(w => w.id === state.quickWordSetId) ? state.quickWordSetId : (usedSets('word')[0] || { id: '' }).id;
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <form onsubmit="saveWordSetForm(event)" class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+        <div class="space-y-4">
+          <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 단어 세트 (${teacherSets('word').filter(w => inSetScope(w)).length}개)</h3>
+              <button type="button" class="btn-tap mg-new" onclick="mgNew('word')">+ 새 세트</button>
+            </div>
+            ${setScopeBar()}
+            ${shelfBar('word')}
+            ${renderSetSortBar()}
+            <div class="mg-list">
+              ${shelfSets('word').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 단어 세트가 없어요.' : '쓰는 단어 세트가 없어요.'}</p>`}
+              ${sortSetsByPref(shelfSets('word')).map(ws => {
+                const curPass = Number(ws.passScore) > 0 ? Number(ws.passScore) : 100;
+                const open = state.expandedWordSetId === ws.id;
+                return `
+                  <div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden">
+                    <div class="p-3 flex items-center justify-between gap-2">
+                      ${shelfCheck(ws)}<button type="button" onclick="state.expandedWordSetId = ${open ? 'null' : `'${escapeHtml(ws.id)}'`}; render();" class="min-w-0 flex-1 text-left">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md bg-[#FFE8D4] text-[#FF7014] text-[10px] font-extrabold">${escapeHtml(setLevelsLabel(ws))}</span>
+                          <span class="font-mono text-[10px] text-[#78675E] truncate">${escapeHtml(ws.id)}</span>
+                          <span class="font-mono text-[11px] font-bold text-[#2A221E]">· ${ws.words.length}단어 · 기준 ${curPass}점</span>
+                        </div>
+                        <div class="text-sm font-extrabold text-[#2A221E] mt-1 truncate">${escapeHtml(ws.title)}</div>
+                      </button>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="startEditWordSet('${escapeHtml(ws.id)}')" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-xs font-bold text-[#2A221E]">수정</button>
+                        ${shelfBtn(ws)}
+                        <button type="button" aria-label="세트 삭제" onclick="deleteWordSet('${escapeHtml(ws.id)}')" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E] hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      </div>
+                    </div>
+                    ${open ? `
+                      <div class="bg-white border-t border-[#F5DEC8] max-h-64 overflow-y-auto divide-y divide-[#FFF6EE]">
+                        ${ws.words.map((w, i) => `
+                          <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                            <div class="min-w-0"><span class="font-en font-extrabold text-[#2A221E]">${escapeHtml(w.word)}</span> <span class="text-[#78675E]">${escapeHtml(w.meaning)}</span>${w.pos ? ` <span class="text-[10px] text-[#FF7014] font-bold">${escapeHtml(w.pos)}</span>` : ''}</div>
+                            <button type="button" onclick="deleteWordFromSet('${escapeHtml(ws.id)}', ${i})" class="btn-tap p-1.5 rounded-lg text-[#78675E] hover:text-rose-600 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            <form id="mg-form" onsubmit="saveWordSetForm(event)" class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-extrabold text-[#2A221E]">${editingSet ? '단어 세트 수정' : '새 단어 세트 추가'}</h3>
                 ${editingSet ? `<button type="button" onclick="cancelEditWordSet()" class="text-xs font-bold text-[#78675E] underline">수정 취소</button>` : ''}
@@ -13164,51 +13225,6 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               <textarea id="qw-words" rows="4" placeholder="한 줄에 하나: 단어 | 품사 | 뜻 | 영영풀이 | 예문 | 해석" class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]"></textarea>
               <button type="submit" class="btn-tap w-full py-2.5 rounded-xl bg-[#2A221E] text-white text-xs font-extrabold">단어 추가</button>
             </form>
-          </div>
-
-          <div class="lg:col-span-7 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 단어 세트 (${teacherSets('word').filter(w => inSetScope(w)).length}개)</h3>
-            </div>
-            ${setScopeBar()}
-            ${shelfBar('word')}
-            ${renderSetSortBar()}
-            <div class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
-              ${shelfSets('word').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 단어 세트가 없어요.' : '쓰는 단어 세트가 없어요.'}</p>`}
-              ${sortSetsByPref(shelfSets('word')).map(ws => {
-                const curPass = Number(ws.passScore) > 0 ? Number(ws.passScore) : 100;
-                const open = state.expandedWordSetId === ws.id;
-                return `
-                  <div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden">
-                    <div class="p-3 flex items-center justify-between gap-2">
-                      ${shelfCheck(ws)}<button type="button" onclick="state.expandedWordSetId = ${open ? 'null' : `'${escapeHtml(ws.id)}'`}; render();" class="min-w-0 flex-1 text-left">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                          <span class="px-2 py-0.5 rounded-md bg-[#FFE8D4] text-[#FF7014] text-[10px] font-extrabold">${escapeHtml(setLevelsLabel(ws))}</span>
-                          <span class="font-mono text-[10px] text-[#78675E] truncate">${escapeHtml(ws.id)}</span>
-                          <span class="font-mono text-[11px] font-bold text-[#2A221E]">· ${ws.words.length}단어 · 기준 ${curPass}점</span>
-                        </div>
-                        <div class="text-sm font-extrabold text-[#2A221E] mt-1 truncate">${escapeHtml(ws.title)}</div>
-                      </button>
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="startEditWordSet('${escapeHtml(ws.id)}')" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-xs font-bold text-[#2A221E]">수정</button>
-                        ${shelfBtn(ws)}
-                        <button type="button" aria-label="세트 삭제" onclick="deleteWordSet('${escapeHtml(ws.id)}')" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E] hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                      </div>
-                    </div>
-                    ${open ? `
-                      <div class="bg-white border-t border-[#F5DEC8] max-h-64 overflow-y-auto divide-y divide-[#FFF6EE]">
-                        ${ws.words.map((w, i) => `
-                          <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                            <div class="min-w-0"><span class="font-en font-extrabold text-[#2A221E]">${escapeHtml(w.word)}</span> <span class="text-[#78675E]">${escapeHtml(w.meaning)}</span>${w.pos ? ` <span class="text-[10px] text-[#FF7014] font-bold">${escapeHtml(w.pos)}</span>` : ''}</div>
-                            <button type="button" onclick="deleteWordFromSet('${escapeHtml(ws.id)}', ${i})" class="btn-tap p-1.5 rounded-lg text-[#78675E] hover:text-rose-600 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-                          </div>
-                        `).join('')}
-                      </div>
-                    ` : ''}
-                  </div>
-                `;
-              }).join('')}
-            </div>
           </div>
         </div>
       `;
@@ -13372,9 +13388,54 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const quickId = usedSets('sentence').some(x => x.id === state.quickSentenceSetId) ? state.quickSentenceSetId : (usedSets('sentence')[0] || { id: '' }).id;
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <form onsubmit="saveSentenceSetForm(event)" class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+        <div class="space-y-4">
+          <div class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문장 세트 (${teacherSets('sentence').filter(x => inSetScope(x)).length}개)</h3>
+              <button type="button" class="btn-tap mg-new" onclick="mgNew('sentence')">+ 새 세트</button>
+            </div>
+            ${setScopeBar()}
+            ${shelfBar('sentence')}
+            ${renderSetSortBar()}
+            <div class="mg-list">
+              ${shelfSets('sentence').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 문장 세트가 없어요.' : '쓰는 문장 세트가 없어요.'}</p>`}
+              ${sortSetsByPref(shelfSets('sentence')).map(ss => {
+                const open = state.expandedSentenceSetId === ss.id;
+                const pass = Number(ss.passScore) > 0 ? `기준 ${ss.passScore}점` : '기준 없음';
+                return `
+                  <div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden">
+                    <div class="p-3 flex items-center justify-between gap-2">
+                      ${shelfCheck(ss)}<button type="button" onclick="state.expandedSentenceSetId = ${open ? 'null' : `'${escapeHtml(ss.id)}'`}; render();" class="min-w-0 flex-1 text-left">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md bg-[#FFE8D4] text-[#FF7014] text-[10px] font-extrabold">${escapeHtml(setLevelsLabel(ss))}</span>
+                          <span class="font-mono text-[10px] text-[#78675E] truncate">${escapeHtml(ss.id)}</span>
+                          <span class="font-mono text-[11px] font-bold text-[#2A221E]">· ${ss.sentences.length}문장 · ${pass}</span>
+                        </div>
+                        <div class="text-sm font-extrabold text-[#2A221E] mt-1 truncate">${escapeHtml(ss.title)}</div>
+                      </button>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="startEditSentenceSet('${escapeHtml(ss.id)}')" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-xs font-bold text-[#2A221E]">수정</button>
+                        ${shelfBtn(ss)}
+                        <button type="button" aria-label="세트 삭제" onclick="deleteSentenceSet('${escapeHtml(ss.id)}')" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E] hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      </div>
+                    </div>
+                    ${open ? `
+                      <div class="bg-white border-t border-[#F5DEC8] max-h-64 overflow-y-auto divide-y divide-[#FFF6EE]">
+                        ${ss.sentences.map((x, i) => `
+                          <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                            <div class="min-w-0"><div class="font-en font-extrabold text-[#2A221E] break-words">${escapeHtml(x.sentence)}</div><div class="text-[#78675E] break-words">${escapeHtml(x.translation)}</div></div>
+                            <button type="button" onclick="deleteSentenceFromSet('${escapeHtml(ss.id)}', ${i})" class="btn-tap p-1.5 rounded-lg text-[#78675E] hover:text-rose-600 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            <form id="mg-form" onsubmit="saveSentenceSetForm(event)" class="bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-extrabold text-[#2A221E]">${editing ? '문장 세트 수정' : '새 문장 세트 추가'}</h3>
                 ${editing ? `<button type="button" onclick="cancelEditSentenceSet()" class="text-xs font-bold text-[#78675E] underline">수정 취소</button>` : ''}
@@ -13419,50 +13480,6 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                 <textarea id="qs-sentences" rows="4" placeholder="한 줄에 하나: 영어 문장 | 한글 해석" class="w-full p-3 rounded-2xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs focus:outline-none focus:border-[#FF8A3D]"></textarea>
               <button type="submit" class="btn-tap w-full py-2.5 rounded-xl bg-[#2A221E] text-white text-xs font-extrabold">문장 추가</button>
             </form>
-          </div>
-
-          <div class="lg:col-span-7 bg-white rounded-[22px] p-4 sm:p-5 border border-[#F5DEC8] shadow-card space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-[#2A221E]">등록된 문장 세트 (${teacherSets('sentence').filter(x => inSetScope(x)).length}개)</h3>
-            </div>
-            ${setScopeBar()}
-            ${shelfBar('sentence')}
-            ${renderSetSortBar()}
-            <div class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
-              ${shelfSets('sentence').length ? '' : `<p class="py-6 text-center text-xs text-[#78675E]">${shelfHidden() ? '숨긴 문장 세트가 없어요.' : '쓰는 문장 세트가 없어요.'}</p>`}
-              ${sortSetsByPref(shelfSets('sentence')).map(ss => {
-                const open = state.expandedSentenceSetId === ss.id;
-                const pass = Number(ss.passScore) > 0 ? `기준 ${ss.passScore}점` : '기준 없음';
-                return `
-                  <div class="rounded-[16px] bg-[#FFF6EE] border border-[#F5DEC8] overflow-hidden">
-                    <div class="p-3 flex items-center justify-between gap-2">
-                      ${shelfCheck(ss)}<button type="button" onclick="state.expandedSentenceSetId = ${open ? 'null' : `'${escapeHtml(ss.id)}'`}; render();" class="min-w-0 flex-1 text-left">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                          <span class="px-2 py-0.5 rounded-md bg-[#FFE8D4] text-[#FF7014] text-[10px] font-extrabold">${escapeHtml(setLevelsLabel(ss))}</span>
-                          <span class="font-mono text-[10px] text-[#78675E] truncate">${escapeHtml(ss.id)}</span>
-                          <span class="font-mono text-[11px] font-bold text-[#2A221E]">· ${ss.sentences.length}문장 · ${pass}</span>
-                        </div>
-                        <div class="text-sm font-extrabold text-[#2A221E] mt-1 truncate">${escapeHtml(ss.title)}</div>
-                      </button>
-                      <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="startEditSentenceSet('${escapeHtml(ss.id)}')" class="btn-tap px-2.5 py-1.5 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-xs font-bold text-[#2A221E]">수정</button>
-                        ${shelfBtn(ss)}
-                        <button type="button" aria-label="세트 삭제" onclick="deleteSentenceSet('${escapeHtml(ss.id)}')" class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] text-[#78675E] hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                      </div>
-                    </div>
-                    ${open ? `
-                      <div class="bg-white border-t border-[#F5DEC8] max-h-64 overflow-y-auto divide-y divide-[#FFF6EE]">
-                        ${ss.sentences.map((x, i) => `
-                          <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
-                            <div class="min-w-0"><div class="font-en font-extrabold text-[#2A221E] break-words">${escapeHtml(x.sentence)}</div><div class="text-[#78675E] break-words">${escapeHtml(x.translation)}</div></div>
-                            <button type="button" onclick="deleteSentenceFromSet('${escapeHtml(ss.id)}', ${i})" class="btn-tap p-1.5 rounded-lg text-[#78675E] hover:text-rose-600 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-                          </div>
-                        `).join('')}
-                      </div>
-                    ` : ''}
-                  </div>`;
-              }).join('')}
-            </div>
           </div>
         </div>
       `;
@@ -13690,11 +13707,13 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       state.teacherTab = 'sentences';
       state.sentSub = 'manage';
       render();
+      mgLand();
     }
 
     function cancelEditSentenceSet() {
       state.editingSentenceSetId = null;
       render();
+      homeLand();
     }
 
     async function saveSentenceSetForm(event) {
@@ -13755,6 +13774,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       await pushManagedSet('sentence', setId, base);
       await saveTeacherConfigToServer(true);
       render();
+      homeLand();
     }
 
     async function addSentencesToExistingSet(event) {
@@ -14072,7 +14092,10 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
         html = html.replace('flex-1 flex flex-col justify-between', 'flex-1 flex flex-col justify-between study-root');
       }
 
+      const mgBox = appEl.querySelector('.mg-list'), mgAt = mgBox ? [state.teacherTab, mgBox.scrollTop] : null;
       appEl.innerHTML = html;
+      if (mgAt && mgAt[1] && mgAt[0] === state._mgTab) { const b = appEl.querySelector('.mg-list'); if (b) b.scrollTop = mgAt[1]; }
+      state._mgTab = state.teacherTab;
       document.body.setAttribute('data-screen', state.screen);
       document.body.setAttribute('data-study', STUDY_SCREENS.includes(state.screen) ? '1' : '0');
       setRefreshSpinner(_appRefreshing);
@@ -14203,7 +14226,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.5';
+    const APP_BUILD = '2027-01-02.6';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
