@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.19" />
+  <meta name="app-build" content="2027-01-02.20" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -4590,7 +4590,7 @@ window.FB = (function () {
           <div class="th-g">
             <article class="th-c th-prog">${homeProgHtml()}</article>
             <article class="th-c is-big" id="th-status">${homeStatusHtml()}</article>
-            <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">배정된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-sub')}</div></article>
+            <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">배정된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-main is-unit')}</div></article>
             <article class="th-c">${homeHeadHtml('exam', '시험', '시작부터 채점까지')}<p class="th-info" id="th-last-exam">${homeLastHtml('exam')}</p>${family ? '' : `<div class="th-act">${homeBtn('단어시험', 'exam', 'th-main')}${homeBtn('단원평가', 'unit', 'th-main is-unit')}</div>`}</article>
             <article class="th-c">${homeHeadHtml('battle', '퀴즈 대결', '반 전체가 함께 겨뤄요')}<p class="th-info" id="th-last-battle">${homeLastHtml('battle')}</p><div class="th-act">${homeBtn('대결 준비', 'battle', 'th-main')}${homeBtn('지난 결과', 'battleR', 'th-sub')}</div></article>
           </div></section>
@@ -14645,7 +14645,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.19';
+    const APP_BUILD = '2027-01-02.20';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
