@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.3" />
+  <meta name="app-build" content="2027-01-02.4" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -981,6 +981,7 @@
 
     body:has(> .ex-bg[style*="display: flex"]) { background: #FFF6EE; }
     body:has(> .ex-bg[style*="display: flex"]) #app { visibility: hidden; }
+    body:has(#app .gm-foot) #install-btn { display: none !important; }
 </style>
 </head>
 <body>
@@ -9784,6 +9785,671 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["민호는 안에서 잘 텐트를 가져올 것이다.", "Minho, will, bring, a tent, sleep in", "Minho will bring a tent to sleep in."]
           ] }
       ]
+    }, {
+      id: 'gram-2-2', title: '2학년 2과 문법', grade: '2학년', points: [
+        { k: '22a', name: '접속사 if (만약 ~하면)', form: 'If + 주어 + 현재형, 주어 + will/can + 동사원형', tip: '‘만약 ~하면’이라는 조건을 말해요. if 뒤에서는 미래의 일도 현재형으로 써요.',
+          learn: [
+            ["ex", "이 스트레칭을 *하면*\n몸이 나아질 거예요", "거북목에 좋은 스트레칭을 소개하는 말이에요.", [["*If you do* this set of stretches, you'll feel better.", "만약 이 스트레칭 세트를 한다면, 당신은 더 나아질 것이다."]], "if는 *‘만약 ~하면’*이라는 조건을 나타내요."],
+            ["ex", "if가 있는 덩어리는\n*앞뒤 어디든* 와요", "앞에 올 때만 쉼표를 찍어요.", [["*If you need me*, I will help you.", "네가 나를 필요로 하면 내가 도와줄게."], ["I will help you *if you need me*.", "뜻은 똑같아요. 쉼표는 없어요."]]],
+            ["rule", "if 뒤에는 *현재형*", "미래의 일이라도 if 뒤에는 will을 쓰지 않아요.", [["if 뒤", "*현재형*", "If it *rains* tomorrow, ..."], ["쉼표 다음", "*will* + 동사원형", "... we *will* not go on a picnic."], ["쉼표 다음", "*can* + 동사원형", "... we *can* go to the beach."], ["늘 그런 사실", "*현재형*", "If you mix blue and yellow, you *get* green."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["if 뒤에는 will을 쓰지 않아요.", "If he *comes* late, I will wait.", "If he *will come* late, I will wait."], ["주어에 맞는 현재형을 써요.", "If she *wins*, she will have a party.", "If she *win*, she will have a party."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "내일 비가 오면 나는 집에 있을 거예요.", "If it ___ tomorrow, I will stay home.", "rains", "will rain", "내일 일이지만 if 뒤에는 현재형 rains를 써요."]
+          ],
+          pick: [
+            ["If you ___ this set of stretches, you'll feel better.", "do", "will do", "did", "if 뒤에서는 미래의 일도 현재형으로 써요."],
+            ["If you ___ blue and yellow, you get green.", "mix", "will mix", "mixed", "늘 그런 사실을 말할 때는 if 뒤와 쉼표 다음 모두 현재형을 써요."],
+            ["___ you want to get strong, come to World Gym!", "If", "But", "Or", "‘만약 튼튼해지고 싶다면’이라는 조건이므로 If를 써요."],
+            ["If it rains tomorrow, we ___ on a picnic.", "will not go", "didn't go", "not go", "앞으로의 일이므로 쉼표 다음에는 will not + 동사원형을 써요."],
+            ["If you don't drink enough water, you ___ tired.", "can feel", "feeling", "felt", "‘피곤할 수 있다’이므로 can + 동사원형을 써요."],
+            ["You should take a rest ___ you feel tired now.", "if", "but", "or", "‘지금 피곤하면’이라는 조건이므로 if를 써요. if 덩어리는 뒤에 와도 돼요."],
+            ["If he ___ late, we will start without him.", "comes", "will come", "come", "if 뒤에는 현재형을 쓰고, 주어가 he이므로 comes가 돼요."],
+            ["If you freeze water, it ___ ice.", "becomes", "became", "becoming", "물이 어는 것은 늘 그런 사실이므로 현재형 becomes를 써요."],
+            ["If you press the button, ___.", "the light will turn on", "the light turned on", "the light turning on", "버튼을 누르면 일어날 일이므로 will + 동사원형을 써요."],
+            ["___ you don't eat now, you will get hungry soon.", "If", "Unless", "So", "unless에는 이미 ‘~하지 않으면’이라는 뜻이 있어서 don't와 함께 쓰지 않아요."],
+            ["___", "If she wins, she will have a party.", "If she will win, she will have a party.", "If she win, she will have a party.", "if 뒤에는 will을 쓰지 않고, 주어 she에 맞게 wins를 써요."],
+            ["___", "If we save money, we can buy that book.", "If we will save money, we can buy that book.", "If we save money, we can bought that book.", "if 뒤에는 현재형, can 뒤에는 동사원형을 써요."]
+          ],
+          drill: [
+            ["만약 이 스트레칭 세트를 한다면, 당신은 더 나아질 것이다.", "If you do this set of stretches, you'll feel better.", "will, felt"],
+            ["네가 식물에 물을 주면 그것들은 잘 자랄 것이다.", "If you water the plants, they will grow well.", "waters, grew"],
+            ["그것들을 따라 하면 너는 운동이 재미있다는 걸 알게 될 거야.", "If you follow them, you'll find exercise fun.", "followed, found"],
+            ["튼튼해지고 싶다면 World Gym으로 오세요!", "If you want to get strong, come to World Gym!", "wants, coming"],
+            ["내일 날씨가 맑으면 우리는 해변에 갈 수 있다.", "If it is sunny tomorrow, we can go to the beach.", "was, went"],
+            ["네가 나를 필요로 하면 내가 너를 도와줄게.", "If you need me, I will help you.", "needed, helped"],
+            ["재킷을 입지 않으면 너는 오늘 밤 추울 것이다.", "If you don't wear a jacket, you will feel cold tonight.", "didn't, felt"],
+            ["내일 폭풍이 오면 그 행사는 취소될 것이다.", "If there is a storm tomorrow, the event will be canceled.", "was, were"],
+            ["우리는 서두르면 그 버스를 탈 것이다.", "We will catch the bus if we hurry.", "hurried, caught"],
+            ["그녀가 창문을 열면 상쾌한 공기가 들어올 것이다.", "If she opens the window, fresh air will come in.", "opened, came"],
+            ["George가 커피를 마시면 그는 깨어 있을 것이다.", "If George drinks coffee, he will stay awake.", "drink, stayed"],
+            ["내일 비가 오면 나는 우산을 살 것이다.", "I will buy an umbrella if it rains tomorrow.", "rained, bought"]
+          ],
+          write: [
+            ["네가 열심히 공부하면 너는 그 시험에 합격할 것이다.", "if, study, hard, pass, the test", "If you study hard, you will pass the test.", "You will pass the test if you study hard."],
+            ["네가 아침을 먹지 않으면 너는 배가 고플 것이다.", "if, not, eat, breakfast, hungry", "If you don't eat breakfast, you will be hungry.", "You will be hungry if you don't eat breakfast."],
+            ["눈이 오면 우리는 눈사람을 만들 것이다.", "if, it, snow, make, a snowman", "If it snows, we will make a snowman.", "We will make a snowman if it snows."],
+            ["네가 서두르면 그 기차를 탈 수 있다.", "if, hurry, can, catch, the train", "If you hurry, you can catch the train.", "You can catch the train if you hurry."],
+            ["내일 추우면 우리는 뜨거운 차를 마실 것이다.", "if, it, cold, tomorrow, drink, hot tea", "If it is cold tomorrow, we will drink hot tea.", "We will drink hot tea if it is cold tomorrow."],
+            ["그들이 우리를 방문하면 우리는 저녁을 요리할 것이다.", "if, visit, cook, dinner", "If they visit us, we will cook dinner.", "We will cook dinner if they visit us."],
+            ["내가 내 지갑을 찾으면 내가 돈을 낼 것이다.", "if, find, my wallet, pay", "If I find my wallet, I will pay.", "I will pay if I find my wallet."],
+            ["우리가 지금 집에 가면 우리는 좀 쉴 것이다.", "if, go home, now, get some rest", "If we go home now, we will get some rest.", "We will get some rest if we go home now."]
+          ] },
+        { k: '22b', name: 'make·let·have + 사람 + 동사원형', form: 'make/let/have + 목적어 + 동사원형', tip: '‘~가 …하게 하다’라는 뜻이에요. 뒤에는 동사원형을 써요. help 뒤에는 동사원형과 to부정사를 둘 다 쓸 수 있어요.',
+          learn: [
+            ["ex", "어지럽게\n*만들 수 있어요*", "침대 스트레칭을 너무 오래 하면 안 되는 이유예요.", [["It can *make you feel* dizzy.", "그것은 당신이 어지러움을 느끼게 만들 수 있다."]], "‘make + 누구 + 동사원형’은 *‘누가 ~하게 만들다’*라는 뜻이에요."],
+            ["rule", "이런 동사가\n*같은 모양*을 써요", "누구에게 시키거나 허락할 때 쓰는 동사들이에요.", [["make", "*~하게 만들다*", "The joke made me *laugh*."], ["let", "*~하게 허락하다*", "Please let me *borrow* your book."], ["have", "*~하게 하다*", "Mom had me *clean* my room."], ["help", "*~하게 돕다*", "My sister helped me *(to) finish* it."]]],
+            ["ex", "순서는\n*동사 + 누구 + 동사원형*", "‘누구’ 자리에는 me, him, us 같은 목적격이 와요.", [["I let *my dog* sleep on my bed.", "나는 내 개가 내 침대에서 자게 한다."], ["Mom makes *my sister* water the plants.", "엄마는 언니가 식물에 물을 주게 하신다."], ["Can you help *me* carry this heavy box?", "내가 이 무거운 상자를 옮기는 것을 도와줄래?"]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["make, let, have 뒤에는 to를 쓰지 않아요.", "The storm made us *stay* at home.", "The storm made us *to stay* at home."], ["주어가 무엇이든 동사원형이에요.", "Mom makes my sister *water* the plants.", "Mom makes my sister *waters* the plants."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "당신의 책을 일주일 동안 빌리게 해 주세요.", "Please let me ___ your book for a week.", "borrow", "to borrow", "let + 목적어 뒤에는 to 없이 동사원형을 써요."]
+          ],
+          pick: [
+            ["It can make you ___ dizzy.", "feel", "to feel", "feeling", "make + 목적어 뒤에는 동사원형을 써요."],
+            ["Please let me ___ your book for a week.", "borrow", "to borrow", "borrowing", "let + 목적어 뒤에는 동사원형을 써요."],
+            ["Can you help me ___ this heavy box?", "carry", "carrying", "carried", "help + 목적어 뒤에는 동사원형이나 to부정사를 써요."],
+            ["I let my dog ___ on my bed.", "sleep", "sleeps", "to sleep", "my dog 뒤라도 let 문장에서는 동사원형을 써요."],
+            ["Mom makes my sister ___ the plants.", "water", "waters", "to water", "make + 목적어 뒤에는 -s를 붙이지 않은 동사원형을 써요. 여기서 water는 ‘물을 주다’예요."],
+            ["Let your head ___ off the bed.", "hang", "hangs", "to hang", "let + 목적어 뒤에는 동사원형을 써요."],
+            ["The teacher had ___ write my name.", "me", "my", "I", "have 뒤 ‘누구’ 자리에는 목적격 me를 써요."],
+            ["Exercising will also help you ___ stress.", "reduce", "reducing", "reduces", "help + 목적어 뒤에는 동사원형이나 to부정사를 써요."],
+            ["This medicine will help you ___ better.", "to sleep", "sleeping", "slept", "help 뒤에는 to부정사도 쓸 수 있어요."],
+            ["The heavy snow makes people ___ indoors.", "stay", "stays", "staying", "make + 목적어 뒤에는 동사원형을 써요."],
+            ["___", "The storm made us stay at home.", "The storm made us to stay at home.", "The storm made us staying at home.", "made + 목적어 뒤에는 to나 -ing 없이 동사원형을 써요."],
+            ["___", "My teacher let me ask a question.", "My teacher let I ask a question.", "My teacher let me to ask a question.", "let 뒤에는 목적격 me와 동사원형 ask를 써요."]
+          ],
+          drill: [
+            ["그것은 당신이 어지러움을 느끼게 만들 수 있다.", "It can make you feel dizzy.", "to, feeling"],
+            ["제가 당신의 책을 일주일 동안 빌리게 해 주세요.", "Please let me borrow your book for a week.", "to, borrowing"],
+            ["그것은 내 기분을 아주 좋게 만든다.", "It makes me feel great.", "to, feels"],
+            ["내 남동생은 할머니가 점심을 요리하시는 것을 돕는다.", "My brother helps Grandma cook lunch.", "cooks, cooking"],
+            ["나는 내 개가 내 침대에서 자게 한다.", "I let my dog sleep on my bed.", "to, sleeps"],
+            ["엄마는 내가 내 방을 청소하게 하셨다.", "Mom had me clean my room.", "to, cleaned"],
+            ["그 재미있는 영상은 나를 웃게 만들었다.", "The funny video made me laugh.", "to, laughed"],
+            ["선생님은 우리가 스스로 주제를 고르게 해 주셨다.", "The teacher let us choose our own topics.", "to, choosing"],
+            ["나는 형이 내 가방을 들게 했다.", "I had my brother carry my bag.", "to, carried"],
+            ["이 앱은 학생들이 영어를 공부하도록 돕는다.", "This app helps students study English.", "studies, studying"],
+            ["그녀는 그녀의 개가 공원에서 뛰게 했다.", "She let her dog run in the park.", "to, runs"],
+            ["그 영화는 내가 나의 미래에 대해 생각하게 만들었다.", "The movie made me think about my future.", "to, thought"]
+          ],
+          write: [
+            ["나는 내 남동생이 내 스마트폰을 쓰게 해 준다.", "let, my brother, use, my smartphone", "I let my brother use my smartphone."],
+            ["언니는 내가 숙제를 끝내도록 도와주었다.", "my sister, help, finish, my homework", "My sister helped me finish my homework.", "My sister helped me to finish my homework."],
+            ["그 농담은 나를 웃게 만들었다.", "the joke, make, laugh", "The joke made me laugh."],
+            ["할머니는 내가 저녁 식사 후에 케이크를 먹게 해 주셨다.", "Grandma, let, eat cake, after dinner", "Grandma let me eat cake after dinner.", "My grandma let me eat cake after dinner."],
+            ["코치는 그들이 5분 동안 뛰게 했다.", "the coach, have, run, for five minutes", "The coach had them run for five minutes.", "The coach had them run for 5 minutes."],
+            ["그 영화는 나를 울게 만들었다.", "the movie, make, cry", "The movie made me cry."],
+            ["그녀는 내가 그 상자들을 나르는 것을 도와주었다.", "help, carry, the boxes", "She helped me carry the boxes.", "She helped me to carry the boxes."],
+            ["그 남자는 우리가 수영장에서 수영하게 해 주었다.", "the man, let, swim, in the pool", "The man let us swim in the pool."]
+          ] }
+      ]
+    }, {
+      id: 'gram-2-3', title: '2학년 3과 문법', grade: '2학년', points: [
+        { k: '23a', name: '주격 관계대명사 (~하는)', form: '사람 + who/that + 동사 · 사물, 동물 + which/that + 동사', tip: '앞에 있는 명사를 뒤에서 꾸며 ‘~하는 …’이라는 뜻을 만들어요.',
+          learn: [
+            ["ex", "규칙을 *어기는*\n사람들", "깨끗한 도시 싱가포르의 규칙이에요.", [["People *who break the rules* must pay a fine.", "규칙을 어기는 사람들은 벌금을 내야 한다."]], "who break the rules가 앞의 people을 꾸며 *‘~하는 사람들’*이 됐어요."],
+            ["rule", "앞말이 *사람*인지\n*사물*인지 보세요", "that은 어디에나 쓸 수 있어요.", [["사람", "*who* / that", "a friend *who* is from Canada"], ["사물", "*which* / that", "a house *which* has a pool"], ["동물", "*which* / that", "a puppy *which* likes to play with balls"]]],
+            ["ex", "두 문장을\n*하나로* 이어요", "겹치는 말을 who나 which로 바꿔요.", [["I have a friend. *The friend* lives in Ulsan.", "나는 친구가 있다. 그 친구는 울산에 산다."], ["I have a friend *who* lives in Ulsan.", "나는 울산에 사는 친구가 있다."]], "*The friend* 자리에 *who*가 들어갔어요. 그래서 who 바로 뒤에 동사가 와요."],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["who, which 뒤에 주어를 또 쓰지 않아요.", "hall 3 that *has* the masks", "hall 3 that *it has* the masks"], ["동사는 앞에 있는 명사에 맞춰요.", "a cat which *has* blue eyes", "a cat which *have* blue eyes"]]],
+            ["quiz", "바로 *확인*해 볼까요?", "나는 수영장이 있는 집을 찾고 있어요.", "I'm looking for a house ___ has a pool.", "which", "who", "a house는 사물이므로 which나 that을 써요."]
+          ],
+          pick: [
+            ["Sam has a friend ___ is from Canada.", "who", "which", "he", "a friend는 사람이므로 who나 that을 써요."],
+            ["There are rules ___ don't allow certain things.", "that", "who", "they", "rules는 사물이므로 which나 that을 써요."],
+            ["I'm looking for a house ___ has a pool.", "which", "who", "it", "a house는 사물이므로 which나 that을 써요."],
+            ["People who ___ the rules must pay a fine.", "break", "breaks", "breaking", "who 뒤의 동사는 앞의 people(여러 명)에 맞춰 break를 써요."],
+            ["They need a friend ___ can be with them.", "that", "which", "they", "a friend는 사람처럼 말하고 있으므로 who나 that을 써요."],
+            ["I'd like to visit hall 3 that ___ the masks.", "has", "have", "it has", "that이 주어 역할을 하므로 it을 또 쓰지 않고, hall 3에 맞춰 has를 써요."],
+            ["Those who ___ dogs must take them outside for exercise.", "have", "has", "having", "those who는 ‘~하는 사람들’이므로 have를 써요."],
+            ["Yumi has a puppy ___ likes to play with balls.", "which", "who", "it", "a puppy는 동물이므로 which나 that을 써요."],
+            ["You may know Florence Nightingale as a nurse ___ helped sick people.", "who", "which", "she", "a nurse는 사람이므로 who나 that을 써요."],
+            ["I know all the players that ___ the game.", "won", "they won", "winning", "that이 주어 역할을 하므로 they 없이 바로 동사 won을 써요."],
+            ["___", "She has a cat which has blue eyes.", "She has a cat which have blue eyes.", "She has a cat which it has blue eyes.", "which 뒤에는 주어를 또 쓰지 않고, a cat에 맞춰 has를 써요."],
+            ["___", "The boy who is wearing a red cap is my brother.", "The boy which is wearing a red cap is my brother.", "The boy who wearing a red cap is my brother.", "the boy는 사람이므로 who를 쓰고, who 뒤에는 is wearing처럼 동사가 필요해요."]
+          ],
+          drill: [
+            ["특정한 것들을 허용하지 않는 규칙들이 있다.", "There are rules that don't allow certain things.", "who, they"],
+            ["Sam은 캐나다에서 온 친구가 있다.", "Sam has a friend who is from Canada.", "which, he"],
+            ["나는 수영장이 있는 집을 찾고 있다.", "I'm looking for a house which has a pool.", "who, it"],
+            ["그들은 함께 있을 수 있는 친구가 필요하다.", "They need a friend that can be with them.", "which, he"],
+            ["규칙을 어기는 사람들은 벌금을 내야 한다.", "People who break the rules must pay a fine.", "which, breaks"],
+            ["나는 가면이 있는 3번 전시관에 가 보고 싶어.", "I'd like to visit hall 3 that has the masks.", "who, have"],
+            ["거대한 벽화가 있는 공원에 가자.", "Let's go to the park that has the giant wall painting.", "who, have"],
+            ["유미는 책 읽는 것을 아주 좋아하는 오빠가 있다.", "Yumi has a brother who loves reading books.", "which, love"],
+            ["나는 울산에 사는 친구가 있다.", "I have a friend who lives in Ulsan.", "which, live"],
+            ["이것은 상을 받은 차이다.", "This is the car which won the award.", "who, it"],
+            ["그는 매일 버스를 운전하는 운전사이다.", "He is a driver who drives a bus every day.", "which, drive"],
+            ["나는 다섯 개의 언어를 말할 수 있는 소녀를 만났다.", "I met a girl who can speak five languages.", "which, she"]
+          ],
+          write: [
+            ["그는 내 목숨을 구한 의사이다.", "a doctor, save, my life", "He is a doctor who saved my life.", "He is a doctor that saved my life.", "He is the doctor who saved my life.", "He is the doctor that saved my life."],
+            ["유미는 음악 듣는 것을 즐기는 친구가 있다.", "Yumi, a friend, enjoy, listening to music", "Yumi has a friend who enjoys listening to music.", "Yumi has a friend that enjoys listening to music."],
+            ["나는 피아노를 연주하고 있는 소년을 안다.", "know, the boy, play, the piano", "I know the boy who is playing the piano.", "I know the boy that is playing the piano.", "I know a boy who is playing the piano.", "I know a boy that is playing the piano."],
+            ["그는 음악을 가르치는 선생님이다.", "a teacher, teach, music", "He is a teacher who teaches music.", "He is a teacher that teaches music."],
+            ["나는 잘 달리는 개가 있다.", "have, a dog, run, well", "I have a dog which runs well.", "I have a dog that runs well.", "I have a dog who runs well."],
+            ["이것은 아주 인기 있는 책이다.", "the book, very popular", "This is the book which is very popular.", "This is the book that is very popular.", "This is a book which is very popular.", "This is a book that is very popular."],
+            ["탁자 위에 있는 그 책은 내 것이다.", "the book, on the table, mine", "The book which is on the table is mine.", "The book that is on the table is mine."],
+            ["그는 나를 도와준 남자이다.", "the man, help", "He is the man who helped me.", "He is the man that helped me.", "He is a man who helped me.", "He is a man that helped me."]
+          ] },
+        { k: '23b', name: '의문사 + to부정사', form: 'how/what/where/when + to + 동사원형', tip: '‘어떻게, 무엇을, 어디에서, 언제 ~할지’라는 뜻이에요.',
+          learn: [
+            ["ex", "*어떻게 행동할지*\n알아야 해요", "나라마다 규칙이 다르니까요.", [["We need to know *how to act* in different countries.", "우리는 다른 나라에서 어떻게 행동해야 할지 알아야 한다."]], "‘의문사 + to + 동사원형’이 *‘~할지’*라는 한 덩어리가 됐어요."],
+            ["rule", "의문사에 따라\n*뜻*이 달라져요", "뒤는 모두 to + 동사원형이에요.", [["how to use", "*어떻게* 사용할지", "‘사용하는 방법’이라고도 해요."], ["what to eat", "*무엇을* 먹을지"], ["where to go", "*어디로* 갈지"], ["when to start", "*언제* 시작할지"]]],
+            ["ex", "*should*로\n바꿔 쓸 수 있어요", "두 문장의 뜻은 같아요.", [["I don't know *where to go*.", "나는 어디로 가야 할지 모르겠다."], ["I don't know *where I should go*.", "나는 내가 어디로 가야 할지 모르겠다."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["의문사와 동사 사이에 to가 꼭 필요해요.", "I wonder how *to make* a mask.", "I wonder how *make* a mask."], ["순서는 의문사가 먼저예요.", "She told me *when to* arrive.", "She told me *to when* arrive."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "먼저 어디로 갈지 정하자.", "Let's decide where ___ first.", "to go", "going", "where 뒤에는 to + 동사원형을 써서 ‘어디로 갈지’를 나타내요."]
+          ],
+          pick: [
+            ["We need to know how ___ in different countries.", "to act", "act", "acting", "how + to + 동사원형은 ‘어떻게 ~할지’예요."],
+            ["They decided what ___ for the school festival.", "to do", "did", "doing", "what + to + 동사원형은 ‘무엇을 ~할지’예요."],
+            ["Can you tell me ___ to buy Jenny's concert ticket?", "where", "what", "who", "표를 ‘어디에서’ 사는지 묻고 있으므로 where를 써요."],
+            ["Suho is teaching his grandma ___ to use the kiosk.", "how", "what", "who", "키오스크를 ‘사용하는 방법’이므로 how를 써요."],
+            ["Pizza or pasta? Roy can't decide ___ to eat for lunch.", "what", "how", "why", "‘무엇을’ 먹을지 고민하고 있으므로 what을 써요."],
+            ["Yujun looks at the clock. He knows ___ to start his homework.", "when", "what", "who", "시계를 보고 ‘언제’ 시작할지 아는 것이므로 when을 써요."],
+            ["Let's decide where ___ first.", "to go", "going", "went", "where + to + 동사원형은 ‘어디로 ~할지’예요."],
+            ["I wonder how ___ a great mask like that.", "to make", "make", "made", "how와 동사원형 사이에 to가 필요해요."],
+            ["In Singapore, everyone knows where ___ away their trash.", "to throw", "throws", "throwing", "where + to + 동사원형은 ‘어디에 ~할지’예요."],
+            ["I don't know where I should go. = I don't know where ___.", "to go", "should go", "going", "‘의문사 + 주어 + should + 동사원형’은 ‘의문사 + to + 동사원형’으로 바꿀 수 있어요."],
+            ["___", "She told me when to arrive.", "She told me to when arrive.", "She told me when arrive.", "‘의문사 + to + 동사원형’ 순서로 써요."],
+            ["___", "He asked where to put his bag.", "He asked where put his bag.", "He asked where to puts his bag.", "where 뒤에는 to가 필요하고, to 뒤에는 동사원형이 와요."]
+          ],
+          drill: [
+            ["우리는 다른 나라에서 어떻게 행동해야 할지 알아야 한다.", "We need to know how to act in different countries.", "what, acting"],
+            ["그들은 학교 축제를 위해 무엇을 할지 결정했다.", "They decided what to do for the school festival.", "where, did"],
+            ["Jenny의 콘서트 표를 어디에서 사는지 말해 줄래?", "Can you tell me where to buy Jenny's concert ticket?", "what, buying"],
+            ["시연이는 방학에 어디로 갈지 확실하지 않다.", "Siyeon is not sure where to go on vacation.", "what, going"],
+            ["수호는 할머니께 키오스크 사용하는 법을 가르쳐 드리고 있다.", "Suho is teaching his grandma how to use the kiosk.", "what, uses"],
+            ["먼저 어디로 갈지 정하자.", "Let's decide where to go first.", "what, goes"],
+            ["저런 멋진 가면은 어떻게 만드는지 궁금해.", "I wonder how to make a great mask like that.", "what, making"],
+            ["나는 산호를 어떻게 도울지에 대해 생각해 왔다.", "I have thought about how to help corals.", "what, helped"],
+            ["나는 무엇을 먹어야 할지 모르겠다.", "I don't know what to eat.", "where, eating"],
+            ["선생님은 나에게 그 문제를 푸는 방법을 보여 주셨다.", "The teacher showed me how to solve the problem.", "what, solved"],
+            ["우리는 어디에서 기다려야 할지 몰랐다.", "We didn't know where to wait.", "what, waiting"],
+            ["그녀는 언제 시작해야 할지 모른다.", "She doesn't know when to start.", "where, starts"]
+          ],
+          write: [
+            ["유준이는 언제 숙제를 시작해야 할지 안다.", "Yujun, know, start, his homework", "Yujun knows when to start his homework.", "Yujun knows when he should start his homework."],
+            ["Roy는 점심으로 무엇을 먹을지 결정하지 못한다.", "Roy, can't, decide, eat, for lunch", "Roy can't decide what to eat for lunch.", "Roy can't decide what he should eat for lunch."],
+            ["나는 무엇을 해야 할지 모르겠다.", "don't, know, do", "I don't know what to do.", "I don't know what I should do."],
+            ["우리는 그 표를 어디에서 사야 할지 모른다.", "don't, know, buy, the tickets", "We don't know where to buy the tickets.", "We don't know where to buy the ticket.", "We don't know where we should buy the tickets.", "We don't know where we should buy the ticket."],
+            ["우리는 김치 만드는 법을 배웠다.", "learn, make, kimchi", "We learned how to make kimchi."],
+            ["어디로 가야 할지 나에게 말해 줘.", "tell, go", "Tell me where to go.", "Tell me where I should go.", "Please tell me where to go.", "Please tell me where I should go."],
+            ["그는 언제 전화할지 결정하지 못했다.", "couldn't, decide, call", "He couldn't decide when to call.", "He couldn't decide when he should call."],
+            ["안내인은 우리에게 그 카메라를 사용하는 법을 보여 주었다.", "the guide, show, use, the camera", "The guide showed us how to use the camera."]
+          ] }
+      ]
+    }, {
+      id: 'gram-2-4', title: '2학년 4과 문법', grade: '2학년', points: [
+        { k: '24a', name: '비교급 강조 (훨씬 더)', form: 'much/even/still/far/a lot + 비교급 + than', tip: '비교급 앞에 much, even, still, far, a lot을 쓰면 ‘훨씬 더 ~한’이라는 뜻이 돼요. very는 쓸 수 없어요.',
+          learn: [
+            ["ex", "생각보다 *훨씬 더*\n나빴어요", "나이팅게일이 본 전쟁터의 병원이에요.", [["The hospital was *much worse* than she thought.", "병원은 그녀가 생각했던 것보다 훨씬 더 형편없었다."]], "비교급 worse 앞에 much가 와서 *‘훨씬 더’*라고 강조했어요."],
+            ["rule", "‘훨씬’을 나타내는\n*다섯 가지* 말", "모두 비교급 바로 앞에 써요.", [["much", "*much* worse"], ["far", "*far* slower"], ["even", "*even* more interesting"], ["still", "*still* older"], ["a lot", "*a lot* smaller"]]],
+            ["rule", "비교급,\n*기억나나요?*", "1학년 때 배운 비교급을 떠올려 보세요.", [["fast", "fast*er*", "보통은 -er"], ["heavy", "heav*ier*", "y를 i로 바꾸고 -er"], ["big", "big*ger*", "끝 글자를 한 번 더 쓰고 -er"], ["expensive", "*more* expensive", "긴 말은 앞에 more"], ["good · bad", "*better* · *worse*", "모양이 완전히 바뀜"]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["비교급 앞에는 very를 쓰지 않아요.", "This car is *much* cheaper.", "This car is *very* cheaper."], ["강조하는 말 뒤에는 비교급을 써요.", "much *cheaper* than that car", "much *cheap* than that car"]]],
+            ["quiz", "바로 *확인*해 볼까요?", "내년 축제는 훨씬 더 좋을 거예요.", "Next year's festival will be ___ better.", "even", "very", "비교급 better 앞에는 very를 쓸 수 없고, even이나 much를 써요."]
+          ],
+          pick: [
+            ["The hospital was ___ worse than she thought.", "much", "very", "many", "비교급 worse 앞에서 ‘훨씬’은 much예요. very는 비교급 앞에 쓸 수 없어요."],
+            ["Buses run far ___ than trains.", "slower", "slow", "slowest", "than이 있으므로 비교급 slower를 써요."],
+            ["This movie is even ___ than that one.", "more interesting", "interesting", "most interesting", "than이 있으므로 비교급을 써요. interesting은 앞에 more를 써요."],
+            ["Next year's festival will be ___ better.", "even", "very", "more", "better는 이미 비교급이라 more를 또 쓰지 않아요. 강조할 때는 even을 써요."],
+            ["The elephant is a lot ___ than the mouse.", "heavier", "heavy", "heaviest", "a lot 뒤에는 비교급이 와요. heavy는 y를 i로 바꾸고 -er을 붙여요."],
+            ["The white shirt is $8, and the black shirt is $90. The white shirt is much ___ than the black shirt.", "cheaper", "more expensive", "cheapest", "8달러인 하얀 셔츠가 훨씬 더 싸요."],
+            ["The cheetah runs much ___ than the turtle.", "faster", "slower", "fast", "치타가 거북이보다 훨씬 더 빨라요."],
+            ["Thanks to the rose diagram, hospitals became ___ cleaner and safer.", "much", "very", "too", "비교급 cleaner를 강조할 수 있는 말은 much예요."],
+            ["Health is even ___ important than money.", "more", "much", "most", "important의 비교급은 more important예요."],
+            ["He plays soccer ___ better than me.", "a lot", "very", "so", "비교급 better 앞에는 a lot을 써서 ‘훨씬’을 나타내요."],
+            ["___", "This blue car is much cheaper than that yellow car.", "This blue car is very cheaper than that yellow car.", "This blue car is much cheap than that yellow car.", "very는 비교급 앞에 쓸 수 없고, much 뒤에는 비교급을 써요."],
+            ["___", "The chair is a lot smaller than the sofa.", "The chair is smaller a lot than the sofa.", "The chair is a lot small than the sofa.", "강조하는 말은 비교급 바로 앞에 와요."]
+          ],
+          drill: [
+            ["병원은 그녀가 생각했던 것보다 훨씬 더 형편없었다.", "The hospital was much worse than she thought.", "very, bad"],
+            ["버스는 기차보다 훨씬 더 느리게 달린다.", "Buses run far slower than trains.", "very, slow"],
+            ["이 영화는 저것보다 훨씬 더 재미있다.", "This movie is even more interesting than that one.", "very, most"],
+            ["그 소파는 그 의자보다 훨씬 더 크다.", "The sofa is much bigger than the chair.", "very, big"],
+            ["치타는 거북이보다 훨씬 더 빨리 달린다.", "The cheetah runs much faster than the turtle.", "very, fast"],
+            ["검은 셔츠는 하얀 셔츠보다 훨씬 더 비싸다.", "The black shirt is even more expensive than the white shirt.", "very, most"],
+            ["내년 축제는 훨씬 더 좋을 것이다.", "Next year's festival will be even better.", "very, good"],
+            ["그녀는 병원을 훨씬 더 깨끗하고 더 안전하게 만들어 달라고 영국에 요청했다.", "She asked England to make the hospital much cleaner and safer.", "very, clean"],
+            ["내년에는 음식이 훨씬 더 많이 있기를 바란다.", "I hope there will be much more food next year.", "very, many"],
+            ["에베레스트산은 한라산보다 훨씬 더 높다.", "Mt. Everest is even higher than Mt. Halla.", "very, high"],
+            ["오늘은 어제보다 훨씬 더 덥다.", "Today is a lot hotter than yesterday.", "very, hot"],
+            ["수학은 영어보다 훨씬 더 어렵다.", "Math is much more difficult than English.", "very, most"]
+          ],
+          write: [
+            ["쥐는 코끼리보다 훨씬 더 가볍다.", "the mouse, much, light, the elephant", "The mouse is much lighter than the elephant."],
+            ["거북이는 치타보다 훨씬 더 느리게 달린다.", "the turtle, run, far, slow, the cheetah", "The turtle runs far slower than the cheetah.", "The turtle runs far more slowly than the cheetah."],
+            ["이 재킷은 저 셔츠보다 훨씬 더 비싸다.", "this jacket, a lot, expensive, that shirt", "This jacket is a lot more expensive than that shirt."],
+            ["이 가방은 저 가방보다 훨씬 더 크다.", "this bag, much, big, that bag", "This bag is much bigger than that bag.", "This bag is much bigger than that one."],
+            ["그의 방은 내 방보다 훨씬 더 깨끗하다.", "his room, far, clean, my room", "His room is far cleaner than my room.", "His room is far cleaner than mine."],
+            ["내 개는 그녀의 개보다 훨씬 더 귀엽다.", "my dog, a lot, cute, her dog", "My dog is a lot cuter than her dog.", "My dog is a lot cuter than hers."],
+            ["그 스마트폰은 그 태블릿보다 훨씬 더 인기 있다.", "the smartphone, much, popular, the tablet", "The smartphone is much more popular than the tablet."],
+            ["그 침대는 그 소파보다 훨씬 더 부드럽다.", "the bed, even, soft, the sofa", "The bed is even softer than the sofa."]
+          ] },
+        { k: '24b', name: '수동태 (~되다, ~당하다)', form: 'be동사 + 과거분사 (+ by 누구)', tip: '주어가 동작을 ‘받을’ 때 써요. 누가 했는지는 by로 나타내요.',
+          learn: [
+            ["ex", "세 가지 색이\n*사용되었어요*", "나이팅게일의 로즈 다이어그램 이야기예요.", [["Three different colors *were used by* Nightingale.", "세 개의 다른 색깔이 나이팅게일에 의해 사용되었다."]], "색깔은 스스로 무엇을 하지 않고 *사용되는* 쪽이라서 수동태를 썼어요."],
+            ["ex", "주어와 목적어가\n*자리를 바꿔요*", "‘하는’ 문장을 ‘되는’ 문장으로 바꿔 볼까요?", [["*Everybody* loves *Kevin*.", "모두가 Kevin을 사랑한다."], ["*Kevin* is loved by *everybody*.", "Kevin은 모두에게 사랑받는다."]], "loves가 *is loved*로, 사랑하는 사람은 *by* 뒤로 갔어요."],
+            ["rule", "be동사로\n*언제*인지 나타내요", "과거분사는 그대로 두고 be동사만 바꿔요.", [["현재", "*is / are* + 과거분사", "The cake *is* baked by the chef."], ["과거", "*was / were* + 과거분사", "The dish *was* broken last night."], ["미래", "*will be* + 과거분사", "The letter *will be* sent."], ["아니다", "be동사 + *not* + 과거분사", "The book was *not* written by him."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["be동사를 빠뜨리지 않아요.", "This photo *was taken* in Paris.", "This photo *taken* in Paris."], ["과거형이 아니라 과거분사를 써요.", "This picture was *drawn* by Mina.", "This picture was *drew* by Mina."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "그 방은 내 여동생에 의해 청소되었어요.", "The room ___ by my sister.", "was cleaned", "cleaned", "방은 청소를 ‘받는’ 쪽이므로 be동사 + 과거분사를 써요."]
+          ],
+          pick: [
+            ["Three different colors were ___ by Nightingale.", "used", "use", "using", "수동태는 be동사 + 과거분사예요."],
+            ["The room was cleaned ___ my sister.", "by", "from", "at", "누가 했는지는 by로 나타내요."],
+            ["These books ___ by many students all around the world.", "are read", "read", "reading", "책은 읽히는 쪽이므로 are + 과거분사 read를 써요. read는 과거분사도 모양이 같아요."],
+            ["It ___ Nightingale's rose diagram.", "is called", "calls", "is calling", "‘~라고 불린다’이므로 is called를 써요."],
+            ["The dish ___ by the boy last night.", "was broken", "broke", "is broken", "접시는 깨진 쪽이고 last night은 과거이므로 was broken을 써요."],
+            ["It was ___ by Mr. Kim, our math teacher!", "directed", "direct", "directing", "공연은 연출된 쪽이므로 was + 과거분사를 써요."],
+            ["It was ___ by members of the art club.", "designed", "design", "designing", "무대는 디자인된 쪽이므로 was + 과거분사를 써요."],
+            ["The steak is ___ by the server.", "served", "serves", "serving", "스테이크는 제공되는 쪽이므로 is + 과거분사를 써요."],
+            ["Everybody loves Kevin. = Kevin ___ by everybody.", "is loved", "loves", "loved", "Kevin은 사랑받는 쪽이고 현재이므로 is loved를 써요."],
+            ["These shoes ___ in Italy.", "were made", "was made", "made", "신발은 만들어진 쪽이고 shoes는 여러 개이므로 were made를 써요."],
+            ["___", "The book wasn't written by J. K. Rowling.", "The book didn't written by J. K. Rowling.", "The book wasn't wrote by J. K. Rowling.", "수동태의 부정은 be동사 + not + 과거분사예요."],
+            ["___", "Was the book written by J. K. Rowling?", "Did the book written by J. K. Rowling?", "Was the book wrote by J. K. Rowling?", "수동태의 의문문은 be동사를 맨 앞으로 보내고 과거분사를 그대로 써요."]
+          ],
+          drill: [
+            ["세 개의 다른 색깔이 나이팅게일에 의해 사용되었다.", "Three different colors were used by Nightingale.", "use, using"],
+            ["그 방은 내 여동생에 의해 청소되었다.", "The room was cleaned by my sister.", "cleans, cleaning"],
+            ["이 책들은 전 세계의 많은 학생들에게 읽힌다.", "These books are read by many students all around the world.", "is, reading"],
+            ["그것은 나이팅게일의 로즈 다이어그램이라고 불린다.", "It is called Nightingale's rose diagram.", "calls, calling"],
+            ["그 케이크는 요리사에 의해 구워진다.", "The cake is baked by the chef.", "bakes, baking"],
+            ["그 접시는 그 소년에 의해 깨졌다.", "The dish was broken by the boy.", "breaks, broke"],
+            ["모두가 그의 점프 스타일에 충격을 받았다.", "Everyone was shocked by his jumping style.", "shock, shocking"],
+            ["그것은 우리 수학 선생님이신 김 선생님에 의해 연출되었다.", "It was directed by Mr. Kim, our math teacher.", "directs, directing"],
+            ["그것은 미술 동아리 부원들에 의해 디자인되었다.", "It was designed by members of the art club.", "designs, designing"],
+            ["영어는 많은 나라에서 사용된다.", "English is spoken in many countries.", "speaks, spoke"],
+            ["그 공은 John에 의해 차였다.", "The ball was kicked by John.", "kick, kicks"],
+            ["이 그림은 미나에 의해 그려졌다.", "This picture was drawn by Mina.", "drew, draws"]
+          ],
+          write: [
+            ["내 자전거는 지난주에 도난당했다.", "my bike, steal, last week", "My bike was stolen last week.", "Last week, my bike was stolen."],
+            ["이 쿠키들은 우리 엄마에 의해 구워졌다.", "these cookies, bake, my mom", "These cookies were baked by my mom."],
+            ["그 책들은 준호에 의해 빌려졌다.", "the books, borrow, Junho", "The books were borrowed by Junho."],
+            ["이 사진은 파리에서 찍혔다.", "this photo, take, in Paris", "This photo was taken in Paris."],
+            ["저 나무들은 그 학생들에 의해 심어졌다.", "those trees, plant, the students", "Those trees were planted by the students."],
+            ["그 프로젝트는 제시간에 끝났다.", "the project, finish, on time", "The project was finished on time."],
+            ["그 창문은 David의 공에 의해 깨졌다.", "the window, break, David's ball", "The window was broken by David's ball."],
+            ["그 편지는 그 학생들에 의해 보내질 것이다.", "the letter, will, send, the students", "The letter will be sent by the students.", "The letter will be sent by students."]
+          ] }
+      ]
+    }, {
+      id: 'gram-2-5', title: '2학년 5과 문법', grade: '2학년', points: [
+        { k: '25a', name: 'It ~ for … to ~ (…가 ~하는 것은)', form: 'It is + 형용사 + for + 목적격 + to + 동사원형', tip: '‘…가 ~하는 것은 (어떠)하다’라는 뜻이에요. kind, brave처럼 사람의 성격을 말할 때는 for 대신 of를 써요.',
+          learn: [
+            ["ex", "미래 직업을 찾는 건\n*쉽지 않아요*", "누구나 하는 고민이지요.", [["*It* is not easy *for you to find* a future job.", "당신이 미래의 직업을 찾는 것은 쉽지 않다."]], "진짜 주어는 뒤에 있는 *to find a future job*이에요. 앞의 It은 뜻이 없어요."],
+            ["ex", "긴 주어는\n*뒤로* 보내요", "짧은 It을 먼저 말하고, 긴 내용은 뒤에 둬요.", [["*To solve the problem* is difficult.", "그 문제를 푸는 것은 어렵다."], ["*It* is difficult *to solve the problem*.", "주어 자리에 It을 쓰고 to 덩어리를 뒤로!"], ["It is difficult *for us* to solve the problem.", "‘우리가’ 푸는 것이라고 알려 줘요."]]],
+            ["rule", "*누가* 하는지는\nfor로 말해요", "for 뒤에는 me, him, her 같은 목적격을 써요.", [["나", "for *me*"], ["그 · 그녀", "for *him* · for *her*"], ["우리 · 그들", "for *us* · for *them*"], ["성격을 말할 때", "*of* him", "kind, brave, careless 뒤에는 of를 써요."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["for 뒤에는 목적격을 써요.", "It is easy for *her* to learn.", "It is easy for *she* to learn."], ["성격을 나타내는 말 뒤에는 of를 써요.", "It is kind *of* him to help.", "It is kind *for* him to help."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "당신이 다양한 활동을 경험하는 것은 매우 중요해요.", "It is very important for you ___ different activities.", "to experience", "experience", "진짜 주어는 to + 동사원형으로 써요."]
+          ],
+          pick: [
+            ["It is not easy ___ you to find a future job.", "for", "of", "to", "누가 하는지 나타낼 때 easy 뒤에는 for를 써요."],
+            ["It is very important for you ___ different activities.", "to experience", "experience", "experienced", "진짜 주어는 to + 동사원형으로 써요."],
+            ["It's not easy for ___ to choose my future job.", "me", "I", "my", "for 뒤에는 목적격 me를 써요."],
+            ["It is kind ___ him to help those in need.", "of", "for", "to", "kind처럼 사람의 성격을 말할 때는 of를 써요."],
+            ["It's important for these parts ___ the bar.", "not to touch", "not touch", "don't touch", "‘~하지 않는 것’은 to 앞에 not을 써서 not to + 동사원형으로 나타내요."],
+            ["It is easy for ___ to learn new languages.", "her", "she", "herself", "for 뒤에는 목적격 her를 써요."],
+            ["___ is fun for children to ride bikes.", "It", "That", "There", "뒤의 to ride bikes가 진짜 주어이고, 앞에는 뜻이 없는 It을 써요."],
+            ["It was brave ___ her to stand up for her friend.", "of", "for", "by", "brave는 사람의 성격을 나타내므로 of를 써요."],
+            ["It is difficult for us ___ the problem.", "to solve", "solve", "solved", "진짜 주어는 to + 동사원형으로 써요."],
+            ["It is helpful for ___ to read English books.", "us", "we", "our", "for 뒤에는 목적격 us를 써요."],
+            ["___", "It is exciting for them to play games.", "It is exciting for they to play games.", "It is exciting for them play games.", "for 뒤에는 목적격, 그 뒤에는 to + 동사원형을 써요."],
+            ["___", "It was careless of them to forget their homework.", "It was careless for them forget their homework.", "It was careless of they to forget their homework.", "careless는 사람의 태도를 나타내므로 of + 목적격을 쓰고, 뒤에 to + 동사원형을 써요."]
+          ],
+          drill: [
+            ["당신이 미래의 직업을 찾는 것은 쉽지 않다.", "It is not easy for you to find a future job.", "your, finding"],
+            ["당신이 다양한 활동을 경험하는 것은 매우 중요하다.", "It is very important for you to experience different activities.", "of, experiencing"],
+            ["제가 제 미래 직업을 선택하는 것은 쉽지 않아요.", "It's not easy for me to choose my future job.", "I, choosing"],
+            ["이 부위들이 바에 닿지 않는 것이 중요하다.", "It's important for these parts not to touch the bar.", "don't, touching"],
+            ["그녀가 새로운 언어를 배우는 것은 쉽다.", "It is easy for her to learn new languages.", "she, learning"],
+            ["우리가 그 문제를 푸는 것은 어렵다.", "It is difficult for us to solve the problem.", "we, solving"],
+            ["그가 어려운 사람들을 돕다니 친절하다.", "It is kind of him to help those in need.", "for, helping"],
+            ["아이들이 자전거를 타는 것은 재미있다.", "It is fun for children to ride bikes.", "of, riding"],
+            ["그녀가 무대에서 노래를 부르다니 용감했다.", "It was brave of her to sing on stage.", "for, sang"],
+            ["그가 그 프로젝트를 끝내는 것은 중요하다.", "It is important for him to finish the project.", "he, finishing"],
+            ["그들이 기차로 여행하는 것이 더 낫다.", "It is better for them to travel by train.", "they, traveling"],
+            ["사람들이 그 규칙을 따르는 것은 좋다.", "It is good for people to follow the rule.", "of, following"]
+          ],
+          write: [
+            ["네가 이 법을 아는 것은 중요하다.", "it, important, know, this law", "It is important for you to know this law."],
+            ["그들이 일찍 일어나는 것은 쉽다.", "it, easy, wake up, early", "It is easy for them to wake up early.", "It is easy for them to get up early."],
+            ["그가 문을 열어 주다니 친절하다.", "it, kind, open, the door", "It is kind of him to open the door."],
+            ["네가 병원에 가는 것이 필요하다.", "it, necessary, see a doctor", "It is necessary for you to see a doctor."],
+            ["그들이 헬멧을 쓰는 것이 안전하다.", "it, safe, wear, helmets", "It is safe for them to wear helmets."],
+            ["그녀가 이 문제를 푸는 것은 쉽지 않다.", "it, not, easy, solve, this problem", "It is not easy for her to solve this problem."],
+            ["우리가 축구를 하는 것은 신난다.", "it, exciting, play, soccer", "It is exciting for us to play soccer."],
+            ["네가 네 우산을 잊어버리다니 부주의했다.", "it, careless, forget, your umbrella", "It was careless of you to forget your umbrella."]
+          ] },
+        { k: '25b', name: '명령문, and/or', form: '명령문, and (그러면) · 명령문, or (그렇지 않으면)', tip: '‘~해라, 그러면 …할 것이다’는 and, ‘~해라, 그렇지 않으면 …할 것이다’는 or를 써요.',
+          learn: [
+            ["ex", "계속 탐구하세요,\n*그러면* 찾을 거예요", "꿈의 직업을 찾는 사람에게 하는 말이에요.", [["Keep exploring, *and* you'll find your dream job soon.", "계속 탐구하라, 그러면 곧 너의 꿈의 직업을 찾을 것이다."]], "명령문 뒤의 and는 ‘그리고’가 아니라 *‘그러면’*이에요."],
+            ["rule", "좋은 결과는 and,\n나쁜 결과는 *or*", "뒤에 어떤 일이 이어지는지 보세요.", [["Hurry up, *and*", "you'll catch the bus.", "서둘러라, *그러면* 버스를 탈 것이다."], ["Hurry up, *or*", "you'll be late.", "서둘러라, *그렇지 않으면* 늦을 것이다."]]],
+            ["ex", "*if*로 바꿔\n쓸 수 있어요", "or를 바꿀 때는 not이 들어가요.", [["Take the subway, *and* you'll save money.", "= *If you take* the subway, you'll save money."], ["Hurry up, *or* you will be late.", "= *If you don't* hurry up, you will be late."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["앞부분은 동사원형으로 시작해요.", "*Wear* a coat, and you'll stay warm.", "*Wearing* a coat, and you'll stay warm."], ["뜻에 맞게 and와 or를 골라요.", "Don't run, *or* you might fall.", "Don't run, *and* you might fall."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "우산을 가져가, 그렇지 않으면 젖을 거야.", "Take an umbrella, ___ you'll get wet.", "or", "and", "‘그렇지 않으면’이므로 or를 써요."]
+          ],
+          pick: [
+            ["Think about the following questions, ___ you will find a path to your future job.", "and", "or", "if", "질문을 생각해 보면 길을 찾게 된다는 좋은 결과이므로 ‘그러면’ and를 써요."],
+            ["Keep exploring, and you ___ your dream job soon.", "will find", "found", "finding", "앞으로 일어날 결과이므로 will + 동사원형을 써요."],
+            ["Try to connect them to a real job, ___ you will find your path.", "and", "or", "if", "‘연결해 봐라, 그러면 길을 찾을 것이다’이므로 and를 써요."],
+            ["Hurry up, ___ you will be late for school.", "or", "and", "if", "서두르지 않으면 늦는다는 뜻이므로 ‘그렇지 않으면’ or를 써요."],
+            ["Don't run, ___ you might fall.", "or", "and", "if", "뛰면 넘어질 수 있다는 뜻이므로 ‘그렇지 않으면’ or를 써요."],
+            ["___ early, and you'll catch the first bus.", "Leave", "Leaves", "Leaving", "명령문은 동사원형으로 시작해요."],
+            ["Take an umbrella, ___ you'll get wet.", "or", "and", "if", "우산이 없으면 젖게 되므로 ‘그렇지 않으면’ or를 써요."],
+            ["___ in the library, or you will bother others.", "Don't make noise", "Make noise", "Not make noise", "떠들면 다른 사람을 방해하므로 ‘떠들지 마라’가 알맞아요. 부정 명령문은 Don't + 동사원형이에요."],
+            ["If you take the subway, you'll save money. = Take the subway, ___ you'll save money.", "and", "or", "if", "‘~하면 …할 것이다’는 명령문 + and로 바꿀 수 있어요."],
+            ["If you don't exercise regularly, your health will get worse. = Exercise regularly, ___ your health will get worse.", "or", "and", "if", "‘~하지 않으면 …할 것이다’는 명령문 + or로 바꿀 수 있어요."],
+            ["___", "Wear a coat, and you'll stay warm.", "Wear a coat, or you'll stay warm.", "Wearing a coat, and you'll stay warm.", "명령문은 동사원형으로 시작하고, 좋은 결과가 이어지므로 and를 써요."],
+            ["___", "See a doctor, or your cold will get worse.", "See a doctor, and your cold will get worse.", "To see a doctor, or your cold will get worse.", "병원에 가지 않으면 나빠진다는 뜻이므로 동사원형 See로 시작하고 or를 써요."]
+          ],
+          drill: [
+            ["그것들을 실제 직업과 연결해 보라, 그러면 너의 길을 찾을 것이다.", "Try to connect them to a real job, and you will find your path.", "or, found"],
+            ["계속 탐구하라, 그러면 곧 너의 꿈의 직업을 찾을 것이다.", "Keep exploring, and you'll find your dream job soon.", "or, finding"],
+            ["일찍 떠나라, 그러면 첫 버스를 탈 것이다.", "Leave early, and you'll catch the first bus.", "or, left"],
+            ["지하철을 타라, 그러면 돈을 아낄 것이다.", "Take the subway, and you'll save money.", "or, taking"],
+            ["서둘러라, 그렇지 않으면 학교에 늦을 것이다.", "Hurry up, or you will be late for school.", "and, were"],
+            ["규칙적으로 운동해라, 그렇지 않으면 너의 건강은 더 나빠질 것이다.", "Exercise regularly, or your health will get worse.", "and, got"],
+            ["채소를 더 많이 먹어라, 그러면 몸이 더 좋아질 것이다.", "Eat more vegetables, and you'll feel better.", "or, felt"],
+            ["조용히 해라, 그러면 잘 들을 수 있다.", "Be quiet, and you can hear well.", "or, are"],
+            ["뛰지 마라, 그렇지 않으면 넘어질지도 모른다.", "Don't run, or you might fall.", "and, running"],
+            ["열심히 공부해라, 그러면 시험에 합격할 것이다.", "Study hard, and you'll pass the test.", "or, studied"],
+            ["손을 씻어라, 그렇지 않으면 병에 걸릴 수 있다.", "Wash your hands, or you could get sick.", "and, washing"],
+            ["지도를 주의 깊게 읽어라, 그러면 그 장소를 쉽게 찾을 것이다.", "Read the map carefully, and you will find the place easily.", "or, reading"]
+          ],
+          write: [
+            ["일찍 자라, 그렇지 않으면 너는 피곤할 것이다.", "go to bed, early, feel, tired", "Go to bed early, or you will feel tired.", "Go to bed early, or you will be tired."],
+            ["네 숙제를 해라, 그러면 너는 좋은 점수를 받을 것이다.", "do, your homework, get, a good score", "Do your homework, and you will get a good score."],
+            ["그 버스를 타라, 그렇지 않으면 너는 늦을 것이다.", "take, the bus, late", "Take the bus, or you will be late."],
+            ["지금 떠나라, 그러면 너는 그 버스를 탈 것이다.", "leave, now, catch, the bus", "Leave now, and you will catch the bus."],
+            ["천천히 먹어라, 그러면 너는 음식을 더 잘 소화할 것이다.", "eat, slowly, digest, your food, better", "Eat slowly, and you will digest your food better."],
+            ["창문을 열어라, 그렇지 않으면 그 방은 더워질 것이다.", "open, the window, the room, get, hot", "Open the window, or the room will get hot."],
+            ["서둘러라, 그렇지 않으면 그 가게는 문을 닫을 것이다.", "hurry up, the store, close", "Hurry up, or the store will close."],
+            ["일찍 일어나라, 그러면 너는 첫 버스를 탈 것이다.", "get up, early, catch, the first bus", "Get up early, and you will catch the first bus."]
+          ] }
+      ]
+    }, {
+      id: 'gram-2-6', title: '2학년 6과 문법', grade: '2학년', points: [
+        { k: '26a', name: '현재완료 (have + 과거분사)', form: 'have/has + 과거분사', tip: '과거에 시작된 일이 지금까지 이어지거나 지금에 영향을 줄 때 써요.',
+          learn: [
+            ["ex", "산호가 하얗게\n*변해 버렸어요*", "따뜻한 바닷물 때문에 생긴 일이에요.", [["Because of the warm seawater, corals *have turned* white.", "따뜻한 바닷물 때문에 산호들이 하얗게 변해 버렸다."]], "예전에 변했고 *지금도* 하얗다는 뜻까지 담고 있어요."],
+            ["rule", "현재완료로\n*네 가지*를 말해요", "함께 자주 쓰는 말도 같이 기억하세요.", [["계속", "*~해 왔다*", "for(동안), since(부터)"], ["경험", "*~해 본 적이 있다*", "ever, never, before"], ["완료", "*(막, 이미) ~했다*", "just, already, yet"], ["결과", "*~해 버렸다*", "지금도 그 결과가 남아 있음"]]],
+            ["rule", "과거분사를\n*외워 두세요*", "규칙 동사는 -ed, 불규칙 동사는 모양이 달라요.", [["turn", "turn*ed*"], ["lose", "*lost*"], ["think", "*thought*"], ["see", "*seen*"], ["eat", "*eaten*"], ["do", "*done*"]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["언제인지 분명한 과거와는 함께 쓰지 않아요.", "She *bought* it last week.", "She *has bought* it last week."], ["기간은 for, 시작한 때는 since를 써요.", "I have plogged *for* a year.", "I have plogged *since* a year."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "이제 그 장소는 색과 아름다움을 잃어버렸어요.", "Now the spot has ___ its colors and beauty.", "lost", "lose", "has 뒤에는 과거분사를 써요. lose의 과거분사는 lost예요."]
+          ],
+          pick: [
+            ["Because of the warm seawater, corals have ___ white.", "turned", "turn", "turning", "현재완료는 have + 과거분사예요."],
+            ["Now the spot ___ lost its colors and beauty.", "has", "have", "is", "주어 the spot은 하나이므로 has + 과거분사를 써요."],
+            ["I have ___ about how to help corals.", "thought", "think", "thinked", "think의 과거분사는 thought예요."],
+            ["For the last two weeks, my team ___ ointment on sick corals.", "has put", "puts", "putting", "지난 2주 동안 이어진 일이므로 현재완료를 써요. put은 과거분사도 put이에요."],
+            ["How much trash have you ___ up?", "picked", "pick", "picking", "have + 주어 + 과거분사로 물어봐요."],
+            ["I have plogged ___ a year.", "for", "since", "ago", "a year는 기간이므로 for를 써요."],
+            ["We have known each other ___ 2000.", "since", "for", "ago", "2000년은 시작한 때이므로 since를 써요."],
+            ["They have ___ been to Korea.", "never", "yet", "ago", "‘가 본 적이 없다’는 have never been to로 써요."],
+            ["She ___ a new smartphone last week.", "bought", "has bought", "buys", "last week처럼 분명한 과거를 말할 때는 현재완료가 아니라 과거형을 써요."],
+            ["Sean has already ___ dinner with his friends.", "had", "have", "having", "has 뒤에는 과거분사를 써요. have의 과거분사는 had예요."],
+            ["___", "I haven't had dinner yet.", "I haven't have dinner yet.", "I don't have had dinner yet.", "현재완료의 부정은 haven't + 과거분사예요."],
+            ["___", "Has he done his homework?", "Has he did his homework?", "Does he done his homework?", "현재완료의 의문문은 Has + 주어 + 과거분사예요. do의 과거분사는 done이에요."]
+          ],
+          drill: [
+            ["따뜻한 바닷물 때문에 산호들이 하얗게 변해 버렸다.", "Because of the warm seawater, corals have turned white.", "has, turning"],
+            ["다양한 종류의 쓰레기가 산호에 해를 끼쳤다.", "Different types of waste have harmed the corals.", "has, harm"],
+            ["이제 그 장소는 색과 아름다움을 잃어버렸다.", "Now the spot has lost its colors and beauty.", "have, lose"],
+            ["나는 산호를 돕는 방법에 대해 생각해 왔다.", "I have thought about how to help corals.", "has, think"],
+            ["나는 다섯 봉지를 주웠다.", "I have picked up five bags.", "has, picking"],
+            ["나는 일 년 동안 플로깅을 해 왔다.", "I have plogged for a year.", "since, plogging"],
+            ["너는 쓰레기를 얼마나 많이 주웠니?", "How much trash have you picked up?", "did, picking"],
+            ["너는 이 이상한 상자를 본 적이 있니?", "Have you seen this strange box?", "did, saw"],
+            ["그녀는 전에 이 영화를 본 적이 있다.", "She has seen this movie before.", "have, saw"],
+            ["우리는 2000년부터 서로를 알아 왔다.", "We have known each other since 2000.", "for, knew"],
+            ["그들은 전에 유명한 배우들을 만난 적이 있다.", "They have met famous actors before.", "has, meet"],
+            ["나는 내 휴대전화를 망가뜨렸다.", "I have broken my phone.", "has, broke"]
+          ],
+          write: [
+            ["그 버스는 막 도착했다.", "the bus, have, just, arrive", "The bus has just arrived."],
+            ["나는 그녀를 전에 본 적이 있다.", "have, see, before", "I have seen her before."],
+            ["그녀는 스페인 음식을 먹어 본 적이 없다.", "have, never, eat, Spanish food", "She has never eaten Spanish food.", "She's never eaten Spanish food.", "She has never eaten Spanish food before.", "She's never eaten Spanish food before."],
+            ["나는 3년 동안 영어를 공부해 왔다.", "have, study, English, for three years", "I have studied English for three years.", "I have studied English for 3 years.", "I have been studying English for three years.", "I have been studying English for 3 years."],
+            ["우리는 2020년부터 부산에 살아왔다.", "have, live, in Busan, 2020", "We have lived in Busan since 2020.", "We have been living in Busan since 2020."],
+            ["그는 그의 공을 잃어버렸다. (지금도 없다.)", "have, lose, his ball", "He has lost his ball.", "He's lost his ball."],
+            ["너는 네 숙제를 끝냈니?", "have, finish, your homework", "Have you finished your homework?"],
+            ["그들은 막 그들의 프로젝트를 끝냈다.", "have, just, finish, their project", "They have just finished their project."]
+          ] },
+        { k: '26b', name: 'although (비록 ~이지만)', form: 'Although + 주어 + 동사, 주어 + 동사', tip: '‘비록 ~이지만’이라는 뜻이에요. 앞의 내용에서 기대하지 않은 일이 이어질 때 써요.',
+          learn: [
+            ["ex", "*힘들지만*\n기뻐요", "쓰레기를 주우며 달리는 친구의 말이에요.", [["*Although it is hard*, I'm happy to help the Earth.", "비록 힘들지만, 나는 지구를 도울 수 있어 기뻐."]], "힘들면 싫을 것 같은데 기쁘대요. 이렇게 *뜻밖의 내용*이 이어질 때 although를 써요."],
+            ["ex", "although 덩어리는\n*앞뒤 어디든* 와요", "앞에 올 때만 쉼표를 찍어요.", [["*Although it was raining*, we went outside.", "비가 왔지만 우리는 밖에 나갔다."], ["We went outside *although it was raining*.", "뜻은 똑같아요. 쉼표는 없어요."]]],
+            ["rule", "*어떤 사이*인지\n보고 골라요", "두 문장의 사이를 생각해 보세요.", [["although", "*비록 ~이지만*", "Although it was raining, we went outside."], ["because", "*~하기 때문에*", "Because it was raining, we stayed home."], ["if", "*만약 ~하면*", "If it rains, we will stay home."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["but을 함께 쓰지 않아요.", "Although I was tired, *I* finished it.", "Although I was tired, *but* I finished it."], ["뒤에는 주어 + 동사가 모두 있어야 해요.", "Although *she is* not Korean, ...", "Although *she* not Korean, ..."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "비록 그는 최선을 다했지만 기록이 나아지지 않았어요.", "His records were not improving ___ he did his best.", "although", "because", "최선을 다했는데도 나아지지 않은 뜻밖의 일이므로 although를 써요."]
+          ],
+          pick: [
+            ["___ it is hard, I'm happy to help the Earth.", "Although", "Because", "So", "힘든데도 기쁘다는 뜻이므로 Although를 써요."],
+            ["I was happy to help the planet ___ I didn't pick up much.", "although", "because", "if", "많이 줍지 못했는데도 기뻤다는 뜻이므로 although를 써요."],
+            ["Although it ___ time to heal the sick corals, it was worth the hard work.", "took", "taking", "take", "although 뒤에는 주어 + 동사가 와요. 지난 일이므로 과거형 took을 써요."],
+            ["His records were not improving ___ he did his best.", "although", "because", "so", "최선을 다했는데도 나아지지 않았으므로 although를 써요."],
+            ["Although he is young, ___.", "he is very wise", "he is a little boy", "he isn't old", "어린데도 ‘아주 지혜롭다’처럼 뜻밖의 내용이 이어져야 해요."],
+            ["___ it was raining, we stayed home.", "Because", "Although", "But", "비가 온 것이 집에 있었던 이유이므로 Because를 써요."],
+            ["Although it was dark, we ___.", "played soccer outside", "turned on the light", "went home early", "어두웠는데도 ‘밖에서 축구를 했다’가 뜻밖의 내용이에요."],
+            ["Although the shop is small, it ___ many things.", "sells", "doesn't sell", "selling", "작은데도 많은 것을 판다는 뜻이 자연스러워요."],
+            ["He can jump high ___ he's not tall.", "although", "because", "so", "키가 크지 않은데도 높이 뛰므로 although를 써요."],
+            ["___ it rains tomorrow, we will cancel the picnic.", "If", "Although", "So", "‘만약 내일 비가 오면’이라는 조건이므로 If를 써요."],
+            ["___", "Although I was tired, I finished my homework.", "Although I was tired, but I finished my homework.", "Although was I tired, I finished my homework.", "although와 but은 함께 쓰지 않고, although 뒤에는 주어 + 동사 순서로 써요."],
+            ["___", "Although she is not Korean, she understands us.", "Although she not Korean, she understands us.", "Although not she is Korean, she understands us.", "although 뒤에는 주어와 동사가 모두 있어야 해요."]
+          ],
+          drill: [
+            ["비록 힘들지만, 나는 지구를 도울 수 있어 기쁘다.", "Although it is hard, I'm happy to help the Earth.", "because, but"],
+            ["비록 많이 줍지는 못했지만 나는 지구를 도울 수 있어서 기뻤다.", "I was happy to help the planet although I didn't pick up much.", "because, so"],
+            ["비록 그는 최선을 다했지만 기록이 나아지지 않고 있었다.", "His records were not improving although he did his best.", "because, if"],
+            ["비록 비가 오고 있었지만, 우리는 밖에 나갔다.", "Although it was raining, we went outside.", "because, but"],
+            ["비록 그는 아프지만, 매일 학교에 간다.", "Although he is sick, he goes to school every day.", "because, but"],
+            ["비록 나는 피곤하지만, 오늘 밤 내 숙제를 끝낼 것이다.", "Although I am tired, I will finish my homework tonight.", "so, but"],
+            ["비록 그 책은 길지만, 매우 재미있다.", "Although the book is long, it is very interesting.", "because, but"],
+            ["비록 그는 진실을 말했지만, 아무도 그를 믿지 않았다.", "Although he told the truth, nobody believed him.", "if, but"],
+            ["비록 그녀는 노래를 잘하지만, 무대에서는 수줍어한다.", "Although she sings well, she is shy on the stage.", "because, but"],
+            ["비록 시간이 걸렸지만, 그것은 노력할 가치가 있었다.", "Although it took time, it was worth the hard work.", "because, but"],
+            ["비록 그 질문들은 무례했지만 그녀는 친절하게 대답했다.", "She answered kindly although the questions were rude.", "because, so"],
+            ["비록 이 게임은 어렵지만, 나는 그것을 하는 것을 즐긴다.", "Although this game is difficult, I enjoy playing it.", "because, but"]
+          ],
+          write: [
+            ["비록 내 침대는 작지만, 그것은 매우 편안하다.", "although, my bed, small, it, very comfortable", "Although my bed is small, it is very comfortable.", "It is very comfortable although my bed is small.", "My bed is very comfortable although it is small."],
+            ["비록 날씨가 흐렸지만, 우리는 소풍을 갔다.", "although, it, cloudy, go on a picnic", "Although it was cloudy, we went on a picnic.", "We went on a picnic although it was cloudy."],
+            ["비록 우리는 그 경기에서 졌지만, 우리는 자랑스럽게 느낀다.", "although, lose, the game, feel proud", "Although we lost the game, we feel proud.", "We feel proud although we lost the game."],
+            ["비록 그는 열심히 연습했지만, 그는 그 오디션을 통과하지 못했다.", "although, practice, hard, not, pass, the audition", "Although he practiced hard, he didn't pass the audition.", "Although he practiced hard, he couldn't pass the audition.", "He didn't pass the audition although he practiced hard.", "He couldn't pass the audition although he practiced hard."],
+            ["비록 그들은 하루 종일 놀았지만, 그들은 피곤하지 않았다.", "although, play, all day, not, tired", "Although they played all day, they were not tired.", "They were not tired although they played all day."],
+            ["비록 그녀는 일찍 일어났지만, 그녀는 첫 기차를 놓쳤다.", "although, wake up, early, miss, the first train", "Although she woke up early, she missed the first train.", "She missed the first train although she woke up early."],
+            ["비록 나는 배가 고프지만, 나는 간식을 먹지 않을 것이다.", "although, hungry, will, not, eat, snacks", "Although I am hungry, I will not eat snacks.", "I will not eat snacks although I am hungry."],
+            ["비록 나는 바쁘지만, 나는 내 숙제를 끝낼 것이다.", "although, busy, will, finish, my homework", "Although I am busy, I will finish my homework.", "I will finish my homework although I am busy."]
+          ] }
+      ]
+    }, {
+      id: 'gram-2-7', title: '2학년 7과 문법', grade: '2학년', points: [
+        { k: '27a', name: '목적격 관계대명사 (…가 ~하는)', form: '명사 + (which/who(m)/that) + 주어 + 동사', tip: '앞에 있는 명사를 뒤에서 꾸며 ‘…가 ~하는 것’이라는 뜻을 만들어요. 이때 which, who(m), that은 생략할 수 있어요.',
+          learn: [
+            ["ex", "우리가 *매일 쓰는*\n것들", "세금은 이런 곳에 쓰여요.", [["They pay for things *that we use every day*.", "세금은 우리가 매일 사용하는 것들을 위해 쓰인다."]], "that we use every day가 앞의 things를 꾸며 *‘우리가 ~하는 것들’*이 됐어요."],
+            ["ex", "두 문장을\n*하나로* 이어요", "겹치는 목적어를 which나 that으로 바꿔 앞으로 보내요.", [["This is the book. I read *it* yesterday.", "이것은 그 책이다. 나는 어제 그것을 읽었다."], ["This is the book *which* I read yesterday.", "이것은 내가 어제 읽은 책이다."]], "*it*이 *which*로 바뀌어 앞으로 갔으니 read 뒤에는 아무것도 남지 않아요."],
+            ["rule", "앞말에 따라\n골라 쓰고, *생략*도 해요", "뒤에 ‘주어 + 동사’가 오면 생략할 수 있어요.", [["사물", "*which* / that", "the cake *which* I made"], ["사람", "*who(m)* / that", "the boy *who* I helped"], ["생략", "the boy *I helped*", "뜻은 그대로예요."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["뒤에 목적어를 또 쓰지 않아요.", "the services that we *need*", "the services that we *need them*"], ["사물에는 whom을 쓰지 않아요.", "the cake *which* I made", "the cake *whom* I made"]]],
+            ["quiz", "바로 *확인*해 볼까요?", "모든 사람은 그들이 사는 물건에 판매세를 내요.", "All people pay sales tax on the things that they ___.", "buy", "buy them", "that이 buy의 목적어 역할을 하므로 them을 또 쓰지 않아요."]
+          ],
+          pick: [
+            ["All people pay sales tax on the things ___ they buy.", "that", "who", "whom", "the things는 사물이므로 which나 that을 써요."],
+            ["They pay for the clean air and water ___ we need.", "which", "who", "what", "air and water는 사물이므로 which나 that을 써요."],
+            ["They pay for things that we ___ every day.", "use", "use them", "uses", "that이 목적어 역할을 하므로 them을 또 쓰지 않고, we에 맞춰 use를 써요."],
+            ["The cake ___ I made is for you.", "which", "whom", "who", "the cake는 사물이므로 which나 that을 써요."],
+            ["The boy ___ I helped is my friend.", "whom", "which", "what", "the boy는 사람이므로 who(m)이나 that을 써요."],
+            ["Public things are managed with the taxes that ___.", "we pay", "pay we", "we pay them", "that 뒤에는 주어 + 동사 순서로 쓰고, 목적어 them은 또 쓰지 않아요."],
+            ["But if they are wasted, we can't get the services that we ___.", "need", "need them", "needs", "that이 목적어 역할을 하므로 them을 또 쓰지 않아요."],
+            ["This is the book which I ___ yesterday.", "read", "read it", "reading", "which가 목적어 역할을 하므로 it을 또 쓰지 않아요."],
+            ["It is an exercise machine that ___!", "everyone shares", "shares everyone", "everyone shares it", "that 뒤에는 주어 + 동사 순서로 쓰고, 목적어 it은 또 쓰지 않아요."],
+            ["It is the same umbrella that I ___.", "lost", "lost it", "losing", "that이 목적어 역할을 하므로 it을 또 쓰지 않아요."],
+            ["___", "The boy I helped is my friend.", "The boy I helped him is my friend.", "The boy which I helped is my friend.", "목적격 관계대명사는 생략할 수 있어요. 목적어 him은 또 쓰지 않아요."],
+            ["___", "This is the museum that we visited.", "This is the museum that we visited it.", "This is the museum who we visited.", "the museum은 사물이므로 that이나 which를 쓰고, visited 뒤에 it을 또 쓰지 않아요."]
+          ],
+          drill: [
+            ["모든 사람들은 그들이 사는 물건에 판매세를 낸다.", "All people pay sales tax on the things that they buy.", "who, them"],
+            ["그것들은 우리가 필요로 하는 깨끗한 공기와 물을 위해 쓰인다.", "They pay for the clean air and water which we need.", "who, it"],
+            ["그것들은 우리가 매일 사용하는 것들을 위해 쓰인다.", "They pay for things that we use every day.", "who, them"],
+            ["우리는 우리가 필요로 하는 서비스를 받을 수 없다.", "We can't get the services that we need.", "who, them"],
+            ["공공 물품은 우리가 내는 세금으로 관리된다.", "Public things are managed with the taxes that we pay.", "who, them"],
+            ["이것은 모두가 함께 쓰는 운동 기구이다.", "It is an exercise machine that everyone shares.", "who, them"],
+            ["내가 만든 케이크는 너를 위한 것이다.", "The cake which I made is for you.", "who, it"],
+            ["내가 도와준 소년은 내 친구이다.", "The boy who I helped is my friend.", "which, him"],
+            ["이것은 내가 어제 읽은 책이다.", "This is the book which I read yesterday.", "who, it"],
+            ["이것은 우리가 방문한 박물관이다.", "This is the museum that we visited.", "who, it"],
+            ["그것은 내가 잃어버린 것과 똑같은 우산이다.", "It is the same umbrella that I lost.", "who, them"],
+            ["이것은 내가 지금까지 본 최고의 영화이다.", "This is the best movie that I've ever seen.", "who, it"]
+          ],
+          write: [
+            ["이것은 내가 산 가방이다.", "this, the bag, buy", "This is the bag which I bought.", "This is the bag that I bought.", "This is the bag I bought.", "This is a bag which I bought.", "This is a bag that I bought.", "This is a bag I bought."],
+            ["그녀는 내가 좋아하는 가수이다.", "the singer, like", "She is the singer who I like.", "She is the singer whom I like.", "She is the singer that I like.", "She is the singer I like.", "She is a singer who I like.", "She is a singer whom I like.", "She is a singer that I like.", "She is a singer I like."],
+            ["내가 만든 그 케이크는 맛있다.", "the cake, make, delicious", "The cake which I made is delicious.", "The cake that I made is delicious.", "The cake I made is delicious."],
+            ["이것은 그가 쓴 책이다.", "this, the book, write", "This is the book which he wrote.", "This is the book that he wrote.", "This is the book he wrote.", "This is a book which he wrote.", "This is a book that he wrote.", "This is a book he wrote."],
+            ["나는 네가 추천한 영화를 봤다.", "watch, the movie, recommend", "I watched the movie which you recommended.", "I watched the movie that you recommended.", "I watched the movie you recommended.", "I saw the movie which you recommended.", "I saw the movie that you recommended.", "I saw the movie you recommended."],
+            ["우리가 만난 그 소년은 친절했다.", "the boy, meet, kind", "The boy who we met was kind.", "The boy whom we met was kind.", "The boy that we met was kind.", "The boy we met was kind."],
+            ["이것들은 우리가 매일 사용하는 것들이다.", "these, the things, use, every day", "These are the things which we use every day.", "These are the things that we use every day.", "These are the things we use every day.", "These are things which we use every day.", "These are things that we use every day.", "These are things we use every day."],
+            ["우리는 우리가 필요로 하는 도움을 받을 수 있다.", "can, get, the help, need", "We can get the help which we need.", "We can get the help that we need.", "We can get the help we need."]
+          ] },
+        { k: '27b', name: 'want·ask + 사람 + to부정사', form: 'want/ask/tell/advise + 목적어 + to + 동사원형', tip: '‘…가 ~하기를 원하다, …에게 ~하라고 부탁하다(말하다)’라는 뜻이에요.',
+          learn: [
+            ["ex", "부자가 세금을\n*더 내기를* 원했어요", "영국이 창문세를 만든 까닭이에요.", [["England *wanted rich people to pay* more taxes.", "영국은 부유한 사람들이 더 많은 세금을 내기를 원했다."]], "세금을 내는 사람은 England가 아니라 *rich people*이에요."],
+            ["rule", "이런 동사가\n*같은 모양*을 써요", "모두 ‘동사 + 누구 + to + 동사원형’이에요.", [["want", "*~하기를 원하다*", "I want everyone *to keep* them clean."], ["ask", "*~해 달라고 부탁하다*", "You can ask the country *to put* more streetlights."], ["tell", "*~하라고 말하다*", "Dad told me *to wash* my hands."], ["advise", "*~하라고 조언하다*", "My mom advised me *to go* to bed early."]]],
+            ["ex", "2과의 make와\n*비교*해 보세요", "make, let, have 뒤에는 to가 없었어요.", [["Mom *wants* me *to clean* my room.", "엄마는 내가 내 방을 청소하기를 원하신다."], ["Mom *made* me *clean* my room.", "엄마는 내가 내 방을 청소하게 하셨다."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["to를 빠뜨리지 않아요.", "I want you *to help* me.", "I want you *help* me."], ["‘누구’ 자리에는 목적격을 써요.", "She asked *him* to wait.", "She asked *he* to wait."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "나는 모두가 그것들을 깨끗하게 유지하길 원해요.", "I want everyone ___ them clean.", "to keep", "keep", "want + 목적어 뒤에는 to + 동사원형을 써요."]
+          ],
+          pick: [
+            ["England wanted rich people ___ more taxes.", "to pay", "pay", "paid", "want + 목적어 뒤에는 to + 동사원형을 써요."],
+            ["So, you can ask the country ___ more streetlights in dark places.", "to put", "put", "puts", "ask + 목적어 뒤에는 to + 동사원형을 써요."],
+            ["I want everyone ___ them clean.", "to keep", "keep", "keeps", "want + 목적어 뒤에는 to + 동사원형을 써요."],
+            ["She asked England ___ the hospital much cleaner and safer.", "to make", "make", "made", "ask + 목적어 뒤에는 to + 동사원형을 써요."],
+            ["I want ___ to drive safely.", "him", "he", "his", "want 뒤 ‘누구’ 자리에는 목적격 him을 써요."],
+            ["My mom advised me ___ to bed early.", "to go", "go", "goes", "advise + 목적어 뒤에는 to + 동사원형을 써요."],
+            ["She wants her friend ___ to her party.", "to come", "comes", "come", "her friend 뒤라도 comes가 아니라 to + 동사원형을 써요."],
+            ["The girl asks her dog ___ down.", "to sit", "sits", "sit", "ask + 목적어 뒤에는 to + 동사원형을 써요."],
+            ["The doctor told me ___ too much sugar.", "not to eat", "don't eat", "not eat", "‘~하지 말라고’는 to 앞에 not을 써서 not to + 동사원형으로 나타내요."],
+            ["Mom made me ___ my room.", "clean", "to clean", "cleaned", "make는 want와 달라요. make + 목적어 뒤에는 to 없이 동사원형을 써요."],
+            ["___", "My teacher told us to be quiet.", "My teacher told us be quiet.", "My teacher told we to be quiet.", "tell 뒤에는 목적격 us를 쓰고 to + 동사원형을 써요."],
+            ["___", "I want you to help me.", "I want you help me.", "I want to you help me.", "want + 목적어 + to + 동사원형 순서로 써요."]
+          ],
+          drill: [
+            ["영국은 부유한 사람들이 더 많은 세금을 내기를 원했다.", "England wanted rich people to pay more taxes.", "pays, paying"],
+            ["너는 어두운 곳에 더 많은 가로등을 설치해 달라고 국가에 요청할 수 있다.", "You can ask the country to put more streetlights in dark places.", "puts, putting"],
+            ["나는 모두가 그것들을 깨끗하게 유지하길 원한다.", "I want everyone to keep them clean.", "keeps, keeping"],
+            ["그 소녀는 그녀의 개에게 앉으라고 한다.", "The girl asks her dog to sit down.", "sits, sitting"],
+            ["나는 아빠가 안전하게 운전하시기를 원한다.", "I want my dad to drive safely.", "drives, driving"],
+            ["그녀는 그녀의 친구가 그녀의 파티에 오기를 원한다.", "She wants her friend to come to her party.", "comes, coming"],
+            ["엄마는 나에게 일찍 자라고 조언하셨다.", "My mom advised me to go to bed early.", "went, going"],
+            ["아빠는 나에게 손을 씻으라고 말씀하셨다.", "Dad told me to wash my hands.", "washed, washing"],
+            ["선생님은 우리에게 책을 펴라고 하셨다.", "The teacher asked us to open our books.", "opened, opening"],
+            ["나는 형에게 나를 도와 달라고 부탁했다.", "I asked my brother to help me.", "helped, helping"],
+            ["의사는 그에게 물을 더 많이 마시라고 말했다.", "The doctor told him to drink more water.", "drank, drinking"],
+            ["그들은 우리가 물을 아끼기를 원한다.", "They want us to save water.", "saves, saving"]
+          ],
+          write: [
+            ["나는 네가 행복하기를 원한다.", "want, be, happy", "I want you to be happy."],
+            ["그 선생님은 우리에게 책을 읽으라고 말씀하셨다.", "the teacher, tell, read, books", "The teacher told us to read books."],
+            ["나는 그에게 문을 열어 달라고 부탁했다.", "ask, open, the door", "I asked him to open the door."],
+            ["엄마는 내가 일찍 일어나기를 원하신다.", "Mom, want, get up, early", "Mom wants me to get up early.", "My mom wants me to get up early."],
+            ["그녀는 나에게 기다려 달라고 부탁했다.", "ask, wait", "She asked me to wait."],
+            ["그 의사는 그에게 운동하라고 조언했다.", "the doctor, advise, exercise", "The doctor advised him to exercise."],
+            ["나는 모두가 이 공원을 깨끗하게 유지하기를 원한다.", "want, everyone, keep, this park, clean", "I want everyone to keep this park clean."],
+            ["그들은 우리가 그 경기에서 이기기를 원한다.", "want, win, the game", "They want us to win the game."]
+          ] }
+      ]
+    }, {
+      id: 'gram-2-8', title: '2학년 8과 문법', grade: '2학년', points: [
+        { k: '28a', name: 'as ~ as (…만큼 ~한)', form: 'as + 형용사/부사 원급 + as', tip: '둘이 비슷할 때 ‘…만큼 ~한(하게)’이라고 말해요. not as ~ as는 ‘…만큼 ~하지 않은’이에요.',
+          learn: [
+            ["ex", "*새만큼 높이*\n날아올랐어요", "올림픽 결승에서 뛰는 Fosbury의 모습이에요.", [["He flew *as high as* a bird.", "그는 새만큼 높이 날아올랐다."]], "as와 as 사이에 high를 넣어 *‘…만큼 높이’*라고 했어요."],
+            ["ex", "가운데에는\n*원래 모양* 그대로", "-er이나 more를 붙이지 않아요.", [["It's as *good* as a new one.", "그것은 새것만큼 좋다."], ["You're as *smart* as I am.", "너는 나만큼 똑똑하다."], ["He runs as *fast* as a cheetah.", "그는 치타만큼 빨리 달린다."]]],
+            ["rule", "이렇게도\n*쓸 수 있어요*", "함께 알아 두면 좋은 표현이에요.", [["not as ~ as", "*…만큼 ~하지 않은*", "Today is *not as* cold *as* yesterday."], ["as ~ as possible", "*가능한 한 ~하게*", "Please come here as soon as *possible*."], ["as ~ as you can", "*가능한 한 ~하게*", "Please come here as soon as *you can*."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["as와 as 사이에 비교급을 쓰지 않아요.", "as *tall* as her brother", "as *taller* as her brother"], ["뒤의 as를 than으로 쓰지 않아요.", "as high *as* Fosbury", "as high *than* Fosbury"]]],
+            ["quiz", "바로 *확인*해 볼까요?", "이 방은 병원만큼 깨끗해요.", "This room is as ___ as a hospital.", "clean", "cleaner", "as와 as 사이에는 원래 모양 clean을 써요."]
+          ],
+          pick: [
+            ["He ran toward the bar, then he flew as ___ as a bird.", "high", "higher", "highest", "as와 as 사이에는 원래 모양을 써요."],
+            ["Other jumpers who jumped forward could not jump as high ___ Fosbury.", "as", "than", "so", "as high 뒤에는 as가 와요."],
+            ["Oh! It's ___ good as a new one.", "as", "more", "than", "‘새것만큼 좋은’이므로 as good as를 써요."],
+            ["You're as smart ___ I am, Liam!", "as", "than", "that", "as smart 뒤에는 as가 와요."],
+            ["This self-cleaning bottle is as ___ as my cat.", "lazy", "lazier", "laziest", "as와 as 사이에는 원래 모양 lazy를 써요."],
+            ["He runs as ___ as a cheetah.", "fast", "faster", "fastest", "as와 as 사이에는 원래 모양 fast를 써요."],
+            ["This book is as ___ as that one.", "interesting", "more interesting", "most interesting", "긴 말도 more 없이 원래 모양을 써요."],
+            ["Today is not ___ cold as yesterday.", "as", "more", "than", "‘어제만큼 춥지 않다’는 not as cold as로 써요."],
+            ["Please come here as soon as ___.", "possible", "can", "possibly", "‘가능한 한 빨리’는 as soon as possible이에요."],
+            ["Minho is 160 cm tall. Jihun is 160 cm tall, too. Minho is ___ Jihun.", "as tall as", "taller than", "not as tall as", "둘의 키가 같으므로 as tall as를 써요."],
+            ["___", "This chair is not as comfortable as that sofa.", "This chair is not as more comfortable as that sofa.", "This chair is not as comfortable than that sofa.", "as와 as 사이에는 more를 쓰지 않고, 뒤에는 than이 아니라 as를 써요."],
+            ["___", "He speaks English as well as a native speaker.", "He speaks English as better as a native speaker.", "He speaks English as good as a native speaker.", "speaks를 꾸미므로 부사 well을 쓰고, 비교급은 쓰지 않아요."]
+          ],
+          drill: [
+            ["그는 새만큼 높이 날아올랐다.", "He flew as high as a bird.", "higher, than"],
+            ["다른 선수들은 Fosbury만큼 높이 뛸 수 없었다.", "Other jumpers could not jump as high as Fosbury.", "higher, than"],
+            ["그것은 새것만큼 좋다.", "It's as good as a new one.", "better, than"],
+            ["너는 나만큼 똑똑하다.", "You're as smart as I am.", "smarter, than"],
+            ["그녀는 그녀의 오빠만큼 키가 크다.", "She is as tall as her brother.", "taller, than"],
+            ["이 책은 저것만큼 흥미롭다.", "This book is as interesting as that one.", "more, than"],
+            ["그 소년은 뉴스 기자만큼 또렷하게 말한다.", "The boy speaks as clearly as a news reporter.", "clear, than"],
+            ["이 의자는 저 소파만큼 편하지 않다.", "This chair is not as comfortable as that sofa.", "more, than"],
+            ["오늘은 어제만큼 춥지 않다.", "Today is not as cold as yesterday.", "colder, than"],
+            ["이 방은 병원만큼 깨끗하다.", "This room is as clean as a hospital.", "cleaner, than"],
+            ["가능한 한 빨리 이곳으로 와 주세요.", "Please come here as soon as possible.", "sooner, than"],
+            ["그 농담은 번개만큼 빠르게 퍼졌다.", "The joke spread as quickly as lightning.", "quick, than"]
+          ],
+          write: [
+            ["그 배우의 목소리는 꿀만큼 달콤하다.", "the actor's voice, sweet, honey", "The actor's voice is as sweet as honey."],
+            ["그 아기의 피부는 비단만큼 부드럽다.", "the baby's skin, soft, silk", "The baby's skin is as soft as silk."],
+            ["내 배낭은 깃털만큼 가볍다.", "my backpack, light, a feather", "My backpack is as light as a feather."],
+            ["오늘의 점심은 어제의 점심만큼 맛있었다.", "today's lunch, delicious, yesterday's lunch", "Today's lunch was as delicious as yesterday's.", "Today's lunch was as delicious as yesterday's lunch."],
+            ["내 책상은 내 친구의 책상만큼 지저분하다.", "my desk, messy, my friend's desk", "My desk is as messy as my friend's.", "My desk is as messy as my friend's desk."],
+            ["이 파란 가방은 저 하얀 가방만큼 비싸지 않다.", "this blue bag, not, expensive, that white bag", "This blue bag is not as expensive as that white bag.", "This blue bag is not as expensive as that white one.", "This blue bag is not so expensive as that white bag.", "This blue bag is not so expensive as that white one."],
+            ["그는 가능한 한 열심히 공부했다.", "study, hard, possible", "He studied as hard as possible.", "He studied as hard as he could."],
+            ["그 산은 내가 생각했던 것만큼 높다.", "the mountain, high, I thought", "The mountain is as high as I thought."]
+          ] },
+        { k: '28b', name: 'so ~ that (너무 ~해서 …하다)', form: 'so + 형용사/부사 + that + 주어 + 동사', tip: '‘너무 ~해서 그 결과 …하다’라는 뜻이에요. so 뒤가 원인, that 뒤가 결과예요.',
+          learn: [
+            ["ex", "*너무 인기 있어서*\n모두가 써요", "한때 비웃음을 받던 점프 방식의 지금 모습이에요.", [["Now this style is *so popular that* most high jumpers use it.", "이제 이 방식은 너무 인기 있어서 대부분의 높이뛰기 선수들이 사용한다."]], "so 뒤가 *원인*, that 뒤가 *결과*예요."],
+            ["ex", "*원인*과 *결과*를\n한 문장으로", "because로 쓴 문장과 뜻이 같아요.", [["The room is *so messy that* I can't find my shoes.", "방이 너무 어질러져 있어서 나는 내 신발을 찾을 수 없다."], ["I can't find my shoes *because* the room is so messy.", "방이 너무 어질러져 있기 때문에 나는 내 신발을 찾을 수 없다."]]],
+            ["rule", "*so that*은\n뜻이 달라요", "so와 that이 붙어 있는지 보세요.", [["so ~ that", "*너무 ~해서 …하다*", "The bag is *so* heavy *that* he can't lift it."], ["so that", "*~하기 위해서*", "I wake up early *so that* I can catch the bus."]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["that과 짝이 되는 말은 so예요.", "The water is *so* cold that we can't swim.", "The water is *very* cold that we can't swim."], ["that 뒤에는 주어 + 동사가 와요.", "so fast that *he lost* a shoe", "so fast that *lost* a shoe"]]],
+            ["quiz", "바로 *확인*해 볼까요?", "그것은 너무 커서 내 모든 펜을 담을 수 있어요.", "It's ___ big that I can put all my pens in it.", "so", "very", "뒤에 that이 있으므로 so를 써서 ‘너무 ~해서 …하다’를 만들어요."]
+          ],
+          pick: [
+            ["Now this style is ___ popular that most high jumpers use it.", "so", "very", "too", "뒤에 that + 결과가 오므로 so를 써요."],
+            ["It's so big ___ I can put all my pens in it.", "that", "as", "than", "so와 짝이 되어 결과를 이끄는 말은 that이에요."],
+            ["It's so creative that I ___ to make one, too!", "want", "wanting", "to want", "that 뒤에는 주어 + 동사가 와요."],
+            ["The movie was ___ boring that I fell asleep.", "so", "very", "too", "that과 짝이 되는 말은 so예요."],
+            ["The room is so messy that I ___ my shoes.", "can't find", "can find", "not find", "방이 너무 어질러져 있으니 신발을 ‘찾을 수 없다’가 알맞아요."],
+            ["He ran so ___ that I couldn't follow him.", "fast", "faster", "slowly", "너무 ‘빨리’ 달려서 따라갈 수 없었어요. so 뒤에는 원래 모양을 써요."],
+            ["The water is so cold ___ we can't swim for long.", "that", "as", "than", "결과를 이끄는 that을 써요."],
+            ["She spoke so ___ that students in the back couldn't hear.", "quietly", "quiet", "loudly", "spoke를 꾸미므로 부사를 쓰고, 들리지 않았으니 ‘조용히’가 알맞아요."],
+            ["The bag is so heavy that he ___.", "can't lift it", "can lift it", "lifting it", "가방이 너무 무거우니 ‘들 수 없다’가 알맞아요."],
+            ["I wake up early ___ I can catch the bus.", "so that", "but", "that", "‘버스를 타기 위해서’라는 목적이므로 so that을 써요."],
+            ["___", "The cat is so cute that I want to take it home.", "The cat is very cute that I want to take it home.", "The cat is so cute than I want to take it home.", "so + 형용사 + that으로 써요. very나 than은 쓸 수 없어요."],
+            ["___", "She was so sleepy that she fell asleep on the desk.", "She was so sleepy that fell asleep on the desk.", "She was too sleepy that she fell asleep on the desk.", "that과 짝이 되는 말은 so이고, that 뒤에는 주어 + 동사가 와요."]
+          ],
+          drill: [
+            ["이제 이 방식은 너무 인기 있어서 대부분의 높이뛰기 선수들이 그것을 사용한다.", "Now this style is so popular that most high jumpers use it.", "very, than"],
+            ["그것은 너무 커서 나는 내 모든 펜을 그 안에 넣을 수 있다.", "It's so big that I can put all my pens in it.", "very, as"],
+            ["그것은 너무 창의적이어서 나는 하나 만들고 싶다.", "It's so creative that I want to make one.", "too, as"],
+            ["방이 너무 어질러져 있어서 나는 내 신발을 찾을 수 없다.", "The room is so messy that I can't find my shoes.", "very, can"],
+            ["영화가 너무 지루해서 나는 잠이 들었다.", "The movie was so boring that I fell asleep.", "very, as"],
+            ["그 고양이는 너무 귀여워서 나는 그것을 집에 데려가고 싶다.", "The cat is so cute that I want to take it home.", "very, than"],
+            ["너무 추워서 우리는 밖에서 놀 수 없다.", "It is so cold that we can't play outside.", "very, can"],
+            ["그 책은 너무 재미있어서 나는 읽는 것을 멈출 수 없었다.", "The book was so funny that I couldn't stop reading.", "very, could"],
+            ["그는 너무 빨리 달려서 신발 한 짝을 잃어버렸다.", "He ran so fast that he lost a shoe.", "very, lose"],
+            ["이 학교 동아리는 너무 재미있어서 모두가 가입하고 싶어 한다.", "This school club is so fun that everyone wants to join.", "very, want"],
+            ["그는 너무 신이 나서 친구들에게 말하는 것을 멈출 수 없었다.", "He was so excited that he couldn't stop talking to his friends.", "very, could"],
+            ["나는 감기에 걸리지 않기 위해 코트를 입는다.", "I wear a coat so that I won't get cold.", "because, but"]
+          ],
+          write: [
+            ["그 숙제는 너무 어려워서 나는 그것을 끝낼 수 없었다.", "the homework, difficult, can, not, finish, it", "The homework was so difficult that I couldn't finish it."],
+            ["그 영화는 너무 재미있어서 모두가 웃었다.", "the movie, funny, everyone, laugh", "The movie was so funny that everyone laughed.", "The movie was so funny that everybody laughed."],
+            ["비가 너무 심하게 와서 우리는 밖에 나갈 수 없었다.", "it, rain, hard, can, not, go outside", "It rained so hard that we couldn't go outside.", "It rained so hard that we couldn't go out."],
+            ["그녀는 너무 피곤해서 일찍 잠자리에 들었다.", "tired, go to bed, early", "She was so tired that she went to bed early."],
+            ["그 버스는 너무 붐벼서 나는 앉을 수 없었다.", "the bus, crowded, can, not, sit down", "The bus was so crowded that I couldn't sit down.", "The bus was so crowded that I couldn't sit ."],
+            ["나는 너무 배가 고파서 샌드위치 두 개를 먹었다.", "hungry, eat, two sandwiches", "I was so hungry that I ate two sandwiches.", "I was so hungry that I ate 2 sandwiches."],
+            ["물이 너무 차가워서 우리는 수영할 수 없다.", "the water, cold, can, not, swim", "The water is so cold that we can't swim."],
+            ["그녀는 너무 조용히 말해서 나는 그녀의 말을 들을 수 없었다.", "speak, quietly, can, not, hear, her", "She spoke so quietly that I couldn't hear her.", "She spoke so quietly that I couldn't hear ."]
+          ] }
+      ]
     }];
     var GRAMMAR_ASSIGN_KEY = 'oefb_grammar_assign_v1';
     var GRAMMAR_GUIDE = '학습으로 먼저 익히고 선택, 배열, 영작 순서로 풀어요. 틀린 문제는 마지막에 다시 나와요.';
@@ -12776,7 +13442,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.3';
+    const APP_BUILD = '2027-01-02.4';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
