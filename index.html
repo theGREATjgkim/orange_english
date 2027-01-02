@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.1" />
+  <meta name="app-build" content="2027-01-02.2" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -457,52 +457,73 @@
     .gm-pt { padding: 11px 12px; border-radius: 14px; background: #FFF6EE; }
     .gm-pt > p { margin: 0 2px 7px; color: #B54708; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; }
     .gm-pt > p small { margin-left: 5px; color: #78675E; font-size: 0.75rem; font-weight: 700; }
-    /* 세 단계는 맞물린 퍼즐 조각: 초록 = 완료, 진한 오렌지 = 할 차례, 옅은 색 = 다음 */
+    /* 네 단계는 맞물린 퍼즐 조각: 초록 = 완료, 진한 오렌지 = 할 차례, 옅은 색 = 다음 */
     .gm-steps { display: flex; gap: 5px; }
     .gm-steps button { position: relative; flex: 1 1 0; min-width: 0; min-height: 3.25rem; padding: 4px 2px 4px 13px; border: 0; background: #F8E4CF; color: #3A1C08; font-size: .875rem; font-weight: 700; line-height: 1.3; word-break: keep-all; }
-    .gm-steps button:nth-child(1) { z-index: 3; padding-left: 2px; border-radius: 16px 0 0 16px; }
-    .gm-steps button:nth-child(2) { z-index: 2; }
-    .gm-steps button:nth-child(3) { z-index: 1; border-radius: 0 16px 16px 0; }
+    .gm-steps button:nth-child(1) { z-index: 4; } .gm-steps button:nth-child(2) { z-index: 3; } .gm-steps button:nth-child(3) { z-index: 2; } .gm-steps button:nth-child(4) { z-index: 1; }
+    .gm-steps button:first-child { padding-left: 2px; border-radius: 16px 0 0 16px; }
+    .gm-steps button:last-child { border-radius: 0 16px 16px 0; }
     .gm-steps button:not(:last-child)::after { content: ''; position: absolute; right: -14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: inherit; box-shadow: 0 0 0 4px #FFF6EE; clip-path: inset(-5px -5px -5px 6px); pointer-events: none; }
     .gm-steps button small { display: block; color: #5F4330; font-size: .6875rem; font-weight: 600; }
     .gm-steps .is-now { background: #FFBC80; } .gm-steps .is-now small { color: #4A2208; }
     .gm-steps .is-done { background: #CBE5AE; color: #24420C; } .gm-steps .is-done small { color: #2F5410; }
     @container (min-width: 640px) { .gm-pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* 문법: 푸는 화면 */
-    .gm { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 44rem; margin: 0 auto; }
-    .gm-top { padding: 14px 18px 10px; }
-    .gm-bar { display: flex; align-items: center; gap: 10px; }
-    .gm-bar > button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #F5DEC8; border-radius: 12px; background: #FFFFFF; color: #78675E; }
-    .gm-bar > p { flex: 1; min-width: 0; margin: 0; color: #2A221E; font-size: 0.9375rem; font-weight: 800; line-height: 1.35; text-align: center; word-break: keep-all; }
-    .gm-bar > p small { display: block; color: #78675E; font-size: 0.75rem; font-weight: 700; }
-    .gm-bar > b { flex: none; min-width: 40px; color: #78675E; font-size: 0.8125rem; text-align: right; }
-    .gm-prog { height: 9px; margin-top: 11px; border-radius: 99px; background: #FFE8D4; overflow: hidden; } .gm-prog i { display: block; height: 100%; border-radius: 99px; background: #FF8A3D; transition: width .3s; }
-    .gm-body { flex: 1; padding: 6px 18px 18px; }
-    .gm-tip { padding: 11px 14px; border-radius: 15px; background: #EDF5E0; color: #2F5410; font-size: 0.8125rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-tip b { display: block; font-size: 0.9375rem; font-weight: 800; }
-    .gm-ask { margin: 18px 0 5px; color: #78675E; font-size: 0.8125rem; font-weight: 700; }
-    .gm-ko { margin: 0; color: #2A221E; font-size: 1.1875rem; font-weight: 800; line-height: 1.45; word-break: keep-all; }
-    .gm-en { margin: 0; color: #2A221E; font-size: 1.3125rem; font-weight: 700; line-height: 1.6; }
-    .gm-gap { display: inline-block; min-width: 74px; padding: 0 4px; border-bottom: 3px solid #FF8A3D; color: #C2500A; line-height: 1.3; text-align: center; }
-    .gm-opts { display: grid; gap: 9px; margin-top: 18px; }
-    .gm-opts button, .gm-tile { border: 1.5px solid #F0CDAE; border-radius: 14px; background: #FFFFFF; color: #2A221E; font-weight: 700; }
-    .gm-opts button { min-height: 52px; padding: 8px 14px; font-size: 1.0625rem; }
-    .gm-opts .ok { border-color: #6FA32B; background: #EDF5E0; } .gm-opts .no { border-color: #D93A4A; background: #FDECEE; }
-    .gm-line, .gm-bank { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; }
-    .gm-line { min-height: 112px; margin-top: 12px; padding: 10px; border: 2px dashed #F0CDAE; border-radius: 16px; background: #FFFFFF; }
-    .gm-bank { min-height: 100px; margin-top: 14px; }
-    .gm-tile { min-height: 44px; padding: 5px 13px; font-size: 1rem; } .gm-line .gm-tile, .gm-tile.is-in { border-color: #F4A261; background: #FFE8D4; } .gm-tile.off { visibility: hidden; }
-    .gm-line.is-over { border-color: #FF8A3D; background: #FFFAF5; } .order-ghost.gm-tile { visibility: visible; font-family: inherit; }
-    .gm-write { width: 100%; min-height: 56px; margin-top: 14px; padding: 10px 14px; border: 2px solid #FF8A3D; border-radius: 15px; background: #FFFFFF; color: #2A221E; font-size: max(16px, 1.0625rem); font-weight: 700; box-sizing: border-box; }
-    .gm-words { margin: 9px 0 0; color: #78675E; font-size: 0.875rem; font-weight: 700; }
-    .gm-hint { min-height: 44px; margin-top: 10px; padding: 6px 15px; border: 1.5px solid #F0CDAE; border-radius: 12px; background: #FFFFFF; color: #2A221E; font-size: 0.875rem; font-weight: 700; }
+    .gm { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 44rem; margin: 0 auto; background: #FFFAF5; }
+    .gm-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px 6px; }
+    .gm-bar > button { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #F5DEC8; border-radius: 13px; background: #FFFFFF; color: #5F4330; }
+    .gm-bar > b { flex: none; color: #5F4A3E; font-size: 0.9375rem; font-weight: 700; }
+    .gm-prog { flex: 1; height: 8px; border-radius: 99px; background: #F3DFCB; overflow: hidden; } .gm-prog i { display: block; height: 100%; border-radius: 99px; background: #F4731C; transition: width .3s; }
+    .gm-body { flex: 1; padding: 10px 18px 20px; }
+    .gm-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; color: #A84300; font-size: 0.875rem; font-weight: 700; word-break: keep-all; }
+    .gm-meta button { flex: none; min-height: 40px; padding: 5px 14px; border: 0; border-radius: 99px; background: #E6F2D3; color: #2F5410; font-size: 0.875rem; font-weight: 700; }
+    .gm-tip { margin-top: 8px; padding: 12px 15px; border-radius: 15px; background: #EDF5E0; color: #2F5410; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-tip b { display: block; font-size: 1rem; font-weight: 800; }
+    .gm-ask { margin: 8px 0 0; color: #2A221E; font-size: 1.5rem; font-weight: 800; line-height: 1.32; letter-spacing: -.03em; word-break: keep-all; }
+    .gm-sub { margin: 5px 0 0; color: #5F4A3E; font-size: 0.9375rem; font-weight: 600; line-height: 1.45; word-break: keep-all; }
+    .gm-q { margin-top: 16px; padding: 20px 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 2px 12px rgba(201, 118, 50, .09); }
+    .gm-ko { margin: 0; color: #2A221E; font-size: 1.25rem; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; word-break: keep-all; }
+    .gm-en { margin: 0; color: #2A221E; font-size: 1.375rem; font-weight: 700; line-height: 1.6; }
+    .gm-gap { display: inline-block; min-width: 88px; padding: 0 7px; border: 2px dashed #F08A3C; border-radius: 9px; background: #FFE8D4; color: #A84300; line-height: 1.3; text-align: center; } .gm-gap.is-set { border-style: solid; }
+    .gm-opts { display: grid; gap: 10px; margin-top: 16px; }
+    .gm-opts button, .gm-tile { border: 1.5px solid #EAD3BD; background: #FFFFFF; color: #2A221E; font-weight: 600; }
+    .gm-opts button { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 9px 14px; border-radius: 16px; font-size: 1.125rem; line-height: 1.4; text-align: left; }
+    .gm-opts button i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #FFF0E2; color: #A84300; font-size: 0.875rem; font-style: normal; font-weight: 800; }
+    .gm-opts .on { border-color: #F4731C; background: #FFF1E4; } .gm-opts .on i { background: #C2500A; color: #FFFFFF; }
+    .gm-opts .ok { border-color: #5E9422; background: #EDF5E0; } .gm-opts .ok i { background: #4C7A16; color: #FFFFFF; } .gm-opts .no { border-color: #D93A4A; background: #FDECEE; } .gm-opts .no i { background: #B3202F; color: #FFFFFF; }
+    .gm-line, .gm-bank { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+    .gm-line { min-height: 118px; margin-top: 14px; padding: 12px; border: 2px dashed #EBC6A4; border-radius: 18px; background: #FFFFFF; }
+    .gm-bank { min-height: 100px; margin-top: 16px; }
+    .gm-tile { min-height: 46px; padding: 5px 14px; border-bottom-width: 3px; border-radius: 12px; font-size: 1.0625rem; } .gm-line .gm-tile, .gm-tile.is-in { border-color: #F2A265; background: #FFE8D4; } .gm-tile.off { visibility: hidden; }
+    .gm-line.is-over { border-color: #FF8A3D; background: #FFF6EE; } .order-ghost.gm-tile { visibility: visible; font-family: inherit; }
+    .gm-write { width: 100%; min-height: 60px; margin-top: 14px; padding: 12px 16px; border: 2px solid #F4731C; border-radius: 16px; background: #FFFFFF; color: #2A221E; font-size: max(16px, 1.125rem); font-weight: 600; box-sizing: border-box; }
+    .gm-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; } .gm-words span { padding: 5px 12px; border-radius: 99px; background: #EDF5E0; color: #2F5410; font-size: 0.9375rem; font-weight: 600; }
+    .gm-hint { min-height: 46px; margin-top: 12px; padding: 6px 16px; border: 1.5px solid #EAD3BD; border-radius: 13px; background: #FFFFFF; color: #2A221E; font-size: 0.9375rem; font-weight: 700; }
     .gm-mask { margin: 9px 0 0; color: #A84300; font-size: 1rem; font-weight: 700; line-height: 1.7; }
-    .gm-foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 14px); border-top: 1px solid #F5DEC8; background: #FFFFFF; }
+    .gm-foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 16px); background: #FFFAF5; }
     .gm-foot.ok { background: #E3F1CC; } .gm-foot.no { background: #FDECEE; }
-    .gm-foot p { margin: 0 0 10px; color: #2A221E; font-size: 0.9375rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-foot p b { display: block; font-size: 1.0625rem; font-weight: 800; }
+    .gm-foot p { margin: 0 0 10px; color: #2A221E; font-size: 1rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-foot p b { display: block; font-size: 1.125rem; font-weight: 800; }
     .gm-foot.ok p b { color: #2F5410; } .gm-foot.no p b { color: #B3202F; }
     .gm-acts { display: flex; gap: 8px; }
-    .gm-acts button { flex: 1; min-height: 52px; padding: 6px 12px; border: 0; border-radius: 16px; background: #F4731C; color: #FFFFFF; font-size: 1.0625rem; font-weight: 800; }
-    .gm-acts button:disabled { background: #EADCD0; color: #7A6A5E; } .gm-acts .is-sub { flex: 0 1 auto; border: 1.5px solid #E0CDBB; background: #FFFFFF; color: #2A221E; font-size: 0.9375rem; }
+    .gm-acts button { flex: 1; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 17px; background: #D9560B; color: #FFFFFF; font-size: 1.125rem; font-weight: 800; }
+    .gm-acts button:disabled { background: #EADCD0; color: #7A6A5E; } .gm-acts .is-sub { flex: 0 1 auto; border: 1.5px solid #E0CDBB; background: #FFFFFF; color: #2A221E; font-size: 1rem; }
+    /* 문법: 학습 슬라이드 */
+    .gl-seg { flex: 1; display: flex; gap: 5px; } .gl-seg i { flex: 1; height: 5px; border-radius: 99px; background: #F3DFCB; } .gl-seg .on { background: #F4731C; }
+    .gl h2 { margin: 8px 0 0; color: #2A221E; font-size: 1.6875rem; font-weight: 800; line-height: 1.3; letter-spacing: -.04em; white-space: pre-line; word-break: keep-all; }
+    .gl mark { background: linear-gradient(transparent 58%, #FFD0A3 58%); color: inherit; }
+    .gl-lead { margin: 8px 0 0; color: #4A3F38; font-size: 1.0625rem; font-weight: 500; line-height: 1.55; word-break: keep-all; } .gl-lead b { font-weight: 800; }
+    .gl-note { margin-top: 18px; }
+    .gl-cards { display: grid; gap: 10px; margin-top: 18px; }
+    .gl-card { padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 2px 14px rgba(201, 118, 50, .09); }
+    .gl-card p { margin: 0; } .gl-card .en { color: #2A221E; font-size: 1.375rem; font-weight: 700; line-height: 1.5; } .gl-cards.is-many .en { font-size: 1.125rem; } .gl-cards.is-many .gl-card { padding: 13px 16px; }
+    .gl-card .ko { margin-top: 4px; color: #5F4A3E; font-size: 1rem; line-height: 1.5; word-break: keep-all; }
+    .gl-bars { display: flex; align-items: flex-end; gap: 12px; height: 190px; } .gl-bars div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #2A221E; font-size: 0.9375rem; font-weight: 600; }
+    .gl-bars i { display: block; width: 100%; padding-top: 8px; box-sizing: border-box; border-radius: 14px 14px 5px 5px; background: #F6DEC6; font-size: 0.9375rem; font-style: normal; text-align: center; } .gl-bars .mx { font-weight: 800; } .gl-bars .mx i { background: #F4731C; color: #331300; }
+    .gl-rule { display: grid; gap: 7px; margin-top: 14px; } .gl-rule div { display: grid; grid-template-columns: 1fr auto 1.3fr; align-items: center; gap: 1px 8px; padding: 9px 15px; border-radius: 15px; background: #FFFFFF; color: #2A221E; font-size: 1.125rem; font-weight: 600; } .gl-rule div > i { color: #9A7A60; font-style: normal; }
+    .gl-rule mark { background: none; color: #B54708; font-weight: 800; } .gl-rule small { grid-column: 1 / -1; color: #5F4A3E; font-size: 0.875rem; font-weight: 500; word-break: keep-all; }
+    .gl-ox { display: grid; gap: 8px; margin: 9px 0 18px; } .gl-ox div { padding: 11px 16px; border-radius: 16px; font-size: 1.125rem; font-weight: 600; line-height: 1.45; } .gl-ox small { display: block; font-size: 0.875rem; font-weight: 700; }
+    .gl-ox .o { background: #E6F2D3; color: #2F5410; } .gl-ox .n { background: #FDE4E7; color: #8F1F2C; } .gl-ox mark { background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .gm-acts .gl-back { flex: 0 0 58px; border: 1.5px solid #EAD3BD; background: #FFFFFF; color: #2A221E; font-size: 1.5rem; }
+    @media (max-height: 700px) { .gl h2 { font-size: 1.4375rem; } .gl-rule { gap: 5px; } .gl-rule div { padding-top: 6px; padding-bottom: 6px; } .gl-bars { height: 150px; } }
     .gm-foot.ok .gm-acts button:not(.is-sub) { background: #4C7A16; } .gm-foot.no .gm-acts button:not(.is-sub) { background: #B3202F; }
     .gm-end { padding: 40px 0 10px; text-align: center; } .gm-end h2 { margin: 0; color: #2A221E; font-size: 1.5rem; font-weight: 800; line-height: 1.35; word-break: keep-all; }
     .gm-end strong { display: block; margin: 16px 0 2px; color: #C2500A; font-size: 2.75rem; font-weight: 800; line-height: 1.1; } .gm-end p { margin: 4px 0 0; color: #78675E; font-size: 0.9375rem; font-weight: 600; line-height: 1.6; word-break: keep-all; }
@@ -9671,6 +9692,13 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       // YBM 영어 2(박준언) 1과: 교과서 본문·Language Use·Think & Write·Review Lounge, 지도서 문법 설명, 출판사 문법 활동지의 문장을 바탕으로 만듦
       id: 'gram-2-1', title: '2학년 1과 문법', grade: '2학년', points: [
         { k: '21a', name: '최상급', form: 'the + 형용사/부사-est · the most + 긴 형용사', tip: '셋 이상 중에서 ‘가장 ~한(하게)’이라고 말할 때 써요.',
+          learn: [
+            ["ex", "숲에서 *가장 행복한*\n동물들이래요", "Christopher Robin이 친구들을 소개하는 말이에요.", [["They are *the happiest* animals in the woods.", "그들은 숲에서 가장 행복한 동물들이다."]], "여럿 가운데 *‘가장 ~한’* 것을 말하는 표현이 최상급이에요."],
+            ["bars", "셋 이상 중에서\n*1등*을 말해요", "게임 캐릭터 넷의 힘을 비교해 볼까요?", [["King", 1500], ["Eagle", 1500], ["Giant", 2000], ["Dragon", 3000]], "Dragon is *the most powerful* character in this game."],
+            ["rule", "끝에 *-est*를 붙여요", "단어 모양에 따라 조금씩 달라요.", [["tall", "tall*est*", "보통은 -est"], ["brave", "brave*st*", "e로 끝나면 -st만"], ["hot", "hot*test*", "끝 글자를 한 번 더 쓰고 -est"], ["happy", "happ*iest*", "y를 i로 바꾸고 -est"], ["powerful", "*most* powerful", "긴 말은 앞에 most"], ["good · well", "*best*", "모양이 완전히 바뀜"]]],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["명사 앞 최상급에는 the를 써요.", "He's *the bravest* boy.", "He's *bravest* boy."], ["most와 -est를 같이 쓰지 않아요.", "the *easiest* problem", "the *most easiest* problem"]]],
+            ["quiz", "바로 *확인*해 볼까요?", "August는 1년 중 가장 더운 달이에요.", "August is the ___ month of the year.", "hottest", "hotest", "hot은 끝 글자 t를 한 번 더 쓰고 -est를 붙여요."]
+          ],
           pick: [
             ["They are ___ animals in the woods.", "the happiest", "the happyest", "happiest", "happy처럼 ‘자음+y’로 끝나면 y를 i로 바꾸고 -est를 붙여요. 앞에는 the를 써요."],
             ["Owl believes he is ___ animal in the woods.", "the smartest", "the most smart", "smarter than", "smart처럼 짧은 말은 뒤에 -est를 붙이고, 앞에 the를 써요."],
@@ -9710,6 +9738,13 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["그는 우리 학교에서 가장 친절한 선생님이다.", "kind, teacher, our school", "He is the kindest teacher in our school.", "He is the kindest teacher at our school.", "He is the kindest teacher of our school."]
           ] },
         { k: '21b', name: 'to부정사 (~할)', form: '명사 + to + 동사원형', tip: '「to + 동사원형」이 뒤에서 앞의 말을 꾸며 ‘~할, ~하는’이라는 뜻이 돼요.',
+          learn: [
+            ["ex", "꿀을 *얻을* 방법을\n생각하는 Pooh", "Pooh는 꿀을 정말 좋아해요.", [["He is always thinking of creative ways *to get* honey.", "그는 항상 꿀을 얻을 창의적인 방법들을 생각하고 있다."]], "‘to + 동사원형’이 앞의 말을 꾸며 *‘~할, ~하는’*이라는 뜻이 됐어요."],
+            ["ex", "꾸미는 말은\n*뒤에* 와요", "우리말은 앞에서, 영어는 뒤에서 꾸며요.", [["a rope *to help*", "*도움이 될* 밧줄"], ["a new book *to read*", "*읽을* 새 책"], ["a chance *to talk*", "*이야기할* 기회"], ["some water *to drink*", "*마실* 물"]]],
+            ["ex", "*전치사*까지\n써야 할 때도 있어요", "꾸밈을 받는 말을 뒤에 넣어 읽어 보세요.", [["friends to play *with*", "play *with* friends (친구들과 놀다)"], ["a chair to sit *on*", "sit *on* a chair (의자에 앉다)"], ["a city to live *in*", "live *in* a city (도시에 살다)"]], "play friends가 아니라 play with friends이니까 *with*를 남겨 둬요."],
+            ["ox", "이 *두 가지*만\n조심하세요", "", [["to 뒤에는 항상 동사원형을 써요.", "He has friends to *help* him.", "He has friends to *helps* him."], ["필요한 전치사를 빠뜨리지 않아요.", "There is no chair to sit *on*.", "There is no chair to *sit*."]]],
+            ["quiz", "바로 *확인*해 볼까요?", "그녀는 읽을 새 책을 발견했어요.", "She found a new book ___.", "to read", "reads", "a new book을 꾸미려면 뒤에 to + 동사원형이 와야 해요."]
+          ],
           pick: [
             ["He is always thinking of creative ways ___ honey.", "to get", "get", "to gets", "ways(방법들)를 꾸미려면 뒤에 to + 동사원형이 와야 해요."],
             ["Luckily, there was a rope ___.", "to help", "help", "to helped", "a rope를 꾸며 ‘도움이 될 밧줄’이 돼요. to 뒤에는 항상 동사원형을 써요."],
@@ -9751,7 +9786,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       ]
     }];
     var GRAMMAR_ASSIGN_KEY = 'oefb_grammar_assign_v1';
-    var GRAMMAR_GUIDE = '선택, 배열, 영작 순서로 풀어요. 틀린 문제는 마지막에 다시 나와요.';
+    var GRAMMAR_GUIDE = '학습으로 먼저 익히고 선택, 배열, 영작 순서로 풀어요. 틀린 문제는 마지막에 다시 나와요.';
+    var GM_LEARN = 'glearn'; // 학습 슬라이드를 끝까지 본 기록 (점수 없음)
     // log는 서버에 저장되는 이름이라 바꾸지 않음 (보이는 이름은 STAGE_DISPLAY_NAME)
     var GM_STAGES = [
       { key: 'gpick', data: 'pick', label: '선택', log: '문법 고르기', unit: '문제' },
@@ -9765,7 +9801,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const good = v => v && v.title && v.grade && Array.isArray(v.points) && v.points.length && v.points.every(p => p && GM_STAGES.every(s => Array.isArray(p[s.data]) && p[s.data].length));
       const list = GRAMMAR_BASE.filter(x => _gramOwn[x.id] !== 'deleted').map(x => ({ ...(good(_gramOwn[x.id]) ? { ..._gramOwn[x.id], edited: true } : x), id: x.id, base: true }));
       Object.keys(_gramOwn).forEach(id => { if (!GRAMMAR_BASE.some(x => x.id === id) && good(_gramOwn[id])) list.push({ ..._gramOwn[id], id }); });
-      GRAMMAR_SETS = list.map(x => ({ ...x, levels: [x.grade] }));
+      // 선생님이 문제를 고친 세트도 학습 슬라이드는 기본 세트의 것을 그대로 씀
+      const slides = (id, k) => { const b = GRAMMAR_BASE.find(x => x.id === id), q = b && b.points.find(y => y.k === k); return q && q.learn; };
+      GRAMMAR_SETS = list.map(x => ({ ...x, levels: [x.grade], points: x.points.map(q => ({ ...q, learn: slides(x.id, q.k) || null })) }));
       if (!skipSave) saveData(GRAMMAR_SETS_KEY, _gramOwn);
     }
     { let own = {}; try { own = JSON.parse(localStorage.getItem(GRAMMAR_SETS_KEY)) || {}; } catch (e) {} keepGrammarSets(own, true); }
@@ -9781,11 +9819,12 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     }
     // 진행 기록은 단어 세트와 같은 칸에 저장: wchunks[단계][문법 번호]
     const gmKey = (set, i) => (set.points[i].k == null ? i : set.points[i].k); // 항목을 빼거나 더해도 점수가 섞이지 않게 하는 고유 번호
+    const gmLearned = (p, set, i) => Boolean((((p.wchunks || {})[GM_LEARN] || {})[gmKey(set, i)] || {}).done);
     const gmCell = (p, st, pt) => ((p.wchunks || {})[GM_STAGES[st].key] || {})[pt] || {};
     function grammarPct(set, prog) {
       const p = prog || getWordProg(set.id);
-      const n = set.points.reduce((a, _, pt) => a + GM_STAGES.filter((_, st) => gmCell(p, st, gmKey(set, pt)).done).length, 0);
-      return Math.round(n / (set.points.length * GM_STAGES.length) * 100);
+      const n = set.points.reduce((a, _, pt) => a + GM_STAGES.filter((_, st) => gmCell(p, st, gmKey(set, pt)).done).length + (_.learn && gmLearned(p, set, pt) ? 1 : 0), 0);
+      return Math.round(n / set.points.reduce((a, q) => a + GM_STAGES.length + (q.learn ? 1 : 0), 0) * 100);
     }
     const grammarAvgPct = sets => sets.length ? Math.round(sets.reduce((a, x) => a + grammarPct(x), 0) / sets.length) : 0;
     function grammarAvgScore(rows) { const g = rows.filter(r => String(r.stage || '').startsWith('문법')); return g.length ? scoreAvg(g) : 0; }
@@ -9798,7 +9837,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           <span class="shrink-0 px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${pct === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-[#FFE8D4] text-[#C2500A]'}">${pct === 100 ? '학습완료' : `달성 ${pct}%`}</span>
           ${readonly ? '' : `<button type="button" onclick="confirmResetGrammar('${set.id}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C]"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
         </div>
-        <div class="gm-pts">${set.points.map((pt, i) => `<div class="gm-pt"><p>${escapeHtml(pt.name)}</p><div class="gm-steps">${GM_STAGES.map((s, st) => {
+        <div class="gm-pts">${set.points.map((pt, i) => `<div class="gm-pt"><p>${escapeHtml(pt.name)}</p><div class="gm-steps">${pt.learn ? (() => { const ok = gmLearned(p, set, i); if (!ok) now = i; return `<button type="button" class="btn-tap ${ok ? 'is-done' : 'is-now'}" onclick="startGmLearn('${set.id}', ${i})">학습<small>${ok ? '완료 ✓' : `${pt.learn.length}장`}</small></button>`; })() : ''}${GM_STAGES.map((s, st) => {
           const c = gmCell(p, st, gmKey(set, i)), next = !c.done && now !== i;
           if (next) now = i; // 문법 항목마다 할 차례를 하나씩 표시
           return `<button type="button" class="btn-tap ${c.done ? 'is-done' : next ? 'is-now' : ''}" onclick="startGrammar('${set.id}', ${i}, ${st})">${s.label}<small>${c.done ? `${c.best}점 ✓` : `${pt[s.data].length}${s.unit}`}</small></button>`;
@@ -9881,7 +9920,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       else { if (!s.wrong.includes(idx)) s.wrong.push(idx); s.queue.push(idx); }
       render();
     }
-    function gmPick(k) { const { s } = gmNow(); if (s.res) return; s.pick = k; gmGrade(k === 0); }
+    function gmPick(k) { const { s } = gmNow(); if (s.res) return; s.pick = k; render(); }
     // 끌기: 만든 문장 안에서 순서 바꾸기, 아래 낱말을 원하는 자리에 끼우기, 밖으로 빼면 되돌리기 (누르기는 gmTile)
     let gmDrag = null, gmDragEnd = 0;
     function gmDown(e, k) {
@@ -9953,6 +9992,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     function gmCheck() {
       const { s, q } = gmNow();
       if (s.res) return;
+      if (s.st === 0) { if (s.pick != null) gmGrade(s.pick === 0); return; }
       if (s.st === 1) { if (s.line.length) gmGrade(gmNorm(s.line.map(k => gmTiles(q)[k]).join(' ')) === gmNorm(q[1])); return; }
       if (s.typed.trim()) gmGrade(q.slice(2).some(a => gmNorm(a) === gmNorm(s.typed)));
     }
@@ -9988,40 +10028,103 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       flushPendingResults();
     }
     function renderGrammarPlay() {
+      if (state.session && state.session.learn) return renderGmLearn();
       const g = gmNow();
       if (!g) return renderDashboard();
       const { s, set, pt, list, q } = g, stage = GM_STAGES[s.st], again = s.at >= s.total;
       const pct = s.done ? 100 : Math.round((s.at + (s.res === 'ok' ? 1 : 0)) / s.queue.length * 100);
-      const top = `<div class="gm-top"><div class="gm-bar"><button type="button" class="btn-tap" onclick="exitSessionToDashboard()" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button>
-        <p>${escapeHtml(pt.name)} · ${stage.label}<small>${again && !s.done ? '틀린 문제 다시 풀기' : escapeHtml(set.title)}</small></p><b>${s.done ? '' : `${s.at + 1}/${s.queue.length}`}</b></div><div class="gm-prog"><i style="width:${pct}%"></i></div></div>`;
+      const top = `<div class="gm-bar"><button type="button" class="btn-tap" onclick="exitSessionToDashboard()" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button><div class="gm-prog"><i style="width:${pct}%"></i></div>${s.done ? '' : `<b>${s.at + 1}/${s.queue.length}</b>`}</div>`;
       if (s.done) {
         const nextSt = s.st < 2 ? [s.pt, s.st + 1] : s.pt + 1 < set.points.length ? [s.pt + 1, 0] : null;
+        const toLearn = nextSt && nextSt[1] === 0 && set.points[nextSt[0]].learn;
         return `<div class="gm">${top}<div class="gm-body"><div class="gm-end"><h2>${escapeHtml(pt.name)}<br>${stage.label} 완료!</h2><strong>${s.score}점</strong><p>${s.wrong.length ? `처음에 ${s.total - s.wrong.length}개를 맞히고, 틀린 ${s.wrong.length}개도 끝까지 맞혔어요.` : '한 번에 모두 맞혔어요!'}</p>
           ${s.wrong.length ? `<div class="gm-miss"><b>다시 볼 문장</b>${s.wrong.map(i => `<span>${escapeHtml(gmRight(s.st, list[i]))}</span>`).join('')}</div>` : ''}</div></div>
-          <div class="gm-foot"><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="exitSessionToDashboard()">목록으로</button>${nextSt ? `<button type="button" class="btn-tap" onclick="startGrammar('${set.id}', ${nextSt[0]}, ${nextSt[1]})">다음: ${nextSt[1] === 0 ? escapeHtml(set.points[nextSt[0]].name) + ' ' : ''}${GM_STAGES[nextSt[1]].label}</button>` : ''}</div></div></div>`;
+          <div class="gm-foot"><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="exitSessionToDashboard()">목록으로</button>${nextSt ? `<button type="button" class="btn-tap" onclick="${toLearn ? `startGmLearn('${set.id}', ${nextSt[0]})` : `startGrammar('${set.id}', ${nextSt[0]}, ${nextSt[1]})`}">다음: ${nextSt[1] === 0 ? escapeHtml(set.points[nextSt[0]].name) + ' ' : ''}${toLearn ? '학습' : GM_STAGES[nextSt[1]].label}</button>` : ''}</div></div></div>`;
       }
-      let body = '';
+      let ask = '', sub = '', body = '';
       if (s.st === 0) {
-        const whole = q[0].trim() === '___'; // 빈칸뿐이면 문장 전체를 견주어 고르는 문제
-        body = `<p class="gm-ask">${whole ? '어법에 맞는 문장을 고르세요' : '빈칸에 알맞은 말을 고르세요'}</p><p class="gm-en"${whole ? ' hidden' : ''}>${escapeHtml(q[0]).replace('___', `<span class="gm-gap">${s.res ? escapeHtml(q[1]) : '&nbsp;'}</span>`)}</p>
-          <div class="gm-opts">${s.order.filter(k => q[k + 1]).map(k => `<button type="button" onclick="gmPick(${k})" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : ''}">${escapeHtml(q[k + 1])}</button>`).join('')}</div>`;
+        const whole = q[0].trim() === '___', shown = s.order.filter(k => q[k + 1]); // 빈칸뿐이면 문장 전체를 견주어 고르는 문제
+        ask = whole ? '어법에 맞는 문장을 고르세요' : '빈칸에 알맞은 말을 고르세요';
+        const put = s.res ? q[1] : s.pick != null ? q[s.pick + 1] : '';
+        body = `${whole ? '' : `<div class="gm-q"><p class="gm-en">${escapeHtml(q[0]).replace('___', () => `<span class="gm-gap ${put ? 'is-set' : ''}">${put ? escapeHtml(put) : '&nbsp;'}</span>`)}</p></div>`}
+          <div class="gm-opts">${shown.map((k, i) => `<button type="button" onclick="gmPick(${k})" aria-pressed="${s.pick === k}" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : k === s.pick ? 'on' : ''}"><i>${i + 1}</i><span>${escapeHtml(q[k + 1])}</span></button>`).join('')}</div>`;
       } else if (s.st === 1) {
-        const t = gmTiles(q);
-        body = `<p class="gm-ask">낱말을 누르거나 끌어서 문장을 만드세요${gmExtra(q).length ? ` (안 쓰는 낱말이 ${['', '하나', '둘', '셋'][gmExtra(q).length] || gmExtra(q).length + '개'} 있어요)` : ''}</p><p class="gm-ko">${escapeHtml(q[0])}</p>
+        const t = gmTiles(q), n = gmExtra(q).length;
+        ask = '낱말을 골라 문장을 완성하세요';
+        sub = `누르거나 끌어서 옮겨요.${n ? ` 안 쓰는 낱말이 ${n}개 있어요.` : ''}`;
+        body = `<div class="gm-q"><p class="gm-ko">${escapeHtml(q[0])}</p></div>
           <div class="gm-line" aria-label="만든 문장">${s.line.map(k => `<button type="button" class="gm-tile order-chip" onpointerdown="gmDown(event, ${k})" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>
           <div class="gm-bank">${s.order.map(k => `<button type="button" class="gm-tile order-chip ${s.line.includes(k) ? 'off' : ''}" onpointerdown="gmDown(event, ${k})" onclick="gmTile(${k})">${escapeHtml(t[k])}</button>`).join('')}</div>`;
       } else {
         const mask = q[2].split(' ').map(w => w.replace(/[A-Za-z]+/g, x => x[0] + ' _'.repeat(x.length - 1))).map(w => `<span style="white-space:nowrap">${escapeHtml(w)}</span>`).join(' &nbsp; ');
-        body = `<p class="gm-ask">우리말을 영어 문장으로 쓰세요</p><p class="gm-ko">${escapeHtml(q[0])}</p><p class="gm-words">쓸 낱말: ${escapeHtml(q[1])} <span style="white-space:nowrap">(모양을 바꿔도 돼요)</span></p>
+        ask = '우리말을 영어 문장으로 쓰세요';
+        sub = '주어진 낱말의 모양을 바꿔도 돼요.';
+        body = `<div class="gm-q"><p class="gm-ko">${escapeHtml(q[0])}</p><p class="gm-words">${q[1].split(',').map(w => w.trim()).filter(Boolean).map(w => `<span>${escapeHtml(w)}</span>`).join('')}</p></div>
           <form onsubmit="event.preventDefault(); gmCheck();"><input id="gm-input" class="gm-write" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="영어 문장" placeholder="여기에 문장을 쓰세요" value="${escapeHtml(s.typed)}" oninput="gmType(this)" ${s.res ? 'readonly' : ''}></form>
           ${s.res ? '' : `<button type="button" class="btn-tap gm-hint" onclick="gmHint()">${s.hint ? '힌트 닫기' : '첫 글자 보기'}</button>${s.hint ? `<p class="gm-mask">${mask}</p>` : ''}`}`;
       }
       const right = gmRight(s.st, q), why = (s.st === 0 && q[4]) || pt.tip;
-      const ready = s.st === 1 ? s.line.length > 0 : s.typed.trim();
+      const ready = s.st === 0 ? s.pick != null : s.st === 1 ? s.line.length > 0 : s.typed.trim();
       const foot = s.res
         ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${escapeHtml(why)}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="gmSay()">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
-        : s.st === 0 ? '' : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>확인</button></div></div>`;
-      return `<div class="gm">${top}<div class="gm-body"><div class="gm-tip"><b>${escapeHtml(pt.form)}</b>${escapeHtml(pt.tip)}</div>${body}</div>${foot}</div>`;
+        : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>확인</button></div></div>`;
+      const hasTip = pt.form || pt.tip;
+      return `<div class="gm">${top}<div class="gm-body"><div class="gm-meta"><span>${escapeHtml(pt.name)} · ${stage.label}${again ? ' · 틀린 문제 다시' : ''}</span>${hasTip ? `<button type="button" class="btn-tap" aria-expanded="${!!s.tip}" onclick="gmTipToggle()">${s.tip ? '문법 접기' : '문법 보기'}</button>` : ''}</div>
+        ${s.tip && hasTip ? `<div class="gm-tip"><b>${escapeHtml(pt.form)}</b>${escapeHtml(pt.tip)}</div>` : ''}<h2 class="gm-ask">${ask}</h2>${sub ? `<p class="gm-sub">${sub}</p>` : ''}${body}</div>${foot}</div>`;
+    }
+    function gmTipToggle() { const { s } = gmNow(); s.tip = !s.tip; render(); }
+    // ----- 학습 슬라이드: [종류, 제목, 설명, 내용...] · *별표* 안은 강조 -----
+    const glText = t => escapeHtml(t || '').replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
+    const GL_BODY = {
+      ex: p => `<div class="gl-cards ${p[3].length > 2 ? 'is-many' : ''}">${p[3].map(x => `<div class="gl-card"><p class="en">${glText(x[0])}</p>${x[1] ? `<p class="ko">${glText(x[1])}</p>` : ''}</div>`).join('')}</div>${p[4] ? `<p class="gl-lead gl-note">${glText(p[4])}</p>` : ''}`,
+      bars: p => { const top = Math.max(...p[3].map(x => x[1])); return `<div class="gl-cards"><div class="gl-card"><div class="gl-bars">${p[3].map(x => `<div class="${x[1] === top ? 'mx' : ''}"><i style="height:${Math.round(x[1] / top * 82)}%">${x[1]}</i>${escapeHtml(x[0])}</div>`).join('')}</div></div><div class="gl-card"><p class="en" style="font-size:1.25rem">${glText(p[4])}</p></div></div>`; },
+      rule: p => `<div class="gl-rule">${p[3].map(x => `<div><span>${glText(x[0])}</span><i>→</i><span>${glText(x[1])}</span>${x[2] ? `<small>${glText(x[2])}</small>` : ''}</div>`).join('')}</div>`,
+      ox: p => p[3].map((x, i) => `<p class="gl-lead">${p[3].length > 1 ? `${i + 1}. ` : ''}${glText(x[0])}</p><div class="gl-ox"><div class="o"><small>맞아요</small>${glText(x[1])}</div><div class="n"><small>틀려요</small>${glText(x[2])}</div></div>`).join(''),
+      quiz: (p, s) => `<div class="gm-q"><p class="gm-en">${escapeHtml(p[3]).replace('___', () => `<span class="gm-gap ${s.qz ? 'is-set' : ''}">${s.qz ? escapeHtml(p[4]) : '&nbsp;'}</span>`)}</p></div><div class="gm-opts">${(s.flip ? [5, 4] : [4, 5]).map((k, i) => `<button type="button" class="btn-tap ${s.qz ? (k === 4 ? 'ok' : s.qz === k ? 'no' : '') : ''}" onclick="glQuiz(${k})"><i>${i + 1}</i><span>${escapeHtml(p[k])}</span></button>`).join('')}</div><p class="gl-lead gl-note" role="status">${s.qz ? `<b>${s.qz === 4 ? '맞아요!' : '다시 기억해요.'}</b> ${escapeHtml(p[6])}` : '알맞은 것을 눌러 보세요.'}</p>`
+    };
+    function startGmLearn(setId, pt) {
+      const set = GRAMMAR_SETS.find(x => x.id === setId);
+      if (!set || !set.points[pt] || !set.points[pt].learn) return;
+      state.session = { mode: 'grammar', learn: true, setId, set, pt, at: 0, qz: 0, flip: Math.random() < .5 };
+      state.screen = 'grammar';
+      render();
+      window.scrollTo(0, 0);
+    }
+    function glGo(d) {
+      const s = state.session;
+      if (!s || !s.learn || s.at + d < 0) return;
+      if (s.at + d >= s.set.points[s.pt].learn.length) { glFinish(); startGrammar(s.setId, s.pt, 0); return; }
+      s.at += d;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function glQuiz(k) { const s = state.session; if (!s || s.qz) return; s.qz = k; if (k === 4) playCorrectChime(); render(); }
+    function glFinish() {
+      const s = state.session, u = state.currentUser;
+      if (!u) return;
+      const key = `${u.grade}_${u.classNum}_${u.number}_${s.set.id}`;
+      const p = state.progress[key] || { memorized: false, recalled: false, spelled: false, bestScore: null, testCompleted: false };
+      p.wchunks = p.wchunks || {};
+      const bucket = p.wchunks[GM_LEARN] = p.wchunks[GM_LEARN] || {}, k = gmKey(s.set, s.pt), old = bucket[k] || {};
+      bucket[k] = { done: true, count: (Number(old.count) || 0) + 1, at: formatNow() };
+      touchProgress(p);
+      state.progress[key] = p;
+      saveData(STORAGE_KEYS.PROGRESS, state.progress);
+    }
+    let glX = null;
+    function glTouch(e) { const t = e.touches[0]; glX = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }
+    function glTouchEnd(e) {
+      if (!glX) return;
+      const t = e.changedTouches[0], dx = t.clientX - glX[0], dy = t.clientY - glX[1], s = state.session;
+      glX = null;
+      if (!s || !s.learn || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+      if (dx > 0 || s.at + 1 < s.set.points[s.pt].learn.length) glGo(dx < 0 ? 1 : -1); // 마지막 장에서는 단추로만 문제로 넘어감
+    }
+    function renderGmLearn() {
+      const s = state.session, pt = s.set.points[s.pt], p = pt.learn[s.at], n = pt.learn.length, last = s.at === n - 1;
+      return `<div class="gm gl"><div class="gm-bar"><button type="button" class="btn-tap" onclick="exitSessionToDashboard()" aria-label="닫기"><i data-lucide="x" class="w-5 h-5"></i></button><div class="gl-seg" aria-hidden="true">${pt.learn.map((_, i) => `<i class="${i <= s.at ? 'on' : ''}"></i>`).join('')}</div><b>${s.at + 1}/${n}</b></div>
+        <div class="gm-body" ontouchstart="glTouch(event)" ontouchend="glTouchEnd(event)"><div class="gm-meta"><span>${escapeHtml(pt.name)} · 학습</span></div><h2>${glText(p[1])}</h2>${p[2] ? `<p class="gl-lead">${glText(p[2])}</p>` : ''}${GL_BODY[p[0]](p, s)}</div>
+        <div class="gm-foot"><div class="gm-acts">${s.at ? '<button type="button" class="btn-tap gl-back" aria-label="이전" onclick="glGo(-1)">‹</button>' : ''}<button type="button" class="btn-tap" onclick="glGo(1)">${last ? '선택 문제 풀기' : '다음'}</button></div></div></div>`;
     }
     // ----- 선생님: 할당과 학생별 현황 -----
     function renderTeacherGrammarTab() {
@@ -10209,9 +10312,9 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const sets = grammarSetsFor(stu.grade, stu.classNum);
       if (!sets.length) return '';
       const rp = getStudentRemoteProgress(stu).word;
-      const rows = sets.map(x => { const p = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${x.id}`] || {}; return x.points.map((pt, i) => `<tr><td>${escapeHtml(x.title)}<br>${escapeHtml(pt.name)}</td>${GM_STAGES.map((_, st) => { const c = gmCell(p, st, gmKey(x, i)); return `<td>${c.done ? `<span class="rc-n is-done">${Number(c.best) || 0}점</span>` : '–'}</td>`; }).join('')}</tr>`).join(''); }).join('');
+      const rows = sets.map(x => { const p = rp[`${stu.grade}_${stu.classNum}_${stu.number}_${x.id}`] || {}; return x.points.map((pt, i) => `<tr><td>${escapeHtml(x.title)}<br>${escapeHtml(pt.name)}</td><td>${pt.learn ? (gmLearned(p, x, i) ? '<span class="rc-n is-done">완료</span>' : '–') : ''}</td>${GM_STAGES.map((_, st) => { const c = gmCell(p, st, gmKey(x, i)); return `<td>${c.done ? `<span class="rc-n is-done">${Number(c.best) || 0}점</span>` : '–'}</td>`; }).join('')}</tr>`).join(''); }).join('');
       return `<div><h4 class="text-xs font-extrabold text-[#2A221E] mb-1.5">문법 학습 현황 <span class="text-[10px] font-bold text-[#78675E]">· 마친 단계의 최고 점수</span></h4>
-        <div class="rc-wrap"><table class="rc-tb"><thead><tr><th>문법</th>${GM_STAGES.map(s => `<th>${s.label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        <div class="rc-wrap"><table class="rc-tb"><thead><tr><th>문법</th><th>학습</th>${GM_STAGES.map(s => `<th>${s.label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }
 
     function renderDashboard() {
@@ -12673,7 +12776,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.1';
+    const APP_BUILD = '2027-01-02.2';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
