@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.14" />
+  <meta name="app-build" content="2027-01-02.15" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -9299,7 +9299,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div class="mb-6 mt-6 text-lg sm:text-xl font-bold text-[#78675E] max-w-full">${promoRotator('', 'center', 'one')}</div>
             <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-7 text-[#2A221E]" style="word-break:keep-all"><span class="text-[#FF7014]">${escapeHtml(u.name)} 학생,</span><br>${cheerMessage()}</h1>
             <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-4">
-            ${homeTile('pencil-line', '시험', 'g-dark', '__exam.student()')}
+            ${homeTile('pencil-line', '시험', 'g-dark', '__exam.student()', '단어시험·단원평가')}
             ${homeTile('swords', '퀴즈 대결', 'g-light', '__battle.mine()')}
             ${homeStudyButtons()}
             </div>
@@ -14593,7 +14593,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.14';
+    const APP_BUILD = '2027-01-02.15';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
