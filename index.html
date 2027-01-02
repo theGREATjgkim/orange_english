@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.6" />
+  <meta name="app-build" content="2027-01-02.7" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -502,6 +502,7 @@
     .gm-foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 16px); background: #FFFAF5; }
     .gm-foot.ok { background: #E3F1CC; } .gm-foot.no { background: #FDECEE; }
     .gm-foot p { margin: 0 0 10px; color: #2A221E; font-size: 1rem; font-weight: 600; line-height: 1.5; word-break: keep-all; } .gm-foot p b { display: block; font-size: 1.125rem; font-weight: 800; }
+    .gm-fix { display: block; margin-top: 3px; } .gm-fix em { display: inline-block; margin-right: 3px; color: #9C1B29; font-style: normal; font-weight: 800; }
     .gm-foot.ok p b { color: #2F5410; } .gm-foot.no p b { color: #B3202F; }
     .gm-acts { display: flex; gap: 8px; }
     .gm-acts button { flex: 1; min-height: 56px; padding: 6px 12px; border: 0; border-radius: 17px; background: #D9560B; color: #FFFFFF; font-size: 1.125rem; font-weight: 800; }
@@ -9709,18 +9710,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "August는 1년 중 가장 더운 달이에요.", "August is the ___ month of the year.", "hottest", "hotest", "hot은 끝 글자 t를 한 번 더 쓰고 -est를 붙여요."]
           ],
           pick: [
-            ["They are ___ animals in the woods.", "the happiest", "the happyest", "happiest", "happy처럼 ‘자음+y’로 끝나면 y를 i로 바꾸고 -est를 붙여요. 앞에는 the를 써요."],
-            ["Owl believes he is ___ animal in the woods.", "the smartest", "the most smart", "smarter than", "smart처럼 짧은 말은 뒤에 -est를 붙이고, 앞에 the를 써요."],
-            ["Pooh loves all kinds of food, but he likes honey ___.", "the best", "the goodest", "better than", "‘~을 가장 좋아하다’는 like ~ the best예요. good과 well의 최상급은 best로 모양이 완전히 바뀌어요."],
-            ["August is ___ month of the year.", "the hottest", "the hotest", "hotter", "hot은 마지막 글자 t를 한 번 더 쓰고 -est를 붙여요."],
-            ["Dragon is ___ character in this game.", "the most powerful", "the powerfulest", "more powerful", "powerful처럼 긴 말은 -est를 붙이지 않고 앞에 the most를 써요."],
-            ["I like Harry Potter. He's ___ boy!", "the bravest", "bravest", "braver", "최상급 뒤에 명사(boy)가 오면 앞에 the를 꼭 써요. brave처럼 e로 끝나는 말에는 -st만 붙여요."],
-            ["Flash is always slow and calm. He is ___ character in the movie.", "the most relaxed", "the relaxedest", "more relaxed", "relaxed는 -est를 붙이지 않고 앞에 the most를 써요."],
-            ["Tom runs ___ in our school.", "the fastest", "the most fast", "the faster", "‘가장 빨리’처럼 동사를 꾸미는 말도 최상급으로 써요. fast는 뒤에 -est를 붙여요."],
-            ["Bag A is $12, B is $30, C is $55, and D is $70. D is ___ bag of all.", "the most expensive", "the cheapest", "the expensivest", "D가 가장 비싼 가방이에요. expensive는 긴 말이라 앞에 the most를 써요."],
-            ["Bag A is 200g, B is 1.2kg, C is 1kg, and D is 450g. ___ is the heaviest bag of all.", "B", "C", "A", "the heaviest는 ‘가장 무거운’이에요. 1.2kg인 B가 가장 무거워요."],
-            ["___", "This is the easiest problem on the test.", "This is the most easiest problem on the test.", "This is easiest problem on the test.", "-est를 붙인 말 앞에는 most를 또 쓰지 않고, 명사 앞 최상급에는 the를 써요."],
-            ["___", "He is the best singer in the band.", "He is the most good singer in the band.", "He is the better singer than the band.", "good의 최상급은 most good이 아니라 best예요."]
+            ["They are ___ animals in the woods.", "the happiest", "the happyest", "happiest", "happy처럼 ‘자음+y’로 끝나면 y를 i로 바꾸고 -est를 붙여요. 앞에는 the를 써요.", "happyest는 y를 그대로 둔 모양이에요. y를 i로 바꿔 happiest로 써요.", "happiest는 맞게 썼지만 the가 빠졌어요. 명사 앞의 최상급에는 the를 써요."],
+            ["Owl believes he is ___ animal in the woods.", "the smartest", "the most smart", "smarter than", "smart처럼 짧은 말은 뒤에 -est를 붙이고, 앞에 the를 써요.", "smart는 짧은 말이라 most를 쓰지 않아요. 뒤에 -est를 붙여 smartest로 써요.", "smarter than은 둘을 비교할 때 써요. 숲에서 ‘가장’ 똑똑하다는 뜻이므로 최상급을 써요."],
+            ["Pooh loves all kinds of food, but he likes honey ___.", "the best", "the goodest", "better than", "‘~을 가장 좋아하다’는 like ~ the best예요. good과 well의 최상급은 best로 모양이 완전히 바뀌어요.", "good에는 -est를 붙이지 않아요. 최상급은 best로 모양이 완전히 바뀌어요.", "better than 뒤에는 비교하는 대상이 나와야 해요. 여기는 ‘가장’ 좋아한다는 뜻이므로 the best를 써요."],
+            ["August is ___ month of the year.", "the hottest", "the hotest", "hotter", "hot은 마지막 글자 t를 한 번 더 쓰고 -est를 붙여요.", "hot은 t를 한 번 더 써야 해요. hotest가 아니라 hottest예요.", "hotter는 ‘더 더운’이에요. 열두 달 중에 ‘가장’ 더운 달이므로 the hottest를 써요."],
+            ["Dragon is ___ character in this game.", "the most powerful", "the powerfulest", "more powerful", "powerful처럼 긴 말은 -est를 붙이지 않고 앞에 the most를 써요.", "powerful처럼 긴 말에는 -est를 붙이지 않아요. 앞에 the most를 써요.", "more powerful은 ‘더 강한’이에요. 이 게임에서 ‘가장’ 강하다는 뜻이므로 the most를 써요."],
+            ["I like Harry Potter. He's ___ boy!", "the bravest", "bravest", "braver", "최상급 뒤에 명사(boy)가 오면 앞에 the를 꼭 써요. brave처럼 e로 끝나는 말에는 -st만 붙여요.", "bravest는 맞지만 the가 빠졌어요. 뒤에 명사 boy가 있으면 the bravest로 써요.", "braver는 ‘더 용감한’이에요. ‘가장’ 용감하다는 뜻이므로 the bravest를 써요."],
+            ["Flash is always slow and calm. He is ___ character in the movie.", "the most relaxed", "the relaxedest", "more relaxed", "relaxed는 -est를 붙이지 않고 앞에 the most를 써요.", "relaxed에는 -est를 붙이지 않아요. 앞에 the most를 써서 최상급을 만들어요.", "more relaxed는 ‘더 느긋한’이에요. 영화에서 ‘가장’ 느긋하다는 뜻이므로 the most를 써요."],
+            ["Tom runs ___ in our school.", "the fastest", "the most fast", "the faster", "‘가장 빨리’처럼 동사를 꾸미는 말도 최상급으로 써요. fast는 뒤에 -est를 붙여요.", "fast는 짧은 말이라 most를 쓰지 않아요. 뒤에 -est를 붙여 fastest로 써요.", "faster는 ‘더 빨리’예요. 학교에서 ‘가장’ 빨리 달리는 것이므로 fastest를 써요."],
+            ["Bag A is $12, B is $30, C is $55, and D is $70. D is ___ bag of all.", "the most expensive", "the cheapest", "the expensivest", "D가 가장 비싼 가방이에요. expensive는 긴 말이라 앞에 the most를 써요.", "D는 70달러로 가장 비싸요. the cheapest는 ‘가장 싼’이라서 뜻이 반대예요.", "뜻은 맞지만 expensive는 긴 말이라 -est를 붙이지 않아요. the most expensive로 써요."],
+            ["Bag A is 200g, B is 1.2kg, C is 1kg, and D is 450g. ___ is the heaviest bag of all.", "B", "C", "A", "the heaviest는 ‘가장 무거운’이에요. 1.2kg인 B가 가장 무거워요.", "C는 1kg이에요. 1.2kg인 B가 더 무거워요.", "A는 200g으로 가장 가벼운 가방이에요. the heaviest는 ‘가장 무거운’이에요."],
+            ["___", "This is the easiest problem on the test.", "This is the most easiest problem on the test.", "This is easiest problem on the test.", "-est를 붙인 말 앞에는 most를 또 쓰지 않고, 명사 앞 최상급에는 the를 써요.", "easiest에 이미 ‘가장’이 들어 있어요. most를 또 쓰면 안 돼요.", "easiest는 맞지만 the가 빠졌어요. 명사 problem 앞이므로 the easiest로 써요."],
+            ["___", "He is the best singer in the band.", "He is the most good singer in the band.", "He is the better singer than the band.", "good의 최상급은 most good이 아니라 best예요.", "good의 최상급은 most good이 아니라 best예요.", "better는 ‘더 좋은’이고, the와 than은 이렇게 함께 쓰지 않아요. ‘가장’ 잘하는 가수이므로 the best를 써요."]
           ],
           drill: [
             ["그들은 숲에서 가장 행복한 동물들이다.", "They are the happiest animals in the woods.", "happier, most"],
@@ -9755,18 +9756,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "그녀는 읽을 새 책을 발견했어요.", "She found a new book ___.", "to read", "reads", "a new book을 꾸미려면 뒤에 to + 동사원형이 와야 해요."]
           ],
           pick: [
-            ["He is always thinking of creative ways ___ honey.", "to get", "get", "to gets", "ways(방법들)를 꾸미려면 뒤에 to + 동사원형이 와야 해요."],
-            ["Luckily, there was a rope ___.", "to help", "help", "to helped", "a rope를 꾸며 ‘도움이 될 밧줄’이 돼요. to 뒤에는 항상 동사원형을 써요."],
-            ["He has many friends to play ___.", "with", "to", "about", "‘친구들과 함께(with) 노는’ 것이므로 with까지 써야 해요."],
-            ["He also has real friends ___ him.", "to help", "help", "to helps", "real friends를 꾸미려면 to + 동사원형이 필요해요. 주어가 he여도 to 뒤는 동사원형이에요."],
-            ["I didn't have a chance ___ to Jina.", "to talk", "talk", "talked", "‘이야기할 기회’는 a chance + to + 동사원형으로 써요."],
-            ["It's time ___ the work.", "to finish", "finish", "finished", "‘~할 시간’은 time + to + 동사원형으로 써요."],
-            ["Kongji is very busy. She has a lot of work ___.", "to do", "does", "to does", "work를 꾸며 ‘해야 할 일’이 돼요."],
-            ["There is no chair to sit ___.", "on", "with", "about", "‘의자 위에(on) 앉는’ 것이므로 on까지 써야 해요."],
-            ["Don't be afraid. There's nothing to worry ___.", "about", "on", "in", "‘~에 대해 걱정하다’는 worry about이므로 about까지 써야 해요."],
-            ["The children are hungry. They need something ___.", "to eat", "to wear", "to read", "배가 고프니까 ‘먹을 것(something to eat)’이 필요해요."],
-            ["___", "She has no shoes to wear.", "She has no shoes to wears.", "She has no to wear shoes.", "to 뒤에는 동사원형을 쓰고, to부정사는 꾸미는 말의 뒤에 와요."],
-            ["___", "She doesn't have a pen to write with.", "She doesn't have a pen to write for.", "She doesn't have a pen to writing with.", "‘펜을 가지고(with) 쓰는’ 것이므로 with를 쓰고, to 뒤에는 동사원형이 와요."]
+            ["He is always thinking of creative ways ___ honey.", "to get", "get", "to gets", "ways(방법들)를 꾸미려면 뒤에 to + 동사원형이 와야 해요.", "동사 get만으로는 앞의 ways를 꾸밀 수 없어요. to get으로 써야 ‘얻을 방법’이 돼요.", "to 뒤에는 -s를 붙이지 않아요. 언제나 동사원형을 써서 to get이에요."],
+            ["Luckily, there was a rope ___.", "to help", "help", "to helped", "a rope를 꾸며 ‘도움이 될 밧줄’이 돼요. to 뒤에는 항상 동사원형을 써요.", "help만 쓰면 rope를 꾸밀 수 없어요. 앞에 to를 넣어 to help로 써요.", "지난 일이어도 to 뒤에는 동사원형을 써요. to helped가 아니라 to help예요."],
+            ["He has many friends to play ___.", "with", "to", "about", "‘친구들과 함께(with) 노는’ 것이므로 with까지 써야 해요.", "play to friends라고는 하지 않아요. 친구들과 ‘함께’ 노는 것이므로 with를 써요.", "about은 ‘~에 대해’예요. 친구들과 ‘함께’ 노는 것이므로 with를 써요."],
+            ["He also has real friends ___ him.", "to help", "help", "to helps", "real friends를 꾸미려면 to + 동사원형이 필요해요. 주어가 he여도 to 뒤는 동사원형이에요.", "문장에 이미 동사 has가 있어요. 앞의 friends를 꾸미려면 to help로 써요.", "주어가 He여도 to 뒤에는 -s를 붙이지 않아요. to help로 써요."],
+            ["I didn't have a chance ___ to Jina.", "to talk", "talk", "talked", "‘이야기할 기회’는 a chance + to + 동사원형으로 써요.", "talk만으로는 a chance를 꾸밀 수 없어요. to talk로 써야 ‘이야기할 기회’가 돼요.", "문장에 이미 didn't have가 있어요. 과거형을 또 쓰지 않고 to talk로 a chance를 꾸며요."],
+            ["It's time ___ the work.", "to finish", "finish", "finished", "‘~할 시간’은 time + to + 동사원형으로 써요.", "finish만 쓰면 time과 이어지지 않아요. to finish로 써야 ‘끝낼 시간’이 돼요.", "지금 끝내야 할 일이므로 과거형은 맞지 않아요. time 뒤에는 to finish를 써요."],
+            ["Kongji is very busy. She has a lot of work ___.", "to do", "does", "to does", "work를 꾸며 ‘해야 할 일’이 돼요.", "has가 이미 동사예요. does를 또 쓰지 않고 to do로 work를 꾸며요.", "to 뒤에는 does가 아니라 동사원형 do를 써요."],
+            ["There is no chair to sit ___.", "on", "with", "about", "‘의자 위에(on) 앉는’ 것이므로 on까지 써야 해요.", "sit with는 ‘~와 함께 앉다’예요. 의자 ‘위에’ 앉는 것이므로 on을 써요.", "about은 ‘~에 대해’예요. 의자 ‘위에’ 앉는 것이므로 on을 써요."],
+            ["Don't be afraid. There's nothing to worry ___.", "about", "on", "in", "‘~에 대해 걱정하다’는 worry about이므로 about까지 써야 해요.", "worry on이라고는 하지 않아요. ‘~에 대해 걱정하다’는 worry about이에요.", "worry in이라고는 하지 않아요. ‘~에 대해 걱정하다’는 worry about이에요."],
+            ["The children are hungry. They need something ___.", "to eat", "to wear", "to read", "배가 고프니까 ‘먹을 것(something to eat)’이 필요해요.", "모양은 맞지만 ‘입을 것’이라는 뜻이에요. 배가 고프니까 ‘먹을 것’이 필요해요.", "모양은 맞지만 ‘읽을 것’이라는 뜻이에요. 배가 고프니까 ‘먹을 것’이 필요해요."],
+            ["___", "She has no shoes to wear.", "She has no shoes to wears.", "She has no to wear shoes.", "to 뒤에는 동사원형을 쓰고, to부정사는 꾸미는 말의 뒤에 와요.", "주어가 She여도 to 뒤에는 -s를 붙이지 않아요. to wear로 써요.", "to wear는 꾸미는 말의 뒤에 와요. shoes to wear 순서로 써요."],
+            ["___", "She doesn't have a pen to write with.", "She doesn't have a pen to write for.", "She doesn't have a pen to writing with.", "‘펜을 가지고(with) 쓰는’ 것이므로 with를 쓰고, to 뒤에는 동사원형이 와요.", "write for는 ‘~를 위해 쓰다’예요. 펜을 ‘가지고’ 쓰는 것이므로 with를 써요.", "to 뒤에는 -ing를 쓰지 않아요. to write로 써요."]
           ],
           drill: [
             ["그는 항상 꿀을 얻을 창의적인 방법들을 생각하고 있다.", "He is always thinking of creative ways to get honey.", "gets, got"],
@@ -9804,18 +9805,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "내일 비가 오면 나는 집에 있을 거예요.", "If it ___ tomorrow, I will stay home.", "rains", "will rain", "내일 일이지만 if 뒤에는 현재형 rains를 써요."]
           ],
           pick: [
-            ["If you ___ this set of stretches, you'll feel better.", "do", "will do", "did", "if 뒤에서는 미래의 일도 현재형으로 써요."],
-            ["If you ___ blue and yellow, you get green.", "mix", "will mix", "mixed", "늘 그런 사실을 말할 때는 if 뒤와 쉼표 다음 모두 현재형을 써요."],
-            ["___ you want to get strong, come to World Gym!", "If", "But", "Or", "‘만약 튼튼해지고 싶다면’이라는 조건이므로 If를 써요."],
-            ["If it rains tomorrow, we ___ on a picnic.", "will not go", "didn't go", "not go", "앞으로의 일이므로 쉼표 다음에는 will not + 동사원형을 써요."],
-            ["If you don't drink enough water, you ___ tired.", "can feel", "feeling", "felt", "‘피곤할 수 있다’이므로 can + 동사원형을 써요."],
-            ["You should take a rest ___ you feel tired now.", "if", "but", "or", "‘지금 피곤하면’이라는 조건이므로 if를 써요. if 덩어리는 뒤에 와도 돼요."],
-            ["If he ___ late, we will start without him.", "comes", "will come", "come", "if 뒤에는 현재형을 쓰고, 주어가 he이므로 comes가 돼요."],
-            ["If you freeze water, it ___ ice.", "becomes", "became", "becoming", "물이 어는 것은 늘 그런 사실이므로 현재형 becomes를 써요."],
-            ["If you press the button, ___.", "the light will turn on", "the light turned on", "the light turning on", "버튼을 누르면 일어날 일이므로 will + 동사원형을 써요."],
-            ["___ you don't eat now, you will get hungry soon.", "If", "Unless", "So", "unless에는 이미 ‘~하지 않으면’이라는 뜻이 있어서 don't와 함께 쓰지 않아요."],
-            ["___", "If she wins, she will have a party.", "If she will win, she will have a party.", "If she win, she will have a party.", "if 뒤에는 will을 쓰지 않고, 주어 she에 맞게 wins를 써요."],
-            ["___", "If we save money, we can buy that book.", "If we will save money, we can buy that book.", "If we save money, we can bought that book.", "if 뒤에는 현재형, can 뒤에는 동사원형을 써요."]
+            ["If you ___ this set of stretches, you'll feel better.", "do", "will do", "did", "if 뒤에서는 미래의 일도 현재형으로 써요.", "앞으로의 일이어도 if 뒤에는 will을 쓰지 않아요. 현재형 do를 써요.", "did는 지난 일을 말할 때 써요. 앞으로의 조건이므로 현재형 do를 써요."],
+            ["If you ___ blue and yellow, you get green.", "mix", "will mix", "mixed", "늘 그런 사실을 말할 때는 if 뒤와 쉼표 다음 모두 현재형을 써요.", "if 뒤에는 will을 쓰지 않아요. 늘 그런 사실이므로 현재형 mix를 써요.", "쉼표 뒤의 get이 현재형이에요. 늘 그런 사실이므로 if 뒤에도 현재형 mix를 써요."],
+            ["___ you want to get strong, come to World Gym!", "If", "But", "Or", "‘만약 튼튼해지고 싶다면’이라는 조건이므로 If를 써요.", "But은 ‘하지만’이에요. 뒤가 ‘튼튼해지고 싶다면’이라는 조건이므로 If를 써요.", "Or는 ‘또는’이에요. 뒤가 ‘튼튼해지고 싶다면’이라는 조건이므로 If를 써요."],
+            ["If it rains tomorrow, we ___ on a picnic.", "will not go", "didn't go", "not go", "앞으로의 일이므로 쉼표 다음에는 will not + 동사원형을 써요.", "didn't는 지난 일을 말할 때 써요. tomorrow의 일이므로 will not go를 써요.", "not go만으로는 동사 자리가 채워지지 않아요. 앞에 will을 넣어 will not go로 써요."],
+            ["If you don't drink enough water, you ___ tired.", "can feel", "feeling", "felt", "‘피곤할 수 있다’이므로 can + 동사원형을 써요.", "feeling만으로는 동사가 될 수 없어요. can feel로 써야 ‘느낄 수 있다’가 돼요.", "felt는 지난 일이에요. if 뒤가 현재형(don't drink)이므로 can feel이 알맞아요."],
+            ["You should take a rest ___ you feel tired now.", "if", "but", "or", "‘지금 피곤하면’이라는 조건이므로 if를 써요. if 덩어리는 뒤에 와도 돼요.", "but은 ‘하지만’이에요. ‘지금 피곤하면’ 쉬라는 조건이므로 if를 써요.", "or는 ‘그렇지 않으면’이에요. ‘지금 피곤하면’ 쉬라는 조건이므로 if를 써요."],
+            ["If he ___ late, we will start without him.", "comes", "will come", "come", "if 뒤에는 현재형을 쓰고, 주어가 he이므로 comes가 돼요.", "앞으로의 일이어도 if 뒤에는 will을 쓰지 않아요. comes로 써요.", "현재형을 쓴 것은 맞아요. 주어가 he이므로 -s를 붙여 comes로 써요."],
+            ["If you freeze water, it ___ ice.", "becomes", "became", "becoming", "물이 어는 것은 늘 그런 사실이므로 현재형 becomes를 써요.", "물이 어는 것은 지난 일이 아니라 늘 그런 사실이에요. 현재형 becomes를 써요.", "becoming만으로는 동사가 될 수 없어요. 주어 it에 맞춰 becomes를 써요."],
+            ["If you press the button, ___.", "the light will turn on", "the light turned on", "the light turning on", "버튼을 누르면 일어날 일이므로 will + 동사원형을 써요.", "버튼을 누른 뒤 앞으로 일어날 일이에요. 과거형 turned가 아니라 will turn을 써요.", "turning만으로는 동사가 될 수 없어요. will turn on으로 써요."],
+            ["___ you don't eat now, you will get hungry soon.", "If", "Unless", "So", "unless에는 이미 ‘~하지 않으면’이라는 뜻이 있어서 don't와 함께 쓰지 않아요.", "Unless에 이미 ‘않으면’이 들어 있어요. 뒤에 don't가 있으므로 If를 써요.", "So는 ‘그래서’예요. ‘지금 먹지 않으면’이라는 조건이므로 If를 써요."],
+            ["___", "If she wins, she will have a party.", "If she will win, she will have a party.", "If she win, she will have a party.", "if 뒤에는 will을 쓰지 않고, 주어 she에 맞게 wins를 써요.", "if 뒤에는 will을 쓰지 않아요. If she wins로 써요.", "주어가 she이므로 win에 -s를 붙여 wins로 써요."],
+            ["___", "If we save money, we can buy that book.", "If we will save money, we can buy that book.", "If we save money, we can bought that book.", "if 뒤에는 현재형, can 뒤에는 동사원형을 써요.", "if 뒤에는 will을 쓰지 않아요. If we save로 써요.", "can 뒤에는 동사원형을 써요. bought가 아니라 buy예요."]
           ],
           drill: [
             ["만약 이 스트레칭 세트를 한다면, 당신은 더 나아질 것이다.", "If you do this set of stretches, you'll feel better.", "will, felt"],
@@ -9850,18 +9851,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "당신의 책을 일주일 동안 빌리게 해 주세요.", "Please let me ___ your book for a week.", "borrow", "to borrow", "let + 목적어 뒤에는 to 없이 동사원형을 써요."]
           ],
           pick: [
-            ["It can make you ___ dizzy.", "feel", "to feel", "feeling", "make + 목적어 뒤에는 동사원형을 써요."],
-            ["Please let me ___ your book for a week.", "borrow", "to borrow", "borrowing", "let + 목적어 뒤에는 동사원형을 써요."],
-            ["Can you help me ___ this heavy box?", "carry", "carrying", "carried", "help + 목적어 뒤에는 동사원형이나 to부정사를 써요."],
-            ["I let my dog ___ on my bed.", "sleep", "sleeps", "to sleep", "my dog 뒤라도 let 문장에서는 동사원형을 써요."],
-            ["Mom makes my sister ___ the plants.", "water", "waters", "to water", "make + 목적어 뒤에는 -s를 붙이지 않은 동사원형을 써요. 여기서 water는 ‘물을 주다’예요."],
-            ["Let your head ___ off the bed.", "hang", "hangs", "to hang", "let + 목적어 뒤에는 동사원형을 써요."],
-            ["The teacher had ___ write my name.", "me", "my", "I", "have 뒤 ‘누구’ 자리에는 목적격 me를 써요."],
-            ["Exercising will also help you ___ stress.", "reduce", "reducing", "reduces", "help + 목적어 뒤에는 동사원형이나 to부정사를 써요."],
-            ["This medicine will help you ___ better.", "to sleep", "sleeping", "slept", "help 뒤에는 to부정사도 쓸 수 있어요."],
-            ["The heavy snow makes people ___ indoors.", "stay", "stays", "staying", "make + 목적어 뒤에는 동사원형을 써요."],
-            ["___", "The storm made us stay at home.", "The storm made us to stay at home.", "The storm made us staying at home.", "made + 목적어 뒤에는 to나 -ing 없이 동사원형을 써요."],
-            ["___", "My teacher let me ask a question.", "My teacher let I ask a question.", "My teacher let me to ask a question.", "let 뒤에는 목적격 me와 동사원형 ask를 써요."]
+            ["It can make you ___ dizzy.", "feel", "to feel", "feeling", "make + 목적어 뒤에는 동사원형을 써요.", "make 뒤에는 to를 쓰지 않아요. make you feel로 써요.", "make 뒤에는 -ing를 쓰지 않아요. 동사원형 feel을 써요."],
+            ["Please let me ___ your book for a week.", "borrow", "to borrow", "borrowing", "let + 목적어 뒤에는 동사원형을 써요.", "let 뒤에는 to를 쓰지 않아요. let me borrow로 써요.", "let 뒤에는 -ing를 쓰지 않아요. 동사원형 borrow를 써요."],
+            ["Can you help me ___ this heavy box?", "carry", "carrying", "carried", "help + 목적어 뒤에는 동사원형이나 to부정사를 써요.", "help me 뒤에는 -ing를 쓰지 않아요. carry나 to carry로 써요.", "carried는 과거형이에요. help me 뒤에는 동사원형 carry를 써요."],
+            ["I let my dog ___ on my bed.", "sleep", "sleeps", "to sleep", "my dog 뒤라도 let 문장에서는 동사원형을 써요.", "my dog만 보고 -s를 붙이면 안 돼요. let 뒤이므로 동사원형 sleep을 써요.", "let 뒤에는 to를 쓰지 않아요. let my dog sleep으로 써요."],
+            ["Mom makes my sister ___ the plants.", "water", "waters", "to water", "make + 목적어 뒤에는 -s를 붙이지 않은 동사원형을 써요. 여기서 water는 ‘물을 주다’예요.", "my sister만 보고 -s를 붙이면 안 돼요. makes 뒤이므로 동사원형 water를 써요.", "make 뒤에는 to를 쓰지 않아요. makes my sister water로 써요."],
+            ["Let your head ___ off the bed.", "hang", "hangs", "to hang", "let + 목적어 뒤에는 동사원형을 써요.", "your head만 보고 -s를 붙이면 안 돼요. Let 뒤이므로 동사원형 hang을 써요.", "let 뒤에는 to를 쓰지 않아요. Let your head hang으로 써요."],
+            ["The teacher had ___ write my name.", "me", "my", "I", "have 뒤 ‘누구’ 자리에는 목적격 me를 써요.", "my는 ‘나의’라서 뒤에 명사가 와야 해요. ‘나를’에 해당하는 me를 써요.", "I는 주어로만 써요. had 뒤의 ‘누구’ 자리에는 me를 써요."],
+            ["Exercising will also help you ___ stress.", "reduce", "reducing", "reduces", "help + 목적어 뒤에는 동사원형이나 to부정사를 써요.", "help you 뒤에는 -ing를 쓰지 않아요. reduce나 to reduce로 써요.", "help you 뒤에는 -s를 붙이지 않아요. 동사원형 reduce를 써요."],
+            ["This medicine will help you ___ better.", "to sleep", "sleeping", "slept", "help 뒤에는 to부정사도 쓸 수 있어요.", "help you 뒤에는 -ing를 쓰지 않아요. sleep이나 to sleep으로 써요.", "slept는 과거형이에요. help you 뒤에는 sleep이나 to sleep을 써요."],
+            ["The heavy snow makes people ___ indoors.", "stay", "stays", "staying", "make + 목적어 뒤에는 동사원형을 써요.", "make 뒤에서는 -s를 붙이지 않아요. 동사원형 stay를 써요.", "make 뒤에는 -ing를 쓰지 않아요. 동사원형 stay를 써요."],
+            ["___", "The storm made us stay at home.", "The storm made us to stay at home.", "The storm made us staying at home.", "made + 목적어 뒤에는 to나 -ing 없이 동사원형을 써요.", "made 뒤에는 to를 쓰지 않아요. made us stay로 써요.", "made 뒤에는 -ing를 쓰지 않아요. 동사원형 stay를 써요."],
+            ["___", "My teacher let me ask a question.", "My teacher let I ask a question.", "My teacher let me to ask a question.", "let 뒤에는 목적격 me와 동사원형 ask를 써요.", "I는 주어로만 써요. let 뒤에는 ‘나를’에 해당하는 me를 써요.", "let 뒤에는 to를 쓰지 않아요. let me ask로 써요."]
           ],
           drill: [
             ["그것은 당신이 어지러움을 느끼게 만들 수 있다.", "It can make you feel dizzy.", "to, feeling"],
@@ -9899,18 +9900,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 수영장이 있는 집을 찾고 있어요.", "I'm looking for a house ___ has a pool.", "which", "who", "a house는 사물이므로 which나 that을 써요."]
           ],
           pick: [
-            ["Sam has a friend ___ is from Canada.", "who", "which", "he", "a friend는 사람이므로 who나 that을 써요."],
-            ["There are rules ___ don't allow certain things.", "that", "who", "they", "rules는 사물이므로 which나 that을 써요."],
-            ["I'm looking for a house ___ has a pool.", "which", "who", "it", "a house는 사물이므로 which나 that을 써요."],
-            ["People who ___ the rules must pay a fine.", "break", "breaks", "breaking", "who 뒤의 동사는 앞의 people(여러 명)에 맞춰 break를 써요."],
-            ["They need a friend ___ can be with them.", "that", "which", "they", "a friend는 사람처럼 말하고 있으므로 who나 that을 써요."],
-            ["I'd like to visit hall 3 that ___ the masks.", "has", "have", "it has", "that이 주어 역할을 하므로 it을 또 쓰지 않고, hall 3에 맞춰 has를 써요."],
-            ["Those who ___ dogs must take them outside for exercise.", "have", "has", "having", "those who는 ‘~하는 사람들’이므로 have를 써요."],
-            ["Yumi has a puppy ___ likes to play with balls.", "which", "who", "it", "a puppy는 동물이므로 which나 that을 써요."],
-            ["You may know Florence Nightingale as a nurse ___ helped sick people.", "who", "which", "she", "a nurse는 사람이므로 who나 that을 써요."],
-            ["I know all the players that ___ the game.", "won", "they won", "winning", "that이 주어 역할을 하므로 they 없이 바로 동사 won을 써요."],
-            ["___", "She has a cat which has blue eyes.", "She has a cat which have blue eyes.", "She has a cat which it has blue eyes.", "which 뒤에는 주어를 또 쓰지 않고, a cat에 맞춰 has를 써요."],
-            ["___", "The boy who is wearing a red cap is my brother.", "The boy which is wearing a red cap is my brother.", "The boy who wearing a red cap is my brother.", "the boy는 사람이므로 who를 쓰고, who 뒤에는 is wearing처럼 동사가 필요해요."]
+            ["Sam has a friend ___ is from Canada.", "who", "which", "he", "a friend는 사람이므로 who나 that을 써요.", "which는 사물이나 동물에 써요. a friend는 사람이므로 who를 써요.", "he로는 두 문장을 이을 수 없어요. 앞의 a friend를 꾸며 주는 who를 써요."],
+            ["There are rules ___ don't allow certain things.", "that", "who", "they", "rules는 사물이므로 which나 that을 써요.", "who는 사람에게 써요. rules는 사물이므로 that이나 which를 써요.", "they로는 두 문장을 이을 수 없어요. 앞의 rules를 꾸며 주는 that을 써요."],
+            ["I'm looking for a house ___ has a pool.", "which", "who", "it", "a house는 사물이므로 which나 that을 써요.", "who는 사람에게 써요. a house는 사물이므로 which나 that을 써요.", "it으로는 두 문장을 이을 수 없어요. 앞의 a house를 꾸며 주는 which를 써요."],
+            ["People who ___ the rules must pay a fine.", "break", "breaks", "breaking", "who 뒤의 동사는 앞의 people(여러 명)에 맞춰 break를 써요.", "who 뒤의 동사는 앞의 people에 맞춰요. 여러 명이므로 -s를 붙이지 않아요.", "breaking만으로는 동사가 될 수 없어요. people에 맞춰 break를 써요."],
+            ["They need a friend ___ can be with them.", "that", "which", "they", "a friend는 사람처럼 말하고 있으므로 who나 that을 써요.", "which는 사물이나 동물에 써요. a friend는 사람이므로 that이나 who를 써요.", "they로는 두 문장을 이을 수 없어요. 앞의 a friend를 꾸며 주는 that을 써요."],
+            ["I'd like to visit hall 3 that ___ the masks.", "has", "have", "it has", "that이 주어 역할을 하므로 it을 또 쓰지 않고, hall 3에 맞춰 has를 써요.", "앞의 hall 3은 하나예요. have가 아니라 has를 써요.", "that이 이미 주어 역할을 해요. it을 또 쓰지 않아요."],
+            ["Those who ___ dogs must take them outside for exercise.", "have", "has", "having", "those who는 ‘~하는 사람들’이므로 have를 써요.", "Those who는 ‘~하는 사람들’이라 여러 명이에요. has가 아니라 have를 써요.", "having만으로는 동사가 될 수 없어요. 여러 명이므로 have를 써요."],
+            ["Yumi has a puppy ___ likes to play with balls.", "which", "who", "it", "a puppy는 동물이므로 which나 that을 써요.", "who는 사람에게 써요. a puppy는 동물이므로 which나 that을 써요.", "it으로는 두 문장을 이을 수 없어요. 앞의 a puppy를 꾸며 주는 which를 써요."],
+            ["You may know Florence Nightingale as a nurse ___ helped sick people.", "who", "which", "she", "a nurse는 사람이므로 who나 that을 써요.", "which는 사물이나 동물에 써요. a nurse는 사람이므로 who를 써요.", "she로는 두 문장을 이을 수 없어요. 앞의 a nurse를 꾸며 주는 who를 써요."],
+            ["I know all the players that ___ the game.", "won", "they won", "winning", "that이 주어 역할을 하므로 they 없이 바로 동사 won을 써요.", "that이 이미 주어 역할을 해요. they를 또 쓰지 않아요.", "winning만으로는 동사가 될 수 없어요. that 바로 뒤에 won을 써요."],
+            ["___", "She has a cat which has blue eyes.", "She has a cat which have blue eyes.", "She has a cat which it has blue eyes.", "which 뒤에는 주어를 또 쓰지 않고, a cat에 맞춰 has를 써요.", "앞의 a cat은 한 마리예요. have가 아니라 has를 써요.", "which가 이미 주어 역할을 해요. it을 또 쓰지 않아요."],
+            ["___", "The boy who is wearing a red cap is my brother.", "The boy which is wearing a red cap is my brother.", "The boy who wearing a red cap is my brother.", "the boy는 사람이므로 who를 쓰고, who 뒤에는 is wearing처럼 동사가 필요해요.", "which는 사물이나 동물에 써요. the boy는 사람이므로 who를 써요.", "wearing만으로는 동사가 될 수 없어요. who is wearing으로 써요."]
           ],
           drill: [
             ["특정한 것들을 허용하지 않는 규칙들이 있다.", "There are rules that don't allow certain things.", "who, they"],
@@ -9945,18 +9946,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "먼저 어디로 갈지 정하자.", "Let's decide where ___ first.", "to go", "going", "where 뒤에는 to + 동사원형을 써서 ‘어디로 갈지’를 나타내요."]
           ],
           pick: [
-            ["We need to know how ___ in different countries.", "to act", "act", "acting", "how + to + 동사원형은 ‘어떻게 ~할지’예요."],
-            ["They decided what ___ for the school festival.", "to do", "did", "doing", "what + to + 동사원형은 ‘무엇을 ~할지’예요."],
-            ["Can you tell me ___ to buy Jenny's concert ticket?", "where", "what", "who", "표를 ‘어디에서’ 사는지 묻고 있으므로 where를 써요."],
-            ["Suho is teaching his grandma ___ to use the kiosk.", "how", "what", "who", "키오스크를 ‘사용하는 방법’이므로 how를 써요."],
-            ["Pizza or pasta? Roy can't decide ___ to eat for lunch.", "what", "how", "why", "‘무엇을’ 먹을지 고민하고 있으므로 what을 써요."],
-            ["Yujun looks at the clock. He knows ___ to start his homework.", "when", "what", "who", "시계를 보고 ‘언제’ 시작할지 아는 것이므로 when을 써요."],
-            ["Let's decide where ___ first.", "to go", "going", "went", "where + to + 동사원형은 ‘어디로 ~할지’예요."],
-            ["I wonder how ___ a great mask like that.", "to make", "make", "made", "how와 동사원형 사이에 to가 필요해요."],
-            ["In Singapore, everyone knows where ___ away their trash.", "to throw", "throws", "throwing", "where + to + 동사원형은 ‘어디에 ~할지’예요."],
-            ["I don't know where I should go. = I don't know where ___.", "to go", "should go", "going", "‘의문사 + 주어 + should + 동사원형’은 ‘의문사 + to + 동사원형’으로 바꿀 수 있어요."],
-            ["___", "She told me when to arrive.", "She told me to when arrive.", "She told me when arrive.", "‘의문사 + to + 동사원형’ 순서로 써요."],
-            ["___", "He asked where to put his bag.", "He asked where put his bag.", "He asked where to puts his bag.", "where 뒤에는 to가 필요하고, to 뒤에는 동사원형이 와요."]
+            ["We need to know how ___ in different countries.", "to act", "act", "acting", "how + to + 동사원형은 ‘어떻게 ~할지’예요.", "how와 동사원형 사이에 to가 빠졌어요. how to act로 써요.", "how 뒤에 바로 -ing를 쓰지 않아요. ‘어떻게 행동할지’는 how to act예요."],
+            ["They decided what ___ for the school festival.", "to do", "did", "doing", "what + to + 동사원형은 ‘무엇을 ~할지’예요.", "did를 쓰면 ‘무엇을 했는지’가 돼요. ‘무엇을 할지’ 정한 것이므로 to do를 써요.", "what 뒤에 바로 -ing를 쓰지 않아요. ‘무엇을 할지’는 what to do예요."],
+            ["Can you tell me ___ to buy Jenny's concert ticket?", "where", "what", "who", "표를 ‘어디에서’ 사는지 묻고 있으므로 where를 써요.", "살 것은 이미 ticket으로 나와 있어요. ‘무엇을’이 아니라 ‘어디에서’ 살지이므로 where를 써요.", "who는 ‘누구’예요. 표를 ‘어디에서’ 살지 묻는 것이므로 where를 써요."],
+            ["Suho is teaching his grandma ___ to use the kiosk.", "how", "what", "who", "키오스크를 ‘사용하는 방법’이므로 how를 써요.", "사용할 것은 이미 the kiosk로 나와 있어요. ‘무엇을’이 아니라 ‘어떻게’이므로 how를 써요.", "who는 ‘누구’예요. ‘사용하는 방법’을 가르치는 것이므로 how를 써요."],
+            ["Pizza or pasta? Roy can't decide ___ to eat for lunch.", "what", "how", "why", "‘무엇을’ 먹을지 고민하고 있으므로 what을 써요.", "how를 쓰면 ‘어떻게 먹을지’가 돼요. 피자와 파스타 중에서 고르는 것이므로 what을 써요.", "why는 ‘왜’이고, 뒤에 to를 잘 쓰지 않아요. ‘무엇을’ 먹을지이므로 what을 써요."],
+            ["Yujun looks at the clock. He knows ___ to start his homework.", "when", "what", "who", "시계를 보고 ‘언제’ 시작할지 아는 것이므로 when을 써요.", "시작할 것은 이미 his homework로 나와 있어요. 시계를 보았으니 ‘언제’인 when을 써요.", "who는 ‘누구’예요. 시계를 보고 아는 것은 ‘언제’이므로 when을 써요."],
+            ["Let's decide where ___ first.", "to go", "going", "went", "where + to + 동사원형은 ‘어디로 ~할지’예요.", "where 뒤에 바로 -ing를 쓰지 않아요. ‘어디로 갈지’는 where to go예요.", "went는 지난 일이에요. 앞으로 ‘어디로 갈지’ 정하는 것이므로 to go를 써요."],
+            ["I wonder how ___ a great mask like that.", "to make", "make", "made", "how와 동사원형 사이에 to가 필요해요.", "how와 make 사이에 to가 빠졌어요. how to make로 써요.", "made는 과거형이에요. ‘만드는 방법’은 how to make로 써요."],
+            ["In Singapore, everyone knows where ___ away their trash.", "to throw", "throws", "throwing", "where + to + 동사원형은 ‘어디에 ~할지’예요.", "where 바로 뒤에 throws를 쓸 수 없어요. ‘어디에 버릴지’는 where to throw예요.", "where 뒤에 바로 -ing를 쓰지 않아요. ‘어디에 버릴지’는 where to throw예요."],
+            ["I don't know where I should go. = I don't know where ___.", "to go", "should go", "going", "‘의문사 + 주어 + should + 동사원형’은 ‘의문사 + to + 동사원형’으로 바꿀 수 있어요.", "should를 쓰려면 앞에 주어 I가 있어야 해요. 주어가 없으므로 to go로 써요.", "where 뒤에 바로 -ing를 쓰지 않아요. where to go로 써요."],
+            ["___", "She told me when to arrive.", "She told me to when arrive.", "She told me when arrive.", "‘의문사 + to + 동사원형’ 순서로 써요.", "to는 의문사 뒤에 와요. to when이 아니라 when to예요.", "when과 arrive 사이에 to가 빠졌어요. when to arrive로 써요."],
+            ["___", "He asked where to put his bag.", "He asked where put his bag.", "He asked where to puts his bag.", "where 뒤에는 to가 필요하고, to 뒤에는 동사원형이 와요.", "where와 put 사이에 to가 빠졌어요. where to put으로 써요.", "주어가 He여도 to 뒤에는 -s를 붙이지 않아요. to put으로 써요."]
           ],
           drill: [
             ["우리는 다른 나라에서 어떻게 행동해야 할지 알아야 한다.", "We need to know how to act in different countries.", "what, acting"],
@@ -9994,18 +9995,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "내년 축제는 훨씬 더 좋을 거예요.", "Next year's festival will be ___ better.", "even", "very", "비교급 better 앞에는 very를 쓸 수 없고, even이나 much를 써요."]
           ],
           pick: [
-            ["The hospital was ___ worse than she thought.", "much", "very", "many", "비교급 worse 앞에서 ‘훨씬’은 much예요. very는 비교급 앞에 쓸 수 없어요."],
-            ["Buses run far ___ than trains.", "slower", "slow", "slowest", "than이 있으므로 비교급 slower를 써요."],
-            ["This movie is even ___ than that one.", "more interesting", "interesting", "most interesting", "than이 있으므로 비교급을 써요. interesting은 앞에 more를 써요."],
-            ["Next year's festival will be ___ better.", "even", "very", "more", "better는 이미 비교급이라 more를 또 쓰지 않아요. 강조할 때는 even을 써요."],
-            ["The elephant is a lot ___ than the mouse.", "heavier", "heavy", "heaviest", "a lot 뒤에는 비교급이 와요. heavy는 y를 i로 바꾸고 -er을 붙여요."],
-            ["The white shirt is $8, and the black shirt is $90. The white shirt is much ___ than the black shirt.", "cheaper", "more expensive", "cheapest", "8달러인 하얀 셔츠가 훨씬 더 싸요."],
-            ["The cheetah runs much ___ than the turtle.", "faster", "slower", "fast", "치타가 거북이보다 훨씬 더 빨라요."],
-            ["Thanks to the rose diagram, hospitals became ___ cleaner and safer.", "much", "very", "too", "비교급 cleaner를 강조할 수 있는 말은 much예요."],
-            ["Health is even ___ important than money.", "more", "much", "most", "important의 비교급은 more important예요."],
-            ["He plays soccer ___ better than me.", "a lot", "very", "so", "비교급 better 앞에는 a lot을 써서 ‘훨씬’을 나타내요."],
-            ["___", "This blue car is much cheaper than that yellow car.", "This blue car is very cheaper than that yellow car.", "This blue car is much cheap than that yellow car.", "very는 비교급 앞에 쓸 수 없고, much 뒤에는 비교급을 써요."],
-            ["___", "The chair is a lot smaller than the sofa.", "The chair is smaller a lot than the sofa.", "The chair is a lot small than the sofa.", "강조하는 말은 비교급 바로 앞에 와요."]
+            ["The hospital was ___ worse than she thought.", "much", "very", "many", "비교급 worse 앞에서 ‘훨씬’은 much예요. very는 비교급 앞에 쓸 수 없어요.", "very는 비교급 앞에 쓸 수 없어요. worse를 강조할 때는 much를 써요.", "many는 ‘많은’이라는 뜻으로 명사 앞에 써요. 비교급 앞에는 much를 써요."],
+            ["Buses run far ___ than trains.", "slower", "slow", "slowest", "than이 있으므로 비교급 slower를 써요.", "뒤에 than이 있어요. slow에 -er을 붙여 slower로 써요.", "slowest는 ‘가장 느리게’예요. 뒤에 than이 있으므로 slower를 써요."],
+            ["This movie is even ___ than that one.", "more interesting", "interesting", "most interesting", "than이 있으므로 비교급을 써요. interesting은 앞에 more를 써요.", "뒤에 than이 있어요. 앞에 more를 붙여 비교급으로 써요.", "most는 ‘가장’이에요. 뒤에 than이 있으므로 more interesting을 써요."],
+            ["Next year's festival will be ___ better.", "even", "very", "more", "better는 이미 비교급이라 more를 또 쓰지 않아요. 강조할 때는 even을 써요.", "very는 비교급 앞에 쓸 수 없어요. better를 강조할 때는 even을 써요.", "better가 이미 ‘더 좋은’이에요. more를 또 쓰지 않아요."],
+            ["The elephant is a lot ___ than the mouse.", "heavier", "heavy", "heaviest", "a lot 뒤에는 비교급이 와요. heavy는 y를 i로 바꾸고 -er을 붙여요.", "뒤에 than이 있어요. heavy를 비교급 heavier로 바꿔요.", "heaviest는 ‘가장 무거운’이에요. 둘을 비교하는 than이 있으므로 heavier를 써요."],
+            ["The white shirt is $8, and the black shirt is $90. The white shirt is much ___ than the black shirt.", "cheaper", "more expensive", "cheapest", "8달러인 하얀 셔츠가 훨씬 더 싸요.", "하얀 셔츠는 8달러라 더 싸요. more expensive는 ‘더 비싼’이라서 뜻이 반대예요.", "cheapest는 ‘가장 싼’이에요. 뒤에 than이 있으므로 비교급 cheaper를 써요."],
+            ["The cheetah runs much ___ than the turtle.", "faster", "slower", "fast", "치타가 거북이보다 훨씬 더 빨라요.", "치타는 거북이보다 빨라요. slower는 ‘더 느리게’라서 뜻이 반대예요.", "뒤에 than이 있어요. fast에 -er을 붙여 faster로 써요."],
+            ["Thanks to the rose diagram, hospitals became ___ cleaner and safer.", "much", "very", "too", "비교급 cleaner를 강조할 수 있는 말은 much예요.", "very는 비교급 앞에 쓸 수 없어요. cleaner를 강조할 때는 much를 써요.", "too는 ‘너무’라는 뜻으로 비교급 앞에 쓸 수 없어요. much를 써요."],
+            ["Health is even ___ important than money.", "more", "much", "most", "important의 비교급은 more important예요.", "much만 쓰면 비교급이 되지 않아요. 뒤에 than이 있으므로 more important로 써요.", "most는 ‘가장’이에요. 뒤에 than이 있으므로 more를 써요."],
+            ["He plays soccer ___ better than me.", "a lot", "very", "so", "비교급 better 앞에는 a lot을 써서 ‘훨씬’을 나타내요.", "very는 비교급 앞에 쓸 수 없어요. better를 강조할 때는 a lot을 써요.", "so는 비교급 앞에서 ‘훨씬’이라는 뜻으로 쓸 수 없어요. a lot을 써요."],
+            ["___", "This blue car is much cheaper than that yellow car.", "This blue car is very cheaper than that yellow car.", "This blue car is much cheap than that yellow car.", "very는 비교급 앞에 쓸 수 없고, much 뒤에는 비교급을 써요.", "very는 비교급 앞에 쓸 수 없어요. much cheaper로 써요.", "뒤에 than이 있어요. cheap이 아니라 비교급 cheaper를 써요."],
+            ["___", "The chair is a lot smaller than the sofa.", "The chair is smaller a lot than the sofa.", "The chair is a lot small than the sofa.", "강조하는 말은 비교급 바로 앞에 와요.", "a lot은 비교급 바로 앞에 와요. a lot smaller 순서로 써요.", "뒤에 than이 있어요. small이 아니라 비교급 smaller를 써요."]
           ],
           drill: [
             ["병원은 그녀가 생각했던 것보다 훨씬 더 형편없었다.", "The hospital was much worse than she thought.", "very, bad"],
@@ -10040,18 +10041,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "그 방은 내 여동생에 의해 청소되었어요.", "The room ___ by my sister.", "was cleaned", "cleaned", "방은 청소를 ‘받는’ 쪽이므로 be동사 + 과거분사를 써요."]
           ],
           pick: [
-            ["Three different colors were ___ by Nightingale.", "used", "use", "using", "수동태는 be동사 + 과거분사예요."],
-            ["The room was cleaned ___ my sister.", "by", "from", "at", "누가 했는지는 by로 나타내요."],
-            ["These books ___ by many students all around the world.", "are read", "read", "reading", "책은 읽히는 쪽이므로 are + 과거분사 read를 써요. read는 과거분사도 모양이 같아요."],
-            ["It ___ Nightingale's rose diagram.", "is called", "calls", "is calling", "‘~라고 불린다’이므로 is called를 써요."],
-            ["The dish ___ by the boy last night.", "was broken", "broke", "is broken", "접시는 깨진 쪽이고 last night은 과거이므로 was broken을 써요."],
-            ["It was ___ by Mr. Kim, our math teacher!", "directed", "direct", "directing", "공연은 연출된 쪽이므로 was + 과거분사를 써요."],
-            ["It was ___ by members of the art club.", "designed", "design", "designing", "무대는 디자인된 쪽이므로 was + 과거분사를 써요."],
-            ["The steak is ___ by the server.", "served", "serves", "serving", "스테이크는 제공되는 쪽이므로 is + 과거분사를 써요."],
-            ["Everybody loves Kevin. = Kevin ___ by everybody.", "is loved", "loves", "loved", "Kevin은 사랑받는 쪽이고 현재이므로 is loved를 써요."],
-            ["These shoes ___ in Italy.", "were made", "was made", "made", "신발은 만들어진 쪽이고 shoes는 여러 개이므로 were made를 써요."],
-            ["___", "The book wasn't written by J. K. Rowling.", "The book didn't written by J. K. Rowling.", "The book wasn't wrote by J. K. Rowling.", "수동태의 부정은 be동사 + not + 과거분사예요."],
-            ["___", "Was the book written by J. K. Rowling?", "Did the book written by J. K. Rowling?", "Was the book wrote by J. K. Rowling?", "수동태의 의문문은 be동사를 맨 앞으로 보내고 과거분사를 그대로 써요."]
+            ["Three different colors were ___ by Nightingale.", "used", "use", "using", "수동태는 be동사 + 과거분사예요.", "were 뒤에 동사원형을 바로 쓸 수 없어요. 과거분사 used를 써요.", "were using은 ‘사용하고 있었다’예요. 색은 사용된 쪽이므로 used를 써요."],
+            ["The room was cleaned ___ my sister.", "by", "from", "at", "누가 했는지는 by로 나타내요.", "from은 ‘~에서, ~로부터’예요. 누가 청소했는지는 by로 나타내요.", "at은 때나 장소에 써요. 누가 청소했는지는 by로 나타내요."],
+            ["These books ___ by many students all around the world.", "are read", "read", "reading", "책은 읽히는 쪽이므로 are + 과거분사 read를 써요. read는 과거분사도 모양이 같아요.", "read만 쓰면 ‘책이 읽는다’가 돼요. 책은 읽히는 쪽이므로 앞에 are를 써요.", "reading만으로는 동사가 될 수 없고, 책은 읽히는 쪽이에요. are read로 써요."],
+            ["It ___ Nightingale's rose diagram.", "is called", "calls", "is calling", "‘~라고 불린다’이므로 is called를 써요.", "calls를 쓰면 ‘그것이 부른다’가 돼요. 그렇게 ‘불리는’ 것이므로 is called를 써요.", "is calling은 ‘부르고 있다’예요. 그렇게 ‘불리는’ 것이므로 is called를 써요."],
+            ["The dish ___ by the boy last night.", "was broken", "broke", "is broken", "접시는 깨진 쪽이고 last night은 과거이므로 was broken을 써요.", "broke를 쓰면 ‘접시가 깨뜨렸다’가 돼요. 접시는 깨진 쪽이므로 was broken을 써요.", "깨진 쪽으로 쓴 것은 맞아요. last night의 일이므로 is가 아니라 was를 써요."],
+            ["It was ___ by Mr. Kim, our math teacher!", "directed", "direct", "directing", "공연은 연출된 쪽이므로 was + 과거분사를 써요.", "was 뒤에 동사원형을 바로 쓸 수 없어요. 과거분사 directed를 써요.", "was directing은 ‘연출하고 있었다’예요. 연출된 쪽이므로 directed를 써요."],
+            ["It was ___ by members of the art club.", "designed", "design", "designing", "무대는 디자인된 쪽이므로 was + 과거분사를 써요.", "was 뒤에 동사원형을 바로 쓸 수 없어요. 과거분사 designed를 써요.", "was designing은 ‘디자인하고 있었다’예요. 디자인된 쪽이므로 designed를 써요."],
+            ["The steak is ___ by the server.", "served", "serves", "serving", "스테이크는 제공되는 쪽이므로 is + 과거분사를 써요.", "is 뒤에 serves를 바로 쓸 수 없어요. 과거분사 served를 써요.", "is serving은 ‘제공하고 있다’예요. 스테이크는 제공되는 쪽이므로 served를 써요."],
+            ["Everybody loves Kevin. = Kevin ___ by everybody.", "is loved", "loves", "loved", "Kevin은 사랑받는 쪽이고 현재이므로 is loved를 써요.", "loves를 쓰면 ‘Kevin이 사랑한다’가 돼요. 사랑받는 쪽이므로 is loved를 써요.", "loved만 쓰면 ‘사랑했다’가 돼요. 사랑받는 쪽이므로 앞에 is가 필요해요."],
+            ["These shoes ___ in Italy.", "were made", "was made", "made", "신발은 만들어진 쪽이고 shoes는 여러 개이므로 were made를 써요.", "만들어진 쪽으로 쓴 것은 맞아요. shoes는 둘 이상이므로 was가 아니라 were를 써요.", "made만 쓰면 ‘신발이 만들었다’가 돼요. 만들어진 쪽이므로 앞에 were가 필요해요."],
+            ["___", "The book wasn't written by J. K. Rowling.", "The book didn't written by J. K. Rowling.", "The book wasn't wrote by J. K. Rowling.", "수동태의 부정은 be동사 + not + 과거분사예요.", "written 앞에는 did가 아니라 be동사를 써요. wasn't written이에요.", "wrote는 과거형이에요. was 뒤에는 과거분사 written을 써요."],
+            ["___", "Was the book written by J. K. Rowling?", "Did the book written by J. K. Rowling?", "Was the book wrote by J. K. Rowling?", "수동태의 의문문은 be동사를 맨 앞으로 보내고 과거분사를 그대로 써요.", "written이 있으면 Did가 아니라 be동사로 물어봐요. Was로 시작해요.", "wrote는 과거형이에요. be동사와 짝이 되는 것은 과거분사 written이에요."]
           ],
           drill: [
             ["세 개의 다른 색깔이 나이팅게일에 의해 사용되었다.", "Three different colors were used by Nightingale.", "use, using"],
@@ -10089,18 +10090,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "당신이 다양한 활동을 경험하는 것은 매우 중요해요.", "It is very important for you ___ different activities.", "to experience", "experience", "진짜 주어는 to + 동사원형으로 써요."]
           ],
           pick: [
-            ["It is not easy ___ you to find a future job.", "for", "of", "to", "누가 하는지 나타낼 때 easy 뒤에는 for를 써요."],
-            ["It is very important for you ___ different activities.", "to experience", "experience", "experienced", "진짜 주어는 to + 동사원형으로 써요."],
-            ["It's not easy for ___ to choose my future job.", "me", "I", "my", "for 뒤에는 목적격 me를 써요."],
-            ["It is kind ___ him to help those in need.", "of", "for", "to", "kind처럼 사람의 성격을 말할 때는 of를 써요."],
-            ["It's important for these parts ___ the bar.", "not to touch", "not touch", "don't touch", "‘~하지 않는 것’은 to 앞에 not을 써서 not to + 동사원형으로 나타내요."],
-            ["It is easy for ___ to learn new languages.", "her", "she", "herself", "for 뒤에는 목적격 her를 써요."],
-            ["___ is fun for children to ride bikes.", "It", "That", "There", "뒤의 to ride bikes가 진짜 주어이고, 앞에는 뜻이 없는 It을 써요."],
-            ["It was brave ___ her to stand up for her friend.", "of", "for", "by", "brave는 사람의 성격을 나타내므로 of를 써요."],
-            ["It is difficult for us ___ the problem.", "to solve", "solve", "solved", "진짜 주어는 to + 동사원형으로 써요."],
-            ["It is helpful for ___ to read English books.", "us", "we", "our", "for 뒤에는 목적격 us를 써요."],
-            ["___", "It is exciting for them to play games.", "It is exciting for they to play games.", "It is exciting for them play games.", "for 뒤에는 목적격, 그 뒤에는 to + 동사원형을 써요."],
-            ["___", "It was careless of them to forget their homework.", "It was careless for them forget their homework.", "It was careless of they to forget their homework.", "careless는 사람의 태도를 나타내므로 of + 목적격을 쓰고, 뒤에 to + 동사원형을 써요."]
+            ["It is not easy ___ you to find a future job.", "for", "of", "to", "누가 하는지 나타낼 때 easy 뒤에는 for를 써요.", "of는 kind나 brave처럼 사람의 성격을 말할 때 써요. easy 뒤에는 for를 써요.", "to you가 아니라, ‘네가’ 찾는 것이므로 for you를 써요."],
+            ["It is very important for you ___ different activities.", "to experience", "experience", "experienced", "진짜 주어는 to + 동사원형으로 써요.", "experience만으로는 진짜 주어가 될 수 없어요. 앞에 to를 넣어요.", "과거형은 진짜 주어가 될 수 없어요. to experience로 써요."],
+            ["It's not easy for ___ to choose my future job.", "me", "I", "my", "for 뒤에는 목적격 me를 써요.", "I는 주어로만 써요. for 뒤에는 me를 써요.", "my는 ‘나의’라서 뒤에 명사가 와야 해요. for 뒤에는 me를 써요."],
+            ["It is kind ___ him to help those in need.", "of", "for", "to", "kind처럼 사람의 성격을 말할 때는 of를 써요.", "for는 easy나 important 뒤에 써요. kind는 사람의 성격이므로 of를 써요.", "to him은 ‘그에게’ 친절하다는 뜻이에요. ‘그가’ 돕는 것이 친절한 것이므로 of를 써요."],
+            ["It's important for these parts ___ the bar.", "not to touch", "not touch", "don't touch", "‘~하지 않는 것’은 to 앞에 not을 써서 not to + 동사원형으로 나타내요.", "not의 자리는 맞지만 to가 빠졌어요. not to touch로 써요.", "don't는 진짜 주어를 만들 수 없어요. to 앞에 not을 넣어 not to touch로 써요."],
+            ["It is easy for ___ to learn new languages.", "her", "she", "herself", "for 뒤에는 목적격 her를 써요.", "she는 주어로만 써요. for 뒤에는 her를 써요.", "herself는 ‘그녀 자신’이에요. 배우는 사람을 나타낼 때는 for her로 써요."],
+            ["___ is fun for children to ride bikes.", "It", "That", "There", "뒤의 to ride bikes가 진짜 주어이고, 앞에는 뜻이 없는 It을 써요.", "That은 이 자리에 쓰지 않아요. 뒤의 to ride가 진짜 주어일 때는 It으로 시작해요.", "There is는 ‘~이 있다’예요. 뒤의 to ride가 진짜 주어이므로 It으로 시작해요."],
+            ["It was brave ___ her to stand up for her friend.", "of", "for", "by", "brave는 사람의 성격을 나타내므로 of를 써요.", "for는 easy나 important 뒤에 써요. brave는 사람의 성격이므로 of를 써요.", "by는 수동태에서 ‘~에 의해’로 써요. 사람의 성격 brave 뒤에는 of를 써요."],
+            ["It is difficult for us ___ the problem.", "to solve", "solve", "solved", "진짜 주어는 to + 동사원형으로 써요.", "solve만으로는 진짜 주어가 될 수 없어요. 앞에 to를 넣어 to solve로 써요.", "과거형은 진짜 주어가 될 수 없어요. to solve로 써요."],
+            ["It is helpful for ___ to read English books.", "us", "we", "our", "for 뒤에는 목적격 us를 써요.", "we는 주어로만 써요. for 뒤에는 us를 써요.", "our는 ‘우리의’라서 뒤에 명사가 와야 해요. for 뒤에는 us를 써요."],
+            ["___", "It is exciting for them to play games.", "It is exciting for they to play games.", "It is exciting for them play games.", "for 뒤에는 목적격, 그 뒤에는 to + 동사원형을 써요.", "they는 주어로만 써요. for 뒤에는 them을 써요.", "them 뒤에 to가 빠졌어요. for them to play로 써요."],
+            ["___", "It was careless of them to forget their homework.", "It was careless for them forget their homework.", "It was careless of they to forget their homework.", "careless는 사람의 태도를 나타내므로 of + 목적격을 쓰고, 뒤에 to + 동사원형을 써요.", "careless는 사람의 태도이므로 for가 아니라 of를 써요. forget 앞에 to도 빠졌어요.", "they는 주어로만 써요. of 뒤에는 them을 써요."]
           ],
           drill: [
             ["당신이 미래의 직업을 찾는 것은 쉽지 않다.", "It is not easy for you to find a future job.", "your, finding"],
@@ -10135,18 +10136,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "우산을 가져가, 그렇지 않으면 젖을 거야.", "Take an umbrella, ___ you'll get wet.", "or", "and", "‘그렇지 않으면’이므로 or를 써요."]
           ],
           pick: [
-            ["Think about the following questions, ___ you will find a path to your future job.", "and", "or", "if", "질문을 생각해 보면 길을 찾게 된다는 좋은 결과이므로 ‘그러면’ and를 써요."],
-            ["Keep exploring, and you ___ your dream job soon.", "will find", "found", "finding", "앞으로 일어날 결과이므로 will + 동사원형을 써요."],
-            ["Try to connect them to a real job, ___ you will find your path.", "and", "or", "if", "‘연결해 봐라, 그러면 길을 찾을 것이다’이므로 and를 써요."],
-            ["Hurry up, ___ you will be late for school.", "or", "and", "if", "서두르지 않으면 늦는다는 뜻이므로 ‘그렇지 않으면’ or를 써요."],
-            ["Don't run, ___ you might fall.", "or", "and", "if", "뛰면 넘어질 수 있다는 뜻이므로 ‘그렇지 않으면’ or를 써요."],
-            ["___ early, and you'll catch the first bus.", "Leave", "Leaves", "Leaving", "명령문은 동사원형으로 시작해요."],
-            ["Take an umbrella, ___ you'll get wet.", "or", "and", "if", "우산이 없으면 젖게 되므로 ‘그렇지 않으면’ or를 써요."],
-            ["___ in the library, or you will bother others.", "Don't make noise", "Make noise", "Not make noise", "떠들면 다른 사람을 방해하므로 ‘떠들지 마라’가 알맞아요. 부정 명령문은 Don't + 동사원형이에요."],
-            ["If you take the subway, you'll save money. = Take the subway, ___ you'll save money.", "and", "or", "if", "‘~하면 …할 것이다’는 명령문 + and로 바꿀 수 있어요."],
-            ["If you don't exercise regularly, your health will get worse. = Exercise regularly, ___ your health will get worse.", "or", "and", "if", "‘~하지 않으면 …할 것이다’는 명령문 + or로 바꿀 수 있어요."],
-            ["___", "Wear a coat, and you'll stay warm.", "Wear a coat, or you'll stay warm.", "Wearing a coat, and you'll stay warm.", "명령문은 동사원형으로 시작하고, 좋은 결과가 이어지므로 and를 써요."],
-            ["___", "See a doctor, or your cold will get worse.", "See a doctor, and your cold will get worse.", "To see a doctor, or your cold will get worse.", "병원에 가지 않으면 나빠진다는 뜻이므로 동사원형 See로 시작하고 or를 써요."]
+            ["Think about the following questions, ___ you will find a path to your future job.", "and", "or", "if", "질문을 생각해 보면 길을 찾게 된다는 좋은 결과이므로 ‘그러면’ and를 써요.", "or는 ‘그렇지 않으면’이에요. 질문을 생각해 보면 길을 찾게 되는 것이므로 and를 써요.", "if는 쉼표 뒤에서 이렇게 이어 줄 수 없어요. ‘그러면’이라는 뜻의 and를 써요."],
+            ["Keep exploring, and you ___ your dream job soon.", "will find", "found", "finding", "앞으로 일어날 결과이므로 will + 동사원형을 써요.", "found는 지난 일이에요. 앞으로 찾게 되는 것이므로 will find를 써요.", "finding만으로는 동사가 될 수 없어요. will find로 써요."],
+            ["Try to connect them to a real job, ___ you will find your path.", "and", "or", "if", "‘연결해 봐라, 그러면 길을 찾을 것이다’이므로 and를 써요.", "or는 ‘그렇지 않으면’이에요. 연결해 보면 길을 찾게 되는 것이므로 and를 써요.", "if는 여기서 두 문장을 이을 수 없어요. ‘그러면’이라는 뜻의 and를 써요."],
+            ["Hurry up, ___ you will be late for school.", "or", "and", "if", "서두르지 않으면 늦는다는 뜻이므로 ‘그렇지 않으면’ or를 써요.", "and는 ‘그러면’이라서 ‘서두르면 늦는다’가 돼요. 서두르지 않으면 늦는 것이므로 or를 써요.", "if를 쓰면 ‘늦는다면 서둘러라’가 되어 어색해요. ‘그렇지 않으면’ or를 써요."],
+            ["Don't run, ___ you might fall.", "or", "and", "if", "뛰면 넘어질 수 있다는 뜻이므로 ‘그렇지 않으면’ or를 써요.", "and는 ‘그러면’이라서 ‘뛰지 않으면 넘어진다’가 돼요. ‘그렇지 않으면’ or를 써요.", "if를 쓰면 ‘넘어질지 모르면’이 되어 어색해요. ‘그렇지 않으면’ or를 써요."],
+            ["___ early, and you'll catch the first bus.", "Leave", "Leaves", "Leaving", "명령문은 동사원형으로 시작해요.", "명령문에는 주어가 없어서 -s를 붙이지 않아요. 동사원형 Leave로 시작해요.", "명령문은 -ing로 시작하지 않아요. 동사원형 Leave로 시작해요."],
+            ["Take an umbrella, ___ you'll get wet.", "or", "and", "if", "우산이 없으면 젖게 되므로 ‘그렇지 않으면’ or를 써요.", "and는 ‘그러면’이라서 ‘우산을 가져가면 젖는다’가 돼요. ‘그렇지 않으면’ or를 써요.", "if를 쓰면 ‘젖을 거라면’이 되어 어색해요. ‘그렇지 않으면’ or를 써요."],
+            ["___ in the library, or you will bother others.", "Don't make noise", "Make noise", "Not make noise", "떠들면 다른 사람을 방해하므로 ‘떠들지 마라’가 알맞아요. 부정 명령문은 Don't + 동사원형이에요.", "Make noise는 ‘떠들어라’예요. or 뒤가 ‘방해하게 된다’이므로 ‘떠들지 마라’가 알맞아요.", "뜻은 맞지만 Not으로 시작하지 않아요. ‘~하지 마라’는 Don't + 동사원형이에요."],
+            ["If you take the subway, you'll save money. = Take the subway, ___ you'll save money.", "and", "or", "if", "‘~하면 …할 것이다’는 명령문 + and로 바꿀 수 있어요.", "or는 ‘그렇지 않으면’이에요. 지하철을 타면 돈을 아끼는 것이므로 and를 써요.", "if는 앞 문장에 이미 있던 말이에요. 명령문으로 바꾸면 ‘그러면’ and로 이어요."],
+            ["If you don't exercise regularly, your health will get worse. = Exercise regularly, ___ your health will get worse.", "or", "and", "if", "‘~하지 않으면 …할 것이다’는 명령문 + or로 바꿀 수 있어요.", "and는 ‘그러면’이라서 ‘운동하면 나빠진다’가 돼요. ‘그렇지 않으면’ or를 써요.", "if를 쓰면 위 문장과 뜻이 달라져요. ‘그렇지 않으면’ or로 이어요."],
+            ["___", "Wear a coat, and you'll stay warm.", "Wear a coat, or you'll stay warm.", "Wearing a coat, and you'll stay warm.", "명령문은 동사원형으로 시작하고, 좋은 결과가 이어지므로 and를 써요.", "or는 ‘그렇지 않으면’이라서 ‘코트를 입지 않으면 따뜻하다’가 돼요. and를 써요.", "명령문은 -ing로 시작하지 않아요. 동사원형 Wear로 시작해요."],
+            ["___", "See a doctor, or your cold will get worse.", "See a doctor, and your cold will get worse.", "To see a doctor, or your cold will get worse.", "병원에 가지 않으면 나빠진다는 뜻이므로 동사원형 See로 시작하고 or를 써요.", "and는 ‘그러면’이라서 ‘병원에 가면 나빠진다’가 돼요. or를 써요.", "명령문은 To로 시작하지 않아요. 동사원형 See로 시작해요."]
           ],
           drill: [
             ["그것들을 실제 직업과 연결해 보라, 그러면 너의 길을 찾을 것이다.", "Try to connect them to a real job, and you will find your path.", "or, found"],
@@ -10184,18 +10185,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "이제 그 장소는 색과 아름다움을 잃어버렸어요.", "Now the spot has ___ its colors and beauty.", "lost", "lose", "has 뒤에는 과거분사를 써요. lose의 과거분사는 lost예요."]
           ],
           pick: [
-            ["Because of the warm seawater, corals have ___ white.", "turned", "turn", "turning", "현재완료는 have + 과거분사예요."],
-            ["Now the spot ___ lost its colors and beauty.", "has", "have", "is", "주어 the spot은 하나이므로 has + 과거분사를 써요."],
-            ["I have ___ about how to help corals.", "thought", "think", "thinked", "think의 과거분사는 thought예요."],
-            ["For the last two weeks, my team ___ ointment on sick corals.", "has put", "puts", "putting", "지난 2주 동안 이어진 일이므로 현재완료를 써요. put은 과거분사도 put이에요."],
-            ["How much trash have you ___ up?", "picked", "pick", "picking", "have + 주어 + 과거분사로 물어봐요."],
-            ["I have plogged ___ a year.", "for", "since", "ago", "a year는 기간이므로 for를 써요."],
-            ["We have known each other ___ 2000.", "since", "for", "ago", "2000년은 시작한 때이므로 since를 써요."],
-            ["They have ___ been to Korea.", "never", "yet", "ago", "‘가 본 적이 없다’는 have never been to로 써요."],
-            ["She ___ a new smartphone last week.", "bought", "has bought", "buys", "last week처럼 분명한 과거를 말할 때는 현재완료가 아니라 과거형을 써요."],
-            ["Sean has already ___ dinner with his friends.", "had", "have", "having", "has 뒤에는 과거분사를 써요. have의 과거분사는 had예요."],
-            ["___", "I haven't had dinner yet.", "I haven't have dinner yet.", "I don't have had dinner yet.", "현재완료의 부정은 haven't + 과거분사예요."],
-            ["___", "Has he done his homework?", "Has he did his homework?", "Does he done his homework?", "현재완료의 의문문은 Has + 주어 + 과거분사예요. do의 과거분사는 done이에요."]
+            ["Because of the warm seawater, corals have ___ white.", "turned", "turn", "turning", "현재완료는 have + 과거분사예요.", "have 뒤에 동사원형을 바로 쓸 수 없어요. 과거분사 turned를 써요.", "have 뒤에는 -ing가 아니라 과거분사 turned를 써요."],
+            ["Now the spot ___ lost its colors and beauty.", "has", "have", "is", "주어 the spot은 하나이므로 has + 과거분사를 써요.", "the spot은 하나예요. have가 아니라 has를 써요.", "뒤에 its colors라는 목적어가 있어요. ‘잃어버렸다’는 has lost로 써요."],
+            ["I have ___ about how to help corals.", "thought", "think", "thinked", "think의 과거분사는 thought예요.", "have 뒤에 동사원형을 바로 쓸 수 없어요. 과거분사 thought를 써요.", "think에는 -ed를 붙이지 않아요. 과거분사는 thought예요."],
+            ["For the last two weeks, my team ___ ointment on sick corals.", "has put", "puts", "putting", "지난 2주 동안 이어진 일이므로 현재완료를 써요. put은 과거분사도 put이에요.", "puts는 평소에 하는 일이에요. 지난 2주 동안 이어진 일이므로 has put을 써요.", "putting만으로는 동사가 될 수 없어요. has put으로 써요."],
+            ["How much trash have you ___ up?", "picked", "pick", "picking", "have + 주어 + 과거분사로 물어봐요.", "have와 짝이 되는 것은 과거분사예요. pick에 -ed를 붙여 picked로 써요.", "have와 짝이 되는 것은 -ing가 아니라 과거분사 picked예요."],
+            ["I have plogged ___ a year.", "for", "since", "ago", "a year는 기간이므로 for를 써요.", "since 뒤에는 시작한 때가 와요. a year는 ‘1년 동안’이라는 기간이므로 for를 써요.", "ago는 a year 뒤에 오고 과거형과 함께 써요. 기간 앞에는 for를 써요."],
+            ["We have known each other ___ 2000.", "since", "for", "ago", "2000년은 시작한 때이므로 since를 써요.", "for 뒤에는 기간이 와요. 2000년은 시작한 때이므로 since를 써요.", "ago는 ‘~ 전에’라는 뜻으로 숫자와 기간 뒤에 와요. ‘2000년부터’는 since 2000이에요."],
+            ["They have ___ been to Korea.", "never", "yet", "ago", "‘가 본 적이 없다’는 have never been to로 써요.", "yet은 주로 문장 끝에 써요. ‘한 번도 ~ 없다’는 have never been이에요.", "ago는 과거형과 함께 써요. ‘한 번도 ~ 없다’는 have never been이에요."],
+            ["She ___ a new smartphone last week.", "bought", "has bought", "buys", "last week처럼 분명한 과거를 말할 때는 현재완료가 아니라 과거형을 써요.", "last week처럼 분명한 과거의 때가 있으면 has bought를 쓰지 않아요. 과거형 bought를 써요.", "buys는 평소에 하는 일이에요. last week의 일이므로 과거형 bought를 써요."],
+            ["Sean has already ___ dinner with his friends.", "had", "have", "having", "has 뒤에는 과거분사를 써요. have의 과거분사는 had예요.", "has 뒤에 동사원형을 바로 쓸 수 없어요. have의 과거분사 had를 써요.", "has 뒤에는 -ing가 아니라 과거분사 had를 써요."],
+            ["___", "I haven't had dinner yet.", "I haven't have dinner yet.", "I don't have had dinner yet.", "현재완료의 부정은 haven't + 과거분사예요.", "haven't 뒤에는 동사원형이 아니라 과거분사 had를 써요.", "have에 바로 not을 붙여요. don't have had가 아니라 haven't had예요."],
+            ["___", "Has he done his homework?", "Has he did his homework?", "Does he done his homework?", "현재완료의 의문문은 Has + 주어 + 과거분사예요. do의 과거분사는 done이에요.", "did는 과거형이에요. Has와 짝이 되는 것은 과거분사 done이에요.", "done이 있으면 Does가 아니라 Has로 물어봐요."]
           ],
           drill: [
             ["따뜻한 바닷물 때문에 산호들이 하얗게 변해 버렸다.", "Because of the warm seawater, corals have turned white.", "has, turning"],
@@ -10230,18 +10231,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "비록 그는 최선을 다했지만 기록이 나아지지 않았어요.", "His records were not improving ___ he did his best.", "although", "because", "최선을 다했는데도 나아지지 않은 뜻밖의 일이므로 although를 써요."]
           ],
           pick: [
-            ["___ it is hard, I'm happy to help the Earth.", "Although", "Because", "So", "힘든데도 기쁘다는 뜻이므로 Although를 써요."],
-            ["I was happy to help the planet ___ I didn't pick up much.", "although", "because", "if", "많이 줍지 못했는데도 기뻤다는 뜻이므로 although를 써요."],
-            ["Although it ___ time to heal the sick corals, it was worth the hard work.", "took", "taking", "take", "although 뒤에는 주어 + 동사가 와요. 지난 일이므로 과거형 took을 써요."],
-            ["His records were not improving ___ he did his best.", "although", "because", "so", "최선을 다했는데도 나아지지 않았으므로 although를 써요."],
-            ["Although he is young, ___.", "he is very wise", "he is a little boy", "he isn't old", "어린데도 ‘아주 지혜롭다’처럼 뜻밖의 내용이 이어져야 해요."],
-            ["___ it was raining, we stayed home.", "Because", "Although", "But", "비가 온 것이 집에 있었던 이유이므로 Because를 써요."],
-            ["Although it was dark, we ___.", "played soccer outside", "turned on the light", "went home early", "어두웠는데도 ‘밖에서 축구를 했다’가 뜻밖의 내용이에요."],
-            ["Although the shop is small, it ___ many things.", "sells", "doesn't sell", "selling", "작은데도 많은 것을 판다는 뜻이 자연스러워요."],
-            ["He can jump high ___ he's not tall.", "although", "because", "so", "키가 크지 않은데도 높이 뛰므로 although를 써요."],
-            ["___ it rains tomorrow, we will cancel the picnic.", "If", "Although", "So", "‘만약 내일 비가 오면’이라는 조건이므로 If를 써요."],
-            ["___", "Although I was tired, I finished my homework.", "Although I was tired, but I finished my homework.", "Although was I tired, I finished my homework.", "although와 but은 함께 쓰지 않고, although 뒤에는 주어 + 동사 순서로 써요."],
-            ["___", "Although she is not Korean, she understands us.", "Although she not Korean, she understands us.", "Although not she is Korean, she understands us.", "although 뒤에는 주어와 동사가 모두 있어야 해요."]
+            ["___ it is hard, I'm happy to help the Earth.", "Although", "Because", "So", "힘든데도 기쁘다는 뜻이므로 Although를 써요.", "Because는 이유예요. 힘든 것은 기쁜 이유가 아니라 반대되는 내용이므로 Although를 써요.", "So는 ‘그래서’라는 결과를 말해요. ‘힘들지만’이라는 뜻이므로 Although를 써요."],
+            ["I was happy to help the planet ___ I didn't pick up much.", "although", "because", "if", "많이 줍지 못했는데도 기뻤다는 뜻이므로 although를 써요.", "because는 이유예요. 많이 줍지 못한 것은 기쁜 이유가 아니므로 although를 써요.", "if는 ‘만약’이에요. 실제로 있었던 일이고 ‘못했지만’이라는 뜻이므로 although를 써요."],
+            ["Although it ___ time to heal the sick corals, it was worth the hard work.", "took", "taking", "take", "although 뒤에는 주어 + 동사가 와요. 지난 일이므로 과거형 took을 써요.", "taking만으로는 동사가 될 수 없어요. 지난 일이므로 took을 써요.", "뒤의 was처럼 지난 일이에요. take가 아니라 과거형 took을 써요."],
+            ["His records were not improving ___ he did his best.", "although", "because", "so", "최선을 다했는데도 나아지지 않았으므로 although를 써요.", "because는 이유예요. 최선을 다한 것은 나아지지 않은 이유가 아니므로 although를 써요.", "so는 ‘그래서’예요. ‘최선을 다했지만’이라는 뜻이므로 although를 써요."],
+            ["Although he is young, ___.", "he is very wise", "he is a little boy", "he isn't old", "어린데도 ‘아주 지혜롭다’처럼 뜻밖의 내용이 이어져야 해요.", "어리니까 작은 소년인 것은 당연해요. although 뒤에는 뜻밖의 내용이 와야 해요.", "어리니까 나이가 많지 않은 것은 당연해요. although 뒤에는 뜻밖의 내용이 와야 해요."],
+            ["___ it was raining, we stayed home.", "Because", "Although", "But", "비가 온 것이 집에 있었던 이유이므로 Because를 써요.", "Although는 뜻밖의 내용을 이어요. 비가 와서 집에 있는 것은 당연하므로 Because를 써요.", "But은 ‘하지만’이에요. 비가 온 것이 집에 있었던 이유이므로 Because를 써요."],
+            ["Although it was dark, we ___.", "played soccer outside", "turned on the light", "went home early", "어두웠는데도 ‘밖에서 축구를 했다’가 뜻밖의 내용이에요.", "어두워서 불을 켠 것은 당연해요. Although 뒤에는 뜻밖의 내용이 와야 해요.", "어두워서 일찍 간 것은 당연해요. Although 뒤에는 뜻밖의 내용이 와야 해요."],
+            ["Although the shop is small, it ___ many things.", "sells", "doesn't sell", "selling", "작은데도 많은 것을 판다는 뜻이 자연스러워요.", "작아서 많이 팔지 않는 것은 당연해요. Although가 있으므로 ‘많이 판다’가 알맞아요.", "selling만으로는 동사가 될 수 없어요. 주어 it에 맞춰 sells를 써요."],
+            ["He can jump high ___ he's not tall.", "although", "because", "so", "키가 크지 않은데도 높이 뛰므로 although를 써요.", "because는 이유예요. 키가 작은 것은 높이 뛰는 이유가 아니므로 although를 써요.", "so는 ‘그래서’예요. ‘키가 크지 않지만’이라는 뜻이므로 although를 써요."],
+            ["___ it rains tomorrow, we will cancel the picnic.", "If", "Although", "So", "‘만약 내일 비가 오면’이라는 조건이므로 If를 써요.", "Although는 ‘~이지만’이에요. 내일 비가 올지 모르는 조건이므로 If를 써요.", "So는 ‘그래서’예요. ‘만약 비가 오면’이라는 조건이므로 If를 써요."],
+            ["___", "Although I was tired, I finished my homework.", "Although I was tired, but I finished my homework.", "Although was I tired, I finished my homework.", "although와 but은 함께 쓰지 않고, although 뒤에는 주어 + 동사 순서로 써요.", "Although에 이미 ‘~이지만’이 들어 있어요. but을 또 쓰지 않아요.", "질문처럼 순서를 바꾸지 않아요. Although I was 순서로 써요."],
+            ["___", "Although she is not Korean, she understands us.", "Although she not Korean, she understands us.", "Although not she is Korean, she understands us.", "although 뒤에는 주어와 동사가 모두 있어야 해요.", "동사가 빠졌어요. she is not Korean으로 써요.", "not은 be동사 뒤에 와요. she is not 순서로 써요."]
           ],
           drill: [
             ["비록 힘들지만, 나는 지구를 도울 수 있어 기쁘다.", "Although it is hard, I'm happy to help the Earth.", "because, but"],
@@ -10279,18 +10280,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "모든 사람은 그들이 사는 물건에 판매세를 내요.", "All people pay sales tax on the things that they ___.", "buy", "buy them", "that이 buy의 목적어 역할을 하므로 them을 또 쓰지 않아요."]
           ],
           pick: [
-            ["All people pay sales tax on the things ___ they buy.", "that", "who", "whom", "the things는 사물이므로 which나 that을 써요."],
-            ["They pay for the clean air and water ___ we need.", "which", "who", "what", "air and water는 사물이므로 which나 that을 써요."],
-            ["They pay for things that we ___ every day.", "use", "use them", "uses", "that이 목적어 역할을 하므로 them을 또 쓰지 않고, we에 맞춰 use를 써요."],
-            ["The cake ___ I made is for you.", "which", "whom", "who", "the cake는 사물이므로 which나 that을 써요."],
-            ["The boy ___ I helped is my friend.", "whom", "which", "what", "the boy는 사람이므로 who(m)이나 that을 써요."],
-            ["Public things are managed with the taxes that ___.", "we pay", "pay we", "we pay them", "that 뒤에는 주어 + 동사 순서로 쓰고, 목적어 them은 또 쓰지 않아요."],
-            ["But if they are wasted, we can't get the services that we ___.", "need", "need them", "needs", "that이 목적어 역할을 하므로 them을 또 쓰지 않아요."],
-            ["This is the book which I ___ yesterday.", "read", "read it", "reading", "which가 목적어 역할을 하므로 it을 또 쓰지 않아요."],
-            ["It is an exercise machine that ___!", "everyone shares", "shares everyone", "everyone shares it", "that 뒤에는 주어 + 동사 순서로 쓰고, 목적어 it은 또 쓰지 않아요."],
-            ["It is the same umbrella that I ___.", "lost", "lost it", "losing", "that이 목적어 역할을 하므로 it을 또 쓰지 않아요."],
-            ["___", "The boy I helped is my friend.", "The boy I helped him is my friend.", "The boy which I helped is my friend.", "목적격 관계대명사는 생략할 수 있어요. 목적어 him은 또 쓰지 않아요."],
-            ["___", "This is the museum that we visited.", "This is the museum that we visited it.", "This is the museum who we visited.", "the museum은 사물이므로 that이나 which를 쓰고, visited 뒤에 it을 또 쓰지 않아요."]
+            ["All people pay sales tax on the things ___ they buy.", "that", "who", "whom", "the things는 사물이므로 which나 that을 써요.", "who는 사람에게 써요. the things는 사물이므로 that이나 which를 써요.", "whom은 사람에게 써요. the things는 사물이므로 that이나 which를 써요."],
+            ["They pay for the clean air and water ___ we need.", "which", "who", "what", "air and water는 사물이므로 which나 that을 써요.", "who는 사람에게 써요. 공기와 물은 사물이므로 which나 that을 써요.", "what은 앞에 꾸미는 명사가 있으면 쓸 수 없어요. which나 that을 써요."],
+            ["They pay for things that we ___ every day.", "use", "use them", "uses", "that이 목적어 역할을 하므로 them을 또 쓰지 않고, we에 맞춰 use를 써요.", "them은 앞의 things와 같은 말이에요. that이 그 역할을 하므로 또 쓰지 않아요.", "use의 주어는 바로 앞의 we예요. -s를 붙이지 않아요."],
+            ["The cake ___ I made is for you.", "which", "whom", "who", "the cake는 사물이므로 which나 that을 써요.", "whom은 사람에게 써요. the cake는 사물이므로 which나 that을 써요.", "who는 사람에게 써요. the cake는 사물이므로 which나 that을 써요."],
+            ["The boy ___ I helped is my friend.", "whom", "which", "what", "the boy는 사람이므로 who(m)이나 that을 써요.", "which는 사물이나 동물에 써요. the boy는 사람이므로 whom이나 who를 써요.", "what은 앞에 꾸미는 명사가 있으면 쓸 수 없어요. the boy 뒤에는 whom을 써요."],
+            ["Public things are managed with the taxes that ___.", "we pay", "pay we", "we pay them", "that 뒤에는 주어 + 동사 순서로 쓰고, 목적어 them은 또 쓰지 않아요.", "that 뒤에서는 순서를 바꾸지 않아요. 주어 we 다음에 동사 pay를 써요.", "them은 앞의 taxes와 같은 말이에요. that이 그 역할을 하므로 또 쓰지 않아요."],
+            ["But if they are wasted, we can't get the services that we ___.", "need", "need them", "needs", "that이 목적어 역할을 하므로 them을 또 쓰지 않아요.", "them은 앞의 services와 같은 말이에요. that이 그 역할을 하므로 또 쓰지 않아요.", "need의 주어는 바로 앞의 we예요. -s를 붙이지 않아요."],
+            ["This is the book which I ___ yesterday.", "read", "read it", "reading", "which가 목적어 역할을 하므로 it을 또 쓰지 않아요.", "it은 앞의 the book과 같은 말이에요. which가 그 역할을 하므로 또 쓰지 않아요.", "reading만으로는 동사가 될 수 없어요. ‘어제 읽은’ 책이므로 과거형 read를 써요."],
+            ["It is an exercise machine that ___!", "everyone shares", "shares everyone", "everyone shares it", "that 뒤에는 주어 + 동사 순서로 쓰고, 목적어 it은 또 쓰지 않아요.", "shares everyone은 ‘모두를 나눈다’가 돼요. 주어 everyone을 동사 앞에 써요.", "it은 앞의 machine과 같은 말이에요. that이 그 역할을 하므로 또 쓰지 않아요."],
+            ["It is the same umbrella that I ___.", "lost", "lost it", "losing", "that이 목적어 역할을 하므로 it을 또 쓰지 않아요.", "it은 앞의 umbrella와 같은 말이에요. that이 그 역할을 하므로 또 쓰지 않아요.", "losing만으로는 동사가 될 수 없어요. 주어 I 뒤에 lost를 써요."],
+            ["___", "The boy I helped is my friend.", "The boy I helped him is my friend.", "The boy which I helped is my friend.", "목적격 관계대명사는 생략할 수 있어요. 목적어 him은 또 쓰지 않아요.", "him은 앞의 The boy와 같은 말이에요. 또 쓰지 않아요.", "which는 사물이나 동물에 써요. The boy는 사람이므로 who(m)이나 that을 쓰거나 생략해요."],
+            ["___", "This is the museum that we visited.", "This is the museum that we visited it.", "This is the museum who we visited.", "the museum은 사물이므로 that이나 which를 쓰고, visited 뒤에 it을 또 쓰지 않아요.", "it은 앞의 museum과 같은 말이에요. 또 쓰지 않아요.", "who는 사람에게 써요. 박물관은 사물이므로 that이나 which를 써요."]
           ],
           drill: [
             ["모든 사람들은 그들이 사는 물건에 판매세를 낸다.", "All people pay sales tax on the things that they buy.", "who, them"],
@@ -10325,18 +10326,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 모두가 그것들을 깨끗하게 유지하길 원해요.", "I want everyone ___ them clean.", "to keep", "keep", "want + 목적어 뒤에는 to + 동사원형을 써요."]
           ],
           pick: [
-            ["England wanted rich people ___ more taxes.", "to pay", "pay", "paid", "want + 목적어 뒤에는 to + 동사원형을 써요."],
-            ["So, you can ask the country ___ more streetlights in dark places.", "to put", "put", "puts", "ask + 목적어 뒤에는 to + 동사원형을 써요."],
-            ["I want everyone ___ them clean.", "to keep", "keep", "keeps", "want + 목적어 뒤에는 to + 동사원형을 써요."],
-            ["She asked England ___ the hospital much cleaner and safer.", "to make", "make", "made", "ask + 목적어 뒤에는 to + 동사원형을 써요."],
-            ["I want ___ to drive safely.", "him", "he", "his", "want 뒤 ‘누구’ 자리에는 목적격 him을 써요."],
-            ["My mom advised me ___ to bed early.", "to go", "go", "goes", "advise + 목적어 뒤에는 to + 동사원형을 써요."],
-            ["She wants her friend ___ to her party.", "to come", "comes", "come", "her friend 뒤라도 comes가 아니라 to + 동사원형을 써요."],
-            ["The girl asks her dog ___ down.", "to sit", "sits", "sit", "ask + 목적어 뒤에는 to + 동사원형을 써요."],
-            ["The doctor told me ___ too much sugar.", "not to eat", "don't eat", "not eat", "‘~하지 말라고’는 to 앞에 not을 써서 not to + 동사원형으로 나타내요."],
-            ["Mom made me ___ my room.", "clean", "to clean", "cleaned", "make는 want와 달라요. make + 목적어 뒤에는 to 없이 동사원형을 써요."],
-            ["___", "My teacher told us to be quiet.", "My teacher told us be quiet.", "My teacher told we to be quiet.", "tell 뒤에는 목적격 us를 쓰고 to + 동사원형을 써요."],
-            ["___", "I want you to help me.", "I want you help me.", "I want to you help me.", "want + 목적어 + to + 동사원형 순서로 써요."]
+            ["England wanted rich people ___ more taxes.", "to pay", "pay", "paid", "want + 목적어 뒤에는 to + 동사원형을 써요.", "문장에 이미 동사 wanted가 있어요. rich people 뒤에는 to를 넣어 to pay로 써요.", "지난 일이어도 과거형을 또 쓰지 않아요. wanted 뒤이므로 to pay로 써요."],
+            ["So, you can ask the country ___ more streetlights in dark places.", "to put", "put", "puts", "ask + 목적어 뒤에는 to + 동사원형을 써요.", "문장에 이미 동사 ask가 있어요. the country 뒤에는 to를 넣어 to put으로 써요.", "the country만 보고 -s를 붙이면 안 돼요. ask 뒤이므로 to put으로 써요."],
+            ["I want everyone ___ them clean.", "to keep", "keep", "keeps", "want + 목적어 뒤에는 to + 동사원형을 써요.", "want는 make와 달라요. everyone 뒤에 to를 넣어 to keep으로 써요.", "everyone만 보고 -s를 붙이면 안 돼요. want 뒤이므로 to keep으로 써요."],
+            ["She asked England ___ the hospital much cleaner and safer.", "to make", "make", "made", "ask + 목적어 뒤에는 to + 동사원형을 써요.", "ask는 make와 달라요. England 뒤에 to를 넣어 to make로 써요.", "지난 일이어도 과거형을 또 쓰지 않아요. asked 뒤이므로 to make로 써요."],
+            ["I want ___ to drive safely.", "him", "he", "his", "want 뒤 ‘누구’ 자리에는 목적격 him을 써요.", "he는 주어로만 써요. want 뒤에는 ‘그를’에 해당하는 him을 써요.", "his는 ‘그의’라서 뒤에 명사가 와야 해요. want 뒤에는 him을 써요."],
+            ["My mom advised me ___ to bed early.", "to go", "go", "goes", "advise + 목적어 뒤에는 to + 동사원형을 써요.", "advise 뒤에는 to가 필요해요. me to go로 써요.", "My mom만 보고 -s를 붙이면 안 돼요. advised me 뒤에는 to go를 써요."],
+            ["She wants her friend ___ to her party.", "to come", "comes", "come", "her friend 뒤라도 comes가 아니라 to + 동사원형을 써요.", "her friend만 보고 -s를 붙이면 안 돼요. wants 뒤이므로 to come으로 써요.", "want는 make와 달라요. her friend 뒤에 to를 넣어 to come으로 써요."],
+            ["The girl asks her dog ___ down.", "to sit", "sits", "sit", "ask + 목적어 뒤에는 to + 동사원형을 써요.", "her dog만 보고 -s를 붙이면 안 돼요. asks 뒤이므로 to sit으로 써요.", "ask는 make와 달라요. her dog 뒤에 to를 넣어 to sit으로 써요."],
+            ["The doctor told me ___ too much sugar.", "not to eat", "don't eat", "not eat", "‘~하지 말라고’는 to 앞에 not을 써서 not to + 동사원형으로 나타내요.", "told me 뒤에는 don't를 바로 쓰지 않아요. ‘~하지 말라고’는 not to eat이에요.", "not의 자리는 맞지만 to가 빠졌어요. not to eat으로 써요."],
+            ["Mom made me ___ my room.", "clean", "to clean", "cleaned", "make는 want와 달라요. make + 목적어 뒤에는 to 없이 동사원형을 써요.", "make 뒤에는 to를 쓰지 않아요. want와 달리 made me clean으로 써요.", "made가 이미 과거를 나타내요. me 뒤에는 동사원형 clean을 써요."],
+            ["___", "My teacher told us to be quiet.", "My teacher told us be quiet.", "My teacher told we to be quiet.", "tell 뒤에는 목적격 us를 쓰고 to + 동사원형을 써요.", "told us 뒤에 to가 빠졌어요. to be quiet으로 써요.", "we는 주어로만 써요. told 뒤에는 us를 써요."],
+            ["___", "I want you to help me.", "I want you help me.", "I want to you help me.", "want + 목적어 + to + 동사원형 순서로 써요.", "you와 help 사이에 to가 빠졌어요. want you to help로 써요.", "to는 동사 바로 앞에 와요. want you to help 순서로 써요."]
           ],
           drill: [
             ["영국은 부유한 사람들이 더 많은 세금을 내기를 원했다.", "England wanted rich people to pay more taxes.", "pays, paying"],
@@ -10374,18 +10375,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "이 방은 병원만큼 깨끗해요.", "This room is as ___ as a hospital.", "clean", "cleaner", "as와 as 사이에는 원래 모양 clean을 써요."]
           ],
           pick: [
-            ["He ran toward the bar, then he flew as ___ as a bird.", "high", "higher", "highest", "as와 as 사이에는 원래 모양을 써요."],
-            ["Other jumpers who jumped forward could not jump as high ___ Fosbury.", "as", "than", "so", "as high 뒤에는 as가 와요."],
-            ["Oh! It's ___ good as a new one.", "as", "more", "than", "‘새것만큼 좋은’이므로 as good as를 써요."],
-            ["You're as smart ___ I am, Liam!", "as", "than", "that", "as smart 뒤에는 as가 와요."],
-            ["This self-cleaning bottle is as ___ as my cat.", "lazy", "lazier", "laziest", "as와 as 사이에는 원래 모양 lazy를 써요."],
-            ["He runs as ___ as a cheetah.", "fast", "faster", "fastest", "as와 as 사이에는 원래 모양 fast를 써요."],
-            ["This book is as ___ as that one.", "interesting", "more interesting", "most interesting", "긴 말도 more 없이 원래 모양을 써요."],
-            ["Today is not ___ cold as yesterday.", "as", "more", "than", "‘어제만큼 춥지 않다’는 not as cold as로 써요."],
-            ["Please come here as soon as ___.", "possible", "can", "possibly", "‘가능한 한 빨리’는 as soon as possible이에요."],
-            ["Minho is 160 cm tall. Jihun is 160 cm tall, too. Minho is ___ Jihun.", "as tall as", "taller than", "not as tall as", "둘의 키가 같으므로 as tall as를 써요."],
-            ["___", "This chair is not as comfortable as that sofa.", "This chair is not as more comfortable as that sofa.", "This chair is not as comfortable than that sofa.", "as와 as 사이에는 more를 쓰지 않고, 뒤에는 than이 아니라 as를 써요."],
-            ["___", "He speaks English as well as a native speaker.", "He speaks English as better as a native speaker.", "He speaks English as good as a native speaker.", "speaks를 꾸미므로 부사 well을 쓰고, 비교급은 쓰지 않아요."]
+            ["He ran toward the bar, then he flew as ___ as a bird.", "high", "higher", "highest", "as와 as 사이에는 원래 모양을 써요.", "higher는 ‘더 높이’예요. as와 as 사이에는 바꾸지 않은 high를 써요.", "highest는 ‘가장 높이’예요. as와 as 사이에는 바꾸지 않은 high를 써요."],
+            ["Other jumpers who jumped forward could not jump as high ___ Fosbury.", "as", "than", "so", "as high 뒤에는 as가 와요.", "than은 higher 같은 비교급 뒤에 써요. 앞에 as high가 있으므로 as를 써요.", "so는 as high의 짝이 될 수 없어요. as high as로 써요."],
+            ["Oh! It's ___ good as a new one.", "as", "more", "than", "‘새것만큼 좋은’이므로 as good as를 써요.", "more good이라고는 하지 않아요. 뒤에 as가 있으므로 앞에도 as를 써요.", "than은 비교급 뒤에 오는 말이에요. 뒤의 as와 짝이 되는 as를 써요."],
+            ["You're as smart ___ I am, Liam!", "as", "than", "that", "as smart 뒤에는 as가 와요.", "than은 smarter 같은 비교급 뒤에 써요. 앞에 as smart가 있으므로 as를 써요.", "that은 so의 짝이에요. as smart의 짝은 as예요."],
+            ["This self-cleaning bottle is as ___ as my cat.", "lazy", "lazier", "laziest", "as와 as 사이에는 원래 모양 lazy를 써요.", "lazier는 ‘더 게으른’이에요. as와 as 사이에는 바꾸지 않은 lazy를 써요.", "laziest는 ‘가장 게으른’이에요. as와 as 사이에는 바꾸지 않은 lazy를 써요."],
+            ["He runs as ___ as a cheetah.", "fast", "faster", "fastest", "as와 as 사이에는 원래 모양 fast를 써요.", "faster는 ‘더 빨리’예요. as와 as 사이에는 바꾸지 않은 fast를 써요.", "fastest는 ‘가장 빨리’예요. as와 as 사이에는 바꾸지 않은 fast를 써요."],
+            ["This book is as ___ as that one.", "interesting", "more interesting", "most interesting", "긴 말도 more 없이 원래 모양을 써요.", "more를 붙이면 비교급이 돼요. as와 as 사이에는 interesting만 써요.", "most를 붙이면 최상급이 돼요. as와 as 사이에는 interesting만 써요."],
+            ["Today is not ___ cold as yesterday.", "as", "more", "than", "‘어제만큼 춥지 않다’는 not as cold as로 써요.", "cold의 비교급은 colder라서 more를 쓰지 않아요. 뒤에 as가 있으므로 as cold as로 써요.", "than은 비교급 뒤에 오는 말이에요. 뒤의 as와 짝이 되는 as를 써요."],
+            ["Please come here as soon as ___.", "possible", "can", "possibly", "‘가능한 한 빨리’는 as soon as possible이에요.", "can만 쓰려면 앞에 주어가 있어야 해요(as soon as you can). 여기서는 possible을 써요.", "possibly는 ‘아마’예요. ‘가능한 한 빨리’는 as soon as possible이에요."],
+            ["Minho is 160 cm tall. Jihun is 160 cm tall, too. Minho is ___ Jihun.", "as tall as", "taller than", "not as tall as", "둘의 키가 같으므로 as tall as를 써요.", "taller than은 ‘더 큰’이에요. 둘 다 160cm로 같으므로 as tall as를 써요.", "not을 넣으면 ‘~만큼 크지 않다’가 돼요. 둘의 키가 같으므로 as tall as를 써요."],
+            ["___", "This chair is not as comfortable as that sofa.", "This chair is not as more comfortable as that sofa.", "This chair is not as comfortable than that sofa.", "as와 as 사이에는 more를 쓰지 않고, 뒤에는 than이 아니라 as를 써요.", "as와 as 사이에는 more를 쓰지 않아요. as comfortable as로 써요.", "than은 비교급 뒤에 써요. as comfortable의 짝은 as예요."],
+            ["___", "He speaks English as well as a native speaker.", "He speaks English as better as a native speaker.", "He speaks English as good as a native speaker.", "speaks를 꾸미므로 부사 well을 쓰고, 비교급은 쓰지 않아요.", "better는 ‘더 잘’이에요. as와 as 사이에는 바꾸지 않은 well을 써요.", "good은 명사를 꾸미거나 be동사 뒤에 써요. speaks를 꾸미므로 well을 써요."]
           ],
           drill: [
             ["그는 새만큼 높이 날아올랐다.", "He flew as high as a bird.", "higher, than"],
@@ -10420,18 +10421,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "그것은 너무 커서 내 모든 펜을 담을 수 있어요.", "It's ___ big that I can put all my pens in it.", "so", "very", "뒤에 that이 있으므로 so를 써서 ‘너무 ~해서 …하다’를 만들어요."]
           ],
           pick: [
-            ["Now this style is ___ popular that most high jumpers use it.", "so", "very", "too", "뒤에 that + 결과가 오므로 so를 써요."],
-            ["It's so big ___ I can put all my pens in it.", "that", "as", "than", "so와 짝이 되어 결과를 이끄는 말은 that이에요."],
-            ["It's so creative that I ___ to make one, too!", "want", "wanting", "to want", "that 뒤에는 주어 + 동사가 와요."],
-            ["The movie was ___ boring that I fell asleep.", "so", "very", "too", "that과 짝이 되는 말은 so예요."],
-            ["The room is so messy that I ___ my shoes.", "can't find", "can find", "not find", "방이 너무 어질러져 있으니 신발을 ‘찾을 수 없다’가 알맞아요."],
-            ["He ran so ___ that I couldn't follow him.", "fast", "faster", "slowly", "너무 ‘빨리’ 달려서 따라갈 수 없었어요. so 뒤에는 원래 모양을 써요."],
-            ["The water is so cold ___ we can't swim for long.", "that", "as", "than", "결과를 이끄는 that을 써요."],
-            ["She spoke so ___ that students in the back couldn't hear.", "quietly", "quiet", "loudly", "spoke를 꾸미므로 부사를 쓰고, 들리지 않았으니 ‘조용히’가 알맞아요."],
-            ["The bag is so heavy that he ___.", "can't lift it", "can lift it", "lifting it", "가방이 너무 무거우니 ‘들 수 없다’가 알맞아요."],
-            ["I wake up early ___ I can catch the bus.", "so that", "but", "that", "‘버스를 타기 위해서’라는 목적이므로 so that을 써요."],
-            ["___", "The cat is so cute that I want to take it home.", "The cat is very cute that I want to take it home.", "The cat is so cute than I want to take it home.", "so + 형용사 + that으로 써요. very나 than은 쓸 수 없어요."],
-            ["___", "She was so sleepy that she fell asleep on the desk.", "She was so sleepy that fell asleep on the desk.", "She was too sleepy that she fell asleep on the desk.", "that과 짝이 되는 말은 so이고, that 뒤에는 주어 + 동사가 와요."]
+            ["Now this style is ___ popular that most high jumpers use it.", "so", "very", "too", "뒤에 that + 결과가 오므로 so를 써요.", "very는 뒤의 that과 짝이 될 수 없어요. so popular that으로 써요.", "too는 that이 아니라 to와 짝이에요. 뒤에 that이 있으므로 so를 써요."],
+            ["It's so big ___ I can put all my pens in it.", "that", "as", "than", "so와 짝이 되어 결과를 이끄는 말은 that이에요.", "as는 as big의 짝이에요. 앞에 so가 있으므로 that을 써요.", "than은 비교급의 짝이에요. 앞에 so가 있으므로 that을 써요."],
+            ["It's so creative that I ___ to make one, too!", "want", "wanting", "to want", "that 뒤에는 주어 + 동사가 와요.", "wanting만으로는 동사가 될 수 없어요. 주어 I 뒤에 want를 써요.", "that 뒤에는 주어 + 동사가 와요. to want가 아니라 want로 써요."],
+            ["The movie was ___ boring that I fell asleep.", "so", "very", "too", "that과 짝이 되는 말은 so예요.", "very는 뒤의 that과 짝이 될 수 없어요. so boring that으로 써요.", "too는 that이 아니라 to와 짝이에요. 뒤에 that이 있으므로 so를 써요."],
+            ["The room is so messy that I ___ my shoes.", "can't find", "can find", "not find", "방이 너무 어질러져 있으니 신발을 ‘찾을 수 없다’가 알맞아요.", "방이 너무 어질러져 있어요. 신발을 ‘찾을 수 없다’가 알맞으므로 can't find를 써요.", "not find만으로는 동사 자리가 채워지지 않아요. can't find로 써요."],
+            ["He ran so ___ that I couldn't follow him.", "fast", "faster", "slowly", "너무 ‘빨리’ 달려서 따라갈 수 없었어요. so 뒤에는 원래 모양을 써요.", "so와 that 사이에는 비교급을 쓰지 않아요. 바꾸지 않은 fast를 써요.", "slowly는 ‘느리게’예요. 따라갈 수 없었으니 ‘빨리’ 달린 것이 알맞아요."],
+            ["The water is so cold ___ we can't swim for long.", "that", "as", "than", "결과를 이끄는 that을 써요.", "as는 as cold의 짝이에요. 앞에 so가 있으므로 that을 써요.", "than은 비교급의 짝이에요. 앞에 so가 있으므로 that을 써요."],
+            ["She spoke so ___ that students in the back couldn't hear.", "quietly", "quiet", "loudly", "spoke를 꾸미므로 부사를 쓰고, 들리지 않았으니 ‘조용히’가 알맞아요.", "뜻은 맞지만 quiet은 형용사예요. 동사 spoke를 꾸미므로 quietly를 써요.", "loudly는 ‘크게’예요. 들리지 않았으니 ‘조용히’ 말한 것이 알맞아요."],
+            ["The bag is so heavy that he ___.", "can't lift it", "can lift it", "lifting it", "가방이 너무 무거우니 ‘들 수 없다’가 알맞아요.", "가방이 너무 무거워요. ‘들 수 있다’가 아니라 ‘들 수 없다’가 알맞아요.", "lifting만으로는 동사가 될 수 없어요. can't lift it으로 써요."],
+            ["I wake up early ___ I can catch the bus.", "so that", "but", "that", "‘버스를 타기 위해서’라는 목적이므로 so that을 써요.", "but은 ‘하지만’이에요. ‘버스를 타기 위해서’라는 목적이므로 so that을 써요.", "that만으로는 ‘~하기 위해서’가 되지 않아요. 앞에 so를 넣어 so that으로 써요."],
+            ["___", "The cat is so cute that I want to take it home.", "The cat is very cute that I want to take it home.", "The cat is so cute than I want to take it home.", "so + 형용사 + that으로 써요. very나 than은 쓸 수 없어요.", "very는 뒤의 that과 짝이 될 수 없어요. so cute that으로 써요.", "than은 비교급의 짝이에요. so cute의 짝은 that이에요."],
+            ["___", "She was so sleepy that she fell asleep on the desk.", "She was so sleepy that fell asleep on the desk.", "She was too sleepy that she fell asleep on the desk.", "that과 짝이 되는 말은 so이고, that 뒤에는 주어 + 동사가 와요.", "that 뒤에 주어가 빠졌어요. that she fell로 써요.", "too는 that이 아니라 to와 짝이에요. 뒤에 that이 있으므로 so를 써요."]
           ],
           drill: [
             ["이제 이 방식은 너무 인기 있어서 대부분의 높이뛰기 선수들이 그것을 사용한다.", "Now this style is so popular that most high jumpers use it.", "very, than"],
@@ -10469,18 +10470,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "두 동호회는 모두 재미있어!", "Both clubs ___ fun!", "are", "is", "clubs는 둘 이상이므로 are를 써요."]
           ],
           pick: [
-            ["My name ___ Jaeho.", "is", "am", "are", "My name은 한 가지이므로 is를 써요."],
-            ["I ___ in the first grade of middle school.", "am", "is", "are", "주어가 I이면 am을 써요."],
-            ["Both clubs ___ fun!", "are", "is", "am", "clubs는 둘 이상이므로 are를 써요."],
-            ["We ___ best friends!", "are", "am", "is", "주어가 we이면 are를 써요."],
-            ["These pictures ___ about me.", "are not", "is not", "am not", "pictures는 둘 이상이므로 are not을 써요."],
-            ["They ___ students. They are teachers.", "aren't", "isn't", "don't", "주어가 they이고 ‘~이 아니다’이므로 aren't를 써요."],
-            ["I ___ a doctor. I am a nurse.", "am not", "is not", "do not", "주어가 I일 때 ‘~이 아니다’는 am not이에요."],
-            ["Mr. Kim ___ from Korea.", "is", "are", "am", "Mr. Kim은 한 사람(he)이므로 is를 써요."],
-            ["Paul and I ___ best friends.", "are", "am", "is", "Paul and I는 ‘우리(we)’와 같으므로 are를 써요."],
-            ["Michael ___ a teacher. He is a student.", "is not", "are not", "does not", "Michael은 한 사람이고 ‘~이 아니다’이므로 is not을 써요."],
-            ["___", "You are so kind.", "You is so kind.", "You am so kind.", "주어가 you이면 are를 써요."],
-            ["___", "She is not a singer.", "She not is a singer.", "She does not a singer.", "not은 be동사 is 바로 뒤에 써요."]
+            ["My name ___ Jaeho.", "is", "am", "are", "My name은 한 가지이므로 is를 써요.", "am은 주어가 I일 때만 써요. My name은 ‘나’가 아니라 ‘이름’ 하나이므로 is를 써요.", "are는 you나 둘 이상일 때 써요. My name은 하나이므로 is를 써요."],
+            ["I ___ in the first grade of middle school.", "am", "is", "are", "주어가 I이면 am을 써요.", "is는 he, she, it처럼 하나일 때 써요. 주어가 I이면 am을 써요.", "are는 you나 둘 이상일 때 써요. 주어가 I이면 am을 써요."],
+            ["Both clubs ___ fun!", "are", "is", "am", "clubs는 둘 이상이므로 are를 써요.", "Both clubs는 두 동호회예요. 하나가 아니므로 is 대신 are를 써요.", "am은 주어가 I일 때만 써요. clubs는 둘 이상이므로 are를 써요."],
+            ["We ___ best friends!", "are", "am", "is", "주어가 we이면 are를 써요.", "am은 주어가 I일 때만 써요. we는 여러 명이므로 are를 써요.", "is는 하나일 때 써요. we는 여러 명이므로 are를 써요."],
+            ["These pictures ___ about me.", "are not", "is not", "am not", "pictures는 둘 이상이므로 are not을 써요.", "is는 하나일 때 써요. pictures는 둘 이상이므로 are not을 써요.", "am은 주어가 I일 때만 써요. pictures는 둘 이상이므로 are not을 써요."],
+            ["They ___ students. They are teachers.", "aren't", "isn't", "don't", "주어가 they이고 ‘~이 아니다’이므로 aren't를 써요.", "isn't는 하나일 때 써요. they는 여러 명이므로 aren't를 써요.", "don't는 일반동사와 함께 써요. ‘학생이 아니다’는 be동사로 aren't라고 해요."],
+            ["I ___ a doctor. I am a nurse.", "am not", "is not", "do not", "주어가 I일 때 ‘~이 아니다’는 am not이에요.", "is는 하나일 때 써요. 주어가 I이면 am not을 써요.", "do not은 일반동사와 함께 써요. ‘의사가 아니다’는 be동사로 am not이라고 해요."],
+            ["Mr. Kim ___ from Korea.", "is", "are", "am", "Mr. Kim은 한 사람(he)이므로 is를 써요.", "are는 you나 둘 이상일 때 써요. Mr. Kim은 한 사람이므로 is를 써요.", "am은 주어가 I일 때만 써요. Mr. Kim은 한 사람이므로 is를 써요."],
+            ["Paul and I ___ best friends.", "are", "am", "is", "Paul and I는 ‘우리(we)’와 같으므로 are를 써요.", "바로 앞의 I만 보면 안 돼요. Paul and I는 두 명이므로 are를 써요.", "is는 하나일 때 써요. Paul and I는 두 명이므로 are를 써요."],
+            ["Michael ___ a teacher. He is a student.", "is not", "are not", "does not", "Michael은 한 사람이고 ‘~이 아니다’이므로 is not을 써요.", "are는 you나 둘 이상일 때 써요. Michael은 한 사람이므로 is not을 써요.", "does not은 일반동사와 함께 써요. ‘선생님이 아니다’는 is not이라고 해요."],
+            ["___", "You are so kind.", "You is so kind.", "You am so kind.", "주어가 you이면 are를 써요.", "is는 he, she, it처럼 하나일 때 써요. 주어가 you이면 are를 써요.", "am은 주어가 I일 때만 써요. 주어가 you이면 are를 써요."],
+            ["___", "She is not a singer.", "She not is a singer.", "She does not a singer.", "not은 be동사 is 바로 뒤에 써요.", "not의 자리가 틀렸어요. be동사 뒤에 와서 is not 순서로 써요.", "does not은 일반동사와 함께 써요. ‘가수가 아니다’는 is not이라고 해요."]
           ],
           drill: [
             ["나는 한국 출신이야.", "I am from Korea.", "is, do"],
@@ -10515,18 +10516,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "수지는 오후에 숙제를 한다.", "Suzi ___ her homework in the afternoon.", "does", "do", "Suzi는 한 명이므로 do에 -es를 붙여요."]
           ],
           pick: [
-            ["I ___ soccer.", "love", "loves", "loving", "주어가 I이면 동사원형을 그대로 써요."],
-            ["Enzo ___ camping very much.", "loves", "love", "loving", "Enzo는 한 명이므로 love에 -s를 붙여요."],
-            ["She ___ her homework in the afternoon.", "does", "do", "doing", "주어가 she이므로 do에 -es를 붙여요."],
-            ["Suzi ___ lunch at 11:00.", "has", "have", "having", "Suzi는 한 명이므로 have 대신 has를 써요."],
-            ["After dinner, she ___ English.", "studies", "studys", "study", "study는 y를 i로 바꾸고 -es를 붙여요."],
-            ["I ___ eat meat.", "don't", "doesn't", "am not", "주어가 I이고 일반동사 eat이 있으므로 don't를 써요."],
-            ["He ___ like blueberries.", "doesn't", "don't", "isn't", "주어가 he이고 일반동사 like가 있으므로 doesn't를 써요."],
-            ["Olivia doesn't ___ after dinner.", "study", "studies", "studying", "doesn't 뒤에는 동사원형을 써요."],
-            ["The restaurant ___ at 11.", "opens", "open", "opening", "식당은 하나이므로 open에 -s를 붙여요."],
-            ["Amara ___ to the gym for exercise.", "goes", "go", "going", "Amara는 한 명이므로 go에 -es를 붙여요."],
-            ["___", "She often helps other people.", "She often help other people.", "She often helping other people.", "주어가 she이므로 help에 -s를 붙여요."],
-            ["___", "We don't have a dog.", "We doesn't have a dog.", "We not have a dog.", "주어가 we이면 don't + 동사원형을 써요."]
+            ["I ___ soccer.", "love", "loves", "loving", "주어가 I이면 동사원형을 그대로 써요.", "-s는 주어가 he, she, it처럼 하나일 때 붙여요. 주어가 I이면 love를 그대로 써요.", "loving만으로는 동사가 될 수 없어요. 주어 I 뒤에 love를 써요."],
+            ["Enzo ___ camping very much.", "loves", "love", "loving", "Enzo는 한 명이므로 love에 -s를 붙여요.", "Enzo는 한 명이에요. love에 -s를 붙여요.", "loving만으로는 동사가 될 수 없어요. Enzo에 맞춰 loves를 써요."],
+            ["She ___ her homework in the afternoon.", "does", "do", "doing", "주어가 she이므로 do에 -es를 붙여요.", "주어가 She예요. do에 -es를 붙여 does로 써요.", "doing만으로는 동사가 될 수 없어요. She에 맞춰 does를 써요."],
+            ["Suzi ___ lunch at 11:00.", "has", "have", "having", "Suzi는 한 명이므로 have 대신 has를 써요.", "Suzi는 한 명이에요. have가 아니라 has를 써요.", "having만으로는 동사가 될 수 없어요. Suzi에 맞춰 has를 써요."],
+            ["After dinner, she ___ English.", "studies", "studys", "study", "study는 y를 i로 바꾸고 -es를 붙여요.", "-s만 붙이면 안 돼요. ‘자음+y’로 끝나면 y를 i로 바꾸고 -es를 붙여 studies로 써요.", "주어가 she예요. study를 studies로 바꿔요."],
+            ["I ___ eat meat.", "don't", "doesn't", "am not", "주어가 I이고 일반동사 eat이 있으므로 don't를 써요.", "doesn't는 주어가 he, she, it처럼 하나일 때 써요. 주어가 I이면 don't를 써요.", "am not 뒤에는 동사원형 eat을 쓸 수 없어요. 일반동사 앞에는 don't를 써요."],
+            ["He ___ like blueberries.", "doesn't", "don't", "isn't", "주어가 he이고 일반동사 like가 있으므로 doesn't를 써요.", "don't는 I, you, we, they와 함께 써요. 주어가 He이므로 doesn't를 써요.", "isn't 뒤에는 동사원형 like를 쓸 수 없어요. 일반동사 앞에는 doesn't를 써요."],
+            ["Olivia doesn't ___ after dinner.", "study", "studies", "studying", "doesn't 뒤에는 동사원형을 써요.", "doesn't에 이미 -es가 들어 있어요. 뒤에는 study를 그대로 써요.", "doesn't 뒤에는 -ing를 쓰지 않아요. 동사원형 study를 써요."],
+            ["The restaurant ___ at 11.", "opens", "open", "opening", "식당은 하나이므로 open에 -s를 붙여요.", "The restaurant는 하나예요. open에 -s를 붙여요.", "opening만으로는 동사가 될 수 없어요. opens로 써요."],
+            ["Amara ___ to the gym for exercise.", "goes", "go", "going", "Amara는 한 명이므로 go에 -es를 붙여요.", "Amara는 한 명이에요. go에 -es를 붙여 goes로 써요.", "going만으로는 동사가 될 수 없어요. Amara에 맞춰 goes를 써요."],
+            ["___", "She often helps other people.", "She often help other people.", "She often helping other people.", "주어가 she이므로 help에 -s를 붙여요.", "주어가 She예요. help에 -s를 붙여 helps로 써요.", "helping만으로는 동사가 될 수 없어요. She에 맞춰 helps를 써요."],
+            ["___", "We don't have a dog.", "We doesn't have a dog.", "We not have a dog.", "주어가 we이면 don't + 동사원형을 써요.", "doesn't는 주어가 he, she, it처럼 하나일 때 써요. we는 여러 명이므로 don't를 써요.", "not만으로는 부정문을 만들 수 없어요. 앞에 do를 넣어 don't have로 써요."]
           ],
           drill: [
             ["나는 항상 미소를 지어.", "I always smile.", "smiles, am"],
@@ -10564,18 +10565,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "저 나무가 움직이고 있어!", "That tree ___!", "is moving", "is move", "지금 하고 있는 일이므로 is + -ing를 써요."]
           ],
           pick: [
-            ["I'm ___ the first match!", "watching", "watch", "watches", "be동사 am 뒤에 -ing를 써서 ‘보고 있다’를 나타내요."],
-            ["People ___ different foods.", "are tasting", "is tasting", "are taste", "People은 여러 명이므로 are + -ing를 써요."],
-            ["Two rice dishes ___ waiting for us.", "are", "is", "am", "dishes는 둘 이상이므로 are를 써요."],
-            ["That tree ___!", "is moving", "are moving", "is move", "That tree는 하나이므로 is + -ing를 써요."],
-            ["My arms and legs ___ shaking!", "are", "is", "am", "팔과 다리, 둘 이상이므로 are를 써요."],
-            ["He ___ a shower.", "is taking", "are taking", "is take", "주어가 he이므로 is + -ing를 써요."],
-            ["They ___ at the sky.", "are looking", "is looking", "are look", "주어가 they이므로 are + -ing를 써요."],
-            ["The children are ___ in the pool.", "swimming", "swiming", "swim", "swim은 m을 한 번 더 쓰고 -ing를 붙여요."],
-            ["Mom is ___ dinner.", "making", "makeing", "make", "make는 e를 빼고 -ing를 붙여요."],
-            ["I ___ on the phone.", "am talking", "is talking", "am talk", "주어가 I이므로 am + -ing를 써요."],
-            ["___", "We are playing hide-and-seek.", "We playing hide-and-seek.", "We are play hide-and-seek.", "be동사 are와 -ing를 함께 써요."],
-            ["___", "Mary is not eating a sandwich.", "Mary not is eating a sandwich.", "Mary does not eating a sandwich.", "‘~하고 있지 않다’는 be동사 뒤에 not을 써요."]
+            ["I'm ___ the first match!", "watching", "watch", "watches", "be동사 am 뒤에 -ing를 써서 ‘보고 있다’를 나타내요.", "'m 뒤에 동사원형을 바로 쓸 수 없어요. ‘보고 있다’는 am watching이에요.", "'m 뒤에 watches를 쓸 수 없어요. ‘보고 있다’는 am watching이에요."],
+            ["People ___ different foods.", "are tasting", "is tasting", "are taste", "People은 여러 명이므로 are + -ing를 써요.", "People은 여러 명이에요. is가 아니라 are를 써요.", "are 뒤에 동사원형을 바로 쓸 수 없어요. are tasting으로 써요."],
+            ["Two rice dishes ___ waiting for us.", "are", "is", "am", "dishes는 둘 이상이므로 are를 써요.", "dishes는 둘이에요. is가 아니라 are를 써요.", "am은 주어가 I일 때만 써요. dishes는 둘이므로 are를 써요."],
+            ["That tree ___!", "is moving", "are moving", "is move", "That tree는 하나이므로 is + -ing를 써요.", "That tree는 하나예요. are가 아니라 is를 써요.", "is 뒤에 동사원형을 바로 쓸 수 없어요. is moving으로 써요."],
+            ["My arms and legs ___ shaking!", "are", "is", "am", "팔과 다리, 둘 이상이므로 are를 써요.", "팔과 다리이므로 둘 이상이에요. is가 아니라 are를 써요.", "am은 주어가 I일 때만 써요. 팔과 다리는 둘 이상이므로 are를 써요."],
+            ["He ___ a shower.", "is taking", "are taking", "is take", "주어가 he이므로 is + -ing를 써요.", "주어가 He예요. are가 아니라 is를 써요.", "is 뒤에 동사원형을 바로 쓸 수 없어요. is taking으로 써요."],
+            ["They ___ at the sky.", "are looking", "is looking", "are look", "주어가 they이므로 are + -ing를 써요.", "They는 여러 명이에요. is가 아니라 are를 써요.", "are 뒤에 동사원형을 바로 쓸 수 없어요. are looking으로 써요."],
+            ["The children are ___ in the pool.", "swimming", "swiming", "swim", "swim은 m을 한 번 더 쓰고 -ing를 붙여요.", "m이 하나 빠졌어요. swim은 m을 한 번 더 써서 swimming이 돼요.", "are 뒤에 동사원형을 바로 쓸 수 없어요. are swimming으로 써요."],
+            ["Mom is ___ dinner.", "making", "makeing", "make", "make는 e를 빼고 -ing를 붙여요.", "e를 빼지 않았어요. make는 e를 빼고 -ing를 붙여 making으로 써요.", "is 뒤에 동사원형을 바로 쓸 수 없어요. is making으로 써요."],
+            ["I ___ on the phone.", "am talking", "is talking", "am talk", "주어가 I이므로 am + -ing를 써요.", "is는 he, she, it처럼 하나일 때 써요. 주어가 I이면 am을 써요.", "am 뒤에 동사원형을 바로 쓸 수 없어요. am talking으로 써요."],
+            ["___", "We are playing hide-and-seek.", "We playing hide-and-seek.", "We are play hide-and-seek.", "be동사 are와 -ing를 함께 써요.", "be동사가 빠졌어요. We 뒤에 are를 넣어 are playing으로 써요.", "are 뒤에 동사원형을 바로 쓸 수 없어요. are playing으로 써요."],
+            ["___", "Mary is not eating a sandwich.", "Mary not is eating a sandwich.", "Mary does not eating a sandwich.", "‘~하고 있지 않다’는 be동사 뒤에 not을 써요.", "not의 자리가 틀렸어요. be동사 뒤에 와서 is not eating 순서로 써요.", "does not 뒤에는 -ing를 쓸 수 없어요. ‘먹고 있지 않다’는 is not eating이에요."]
           ],
           drill: [
             ["나는 숙제를 하고 있다.", "I am doing my homework.", "do, is"],
@@ -10610,18 +10611,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "그녀는 편지 쓰는 것을 즐긴다.", "She enjoys ___ letters.", "writing", "write", "enjoy 뒤에는 동명사를 써요."]
           ],
           pick: [
-            ["People enjoy ___ different toppings to this dish.", "adding", "add", "to add", "enjoy 뒤에는 동명사를 써요."],
-            ["___ bacon, cheese, and a fried egg is a great choice.", "Adding", "Add", "Added", "‘추가하는 것은’이라는 주어이므로 동명사를 써요."],
-            ["Let's keep ___ to the next match.", "moving", "move", "to move", "keep 뒤에 -ing를 써서 ‘계속 ~하다’를 나타내요."],
-            ["Amy is good at ___ pictures.", "taking", "take", "to take", "at 같은 전치사 뒤에는 동명사를 써요."],
-            ["Stop ___ in my room!", "jumping", "jump", "jumped", "‘뛰는 것을 멈추다’이므로 stop 뒤에 동명사를 써요."],
-            ["The baby doesn't stop ___ at night.", "crying", "cry", "cries", "‘우는 것을 멈추다’이므로 stop 뒤에 동명사를 써요."],
-            ["I don't mind ___ in line.", "waiting", "wait", "to wait", "mind 뒤에는 동명사를 써요."],
-            ["She enjoys ___ letters.", "writing", "write", "to write", "enjoy 뒤에는 동명사를 써요."],
-            ["Exercising every day ___ good for your health.", "is", "are", "be", "동명사 주어는 하나로 보고 is를 써요."],
-            ["The children keep ___ on the bed.", "playing", "play", "to play", "keep 뒤에 -ing를 써서 ‘계속 ~하다’를 나타내요."],
-            ["___", "I don't like speaking in front of people.", "I don't like speak in front of people.", "I don't like speaks in front of people.", "‘말하는 것을’이므로 동명사 speaking을 써요."],
-            ["___", "Dancing to music is so fun.", "Dance to music is so fun.", "Dancing to music are so fun.", "주어는 동명사로 쓰고, 하나로 보아 is를 써요."]
+            ["People enjoy ___ different toppings to this dish.", "adding", "add", "to add", "enjoy 뒤에는 동명사를 써요.", "enjoy 뒤에 동사원형을 바로 쓸 수 없어요. -ing를 붙여 adding으로 써요.", "enjoy는 to와 함께 쓰지 않아요. -ing를 붙여 adding으로 써요."],
+            ["___ bacon, cheese, and a fried egg is a great choice.", "Adding", "Add", "Added", "‘추가하는 것은’이라는 주어이므로 동명사를 써요.", "Add로 시작하면 ‘추가해라’가 돼요. ‘추가하는 것’이 주어이므로 Adding을 써요.", "과거형은 주어가 될 수 없어요. ‘추가하는 것’이라는 뜻의 Adding을 써요."],
+            ["Let's keep ___ to the next match.", "moving", "move", "to move", "keep 뒤에 -ing를 써서 ‘계속 ~하다’를 나타내요.", "keep 뒤에 동사원형을 바로 쓸 수 없어요. ‘계속 움직이다’는 keep moving이에요.", "keep은 to와 함께 쓰지 않아요. ‘계속 움직이다’는 keep moving이에요."],
+            ["Amy is good at ___ pictures.", "taking", "take", "to take", "at 같은 전치사 뒤에는 동명사를 써요.", "at 뒤에 동사원형을 바로 쓸 수 없어요. -ing를 붙여 taking으로 써요.", "at 뒤에는 to를 쓰지 않아요. good at taking으로 써요."],
+            ["Stop ___ in my room!", "jumping", "jump", "jumped", "‘뛰는 것을 멈추다’이므로 stop 뒤에 동명사를 써요.", "Stop과 jump를 나란히 쓸 수 없어요. ‘뛰는 것을 멈추다’는 stop jumping이에요.", "과거형은 stop 뒤에 올 수 없어요. stop jumping으로 써요."],
+            ["The baby doesn't stop ___ at night.", "crying", "cry", "cries", "‘우는 것을 멈추다’이므로 stop 뒤에 동명사를 써요.", "stop과 cry를 나란히 쓸 수 없어요. ‘우는 것을 멈추다’는 stop crying이에요.", "The baby만 보고 -s를 붙이면 안 돼요. stop 뒤이므로 crying을 써요."],
+            ["I don't mind ___ in line.", "waiting", "wait", "to wait", "mind 뒤에는 동명사를 써요.", "mind 뒤에 동사원형을 바로 쓸 수 없어요. -ing를 붙여 waiting으로 써요.", "mind는 to와 함께 쓰지 않아요. -ing를 붙여 waiting으로 써요."],
+            ["She enjoys ___ letters.", "writing", "write", "to write", "enjoy 뒤에는 동명사를 써요.", "enjoys 뒤에 동사원형을 바로 쓸 수 없어요. -ing를 붙여 writing으로 써요.", "enjoy는 to와 함께 쓰지 않아요. -ing를 붙여 writing으로 써요."],
+            ["Exercising every day ___ good for your health.", "is", "are", "be", "동명사 주어는 하나로 보고 is를 써요.", "‘매일 운동하는 것’은 하나의 일이에요. are가 아니라 is를 써요.", "be를 그대로 쓰지 않아요. 주어가 하나이므로 is로 바꿔 써요."],
+            ["The children keep ___ on the bed.", "playing", "play", "to play", "keep 뒤에 -ing를 써서 ‘계속 ~하다’를 나타내요.", "keep 뒤에 동사원형을 바로 쓸 수 없어요. ‘계속 놀다’는 keep playing이에요.", "keep은 to와 함께 쓰지 않아요. ‘계속 놀다’는 keep playing이에요."],
+            ["___", "I don't like speaking in front of people.", "I don't like speak in front of people.", "I don't like speaks in front of people.", "‘말하는 것을’이므로 동명사 speaking을 써요.", "like와 speak를 나란히 쓸 수 없어요. ‘말하는 것’이므로 speaking으로 써요.", "like 뒤에 speaks를 쓸 수 없어요. ‘말하는 것’이므로 speaking으로 써요."],
+            ["___", "Dancing to music is so fun.", "Dance to music is so fun.", "Dancing to music are so fun.", "주어는 동명사로 쓰고, 하나로 보아 is를 써요.", "Dance로 시작하면 ‘춤춰라’가 돼요. ‘춤추는 것’이 주어이므로 Dancing을 써요.", "‘춤추는 것’은 하나의 일이에요. are가 아니라 is를 써요."]
           ],
           drill: [
             ["Eric은 액션 영화 보는 것을 즐긴다.", "Eric enjoys watching action movies.", "watch, watches"],
@@ -10659,18 +10660,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "Jake는 어제 숙제를 하지 않았다.", "Jake didn't ___ his homework yesterday.", "do", "did", "didn't 뒤에는 동사원형을 써요."]
           ],
           pick: [
-            ["We ___ in the same class 20 years ago.", "were", "was", "are", "20년 전의 일이고 주어가 we이므로 were를 써요."],
-            ["Eunji ___ taking pictures in middle school.", "loved", "love", "loving", "지난 일이므로 love에 -d를 붙여요."],
-            ["He ___ a dog lover and had three dogs.", "was", "were", "are", "주어가 he이고 지난 일이므로 was를 써요."],
-            ["Jake ___ up early yesterday.", "got", "gets", "getting", "yesterday가 있으므로 get의 과거형 got을 써요."],
-            ["Jake ___ do his homework yesterday.", "didn't", "doesn't", "wasn't", "지난 일이고 일반동사 do가 있으므로 didn't를 써요."],
-            ["Emily ___ the book two days ago.", "read", "reads", "readed", "read는 과거형도 모양이 read예요."],
-            ["They ___ to New Zealand last year.", "went", "goed", "go", "go의 과거형은 went예요."],
-            ["It ___ on the floor yesterday.", "wasn't", "weren't", "didn't", "‘~에 있지 않았다’이고 주어가 it이므로 wasn't를 써요."],
-            ["___ you drop my phone?", "Did", "Were", "Does", "일반동사 drop이 있는 과거 질문은 Did로 시작해요."],
-            ["My sister and I ___ pizza yesterday.", "made", "make", "makes", "yesterday가 있으므로 make의 과거형 made를 써요."],
-            ["___", "He studied math last night.", "He studyed math last night.", "He studies math last night.", "study는 y를 i로 바꾸고 -ed를 붙여요."],
-            ["___", "I didn't watch the game yesterday.", "I didn't watched the game yesterday.", "I wasn't watch the game yesterday.", "didn't 뒤에는 동사원형을 써요."]
+            ["We ___ in the same class 20 years ago.", "were", "was", "are", "20년 전의 일이고 주어가 we이므로 were를 써요.", "was는 I나 he, she, it과 함께 써요. 주어가 We이므로 were를 써요.", "20년 전의 일이에요. are가 아니라 과거형 were를 써요."],
+            ["Eunji ___ taking pictures in middle school.", "loved", "love", "loving", "지난 일이므로 love에 -d를 붙여요.", "middle school 때의 지난 일이에요. 과거형 loved를 써요.", "loving만으로는 동사가 될 수 없어요. 지난 일이므로 loved를 써요."],
+            ["He ___ a dog lover and had three dogs.", "was", "were", "are", "주어가 he이고 지난 일이므로 was를 써요.", "were는 you, we, they와 함께 써요. 주어가 He이므로 was를 써요.", "뒤의 had처럼 지난 일이고 주어가 He예요. are가 아니라 was를 써요."],
+            ["Jake ___ up early yesterday.", "got", "gets", "getting", "yesterday가 있으므로 get의 과거형 got을 써요.", "yesterday가 있으므로 지난 일이에요. gets가 아니라 got을 써요.", "getting만으로는 동사가 될 수 없어요. 지난 일이므로 got을 써요."],
+            ["Jake ___ do his homework yesterday.", "didn't", "doesn't", "wasn't", "지난 일이고 일반동사 do가 있으므로 didn't를 써요.", "doesn't는 지금의 일에 써요. yesterday가 있으므로 didn't를 써요.", "wasn't 뒤에는 동사원형 do를 쓸 수 없어요. 일반동사 앞에는 didn't를 써요."],
+            ["Emily ___ the book two days ago.", "read", "reads", "readed", "read는 과거형도 모양이 read예요.", "two days ago가 있으므로 지난 일이에요. 과거형 read에는 -s를 붙이지 않아요.", "read에는 -ed를 붙이지 않아요. 과거형도 모양이 read예요."],
+            ["They ___ to New Zealand last year.", "went", "goed", "go", "go의 과거형은 went예요.", "go에는 -ed를 붙이지 않아요. 과거형은 went예요.", "last year가 있으므로 지난 일이에요. go의 과거형 went를 써요."],
+            ["It ___ on the floor yesterday.", "wasn't", "weren't", "didn't", "‘~에 있지 않았다’이고 주어가 it이므로 wasn't를 써요.", "weren't는 you, we, they와 함께 써요. 주어가 It이므로 wasn't를 써요.", "didn't 뒤에는 동사원형이 와야 해요. ‘~에 있지 않았다’는 wasn't예요."],
+            ["___ you drop my phone?", "Did", "Were", "Does", "일반동사 drop이 있는 과거 질문은 Did로 시작해요.", "Were 뒤에는 동사원형 drop을 쓸 수 없어요. 일반동사가 있으면 Did로 물어봐요.", "Does는 he, she, it에 대해 지금의 일을 물을 때 써요. you에게 지난 일을 묻는 것이므로 Did를 써요."],
+            ["My sister and I ___ pizza yesterday.", "made", "make", "makes", "yesterday가 있으므로 make의 과거형 made를 써요.", "yesterday가 있으므로 지난 일이에요. make의 과거형 made를 써요.", "yesterday가 있으므로 지난 일이에요. makes가 아니라 made를 써요."],
+            ["___", "He studied math last night.", "He studyed math last night.", "He studies math last night.", "study는 y를 i로 바꾸고 -ed를 붙여요.", "-ed만 붙이면 안 돼요. ‘자음+y’로 끝나면 y를 i로 바꿔 studied로 써요.", "last night이 있으므로 지난 일이에요. studies가 아니라 studied를 써요."],
+            ["___", "I didn't watch the game yesterday.", "I didn't watched the game yesterday.", "I wasn't watch the game yesterday.", "didn't 뒤에는 동사원형을 써요.", "didn't에 이미 과거가 들어 있어요. 뒤에는 watch를 그대로 써요.", "wasn't 뒤에는 동사원형 watch를 쓸 수 없어요. 일반동사 앞에는 didn't를 써요."]
           ],
           drill: [
             ["은지는 사진 동호회에 있었다.", "Eunji was in the photography club.", "were, did"],
@@ -10705,18 +10706,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나갈 때 문을 닫아 주세요.", "Please close the door ___.", "when you leave", "when leave you", "when 뒤에는 주어 + 동사 순서로 써요."]
           ],
           pick: [
-            ["Eunji was in the photography club ___ we were in middle school.", "when", "what", "who", "‘~할 때’라는 뜻으로 두 문장을 잇는 when을 써요."],
-            ["He feels happy ___ he understands the dogs.", "when", "what", "who", "‘알아들을 때’이므로 when을 써요."],
-            ["___ he talks with the dogs, he uses a special application.", "When", "What", "Who", "‘대화할 때’이므로 When으로 시작해요."],
-            ["When Sohee ___ in middle school, she liked telling us about interesting places.", "was", "were", "be", "주어가 Sohee이고 지난 일이므로 was를 써요."],
-            ["I listen to music when ___.", "I am sad", "am I sad", "sad I am", "when 뒤에는 주어 + 동사 순서로 써요."],
-            ["Please close the door ___ you leave.", "when", "what", "who", "‘나갈 때’이므로 when을 써요."],
-            ["Ava didn't like math when she ___ little.", "was", "is", "were", "지난 일이고 주어가 she이므로 was를 써요."],
-            ["When she ___ hungry, she gets angry.", "is", "are", "be", "주어가 she이므로 is를 써요."],
-            ["I take a nap when I ___ tired.", "feel", "feels", "feeling", "주어가 I이므로 feel을 그대로 써요."],
-            ["I'm scared ___ I sleep alone.", "when", "what", "who", "‘혼자 잘 때’이므로 when을 써요."],
-            ["___", "When you were a baby, you cried a lot.", "When were you a baby, you cried a lot.", "You were when a baby, you cried a lot.", "when 뒤에는 주어 + 동사 순서로 써요."],
-            ["___", "I always get nervous when I speak English.", "I always get nervous when speak I English.", "I always get when nervous I speak English.", "when은 두 문장 사이에 오고, 뒤에는 주어 + 동사를 써요."]
+            ["Eunji was in the photography club ___ we were in middle school.", "when", "what", "who", "‘~할 때’라는 뜻으로 두 문장을 잇는 when을 써요.", "what은 ‘무엇’이에요. ‘중학교에 다녔을 때’이므로 when을 써요.", "who는 ‘누구’예요. ‘중학교에 다녔을 때’이므로 when을 써요."],
+            ["He feels happy ___ he understands the dogs.", "when", "what", "who", "‘알아들을 때’이므로 when을 써요.", "what은 ‘무엇’이에요. ‘알아들을 때’ 행복한 것이므로 when을 써요.", "who는 ‘누구’예요. ‘알아들을 때’ 행복한 것이므로 when을 써요."],
+            ["___ he talks with the dogs, he uses a special application.", "When", "What", "Who", "‘대화할 때’이므로 When으로 시작해요.", "What은 ‘무엇’이에요. ‘대화할 때’이므로 When을 써요.", "Who는 ‘누구’예요. ‘대화할 때’이므로 When을 써요."],
+            ["When Sohee ___ in middle school, she liked telling us about interesting places.", "was", "were", "be", "주어가 Sohee이고 지난 일이므로 was를 써요.", "were는 you, we, they와 함께 써요. Sohee는 한 명이므로 was를 써요.", "be를 그대로 쓰지 않아요. 지난 일이고 한 명이므로 was로 바꿔 써요."],
+            ["I listen to music when ___.", "I am sad", "am I sad", "sad I am", "when 뒤에는 주어 + 동사 순서로 써요.", "질문할 때의 순서예요. 여기서 when은 ‘~할 때’이므로 I am 순서로 써요.", "sad가 너무 앞에 왔어요. 주어 I, 동사 am, 그다음에 sad를 써요."],
+            ["Please close the door ___ you leave.", "when", "what", "who", "‘나갈 때’이므로 when을 써요.", "what은 ‘무엇’이에요. ‘나갈 때’이므로 when을 써요.", "who는 ‘누구’예요. ‘나갈 때’이므로 when을 써요."],
+            ["Ava didn't like math when she ___ little.", "was", "is", "were", "지난 일이고 주어가 she이므로 was를 써요.", "앞의 didn't처럼 지난 일이에요. is가 아니라 was를 써요.", "were는 you, we, they와 함께 써요. 주어가 she이므로 was를 써요."],
+            ["When she ___ hungry, she gets angry.", "is", "are", "be", "주어가 she이므로 is를 써요.", "are는 you나 둘 이상일 때 써요. 주어가 she이므로 is를 써요.", "be를 그대로 쓰지 않아요. 주어가 she이므로 is로 바꿔 써요."],
+            ["I take a nap when I ___ tired.", "feel", "feels", "feeling", "주어가 I이므로 feel을 그대로 써요.", "-s는 주어가 he, she, it처럼 하나일 때 붙여요. 주어가 I이므로 feel을 써요.", "feeling만으로는 동사가 될 수 없어요. 주어 I 뒤에 feel을 써요."],
+            ["I'm scared ___ I sleep alone.", "when", "what", "who", "‘혼자 잘 때’이므로 when을 써요.", "what은 ‘무엇’이에요. ‘혼자 잘 때’이므로 when을 써요.", "who는 ‘누구’예요. ‘혼자 잘 때’이므로 when을 써요."],
+            ["___", "When you were a baby, you cried a lot.", "When were you a baby, you cried a lot.", "You were when a baby, you cried a lot.", "when 뒤에는 주어 + 동사 순서로 써요.", "질문할 때의 순서예요. ‘~할 때’라는 when 뒤에는 you were 순서로 써요.", "when은 문장 덩어리의 맨 앞에 와요. When you were로 써요."],
+            ["___", "I always get nervous when I speak English.", "I always get nervous when speak I English.", "I always get when nervous I speak English.", "when은 두 문장 사이에 오고, 뒤에는 주어 + 동사를 써요.", "speak I가 아니라 주어 I를 먼저 써요. when I speak 순서예요.", "when이 너무 앞에 왔어요. get nervous까지 쓰고 when I speak를 이어요."]
           ],
           drill: [
             ["Luke는 게임을 할 때 행복을 느낀다.", "Luke feels happy when he plays games.", "play, what"],
@@ -10754,18 +10755,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "우리는 표를 살 필요가 있어.", "We need ___ tickets.", "to buy", "buying", "need 뒤에는 to + 동사원형을 써요."]
           ],
           pick: [
-            ["So we need ___ about common accidents.", "to know", "know", "knowing", "need 뒤에는 to + 동사원형을 써요."],
-            ["Minji wanted ___ home quickly.", "to go", "go", "going", "want 뒤에는 to + 동사원형을 써요."],
-            ["Emily loves ___ poems.", "to write", "write", "writes", "‘쓰는 것을’이므로 to + 동사원형을 써요."],
-            ["We decided ___ a trip to Japan.", "to take", "take", "taking", "decide 뒤에는 to + 동사원형을 써요."],
-            ["I hope ___ the contest.", "to win", "win", "winning", "hope 뒤에는 to + 동사원형을 써요."],
-            ["You promised ___ the secret.", "to keep", "keep", "kept", "promise 뒤에는 to + 동사원형을 써요."],
-            ["Peter is planning ___ his grandmother.", "to visit", "visit", "visits", "plan 뒤에는 to + 동사원형을 써요."],
-            ["They want ___ a new car.", "to buy", "buy", "bought", "want 뒤에는 to + 동사원형을 써요."],
-            ["We need to ___ tickets.", "buy", "buying", "bought", "to 뒤에는 동사원형을 써요."],
-            ["She hopes ___ a tour guide.", "to become", "become", "becoming", "hope 뒤에는 to + 동사원형을 써요."],
-            ["___", "He plans to create new dishes.", "He plans create new dishes.", "He plans to creates new dishes.", "plan 뒤에는 to + 동사원형을 써요."],
-            ["___", "I want to read many books.", "I want to reading many books.", "I want read many books.", "want 뒤에는 to + 동사원형을 써요."]
+            ["So we need ___ about common accidents.", "to know", "know", "knowing", "need 뒤에는 to + 동사원형을 써요.", "need와 know를 나란히 쓸 수 없어요. 사이에 to를 넣어 to know로 써요.", "need 뒤에는 -ing 대신 to를 써요. ‘알 필요가 있다’는 need to know예요."],
+            ["Minji wanted ___ home quickly.", "to go", "go", "going", "want 뒤에는 to + 동사원형을 써요.", "wanted와 go를 나란히 쓸 수 없어요. 사이에 to를 넣어 to go로 써요.", "want는 -ing와 함께 쓰지 않아요. to go로 써요."],
+            ["Emily loves ___ poems.", "to write", "write", "writes", "‘쓰는 것을’이므로 to + 동사원형을 써요.", "loves와 write를 나란히 쓸 수 없어요. 사이에 to를 넣어 to write로 써요.", "Emily만 보고 -s를 또 붙이면 안 돼요. loves 뒤이므로 to write로 써요."],
+            ["We decided ___ a trip to Japan.", "to take", "take", "taking", "decide 뒤에는 to + 동사원형을 써요.", "decided와 take를 나란히 쓸 수 없어요. 사이에 to를 넣어 to take로 써요.", "decide는 -ing와 함께 쓰지 않아요. to take로 써요."],
+            ["I hope ___ the contest.", "to win", "win", "winning", "hope 뒤에는 to + 동사원형을 써요.", "hope와 win을 나란히 쓸 수 없어요. 사이에 to를 넣어 to win으로 써요.", "hope는 -ing와 함께 쓰지 않아요. to win으로 써요."],
+            ["You promised ___ the secret.", "to keep", "keep", "kept", "promise 뒤에는 to + 동사원형을 써요.", "promised와 keep을 나란히 쓸 수 없어요. 사이에 to를 넣어 to keep으로 써요.", "지난 일이어도 과거형을 또 쓰지 않아요. promised 뒤에는 to keep을 써요."],
+            ["Peter is planning ___ his grandmother.", "to visit", "visit", "visits", "plan 뒤에는 to + 동사원형을 써요.", "planning과 visit을 나란히 쓸 수 없어요. 사이에 to를 넣어 to visit으로 써요.", "Peter만 보고 -s를 붙이면 안 돼요. planning 뒤에는 to visit을 써요."],
+            ["They want ___ a new car.", "to buy", "buy", "bought", "want 뒤에는 to + 동사원형을 써요.", "want와 buy를 나란히 쓸 수 없어요. 사이에 to를 넣어 to buy로 써요.", "과거형은 want 뒤에 올 수 없어요. to buy로 써요."],
+            ["We need to ___ tickets.", "buy", "buying", "bought", "to 뒤에는 동사원형을 써요.", "to 뒤에는 -ing를 쓰지 않아요. 동사원형 buy를 써요.", "to 뒤에는 과거형을 쓰지 않아요. 동사원형 buy를 써요."],
+            ["She hopes ___ a tour guide.", "to become", "become", "becoming", "hope 뒤에는 to + 동사원형을 써요.", "hopes와 become을 나란히 쓸 수 없어요. 사이에 to를 넣어 to become으로 써요.", "hope는 -ing와 함께 쓰지 않아요. to become으로 써요."],
+            ["___", "He plans to create new dishes.", "He plans create new dishes.", "He plans to creates new dishes.", "plan 뒤에는 to + 동사원형을 써요.", "plans와 create를 나란히 쓸 수 없어요. 사이에 to를 넣어 to create로 써요.", "주어가 He여도 to 뒤에는 -s를 붙이지 않아요. to create로 써요."],
+            ["___", "I want to read many books.", "I want to reading many books.", "I want read many books.", "want 뒤에는 to + 동사원형을 써요.", "to 뒤에는 -ing를 쓰지 않아요. to read로 써요.", "want와 read를 나란히 쓸 수 없어요. 사이에 to를 넣어 to read로 써요."]
           ],
           drill: [
             ["나는 팝콘을 먹고 싶어.", "I want to eat popcorn.", "eating, ate"],
@@ -10800,18 +10801,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 계단에서 뛰지 않을 것이다.", "I ___ on the stairs.", "will not run", "will run not", "not은 will 바로 뒤에 써요."]
           ],
           pick: [
-            ["You should ___ your promise.", "keep", "keeps", "to keep", "should 뒤에는 동사원형을 써요."],
-            ["I will ___ up before I play sports.", "warm", "warms", "warming", "will 뒤에는 동사원형을 써요."],
-            ["I ___ my smartphone when I walk.", "will not use", "will use not", "not will use", "not은 will 바로 뒤에 써요."],
-            ["You ___ on the stairs. It's dangerous.", "should not run", "should run", "should not runs", "위험하니 ‘뛰면 안 된다’이고, should not 뒤에는 동사원형을 써요."],
-            ["It's raining. We ___ stay here.", "shouldn't", "don't should", "shouldn't to", "‘~하면 안 된다’는 shouldn't + 동사원형이에요."],
-            ["I ___ be late tomorrow. I will get up early.", "won't", "willn't", "don't", "will not은 won't로 줄여 써요."],
-            ["She will ___ to the library tomorrow.", "go", "goes", "went", "will 뒤에는 주어가 she여도 동사원형을 써요."],
-            ["It ___ rain on Monday. You don't need an umbrella.", "won't", "will", "isn't", "우산이 필요 없으니 ‘비가 오지 않을 것이다’가 알맞아요."],
-            ["It's a red light. You ___ wait.", "should", "shouldn't", "won't", "빨간불이니 ‘기다려야 한다’가 알맞아요."],
-            ["They ___ an exam tomorrow.", "will take", "will took", "take will", "will 뒤에는 동사원형을 써요."],
-            ["___", "We shouldn't use bad words.", "We don't should use bad words.", "We shouldn't using bad words.", "‘~하면 안 된다’는 shouldn't + 동사원형이에요."],
-            ["___", "He will help you.", "He wills help you.", "He will helps you.", "will은 모양이 바뀌지 않고, 뒤에는 동사원형을 써요."]
+            ["You should ___ your promise.", "keep", "keeps", "to keep", "should 뒤에는 동사원형을 써요.", "should 뒤에는 -s를 붙이지 않아요. 동사원형 keep을 써요.", "should 뒤에는 to를 쓰지 않아요. 바로 keep을 써요."],
+            ["I will ___ up before I play sports.", "warm", "warms", "warming", "will 뒤에는 동사원형을 써요.", "will 뒤에는 -s를 붙이지 않아요. 동사원형 warm을 써요.", "will 뒤에는 -ing를 쓰지 않아요. 동사원형 warm을 써요."],
+            ["I ___ my smartphone when I walk.", "will not use", "will use not", "not will use", "not은 will 바로 뒤에 써요.", "not이 너무 뒤에 있어요. will 바로 뒤에 써서 will not use로 써요.", "not이 너무 앞에 있어요. will 바로 뒤에 써서 will not use로 써요."],
+            ["You ___ on the stairs. It's dangerous.", "should not run", "should run", "should not runs", "위험하니 ‘뛰면 안 된다’이고, should not 뒤에는 동사원형을 써요.", "should run은 ‘뛰어야 한다’예요. 위험하니까 ‘뛰면 안 된다’인 should not run을 써요.", "뜻은 맞지만 should not 뒤에는 -s를 붙이지 않아요. run을 그대로 써요."],
+            ["It's raining. We ___ stay here.", "shouldn't", "don't should", "shouldn't to", "‘~하면 안 된다’는 shouldn't + 동사원형이에요.", "should 앞에는 don't를 쓰지 않아요. should에 바로 not을 붙여 shouldn't로 써요.", "shouldn't 뒤에는 to를 쓰지 않아요. 바로 stay를 써요."],
+            ["I ___ be late tomorrow. I will get up early.", "won't", "willn't", "don't", "will not은 won't로 줄여 써요.", "willn't는 없는 말이에요. will not을 줄이면 won't가 돼요.", "don't는 내일의 일을 말할 수 없고, 뒤의 be와도 맞지 않아요. won't를 써요."],
+            ["She will ___ to the library tomorrow.", "go", "goes", "went", "will 뒤에는 주어가 she여도 동사원형을 써요.", "주어가 She여도 will 뒤에는 -s를 붙이지 않아요. go를 그대로 써요.", "tomorrow의 일이고 앞에 will이 있어요. 과거형이 아니라 go를 써요."],
+            ["It ___ rain on Monday. You don't need an umbrella.", "won't", "will", "isn't", "우산이 필요 없으니 ‘비가 오지 않을 것이다’가 알맞아요.", "will rain은 ‘비가 올 것이다’예요. 우산이 필요 없다고 했으니 won't가 알맞아요.", "isn't 뒤에는 동사원형 rain을 쓸 수 없어요. ‘오지 않을 것이다’는 won't rain이에요."],
+            ["It's a red light. You ___ wait.", "should", "shouldn't", "won't", "빨간불이니 ‘기다려야 한다’가 알맞아요.", "shouldn't는 ‘~하면 안 된다’예요. 빨간불에서는 기다려야 하므로 should를 써요.", "won't는 ‘~하지 않을 것이다’예요. 빨간불에서는 기다려야 하므로 should를 써요."],
+            ["They ___ an exam tomorrow.", "will take", "will took", "take will", "will 뒤에는 동사원형을 써요.", "will 뒤에는 과거형을 쓰지 않아요. 동사원형 take를 써요.", "순서가 바뀌었어요. will이 동사 take 앞에 와요."],
+            ["___", "We shouldn't use bad words.", "We don't should use bad words.", "We shouldn't using bad words.", "‘~하면 안 된다’는 shouldn't + 동사원형이에요.", "should 앞에는 don't를 쓰지 않아요. should에 바로 not을 붙여 shouldn't로 써요.", "shouldn't 뒤에는 -ing를 쓰지 않아요. 동사원형 use를 써요."],
+            ["___", "He will help you.", "He wills help you.", "He will helps you.", "will은 모양이 바뀌지 않고, 뒤에는 동사원형을 써요.", "주어가 He여도 will에는 -s를 붙이지 않아요. will help로 써요.", "will 뒤에는 -s를 붙이지 않아요. 동사원형 help를 써요."]
           ],
           drill: [
             ["나는 계단에서 뛰지 않을 것이다.", "I will not run on the stairs.", "running, am"],
@@ -10849,18 +10850,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 거울 속의 나 자신을 봤다.", "I looked at ___ in the mirror.", "myself", "my", "본 사람도, 보인 사람도 ‘나’이므로 myself를 써요."]
           ],
           pick: [
-            ["They painted pictures of ___.", "themselves", "theirselves", "their", "they의 재귀대명사는 themselves예요."],
-            ["Rembrandt looked in the mirror and painted ___ many times.", "himself", "hisself", "he", "렘브란트(he)가 자기 자신을 그렸으므로 himself를 써요."],
-            ["When we look at them, we can remember ___ from that time.", "ourselves", "ourself", "our", "we의 재귀대명사는 ourselves예요."],
-            ["We can express ___ with selfies.", "ourselves", "we", "our", "‘우리 자신을’이므로 ourselves를 써요."],
-            ["I looked at ___ in the mirror.", "myself", "I", "my", "I의 재귀대명사는 myself예요."],
-            ["Tom, introduce ___ to your classmates.", "yourself", "yourselves", "your", "Tom 한 명에게 하는 말이므로 yourself를 써요."],
-            ["Kelly broke her arm. She can't wash ___.", "herself", "himself", "she", "she의 재귀대명사는 herself예요."],
-            ["Our team won first place. We are proud of ___.", "ourselves", "themselves", "we", "we의 재귀대명사는 ourselves예요."],
-            ["He is alone. He is talking to ___.", "himself", "he", "herself", "he의 재귀대명사는 himself예요."],
-            ["You two should love ___.", "yourselves", "yourself", "your", "두 명에게 하는 말이므로 yourselves를 써요."],
-            ["___", "She often talks to herself.", "She often talks to himself.", "She often talks to she.", "she의 재귀대명사는 herself예요."],
-            ["___", "I cut myself with a knife.", "I cut my with a knife.", "I cut meself with a knife.", "I의 재귀대명사는 myself예요."]
+            ["They painted pictures of ___.", "themselves", "theirselves", "their", "they의 재귀대명사는 themselves예요.", "theirselves는 없는 말이에요. they의 짝은 themselves예요.", "their는 ‘그들의’라서 뒤에 명사가 와야 해요. ‘그들 자신’은 themselves예요."],
+            ["Rembrandt looked in the mirror and painted ___ many times.", "himself", "hisself", "he", "렘브란트(he)가 자기 자신을 그렸으므로 himself를 써요.", "hisself는 없는 말이에요. he의 짝은 himself예요.", "he는 주어로만 써요. 자기 자신을 그린 것이므로 himself를 써요."],
+            ["When we look at them, we can remember ___ from that time.", "ourselves", "ourself", "our", "we의 재귀대명사는 ourselves예요.", "we는 여러 명이에요. -self가 아니라 -selves를 붙여 ourselves로 써요.", "our는 ‘우리의’라서 뒤에 명사가 와야 해요. ‘우리 자신’은 ourselves예요."],
+            ["We can express ___ with selfies.", "ourselves", "we", "our", "‘우리 자신을’이므로 ourselves를 써요.", "we는 주어로만 써요. ‘우리 자신을’은 ourselves예요.", "our는 ‘우리의’라서 뒤에 명사가 와야 해요. ‘우리 자신’은 ourselves예요."],
+            ["I looked at ___ in the mirror.", "myself", "I", "my", "I의 재귀대명사는 myself예요.", "I는 주어로만 써요. 거울 속의 나 자신을 본 것이므로 myself를 써요.", "my는 ‘나의’라서 뒤에 명사가 와야 해요. ‘나 자신’은 myself예요."],
+            ["Tom, introduce ___ to your classmates.", "yourself", "yourselves", "your", "Tom 한 명에게 하는 말이므로 yourself를 써요.", "yourselves는 여러 명에게 써요. Tom 한 명에게 하는 말이므로 yourself를 써요.", "your는 ‘너의’라서 뒤에 명사가 와야 해요. ‘너 자신’은 yourself예요."],
+            ["Kelly broke her arm. She can't wash ___.", "herself", "himself", "she", "she의 재귀대명사는 herself예요.", "himself는 he의 짝이에요. 주어가 She이므로 herself를 써요.", "she는 주어로만 써요. ‘그녀 자신을’은 herself예요."],
+            ["Our team won first place. We are proud of ___.", "ourselves", "themselves", "we", "we의 재귀대명사는 ourselves예요.", "themselves는 they의 짝이에요. 주어가 We이므로 ourselves를 써요.", "we는 주어로만 써요. of 뒤의 ‘우리 자신’은 ourselves예요."],
+            ["He is alone. He is talking to ___.", "himself", "he", "herself", "he의 재귀대명사는 himself예요.", "he는 주어로만 써요. 혼잣말을 하는 것이므로 himself를 써요.", "herself는 she의 짝이에요. 주어가 He이므로 himself를 써요."],
+            ["You two should love ___.", "yourselves", "yourself", "your", "두 명에게 하는 말이므로 yourselves를 써요.", "yourself는 한 명에게 써요. You two는 두 명이므로 yourselves를 써요.", "your는 ‘너희의’라서 뒤에 명사가 와야 해요. ‘너희 자신’은 yourselves예요."],
+            ["___", "She often talks to herself.", "She often talks to himself.", "She often talks to she.", "she의 재귀대명사는 herself예요.", "himself는 he의 짝이에요. 주어가 She이므로 herself를 써요.", "she는 주어로만 써요. to 뒤의 ‘그녀 자신’은 herself예요."],
+            ["___", "I cut myself with a knife.", "I cut my with a knife.", "I cut meself with a knife.", "I의 재귀대명사는 myself예요.", "my는 ‘나의’라서 뒤에 명사가 와야 해요. ‘나 자신’은 myself예요.", "meself는 없는 말이에요. I의 짝은 myself예요."]
           ],
           drill: [
             ["너는 네 자신을 소개할 필요가 있다.", "You need to introduce yourself.", "your, introduces"],
@@ -10895,18 +10896,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 새 옷을 사기 위해 돈을 모으고 있다.", "I'm saving money ___ new clothes.", "to buy", "buy", "‘사기 위해’이므로 to + 동사원형을 써요."]
           ],
           pick: [
-            ["We take selfies ___ happy moments.", "to remember", "remember", "remembered", "‘기억하기 위해’이므로 to + 동사원형을 써요."],
-            ["___ a person, a painter needs a model.", "To paint", "Paint", "Painted", "‘그리기 위해’이므로 To + 동사원형으로 시작해요."],
-            ["I'm saving money ___ new clothes.", "to buy", "buy", "bought", "‘사기 위해’이므로 to + 동사원형을 써요."],
-            ["Jack turned on the TV ___ the news.", "to watch", "watch", "watched", "‘보기 위해’이므로 to + 동사원형을 써요."],
-            ["I go to the library ___ math.", "to study", "study", "studied", "‘공부하기 위해’이므로 to + 동사원형을 써요."],
-            ["She raised her hand ___ a taxi.", "to get", "get", "gets", "‘잡기 위해’이므로 to + 동사원형을 써요."],
-            ["He went to college ___ history.", "to study", "study", "studies", "‘공부하기 위해’이므로 to + 동사원형을 써요."],
-            ["They take pictures to ___ on social media.", "post", "posting", "posted", "to 뒤에는 동사원형을 써요."],
-            ["Max called me ___ sorry.", "to say", "say", "said", "‘말하기 위해’이므로 to + 동사원형을 써요."],
-            ["They do yoga ___ healthy.", "to stay", "stay", "stayed", "‘유지하기 위해’이므로 to + 동사원형을 써요."],
-            ["___", "Sam goes to the park to walk his dog.", "Sam goes to the park walk his dog.", "Sam goes to the park to walks his dog.", "‘산책시키기 위해’이므로 to + 동사원형을 써요."],
-            ["___", "Lily went to the restaurant to have dinner.", "Lily went to the restaurant to had dinner.", "Lily went to the restaurant have dinner.", "지난 일이어도 to 뒤에는 동사원형을 써요."]
+            ["We take selfies ___ happy moments.", "to remember", "remember", "remembered", "‘기억하기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 take가 있어요. ‘기억하기 위해’이므로 to remember로 써요.", "문장에 이미 동사 take가 있고, 과거형으로는 목적을 말할 수 없어요. to remember로 써요."],
+            ["___ a person, a painter needs a model.", "To paint", "Paint", "Painted", "‘그리기 위해’이므로 To + 동사원형으로 시작해요.", "Paint로 시작하면 ‘그려라’가 돼요. ‘그리기 위해’이므로 To paint로 써요.", "과거형으로는 목적을 말할 수 없어요. ‘그리기 위해’는 To paint예요."],
+            ["I'm saving money ___ new clothes.", "to buy", "buy", "bought", "‘사기 위해’이므로 to + 동사원형을 써요.", "money와 buy를 바로 이을 수 없어요. ‘사기 위해’이므로 to buy로 써요.", "아직 사지 않았고, 과거형으로는 목적을 말할 수 없어요. to buy로 써요."],
+            ["Jack turned on the TV ___ the news.", "to watch", "watch", "watched", "‘보기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 turned가 있어요. ‘보기 위해’이므로 to watch로 써요.", "지난 일이어도 목적은 to + 동사원형으로 말해요. to watch로 써요."],
+            ["I go to the library ___ math.", "to study", "study", "studied", "‘공부하기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 go가 있어요. ‘공부하기 위해’이므로 to study로 써요.", "과거형으로는 목적을 말할 수 없어요. ‘공부하기 위해’는 to study예요."],
+            ["She raised her hand ___ a taxi.", "to get", "get", "gets", "‘잡기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 raised가 있어요. ‘잡기 위해’이므로 to get으로 써요.", "주어가 She여도 -s를 붙이지 않아요. ‘잡기 위해’는 to get이에요."],
+            ["He went to college ___ history.", "to study", "study", "studies", "‘공부하기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 went가 있어요. ‘공부하기 위해’이므로 to study로 써요.", "주어가 He여도 -s를 붙이지 않아요. ‘공부하기 위해’는 to study예요."],
+            ["They take pictures to ___ on social media.", "post", "posting", "posted", "to 뒤에는 동사원형을 써요.", "목적을 말하는 to 뒤에는 -ing를 쓰지 않아요. 동사원형 post를 써요.", "to 뒤에는 과거형을 쓰지 않아요. 동사원형 post를 써요."],
+            ["Max called me ___ sorry.", "to say", "say", "said", "‘말하기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 called가 있어요. ‘말하기 위해’이므로 to say로 써요.", "지난 일이어도 목적은 to + 동사원형으로 말해요. to say로 써요."],
+            ["They do yoga ___ healthy.", "to stay", "stay", "stayed", "‘유지하기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 do가 있어요. ‘유지하기 위해’이므로 to stay로 써요.", "과거형으로는 목적을 말할 수 없어요. ‘유지하기 위해’는 to stay예요."],
+            ["___", "Sam goes to the park to walk his dog.", "Sam goes to the park walk his dog.", "Sam goes to the park to walks his dog.", "‘산책시키기 위해’이므로 to + 동사원형을 써요.", "문장에 이미 동사 goes가 있어요. walk 앞에 to를 넣어 to walk로 써요.", "주어가 Sam이어도 to 뒤에는 -s를 붙이지 않아요. to walk로 써요."],
+            ["___", "Lily went to the restaurant to have dinner.", "Lily went to the restaurant to had dinner.", "Lily went to the restaurant have dinner.", "지난 일이어도 to 뒤에는 동사원형을 써요.", "지난 일이어도 to 뒤에는 동사원형을 써요. to have로 써요.", "문장에 이미 동사 went가 있어요. have 앞에 to를 넣어 to have로 써요."]
           ],
           drill: [
             ["몇몇 화가들은 다른 시기를 포착하기 위해 자화상을 그렸다.", "Some painters made self-portraits to capture different times.", "captured, for"],
@@ -10944,18 +10945,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "모든 것이 달라 보일 것이다.", "Everything will look ___.", "different", "differently", "look 뒤에는 형용사를 써요."]
           ],
           pick: [
-            ["They ___ happy and excited.", "look", "looks", "looking", "주어가 they이므로 look을 그대로 써요."],
-            ["The shapes of Hangeul look unique and ___.", "beautiful", "beautifully", "beauty", "look 뒤에는 형용사를 써요."],
-            ["It looks ___!", "great", "greatly", "greatness", "look 뒤에는 형용사를 써요."],
-            ["The little dog looks ___.", "cute", "cutely", "cuteness", "look 뒤에는 형용사를 써요."],
-            ["The woman is crying. She looks ___.", "sad", "sadly", "sadness", "look 뒤에는 형용사를 써요."],
-            ["My parents look ___ today.", "busy", "busily", "business", "look 뒤에는 형용사를 써요."],
-            ["Everything will look ___.", "different", "differently", "difference", "look 뒤에는 형용사를 써요."],
-            ["This pizza ___ tasty.", "looks", "look", "looking", "This pizza는 하나이므로 looks를 써요."],
-            ["My grandmother ___ look old.", "doesn't", "isn't", "don't", "일반동사 look의 부정이고 주어가 한 명이므로 doesn't를 써요."],
-            ["The music sounds ___.", "wonderful", "wonderfully", "wonder", "sound 뒤에도 형용사를 써요."],
-            ["___", "Your paintings look great.", "Your paintings look greatly.", "Your paintings looks great.", "paintings는 둘 이상이므로 look, 그 뒤에는 형용사를 써요."],
-            ["___", "The students look happy.", "The students look happily.", "The students are look happy.", "be동사 없이 look + 형용사로 써요."]
+            ["They ___ happy and excited.", "look", "looks", "looking", "주어가 they이므로 look을 그대로 써요.", "-s는 주어가 하나일 때 붙여요. they는 여러 명이므로 look을 써요.", "looking만으로는 동사가 될 수 없어요. They 뒤에 look을 써요."],
+            ["The shapes of Hangeul look unique and ___.", "beautiful", "beautifully", "beauty", "look 뒤에는 형용사를 써요.", "우리말은 ‘아름답게’지만 look 뒤에는 -ly가 붙은 말을 쓰지 않아요. beautiful을 써요.", "beauty는 ‘아름다움’이라는 명사예요. 앞의 unique처럼 형용사 beautiful을 써요."],
+            ["It looks ___!", "great", "greatly", "greatness", "look 뒤에는 형용사를 써요.", "look 뒤에는 -ly가 붙은 말을 쓰지 않아요. 형용사 great를 써요.", "greatness는 ‘위대함’이라는 명사예요. look 뒤에는 형용사 great를 써요."],
+            ["The little dog looks ___.", "cute", "cutely", "cuteness", "look 뒤에는 형용사를 써요.", "우리말은 ‘귀엽게’지만 look 뒤에는 -ly가 붙은 말을 쓰지 않아요. cute를 써요.", "cuteness는 ‘귀여움’이라는 명사예요. look 뒤에는 형용사 cute를 써요."],
+            ["The woman is crying. She looks ___.", "sad", "sadly", "sadness", "look 뒤에는 형용사를 써요.", "우리말은 ‘슬프게’지만 look 뒤에는 -ly가 붙은 말을 쓰지 않아요. sad를 써요.", "sadness는 ‘슬픔’이라는 명사예요. look 뒤에는 형용사 sad를 써요."],
+            ["My parents look ___ today.", "busy", "busily", "business", "look 뒤에는 형용사를 써요.", "우리말은 ‘바쁘게’지만 look 뒤에는 -ly가 붙은 말을 쓰지 않아요. busy를 써요.", "business는 ‘사업, 일’이라는 명사예요. look 뒤에는 형용사 busy를 써요."],
+            ["Everything will look ___.", "different", "differently", "difference", "look 뒤에는 형용사를 써요.", "우리말은 ‘다르게’지만 look 뒤에는 -ly가 붙은 말을 쓰지 않아요. different를 써요.", "difference는 ‘차이’라는 명사예요. look 뒤에는 형용사 different를 써요."],
+            ["This pizza ___ tasty.", "looks", "look", "looking", "This pizza는 하나이므로 looks를 써요.", "This pizza는 하나예요. look에 -s를 붙여요.", "looking만으로는 동사가 될 수 없어요. This pizza에 맞춰 looks를 써요."],
+            ["My grandmother ___ look old.", "doesn't", "isn't", "don't", "일반동사 look의 부정이고 주어가 한 명이므로 doesn't를 써요.", "isn't 뒤에는 동사원형 look을 쓸 수 없어요. 일반동사 앞에는 doesn't를 써요.", "don't는 I, you, we, they와 함께 써요. My grandmother는 한 명이므로 doesn't를 써요."],
+            ["The music sounds ___.", "wonderful", "wonderfully", "wonder", "sound 뒤에도 형용사를 써요.", "우리말은 ‘멋지게’지만 sound 뒤에는 -ly가 붙은 말을 쓰지 않아요. wonderful을 써요.", "wonder는 ‘놀라움, 궁금해하다’예요. sound 뒤에는 형용사 wonderful을 써요."],
+            ["___", "Your paintings look great.", "Your paintings look greatly.", "Your paintings looks great.", "paintings는 둘 이상이므로 look, 그 뒤에는 형용사를 써요.", "look 뒤에는 -ly가 붙은 말을 쓰지 않아요. 형용사 great를 써요.", "paintings는 둘 이상이에요. looks가 아니라 look을 써요."],
+            ["___", "The students look happy.", "The students look happily.", "The students are look happy.", "be동사 없이 look + 형용사로 써요.", "우리말은 ‘행복하게’지만 look 뒤에는 -ly가 붙은 말을 쓰지 않아요. happy를 써요.", "are와 look을 나란히 쓸 수 없어요. are를 빼고 look happy로 써요."]
           ],
           drill: [
             ["너는 배고파 보여.", "You look hungry.", "looks, are"],
@@ -10990,18 +10991,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "Leo는 아팠기 때문에 학교에 지각했다.", "Leo was late to school ___ he felt sick.", "because", "so", "뒤에 지각한 이유가 나오므로 because를 써요."]
           ],
           pick: [
-            ["I like Hangeul ___ it is easy to learn.", "because", "so", "but", "뒤에 좋아하는 이유가 나오므로 because를 써요."],
-            ["___ I wanted to sing Korean songs, I started learning Hangeul.", "Because", "So", "But", "앞부분이 배우기 시작한 이유이므로 Because를 써요."],
-            ["I like Hangeul because ___.", "its history is amazing", "is its history amazing", "amazing its history", "because 뒤에는 주어 + 동사 순서로 써요."],
-            ["Leo was late to school because he ___ sick.", "felt", "feel", "feeling", "지난 일이므로 feel의 과거형 felt를 써요."],
-            ["I didn't go to work ___ I was sick.", "because", "so", "or", "뒤에 일하러 가지 않은 이유가 나오므로 because를 써요."],
-            ["She wore a coat ___ it was cold.", "because", "so", "or", "뒤에 코트를 입은 이유가 나오므로 because를 써요."],
-            ["I am hungry because I ___ breakfast.", "didn't eat", "didn't ate", "not eat", "‘먹지 않았다’는 didn't + 동사원형이에요."],
-            ["We don't trust him because he ___ lies.", "tells", "tell", "telling", "주어가 he이므로 tell에 -s를 붙여요."],
-            ["They stayed home because ___.", "it was rainy", "was it rainy", "rainy it was", "because 뒤에는 주어 + 동사 순서로 써요."],
-            ["It was hot, ___ we went swimming.", "so", "because", "or", "뒤에 결과가 나오므로 so를 써요."],
-            ["___", "Yuri was late because she got up late.", "Yuri was late because got up late.", "Yuri was late because she get up late.", "because 뒤에는 주어가 있어야 하고, 지난 일이므로 got을 써요."],
-            ["___", "Joe passed the test because he studied hard.", "Joe passed the test because studied hard.", "Joe passed the test because he study hard.", "because 뒤에는 주어가 있어야 하고, 지난 일이므로 studied를 써요."]
+            ["I like Hangeul ___ it is easy to learn.", "because", "so", "but", "뒤에 좋아하는 이유가 나오므로 because를 써요.", "so 뒤에는 결과가 와요. 배우기 쉬운 것은 좋아하는 이유이므로 because를 써요.", "but은 반대되는 내용을 이어요. 배우기 쉬운 것은 좋아하는 이유이므로 because를 써요."],
+            ["___ I wanted to sing Korean songs, I started learning Hangeul.", "Because", "So", "But", "앞부분이 배우기 시작한 이유이므로 Because를 써요.", "So는 ‘그래서’라는 결과를 말해요. 앞부분이 배우기 시작한 이유이므로 Because를 써요.", "But은 ‘하지만’이에요. 앞부분이 배우기 시작한 이유이므로 Because를 써요."],
+            ["I like Hangeul because ___.", "its history is amazing", "is its history amazing", "amazing its history", "because 뒤에는 주어 + 동사 순서로 써요.", "질문할 때의 순서예요. because 뒤에는 its history is 순서로 써요.", "주어와 동사가 뒤로 갔어요. its history is를 먼저 쓰고 amazing을 이어요."],
+            ["Leo was late to school because he ___ sick.", "felt", "feel", "feeling", "지난 일이므로 feel의 과거형 felt를 써요.", "앞의 was처럼 지난 일이에요. feel의 과거형 felt를 써요.", "feeling만으로는 동사가 될 수 없어요. 주어 he 뒤에 felt를 써요."],
+            ["I didn't go to work ___ I was sick.", "because", "so", "or", "뒤에 일하러 가지 않은 이유가 나오므로 because를 써요.", "so 뒤에는 결과가 와요. 아픈 것은 일하러 가지 않은 이유이므로 because를 써요.", "or는 ‘또는’이에요. 아픈 것은 일하러 가지 않은 이유이므로 because를 써요."],
+            ["She wore a coat ___ it was cold.", "because", "so", "or", "뒤에 코트를 입은 이유가 나오므로 because를 써요.", "so 뒤에는 결과가 와요. 추운 것은 코트를 입은 이유이므로 because를 써요.", "or는 ‘또는’이에요. 추운 것은 코트를 입은 이유이므로 because를 써요."],
+            ["I am hungry because I ___ breakfast.", "didn't eat", "didn't ate", "not eat", "‘먹지 않았다’는 didn't + 동사원형이에요.", "didn't에 이미 과거가 들어 있어요. 뒤에는 ate가 아니라 eat을 써요.", "not만으로는 부정문을 만들 수 없어요. didn't eat으로 써요."],
+            ["We don't trust him because he ___ lies.", "tells", "tell", "telling", "주어가 he이므로 tell에 -s를 붙여요.", "주어가 he예요. tell에 -s를 붙여 tells로 써요.", "telling만으로는 동사가 될 수 없어요. 주어 he에 맞춰 tells를 써요."],
+            ["They stayed home because ___.", "it was rainy", "was it rainy", "rainy it was", "because 뒤에는 주어 + 동사 순서로 써요.", "질문할 때의 순서예요. because 뒤에는 it was 순서로 써요.", "rainy가 너무 앞에 왔어요. it was를 먼저 쓰고 rainy를 이어요."],
+            ["It was hot, ___ we went swimming.", "so", "because", "or", "뒤에 결과가 나오므로 so를 써요.", "because 뒤에는 이유가 와요. 수영하러 간 것은 더워서 생긴 결과이므로 so를 써요.", "or는 ‘또는’이에요. 수영하러 간 것은 더워서 생긴 결과이므로 so를 써요."],
+            ["___", "Yuri was late because she got up late.", "Yuri was late because got up late.", "Yuri was late because she get up late.", "because 뒤에는 주어가 있어야 하고, 지난 일이므로 got을 써요.", "because 뒤에 주어가 빠졌어요. because she got up으로 써요.", "앞의 was처럼 지난 일이에요. get이 아니라 got을 써요."],
+            ["___", "Joe passed the test because he studied hard.", "Joe passed the test because studied hard.", "Joe passed the test because he study hard.", "because 뒤에는 주어가 있어야 하고, 지난 일이므로 studied를 써요.", "because 뒤에 주어가 빠졌어요. because he studied로 써요.", "앞의 passed처럼 지난 일이에요. study가 아니라 studied를 써요."]
           ],
           drill: [
             ["Nate는 버스를 놓쳤기 때문에 지각했다.", "Nate was late because he missed the bus.", "so, misses"],
@@ -11039,18 +11040,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "헌 옷을 유용하게 만들자.", "Let's make old clothes ___.", "useful", "usefully", "목적어 뒤에는 형용사를 써요."]
           ],
           pick: [
-            ["They want to make the world ___.", "clean", "cleanly", "cleans", "목적어 the world 뒤에는 형용사를 써요."],
-            ["Let's make old clothes ___.", "useful", "usefully", "use", "목적어 old clothes 뒤에는 형용사를 써요."],
-            ["It makes ___ sad.", "me", "I", "my", "make 뒤에는 목적격 me를 써요."],
-            ["A long walk ___ me tired.", "makes", "make", "making", "A long walk는 하나이므로 makes를 써요."],
-            ["Her voice makes me ___.", "sleepy", "sleepily", "sleeps", "목적어 me 뒤에는 형용사를 써요."],
-            ["This video made you ___.", "famous", "famously", "fame", "목적어 you 뒤에는 형용사를 써요."],
-            ["My brother made ___ angry.", "him", "he", "his", "make 뒤에는 목적격 him을 써요."],
-            ["Taking tests makes me ___.", "nervous", "nervously", "nerve", "목적어 me 뒤에는 형용사를 써요."],
-            ["This movie ___ the actress popular.", "made", "maked", "making", "make의 과거형은 made예요."],
-            ["Exercise makes us ___.", "healthy", "health", "healthily", "목적어 us 뒤에는 형용사를 써요."],
-            ["___", "Soccer games make me excited.", "Soccer games make excited me.", "Soccer games make me excitedly.", "make + 목적어 + 형용사 순서로 써요."],
-            ["___", "Snow makes me happy.", "Snow makes I happy.", "Snow make me happy.", "Snow 뒤에는 makes, 그 뒤에는 목적격 me를 써요."]
+            ["They want to make the world ___.", "clean", "cleanly", "cleans", "목적어 the world 뒤에는 형용사를 써요.", "우리말은 ‘깨끗하게’지만 여기에는 -ly가 붙은 말을 쓰지 않아요. 형용사 clean을 써요.", "목적어 the world 뒤에는 -s가 붙은 동사를 쓸 수 없어요. 형용사 clean을 써요."],
+            ["Let's make old clothes ___.", "useful", "usefully", "use", "목적어 old clothes 뒤에는 형용사를 써요.", "우리말은 ‘유용하게’지만 여기에는 -ly가 붙은 말을 쓰지 않아요. 형용사 useful을 써요.", "use는 ‘사용하다’예요. ‘유용하게’ 만드는 것이므로 형용사 useful을 써요."],
+            ["It makes ___ sad.", "me", "I", "my", "make 뒤에는 목적격 me를 써요.", "I는 주어로만 써요. make 뒤에는 ‘나를’에 해당하는 me를 써요.", "my는 ‘나의’라서 뒤에 명사가 와야 해요. make 뒤에는 me를 써요."],
+            ["A long walk ___ me tired.", "makes", "make", "making", "A long walk는 하나이므로 makes를 써요.", "A long walk는 하나예요. make에 -s를 붙여 makes로 써요.", "making만으로는 동사가 될 수 없어요. 주어에 맞춰 makes를 써요."],
+            ["Her voice makes me ___.", "sleepy", "sleepily", "sleeps", "목적어 me 뒤에는 형용사를 써요.", "우리말은 ‘졸리게’지만 여기에는 -ly가 붙은 말을 쓰지 않아요. sleepy를 써요.", "목적어 me 뒤에는 -s가 붙은 동사를 쓸 수 없어요. 형용사 sleepy를 써요."],
+            ["This video made you ___.", "famous", "famously", "fame", "목적어 you 뒤에는 형용사를 써요.", "우리말은 ‘유명하게’지만 여기에는 -ly가 붙은 말을 쓰지 않아요. famous를 써요.", "fame은 ‘명성’이라는 명사예요. 목적어 you 뒤에는 형용사 famous를 써요."],
+            ["My brother made ___ angry.", "him", "he", "his", "make 뒤에는 목적격 him을 써요.", "he는 주어로만 써요. make 뒤에는 ‘그를’에 해당하는 him을 써요.", "his는 ‘그의’라서 뒤에 명사가 와야 해요. make 뒤에는 him을 써요."],
+            ["Taking tests makes me ___.", "nervous", "nervously", "nerve", "목적어 me 뒤에는 형용사를 써요.", "우리말은 ‘긴장하게’지만 여기에는 -ly가 붙은 말을 쓰지 않아요. nervous를 써요.", "nerve는 ‘신경’이라는 명사예요. 목적어 me 뒤에는 형용사 nervous를 써요."],
+            ["This movie ___ the actress popular.", "made", "maked", "making", "make의 과거형은 made예요.", "make에는 -ed를 붙이지 않아요. 과거형은 made예요.", "making만으로는 동사가 될 수 없어요. This movie 뒤에 made를 써요."],
+            ["Exercise makes us ___.", "healthy", "health", "healthily", "목적어 us 뒤에는 형용사를 써요.", "health는 ‘건강’이라는 명사예요. 목적어 us 뒤에는 형용사 healthy를 써요.", "우리말은 ‘건강하게’지만 여기에는 -ly가 붙은 말을 쓰지 않아요. healthy를 써요."],
+            ["___", "Soccer games make me excited.", "Soccer games make excited me.", "Soccer games make me excitedly.", "make + 목적어 + 형용사 순서로 써요.", "순서가 바뀌었어요. ‘누구를’이 먼저 와서 make me excited로 써요.", "여기에는 -ly가 붙은 말을 쓰지 않아요. 형용사 excited를 써요."],
+            ["___", "Snow makes me happy.", "Snow makes I happy.", "Snow make me happy.", "Snow 뒤에는 makes, 그 뒤에는 목적격 me를 써요.", "I는 주어로만 써요. makes 뒤에는 ‘나를’에 해당하는 me를 써요.", "Snow는 하나로 보아요. make에 -s를 붙여 makes로 써요."]
           ],
           drill: [
             ["이 책은 나를 지루하게 만든다.", "This book makes me bored.", "make, my"],
@@ -11085,18 +11086,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 꿈이 이루어진다고 믿는다.", "I believe ___ dreams come true.", "that", "what", "‘~라고’ 이어 주는 말은 that이에요."]
           ],
           pick: [
-            ["Also, make sure ___ you turn off the tap completely.", "that", "what", "who", "뒤에 완전한 문장을 이어 주는 that을 써요."],
-            ["I'm sure ___ you got the right answers.", "that", "what", "who", "뒤에 완전한 문장을 이어 주는 that을 써요."],
-            ["Did you know ___ some clothes take over 200 years to break down?", "that", "what", "who", "‘~라는 것을’ 이어 주는 that을 써요."],
-            ["Jenny always helps her friends. I think that ___.", "she is kind", "is she kind", "she kind", "that 뒤에는 주어 + 동사 순서로 써요."],
-            ["I invited Julie to the party. I hope that she ___.", "can come", "come can", "can comes", "can 뒤에는 동사원형을 써요."],
-            ["Suho plays the piano very well. I believe that he ___ the contest.", "will win", "win will", "will wins", "will 뒤에는 동사원형을 써요."],
-            ["I think ___ Mina hates me.", "that", "what", "it", "‘~라고’ 이어 주는 that을 써요."],
-            ["We didn't know that it ___ your birthday.", "was", "were", "be", "주어가 it이고 지난 일이므로 was를 써요."],
-            ["I believe that dreams ___ true.", "come", "comes", "coming", "dreams는 둘 이상이므로 come을 그대로 써요."],
-            ["I ___ that you will pass the exam.", "think", "thinks", "thinking", "주어가 I이므로 think를 그대로 써요."],
-            ["___", "I don't think that you are lying.", "I don't think that are you lying.", "I don't think that you lying.", "that 뒤에는 주어 + 동사 순서로 써요."],
-            ["___", "I know that you like Stella.", "I know what you like Stella.", "I know that like you Stella.", "‘~라는 것을’은 that + 주어 + 동사로 써요."]
+            ["Also, make sure ___ you turn off the tap completely.", "that", "what", "who", "뒤에 완전한 문장을 이어 주는 that을 써요.", "what은 ‘무엇’이에요. 뒤에 빠진 말이 없는 문장이 오므로 that을 써요.", "who는 ‘누구’예요. ‘~하는 것을’ 확인하라는 뜻이므로 that을 써요."],
+            ["I'm sure ___ you got the right answers.", "that", "what", "who", "뒤에 완전한 문장을 이어 주는 that을 써요.", "what은 ‘무엇’이에요. ‘정답을 맞혔다고’ 확신하는 것이므로 that을 써요.", "who는 ‘누구’예요. ‘정답을 맞혔다고’ 확신하는 것이므로 that을 써요."],
+            ["Did you know ___ some clothes take over 200 years to break down?", "that", "what", "who", "‘~라는 것을’ 이어 주는 that을 써요.", "what은 ‘무엇’이에요. ‘~라는 것을’ 알았는지 묻는 것이므로 that을 써요.", "who는 ‘누구’예요. ‘~라는 것을’ 알았는지 묻는 것이므로 that을 써요."],
+            ["Jenny always helps her friends. I think that ___.", "she is kind", "is she kind", "she kind", "that 뒤에는 주어 + 동사 순서로 써요.", "질문할 때의 순서예요. that 뒤에는 she is 순서로 써요.", "동사가 빠졌어요. she is kind로 써요."],
+            ["I invited Julie to the party. I hope that she ___.", "can come", "come can", "can comes", "can 뒤에는 동사원형을 써요.", "순서가 바뀌었어요. can이 동사 come 앞에 와요.", "주어가 she여도 can 뒤에는 -s를 붙이지 않아요. can come으로 써요."],
+            ["Suho plays the piano very well. I believe that he ___ the contest.", "will win", "win will", "will wins", "will 뒤에는 동사원형을 써요.", "순서가 바뀌었어요. will이 동사 win 앞에 와요.", "주어가 he여도 will 뒤에는 -s를 붙이지 않아요. will win으로 써요."],
+            ["I think ___ Mina hates me.", "that", "what", "it", "‘~라고’ 이어 주는 that을 써요.", "what은 ‘무엇’이에요. ‘~라고’ 생각하는 것이므로 that을 써요.", "it으로는 두 문장을 이을 수 없어요. ‘~라고’ 이어 주는 that을 써요."],
+            ["We didn't know that it ___ your birthday.", "was", "were", "be", "주어가 it이고 지난 일이므로 was를 써요.", "were는 you, we, they와 함께 써요. 주어가 it이므로 was를 써요.", "be를 그대로 쓰지 않아요. 지난 일이므로 was로 바꿔 써요."],
+            ["I believe that dreams ___ true.", "come", "comes", "coming", "dreams는 둘 이상이므로 come을 그대로 써요.", "-s는 주어가 하나일 때 붙여요. dreams는 둘 이상이므로 come을 써요.", "coming만으로는 동사가 될 수 없어요. dreams 뒤에 come을 써요."],
+            ["I ___ that you will pass the exam.", "think", "thinks", "thinking", "주어가 I이므로 think를 그대로 써요.", "-s는 주어가 he, she, it처럼 하나일 때 붙여요. 주어가 I이므로 think를 써요.", "thinking만으로는 동사가 될 수 없어요. 주어 I 뒤에 think를 써요."],
+            ["___", "I don't think that you are lying.", "I don't think that are you lying.", "I don't think that you lying.", "that 뒤에는 주어 + 동사 순서로 써요.", "질문할 때의 순서예요. that 뒤에는 you are 순서로 써요.", "be동사가 빠졌어요. you are lying으로 써요."],
+            ["___", "I know that you like Stella.", "I know what you like Stella.", "I know that like you Stella.", "‘~라는 것을’은 that + 주어 + 동사로 써요.", "what은 ‘무엇’이에요. 좋아하는 대상 Stella가 이미 나와 있으므로 that을 써요.", "순서가 바뀌었어요. that 뒤에는 you like 순서로 써요."]
           ],
           drill: [
             ["나는 네가 얼른 회복하기를 바란다.", "I hope that you will get well soon.", "what, gets"],
@@ -11134,18 +11135,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "그들은 참 똑똑한 학생들이구나!", "___ smart students they are!", "What", "How", "뒤에 명사 students가 있으므로 What을 써요."]
           ],
           pick: [
-            ["___ wonderful she was!", "How", "What", "Who", "뒤에 명사 없이 형용사만 있으므로 How를 써요."],
-            ["___ a good start!", "What", "How", "Who", "뒤에 명사 start가 있으므로 What을 써요."],
-            ["What ___ surprise!", "a", "an", "some", "surprise는 하나이고 자음 소리로 시작하므로 a를 써요."],
-            ["___ smart students they are!", "What", "How", "Who", "뒤에 명사 students가 있으므로 What을 써요."],
-            ["How ___ he speaks!", "fast", "a fast", "fastly", "How 바로 뒤에 fast를 써요. fastly는 없는 말이에요."],
-            ["What ___!", "a long story", "long a story", "a story long", "What + a + 형용사 + 명사 순서로 써요."],
-            ["What good friends ___!", "we are", "are we", "is we", "감탄문은 주어 + 동사 순서로 끝나요."],
-            ["What ___ cats they are!", "cute", "a cute", "cutely", "cats는 둘 이상이므로 a를 쓰지 않아요."],
-            ["How tall ___!", "the buildings are", "the buildings is", "is the buildings", "주어 + 동사 순서이고, buildings는 둘 이상이므로 are를 써요."],
-            ["What ___ old house it is!", "an", "a", "some", "old는 모음 소리로 시작하므로 an을 써요."],
-            ["___", "How smart you are!", "What smart you are!", "How you are smart!", "명사가 없으므로 How + 형용사 + 주어 + 동사로 써요."],
-            ["___", "What a kind boy he was!", "How a kind boy he was!", "What kind a boy he was!", "명사 boy가 있으므로 What + a + 형용사 + 명사로 써요."]
+            ["___ wonderful she was!", "How", "What", "Who", "뒤에 명사 없이 형용사만 있으므로 How를 써요.", "What은 뒤에 명사가 있을 때 써요. wonderful 뒤에 명사가 없으므로 How를 써요.", "Who는 ‘누구’예요. ‘참 ~하구나!’는 How나 What으로 시작해요."],
+            ["___ a good start!", "What", "How", "Who", "뒤에 명사 start가 있으므로 What을 써요.", "How는 뒤에 명사가 없을 때 써요. 명사 start가 있으므로 What을 써요.", "Who는 ‘누구’예요. ‘참 ~하구나!’는 How나 What으로 시작해요."],
+            ["What ___ surprise!", "a", "an", "some", "surprise는 하나이고 자음 소리로 시작하므로 a를 써요.", "an은 모음 소리 앞에 써요. surprise는 s 소리로 시작하므로 a를 써요.", "some은 감탄문에서 이렇게 쓰지 않아요. 놀라운 일 하나이므로 a를 써요."],
+            ["___ smart students they are!", "What", "How", "Who", "뒤에 명사 students가 있으므로 What을 써요.", "How는 뒤에 명사가 없을 때 써요. 명사 students가 있으므로 What을 써요.", "Who는 ‘누구’예요. ‘참 ~하구나!’는 How나 What으로 시작해요."],
+            ["How ___ he speaks!", "fast", "a fast", "fastly", "How 바로 뒤에 fast를 써요. fastly는 없는 말이에요.", "a는 명사가 있을 때 써요. 뒤에 명사가 없으므로 How fast로 써요.", "fastly는 없는 말이에요. fast는 ‘빠른’과 ‘빨리’ 모두 모양이 같아요."],
+            ["What ___!", "a long story", "long a story", "a story long", "What + a + 형용사 + 명사 순서로 써요.", "a의 자리가 틀렸어요. 형용사 long 앞에 와서 a long story로 써요.", "long의 자리가 틀렸어요. 명사 story 앞에 와서 a long story로 써요."],
+            ["What good friends ___!", "we are", "are we", "is we", "감탄문은 주어 + 동사 순서로 끝나요.", "질문할 때의 순서예요. 감탄문은 we are 순서로 끝나요.", "we에는 is를 쓰지 않고, 순서도 달라요. we are로 끝나요."],
+            ["What ___ cats they are!", "cute", "a cute", "cutely", "cats는 둘 이상이므로 a를 쓰지 않아요.", "a는 하나일 때 써요. cats는 여러 마리이므로 a를 빼요.", "cutely는 ‘귀엽게’예요. 명사 cats를 꾸미는 형용사 cute를 써요."],
+            ["How tall ___!", "the buildings are", "the buildings is", "is the buildings", "주어 + 동사 순서이고, buildings는 둘 이상이므로 are를 써요.", "buildings는 둘 이상이에요. is가 아니라 are를 써요.", "질문할 때의 순서예요. 주어 the buildings가 먼저 오고 are로 끝나요."],
+            ["What ___ old house it is!", "an", "a", "some", "old는 모음 소리로 시작하므로 an을 써요.", "old는 모음 소리로 시작해요. a가 아니라 an을 써요.", "some은 감탄문에서 이렇게 쓰지 않아요. 집 한 채이므로 an을 써요."],
+            ["___", "How smart you are!", "What smart you are!", "How you are smart!", "명사가 없으므로 How + 형용사 + 주어 + 동사로 써요.", "What은 뒤에 명사가 있을 때 써요. smart 뒤에 명사가 없으므로 How를 써요.", "smart의 자리가 틀렸어요. How 바로 뒤에 와서 How smart you are로 써요."],
+            ["___", "What a kind boy he was!", "How a kind boy he was!", "What kind a boy he was!", "명사 boy가 있으므로 What + a + 형용사 + 명사로 써요.", "How는 뒤에 명사가 없을 때 써요. 명사 boy가 있으므로 What을 써요.", "a의 자리가 틀렸어요. 형용사 kind 앞에 와서 a kind boy로 써요."]
           ],
           drill: [
             ["너는 참 힘센 곰이구나!", "What a strong bear you are!", "how, is"],
@@ -11180,18 +11181,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ["quiz", "바로 *확인*해 볼까요?", "나는 점심으로 맛있는 무언가를 만들 것이다.", "I will make ___ for lunch.", "something delicious", "delicious something", "something을 꾸미는 형용사는 뒤에 와요."]
           ],
           pick: [
-            ["When she turned around, she stepped on ___.", "something slippery", "slippery something", "a something slippery", "something을 꾸미는 형용사는 뒤에 와요."],
-            ["But then she felt ___.", "something strange", "strange something", "something strangely", "something + 형용사 순서로 써요."],
-            ["I want ___.", "something sweet", "sweet something", "something sweetly", "something + 형용사 순서로 써요."],
-            ["You forgot something ___.", "important", "importantly", "importance", "something 뒤에는 형용사를 써요."],
-            ["Something terrible ___ last night.", "happened", "happen", "happening", "last night이 있으므로 과거형을 써요."],
-            ["I'm so hungry. I will make ___ for lunch.", "something delicious", "delicious something", "something deliciously", "something + 형용사 순서로 써요."],
-            ["I found something ___ in my bag.", "heavy", "heavily", "a heavy", "something 뒤에는 형용사를 써요."],
-            ["You can't carry this bag. It has ___ in it.", "something heavy", "heavy something", "something heavily", "something + 형용사 순서로 써요."],
-            ["The weather is hot. We should drink something ___.", "cold", "coldly", "a cold", "something 뒤에는 형용사를 써요."],
-            ["I want to do something ___ in life.", "great", "greatly", "greatness", "something 뒤에는 형용사를 써요."],
-            ["___", "Sophia wants to do something fun.", "Sophia wants to do fun something.", "Sophia wants to do a something fun.", "a 없이 something + 형용사로 써요."],
-            ["___", "Amy loves to eat something spicy.", "Amy loves to eat spicy something.", "Amy loves to eat something spicily.", "something + 형용사 순서로 써요."]
+            ["When she turned around, she stepped on ___.", "something slippery", "slippery something", "a something slippery", "something을 꾸미는 형용사는 뒤에 와요.", "순서가 바뀌었어요. slippery는 something 뒤에 와요.", "something 앞에는 a를 쓰지 않아요. something slippery로 써요."],
+            ["But then she felt ___.", "something strange", "strange something", "something strangely", "something + 형용사 순서로 써요.", "순서가 바뀌었어요. strange는 something 뒤에 와요.", "something을 꾸미는 말에는 -ly를 붙이지 않아요. 형용사 strange를 써요."],
+            ["I want ___.", "something sweet", "sweet something", "something sweetly", "something + 형용사 순서로 써요.", "순서가 바뀌었어요. sweet는 something 뒤에 와요.", "something을 꾸미는 말에는 -ly를 붙이지 않아요. 형용사 sweet를 써요."],
+            ["You forgot something ___.", "important", "importantly", "importance", "something 뒤에는 형용사를 써요.", "importantly는 ‘중요하게’예요. something을 꾸미므로 형용사 important를 써요.", "importance는 ‘중요성’이라는 명사예요. 형용사 important를 써요."],
+            ["Something terrible ___ last night.", "happened", "happen", "happening", "last night이 있으므로 과거형을 써요.", "last night이 있으므로 지난 일이에요. 과거형 happened를 써요.", "happening만으로는 동사가 될 수 없어요. 지난 일이므로 happened를 써요."],
+            ["I'm so hungry. I will make ___ for lunch.", "something delicious", "delicious something", "something deliciously", "something + 형용사 순서로 써요.", "순서가 바뀌었어요. delicious는 something 뒤에 와요.", "something을 꾸미는 말에는 -ly를 붙이지 않아요. 형용사 delicious를 써요."],
+            ["I found something ___ in my bag.", "heavy", "heavily", "a heavy", "something 뒤에는 형용사를 써요.", "heavily는 ‘무겁게, 심하게’예요. something을 꾸미므로 형용사 heavy를 써요.", "something 뒤에는 a를 쓰지 않아요. something heavy로 써요."],
+            ["You can't carry this bag. It has ___ in it.", "something heavy", "heavy something", "something heavily", "something + 형용사 순서로 써요.", "순서가 바뀌었어요. heavy는 something 뒤에 와요.", "something을 꾸미는 말에는 -ly를 붙이지 않아요. 형용사 heavy를 써요."],
+            ["The weather is hot. We should drink something ___.", "cold", "coldly", "a cold", "something 뒤에는 형용사를 써요.", "coldly는 ‘차갑게’예요. something을 꾸미므로 형용사 cold를 써요.", "something 뒤에는 a를 쓰지 않아요. something cold로 써요."],
+            ["I want to do something ___ in life.", "great", "greatly", "greatness", "something 뒤에는 형용사를 써요.", "greatly는 ‘크게, 대단히’예요. something을 꾸미므로 형용사 great를 써요.", "greatness는 ‘위대함’이라는 명사예요. 형용사 great를 써요."],
+            ["___", "Sophia wants to do something fun.", "Sophia wants to do fun something.", "Sophia wants to do a something fun.", "a 없이 something + 형용사로 써요.", "순서가 바뀌었어요. fun은 something 뒤에 와요.", "something 앞에는 a를 쓰지 않아요. something fun으로 써요."],
+            ["___", "Amy loves to eat something spicy.", "Amy loves to eat spicy something.", "Amy loves to eat something spicily.", "something + 형용사 순서로 써요.", "순서가 바뀌었어요. spicy는 something 뒤에 와요.", "something을 꾸미는 말에는 -ly를 붙이지 않아요. 형용사 spicy를 써요."]
           ],
           drill: [
             ["그들은 새로운 것을 시도해 보기로 결심했다.", "They decided to try something new.", "newly, a"],
@@ -11324,7 +11325,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     const gmRight = (st, q) => st === 0 ? q[0].replace('___', () => q[1]) : st === 1 ? q[1] : q[2];
     const gmExtra = q => String(q[2] || '').split(',').map(x => x.trim()).filter(Boolean);
     const gmTiles = q => [...q[1].replace(/[.?!]$/, '').split(' '), ...gmExtra(q)];
-    function gmSay() { const g = gmNow(); if (g) speakEnglish(gmRight(g.s.st, g.q)); }
+    function gmSay() { const g = gmNow(); if (g) speakEnglish(g.s.res === 'no' ? gmFit(g.s, g.pt, g.q).right : gmRight(g.s.st, g.q)); }
     // 대소문자·문장부호·줄임꼴은 채점에서 보지 않음
     function gmNorm(text) {
       return String(text || '').toLowerCase().replace(/[’‘`´]/g, "'")
@@ -11497,14 +11498,212 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           <form onsubmit="event.preventDefault(); gmCheck();"><input id="gm-input" class="gm-write" type="text" enterkeyhint="done" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="영어 문장" placeholder="여기에 문장을 쓰세요" value="${escapeHtml(s.typed)}" oninput="gmType(this)" ${s.res ? 'readonly' : ''}></form>
           ${s.res ? '' : `<button type="button" class="btn-tap gm-hint" onclick="gmHint()">${s.hint ? '힌트 닫기' : '첫 글자 보기'}</button>${s.hint ? `<p class="gm-mask">${mask}</p>` : ''}`}`;
       }
-      const right = gmRight(s.st, q), why = (s.st === 0 && q[4]) || pt.tip;
+      const fit = s.res === 'no' ? gmFit(s, pt, q) : null, right = fit ? fit.right : gmRight(s.st, q);
       const ready = s.st === 0 ? s.pick != null : s.st === 1 ? s.line.length > 0 : s.typed.trim();
       const foot = s.res
-        ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${escapeHtml(why)}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="gmSay()">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
+        ? `<div class="gm-foot ${s.res}"><p role="status"><b>${s.res === 'ok' ? '정답이에요!' : '조금 달라요'}</b>${s.res === 'ok' ? `${escapeHtml(right)}` : `정답: ${escapeHtml(right)}<br>${fit.why}`}</p><div class="gm-acts"><button type="button" class="btn-tap is-sub" onclick="gmSay()">듣기</button><button type="button" id="gm-go" class="btn-tap" onclick="gmNext()">계속</button></div></div>`
         : `<div class="gm-foot"><div class="gm-acts"><button type="button" id="gm-go" class="btn-tap" onclick="gmCheck()" ${ready ? '' : 'disabled'}>확인</button></div></div>`;
       const hasTip = pt.form || pt.tip;
       return `<div class="gm">${top}<div class="gm-body"><div class="gm-meta"><span>${escapeHtml(pt.name)} · ${stage.label}${again ? ' · 틀린 문제 다시' : ''}</span>${hasTip ? `<button type="button" class="btn-tap" aria-expanded="${!!s.tip}" onclick="gmTipToggle()">${s.tip ? '설명 접기' : '문법 설명'}</button>` : ''}</div>
         ${s.tip && hasTip ? `<div class="gm-tip"><b>${escapeHtml(pt.form)}</b>${escapeHtml(pt.tip)}</div>` : ''}<h2 class="gm-ask">${ask}</h2>${sub ? `<p class="gm-sub">${sub}</p>` : ''}${body}</div>${foot}</div>`;
+    }
+    // ----- 틀린 답에 맞는 설명 -----
+    // 선택: 고른 오답에 써 둔 설명. 배열·영작: 학생 답과 정답을 낱말끼리 견주어 다른 곳을 찾음(기기 안에서만 계산)
+    const gwSet = t => new Set(t.split(' '));
+    const GW_BE = gwSet('am is are was were'), GW_DO = gwSet('do does did'), GW_MODAL = gwSet('will would can could should must may might'), GW_HAVE = gwSet('have has had');
+    const GW_SKIP = gwSet('not never already just ever often always also really still'), GW_REL = gwSet('who which that whom'), GW_ADV = gwSet('much even far lot still');
+    const GW_GER = gwSet('enjoy enjoys enjoyed keep keeps kept stop stops stopped finish finishes finished mind love loves loved like likes liked try at in of about for on without');
+    const GW_PRON = ['i me my mine myself', 'he him his his himself', 'she her her hers herself', 'we us our ours ourselves', 'they them their theirs themselves', 'it it its its itself', 'you you your yours yourself yourselves'].map(x => x.split(' '));
+    const GW_PW = new Set(GW_PRON.flat());
+    const GW_IRR = {};   // 모양: [[원형, 종류], ...]
+    'have had had,do did done,go went gone,get got gotten,make made made,take took taken,come came come,see saw seen,eat ate eaten,give gave given,write wrote written,read read read,buy bought bought,bring brought brought,think thought thought,tell told told,say said said,find found found,feel felt felt,leave left left,lose lost lost,run ran run,sit sat sat,swim swam swum,speak spoke spoken,sleep slept slept,drink drank drunk,drive drove driven,put put put,cut cut cut,break broke broken,build built built,catch caught caught,choose chose chosen,draw drew drawn,fall fell fallen,fly flew flown,forget forgot forgotten,grow grew grown,hear heard heard,hold held held,keep kept kept,know knew known,let let let,meet met met,pay paid paid,ride rode ridden,sell sold sold,send sent sent,sing sang sung,spend spent spent,stand stood stood,steal stole stolen,teach taught taught,throw threw thrown,wake woke woken,wear wore worn,win won won,begin began begun,hurt hurt hurt,become became become,freeze froze frozen,understand understood understood'.split(',').forEach(x => {
+      const [a, b, c] = x.split(' ');
+      [[b, 'past'], [c, 'pp']].forEach(([w, t]) => { (GW_IRR[w] = GW_IRR[w] || []).push([a, t]); });
+      (GW_IRR[a] = GW_IRR[a] || []).push([a, 'base']);
+    });
+    GW_IRR.has = [['have', 's']];
+    'good better best,well better best,bad worse worst,many more most,much more most'.split(',').forEach(x => { const [a, b, c] = x.split(' '); [[a, 'base'], [b, 'er'], [c, 'est']].forEach(([w, t]) => { (GW_IRR[w] = GW_IRR[w] || []).push([a, t]); }); });
+    const GW_VERB = new Set([...'hurry need answer manage explore play like love live work study clean cook watch want need look help open close start stop finish enjoy walk listen talk ask use wash visit call plan hope decide promise dance jump smile practice travel learn return remember cover water park share fill lend borrow carry laugh follow rain snow mix press save waste pick turn exercise cry wait move stay paint express introduce believe smell taste sound seem happen touch carry agree plog harm solve act arrive digest miss pass hate invite trust join change recommend advise order kick design direct shock bake serve plant teach worry show try hang exist allow add exercise cause capture post raise slip step drop serve heal improve cancel experience'.split(' '), ...Object.values(GW_IRR).flat().map(x => x[0]).filter(x => !['good', 'well', 'bad', 'many', 'much'].includes(x))]);
+    function gwForms(w) {
+      const out = [[w, 'base'], ...(GW_IRR[w] || [])], add = (l, t) => { if (l.length > 1) out.push([l, t]); };
+      const cut = (n, t) => { const a = w.slice(0, -n); add(a, t); add(a + 'e', t); if (/([b-df-hj-np-tv-z])\1$/.test(a)) add(a.slice(0, -1), t); if (/i$/.test(a)) add(a.slice(0, -1) + 'y', t); };
+      if (/ing$/.test(w)) { cut(3, 'ing'); if (/ying$/.test(w)) add(w.slice(0, -4) + 'ie', 'ing'); }
+      if (/ed$/.test(w)) { cut(2, 'past'); cut(2, 'pp'); }
+      if (/est$/.test(w)) cut(3, 'est');
+      if (/er$/.test(w)) cut(2, 'er');
+      if (/ly$/.test(w)) { add(w.slice(0, -2), 'ly'); add(w.slice(0, -1) + 'e', 'ly'); if (/ily$/.test(w)) add(w.slice(0, -3) + 'y', 'ly'); }
+      if (/s$/.test(w)) { add(w.slice(0, -1), 's'); if (/es$/.test(w)) add(w.slice(0, -2), 's'); if (/ies$/.test(w)) add(w.slice(0, -3) + 'y', 's'); }
+      return out;
+    }
+    // 같은 낱말의 다른 모양이면 [원형, 학생이 쓴 모양들, 정답 모양들]
+    function gwKin(w, r) {
+      const a = gwForms(w), b = gwForms(r), hit = b.map(x => x[0]).filter(l => a.some(y => y[0] === l)).sort((x, y) => (GW_VERB.has(y) ? 1 : 0) - (GW_VERB.has(x) ? 1 : 0))[0];
+      return hit ? [hit, a.filter(x => x[0] === hit).map(x => x[1]), b.filter(x => x[0] === hit).map(x => x[1])] : null;
+    }
+    function gwFar(a, b) {
+      let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+      return row[b.length];
+    }
+    const gwTypo = (w, r) => w.length > 2 && r.length > 3 && w[0] === r[0] && gwFar(w, r) <= (r.length > 6 ? 2 : 1);
+    // 줄임꼴은 풀어서 견주고, 보여 줄 때는 쓴 그대로
+    function gwWords(text) {
+      return String(text || '').replace(/[’‘`´]/g, "'").split(/\s+/).flatMap(raw => { const show = raw.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, ''), n = gmNorm(raw); return n ? n.split(' ').map(w => ({ w, show: w === 'not' || w === 'i' ? (w === 'i' ? 'I' : 'not') : show })) : []; });
+    }
+    function gwWhy(w, r, i, R, pt) {
+      const at = k => (R[k] ? R[k].w : ''), name = pt.name || '', has = x => R.some(y => y.w === x);
+      let j = i - 1; while (j >= 0 && GW_SKIP.has(at(j))) j--;
+      const prev = at(j), ask = GW_PW.has(prev) ? at(j - 1) : '', lead = set => set.has(prev) ? prev : set.has(ask) ? ask : '';
+      const sc = { am: '주어가 I일 때는 am을 써요.', is: '주어가 하나(he, she, it)일 때는 is를 써요.', are: '주어가 you이거나 둘 이상일 때는 are를 써요.', was: '주어가 I이거나 하나(he, she, it)일 때는 was를 써요.', were: '주어가 you이거나 둘 이상일 때는 were를 써요.' };
+      if (GW_BE.has(r)) {
+        if (GW_BE.has(w)) { const old = x => x === 'was' || x === 'were'; return old(w) === old(r) ? sc[r] : old(r) ? '지난 일이므로 be동사의 과거형을 써요.' : '지난 일이 아니므로 be동사의 현재형을 써요.'; }
+        if (GW_DO.has(w) || GW_HAVE.has(w)) return '‘~이다, ~하고 있다’처럼 말할 때는 be동사를 써요.';
+      }
+      if (r === 'be') return '‘will, can, to’ 뒤에는 be를 그대로 써요.';
+      if (GW_BE.has(w) && GW_DO.has(r)) return '뒤에 일반동사가 있으므로 do, does, did를 써요.';
+      if (GW_DO.has(r) && GW_DO.has(w) && (at(i + 1) === 'not' || GW_PW.has(at(i + 1)))) return r === 'did' ? '지난 일이므로 did를 써요.' : r === 'does' ? '주어가 하나(he, she, it)일 때는 does를 써요.' : '주어가 I, you이거나 둘 이상일 때는 do를 써요.';
+      if (/^an?$/.test(r) && /^an?$/.test(w)) return r === 'an' ? '모음 소리로 시작하는 말 앞에는 an을 써요.' : '자음 소리로 시작하는 말 앞에는 a를 써요.';
+      if (GW_REL.has(r) && /관계대명사/.test(name)) {
+        if (GW_PW.has(w)) return '앞의 명사를 꾸미며 이어 줄 때는 who, which, that을 써요.';
+        if (w === 'what') return '앞에 꾸미는 명사가 있으면 what은 쓸 수 없어요.';
+        if (w === 'which') return '앞의 명사가 사람이면 who나 that을 써요.';
+        return '앞의 명사가 사물이나 동물이면 which나 that을 써요.';
+      }
+      if (GW_PW.has(w) && GW_PW.has(r)) {
+        if (/sel(f|ves)$/.test(r)) return /sel(f|ves)$/.test(w) ? '‘~ 자신’은 주어와 짝을 맞춰 써요.' : '하는 사람과 받는 사람이 같으므로 ‘~ 자신’이라는 말을 써요.';
+        if (r === 'her') return '‘그녀를, 그녀의’ 자리에는 her를 써요.';
+        if (r === 'it' || r === 'you') return null;
+        if (GW_PRON.some(p => p[0] === r)) return '주어 자리예요.';
+        if (GW_PRON.some(p => p[1] === r)) return '‘누구를’ 자리예요. 주어로 쓰는 말과 모양이 달라요.';
+        return '뒤의 명사를 꾸미는 ‘~의’ 자리예요.';
+      }
+      const pair = {
+        'what>that': '‘~라고, ~라는 것’으로 이어 주는 말은 that이에요.', 'what>when': '‘~할 때’라는 말은 when이에요.', 'so>because': '바로 뒤에 이유가 오므로 because를 써요.',
+        'because>although': '‘~이지만’이라는 뜻이므로 although를 써요.', 'but>although': '‘~이지만’으로 시작하는 쪽에는 although를 써요.', 'so>although': '‘~이지만’이라는 뜻이므로 although를 써요.', 'if>although': '‘만약’이 아니라 ‘~이지만’이라는 뜻이므로 although를 써요.',
+        'very>so': '뒤의 that과 짝이 되는 말은 so예요.', 'too>so': '뒤의 that과 짝이 되는 말은 so예요.', 'as>so': '뒤의 that과 짝이 되는 말은 so예요.', 'than>that': 'so와 짝이 되어 결과를 이끄는 말은 that이에요.', 'because>that': 'so와 짝이 되어 결과를 이끄는 말은 that이에요.',
+        'than>as': 'as와 짝이 되는 말은 as예요. than은 비교급 뒤에 써요.', 'more>as': '뒤의 as와 짝이 되는 as를 써요.', 'so>as': 'as와 짝이 되는 말은 as예요.', 'for>since': '뒤에 시작한 때가 오므로 since를 써요.', 'since>for': '뒤에 기간이 오므로 for를 써요.',
+        'for>of': 'kind, careless처럼 사람의 성격을 말할 때는 of를 써요.', 'of>for': '사람의 성격을 말하는 것이 아니므로 for를 써요.', 'and>or': '‘그렇지 않으면’이라는 뜻이므로 or를 써요.', 'or>and': '‘그러면’이라는 뜻이므로 and를 써요.',
+        'how>what': /감탄문/.test(name) ? '뒤에 명사가 있으므로 What을 써요.' : '‘무엇’이라는 뜻이므로 what을 써요.', 'what>how': /감탄문/.test(name) ? '뒤에 명사가 없으므로 How를 써요.' : '‘어떻게’라는 뜻이므로 how를 써요.', 'what>where': '‘어디’라는 뜻이므로 where를 써요.', 'where>what': '‘무엇’이라는 뜻이므로 what을 써요.',
+        'by>with': null, 'could>can': '지난 일이 아니므로 can을 써요.', 'can>could': '지난 일이므로 could를 써요.'
+      }[w + '>' + r];
+      if (pair && !(/^(that|so)$/.test(r) && /(than|because|very|too|as)>/.test(w + '>') && !(has('so') && has('that')))) return pair;
+      if (GW_DO.has(w) && GW_HAVE.has(r) && /현재완료/.test(name)) return '현재완료는 have나 has로 시작해서 물어봐요.';
+      if (r === 'much' && /^(more|most|many)$/.test(w)) return has('than') ? '비교급을 강조할 때는 much를 써요.' : null;
+      if (w === 'very' && GW_ADV.has(r)) return 'very는 비교급 앞에 쓸 수 없어요.';
+      const kin = gwKin(w, r);
+      if (!kin) return null;
+      const [l, W, T] = kin, verb = GW_VERB.has(l), inW = t => W.includes(t), inT = t => T.includes(t), irr = GW_IRR[r] && GW_IRR[r].some(x => x[0] === l);
+      if (inT('er') && !has('than') && !/비교급/.test(name)) return null;
+      if (inT('est') || inT('er')) {
+        if (inW('est') && inT('est') || inW('er') && inT('er')) return '비교급과 최상급을 만들 때 스펠링이 바뀌는 말이에요.';
+        return inT('est') ? '‘가장 ~한’이라는 뜻이므로 최상급을 써요.' : has('than') ? '뒤에 than이 있으므로 비교급을 써요.' : '‘더 ~한’이라는 뜻이므로 비교급을 써요.';
+      }
+      if (inW('est') || inW('er')) return at(i - 1) === 'as' ? 'as와 as 사이에는 원래 모양을 써요.' : at(i - 1) === 'so' ? 'so 뒤에는 원래 모양을 써요.' : GW_DO.has(at(i - 1)) ? null : '견주는 말이 아니므로 원래 모양을 써요.';
+      if (inT('ly')) return '동사를 꾸미므로 -ly가 붙은 말을 써요.';
+      if (inW('ly')) return '여기에는 -ly가 붙지 않은 형용사를 써요.';
+      if (!verb && (/'s$/.test((R[i] || {}).show) || /^(news|always|this)$/.test(r))) return /'s$/.test(R[i].show) && inW('base') ? '‘~의’라는 뜻이므로 \'s를 붙여요.' : null;
+      if (!verb) return inT('s') && inW('base') ? '둘 이상이므로 끝에 -s를 붙여요.' : inT('base') && inW('s') ? '여기에는 -s를 붙이지 않아요.' : null;
+      if (inT('ing')) {
+        if (inW('ing')) return '-ing를 붙일 때 스펠링이 바뀌는 말이에요.';
+        if (GW_BE.has(prev) || GW_BE.has(ask)) return 'be동사 뒤에 -ing를 써서 ‘~하고 있다’를 나타내요.';
+        if (i > 0 && GW_GER.has(at(i - 1))) return `‘${at(i - 1)}’ 뒤에는 -ing를 써요.`;
+        return i === 0 ? '‘~하는 것’이라는 뜻이므로 -ing를 써요.' : null;
+      }
+      const modal = lead(GW_MODAL), aux = lead(GW_DO);
+      if (inT('base')) {
+        if (at(i - 1) === 'to') return 'to 뒤에는 동사원형을 써요.';
+        if (modal || aux) return `‘${modal || aux}’ 뒤에는 동사원형을 써요.`;
+        if (/make·let/.test(name) && i > 1 && !inT('past')) return 'make, let, have, help + 누구 뒤에는 동사원형을 써요.';
+        if (r === 'clean' && i > 1) return '여기의 clean은 ‘깨끗한’이라는 뜻의 형용사예요.';
+        if (i === 0 && (GW_BE.has(at(1)) || GW_MODAL.has(at(1)) || GW_PRON.some(p => p[0] === at(1)) || gwForms(at(1)).some(y => y[1] !== 'base' && GW_VERB.has(y[0])))) return null;
+        if (i === 0) return '명령문은 동사원형으로 시작해요.';
+      }
+      if (inT('past') || inT('pp')) {
+        const have = lead(GW_HAVE);
+        if (have && /현재완료/.test(name)) return `‘${have}’ 뒤에는 과거분사를 써요.`;
+        if (/수동태/.test(name) && (GW_BE.has(prev) || prev === 'be')) return 'be동사 뒤에 과거분사를 써서 ‘~되다’를 나타내요.';
+        if (!irr && (GW_BE.has(prev) || /make \+/.test(name) && R.slice(0, i).some(y => gwForms(y.w).some(z => z[0] === 'make')))) return '여기에는 -ed가 붙은 모양을 써요.';
+        if ((inW('past') || inW('pp')) && !inW('base')) return irr ? '-ed를 붙이지 않고 모양이 달라지는 말이에요.' : '-ed를 붙일 때 스펠링이 바뀌는 말이에요.';
+        if (!inT('base')) return '지난 일이므로 과거형을 써요.';
+        if (inW('ing')) return 'be동사 없이 -ing만으로는 동사가 될 수 없어요.';
+        return null;
+      }
+      if (inT('s')) return inW('s') ? '-s를 붙일 때 스펠링이 바뀌는 말이에요.' : inW('ing') ? 'be동사 없이 -ing만으로는 동사가 될 수 없어요.' : !inW('base') && (inW('past') || inW('pp')) ? '지난 일이 아니므로 현재형을 써요. 주어가 하나이므로 -s도 붙여요.' : '주어가 he, she, it처럼 하나이므로 -s를 붙여요.';
+      if (inW('s')) return '주어가 I, you이거나 둘 이상이므로 -s를 붙이지 않아요.';
+      if (inW('past') || inW('pp')) return '지난 일이 아니므로 과거형을 쓰지 않아요.';
+      return inW('ing') ? 'be동사 없이 -ing만으로는 동사가 될 수 없어요.' : null;
+    }
+    // 정답에만 있는 낱말
+    function gwMiss(r, i, R, pt) {
+      const next = R[i + 1] ? R[i + 1].w : '', name = pt.name || '';
+      if (GW_BE.has(r) || r === 'be') return 'be동사가 빠졌어요.';
+      if (GW_HAVE.has(r) && /현재완료/.test(name)) return `현재완료는 ‘${r}’ 뒤에 과거분사를 써요.`;
+      if (GW_DO.has(r) && next === 'not') return '일반동사의 ‘~하지 않다’는 don\'t, doesn\'t, didn\'t로 써요.';
+      if (r === 'not') return '‘~하지 않다, ~이 아니다’라는 뜻이므로 not이 필요해요.';
+      if (r === 'to' && /to부정사|의문사|It ~/.test(name) && (GW_VERB.has(next) || next === 'be')) return `‘${next}’ 앞에 to가 필요해요.`;
+      if (/^(a|an)$/.test(r)) return '하나를 말하는 명사 앞에 필요해요.';
+      if (r === 'the' && /최상급/.test(name)) return '최상급 앞에는 the를 써요.';
+      if (GW_REL.has(r) && /관계대명사/.test(name)) return '앞의 명사를 꾸미며 이어 주는 말이 필요해요.';
+      if (r === 'with' || r === 'in' || r === 'on') return i === R.length - 1 && /to부정사/.test(name) ? '끝에 전치사까지 써야 해요.' : null;
+      return null;
+    }
+    // 학생 답에만 있는 낱말
+    function gwOver(w, i, S, R, pt) {
+      const name = pt.name || '', has = x => R.some(y => y.w === x);
+      if (w === 'to' && /make·let/.test(name)) return 'make, let, have 뒤에는 to를 쓰지 않아요.';
+      const near = (A, a, b) => { const k = A.findIndex(x => x.w === a); return k >= 0 && A.slice(k + 1, k + 4).some(x => x.w === b); };
+      if (w === 'will' && near(S, 'if', 'will') && !near(R, 'if', 'will')) return 'if 뒤에는 will을 쓰지 않고 현재형을 써요.';
+      if (w === 'but' && has('although')) return 'although와 but은 함께 쓰지 않아요.';
+      if (/^(more|most)$/.test(w) && /비교급|최상급/.test(name) && R.some(x => gwForms(x.w).some(y => /^(er|est)$/.test(y[1]) && (GW_IRR[x.w] || x.w.length > 4)))) return '이미 비교급이나 최상급이므로 또 쓰지 않아요.';
+      if (w === 'very' && has('than')) return 'very는 비교급 앞에 쓸 수 없어요.';
+      if (GW_PW.has(w) && /관계대명사/.test(name) && S.findIndex(x => GW_REL.has(x.w)) >= 0 && S.findIndex(x => GW_REL.has(x.w)) < i) return 'who, which, that이 그 역할을 하므로 또 쓰지 않아요.';
+      if (GW_BE.has(w) && !R.some(x => GW_BE.has(x.w)) && S[i + 1] && gwForms(S[i + 1].w).some(y => GW_VERB.has(y[0]) && y[1] !== 'ing')) return '일반동사와 be동사를 나란히 쓰지 않아요.';
+      if (GW_DO.has(w) && R.some(x => GW_BE.has(x.w)) && !R.some(x => /^(when|although|because|if|that|who|which)$/.test(x.w))) return 'be동사가 있으면 do, does, did를 쓰지 않아요.';
+      if (/^an?$/.test(w) && has('something')) return 'something 앞에는 a를 쓰지 않아요.';
+      return null;
+    }
+    // [[짧은 표시, 이유], ...] 최대 2개. 너무 다르면 빈 목록
+    function gwDiff(text, answer, pt, tiles) {
+      const S = gwWords(text), R = gwWords(answer), left = R.map((x, i) => ({ ...x, i })), over = [];
+      const take = (x, same) => { const k = left.findIndex(y => y.w === x.w && (!same || y.show.toLowerCase() === x.show.toLowerCase())); if (k >= 0) left.splice(k, 1); return k >= 0; };
+      S.map((x, i) => ({ ...x, i })).filter(x => !take(x, true)).forEach(x => { if (!take(x)) over.push(x); });
+      const size = over.length + left.length, same = R.length - left.length, out = [], score = { size, same };
+      if (!S.length || !tiles && same < R.length * .45) return { ...score, out };
+      const kindOf = w => GW_BE.has(w) || GW_DO.has(w) ? 'v' : GW_PW.has(w) ? 'p' : '';
+      const near = (o, m) => o.w === m.w ? 0 : gwKin(o.w, m.w) ? 1 : gwWhy(o.w, m.w, m.i, R, pt) ? 2 : kindOf(o.w) && kindOf(o.w) === kindOf(m.w) ? 2 : !tiles && gwTypo(o.w, m.w) ? 2 : 9;
+      const pairs = []; over.forEach(o => left.forEach(m => { const d = near(o, m); if (d < 9) pairs.push([d * 100 + Math.abs(o.i - m.i), o, m]); }));
+      pairs.sort((a, b) => a[0] - b[0]);
+      const used = new Set(), line = [];
+      pairs.forEach(([, o, m]) => { if (used.has(o) || used.has(m)) return; used.add(o); used.add(m); const why = gwWhy(o.w, m.w, m.i, R, pt); line.push([m.i, `${o.show} → ${m.show}`, why || (!tiles && gwTypo(o.w, m.w) ? '스펠링을 확인해 보세요.' : ''), why ? 0 : 1]); });
+      const o2 = over.filter(o => !used.has(o)), m2 = left.filter(m => !used.has(m));
+      score.size -= line.length;
+      if (o2.length === 1 && m2.length === 1 && o2[0].i === m2[0].i && S.length === R.length) line.push([m2[0].i, `${o2[0].show} → ${m2[0].show}`, gwOver(o2[0].w, o2[0].i, S, R, pt) || gwMiss(m2[0].w, m2[0].i, R, pt) || '', 1]);
+      else {
+        o2.forEach(o => line.push([o.i, `안 쓰는 낱말: ${o.show}`, gwOver(o.w, o.i, S, R, pt) || '', gwOver(o.w, o.i, S, R, pt) ? 0 : 1]));
+        if (m2.length > 3) line.push([99, `낱말이 ${m2.length}개 더 필요해요.`, '', 2]);
+        else if (m2.length) { const why = m2.map(m => gwMiss(m.w, m.i, R, pt)).find(Boolean); line.push([m2[0].i, `빠진 낱말: ${[...new Set(m2.map(m => m.show))].filter((v, k, all) => v !== 'not' || !all.some(z => /n't$/.test(z))).join(', ')}`, why || '', why ? 0 : 1]); }
+      }
+      if (!size) {
+        const i = S.findIndex((x, k) => x.w !== R[k].w), s = k => S[k] ? S[k].w : '', r = k => R[k] ? R[k].w : '';
+        if (i < 0) return { ...score, out };
+        const some = S.findIndex(x => x.w === 'something');
+        const why = some > 0 && /something/.test(pt.name) && R[R.findIndex(x => x.w === 'something') + 1].w === s(some - 1) ? '꾸미는 말은 something 뒤에 와요.'
+          : s(i) === 'not' ? 'not의 자리를 확인해 보세요.'
+          : /감탄문/.test(pt.name) && GW_BE.has(s(i)) ? '감탄문은 주어 다음에 동사를 써요.'
+          : s(i) === r(i + 1) && s(i + 1) === r(i) && GW_BE.has(s(i)) ? '질문이 아니므로 주어를 먼저, 동사를 나중에 써요.' : '';
+        line.push([0, '낱말은 모두 맞았고 순서만 달라요.', why || (s(i) === r(i + 1) && s(i + 1) === r(i) ? `‘${S[i].show} ${S[i + 1].show}’의 순서를 바꿔 보세요.` : i ? `‘${R[i - 1].show}’ 다음은 ‘${R[i].show}’ 차례예요.` : `맨 앞은 ‘${R[0].show}’ 차례예요.`), 0]);
+      }
+      line.sort((a, b) => a[3] - b[3] || a[0] - b[0]);
+      return { ...score, out: line.slice(0, 2).map(x => [x[1], x[2]]) };
+    }
+    // 보여 줄 정답(여러 개면 학생 답과 가장 가까운 것)과 설명
+    function gmFit(s, pt, q) {
+      const basic = (s.st === 0 && q[4]) || pt.tip || '';
+      if (s.st === 0) return { right: gmRight(0, q), why: escapeHtml((s.pick > 0 && q[4 + s.pick]) || basic) };
+      const text = s.st === 1 ? s.line.map(k => gmTiles(q)[k]).join(' ') : s.typed;
+      const best = (s.st === 1 ? [q[1]] : q.slice(2)).map(a => ({ a, ...gwDiff(text, a, pt, s.st === 1) })).sort((x, y) => x.size - y.size)[0];
+      if (!best.out.length) return { right: gmRight(s.st, q), why: escapeHtml(basic) };
+      return { right: best.a, why: best.out.map(([h, why]) => `<span class="gm-fix"><em>${escapeHtml(h)}</em>${why ? ' ' + escapeHtml(why) : ''}</span>`).join('') };
     }
     function gmTipToggle() { const { s } = gmNow(); s.tip = !s.tip; render(); }
     // ----- 학습 슬라이드: [종류, 제목, 설명, 내용...] · *별표* 안은 강조 -----
@@ -11617,7 +11816,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             if (s.data === 'pick') {
               c[0] = c[0].replace(/_{2,}/g, '___');
               if (c[0].split('___').length !== 2) return bad('문장에 빈칸(___)을 하나 넣어 주세요.');
-              if (c.length < 4 || c.length > 5 || !c[1] || !c[2] || !c[3]) return bad('문장 | 정답 | 오답 | 오답 | 설명 순서로 써 주세요.');
+              if (c.length < 4 || c.length > 7 || !c[1] || !c[2] || !c[3]) return bad('문장 | 정답 | 오답1 | 오답2 | 설명 | 오답1 설명 | 오답2 설명 순서로 써 주세요.');
               if (new Set([c[1], c[2], c[3]]).size < 3) return bad('정답과 오답이 서로 달라야 해요.');
             } else if (s.data === 'drill') {
               if (c.length < 2 || c.length > 3 || !c[0] || !c[1]) return bad('우리말 | 영어 문장 | 섞을 낱말 순서로 써 주세요.');
@@ -11710,7 +11909,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             <label>세트 제목<input type="text" value="${escapeHtml(d.title)}" placeholder="예: 2학년 2과 문법" oninput="geSet(-1,'title',this.value)"></label></div>
           ${d.points.map((p, i) => `<section class="ge-pt"><div><h4>${i + 1}번 문법</h4>${d.points.length > 1 ? `<button type="button" class="btn-tap ge-sub" onclick="geDropPoint(${i})">빼기</button>` : ''}</div>
             ${line(i, 'name', '문법 이름', '예: 조건의 if')}${line(i, 'form', '문장 형태', '예: if + 주어 + 현재형')}${line(i, 'tip', '짧은 설명', '예: ‘만약 ~하면’이라고 말할 때 써요.')}
-            ${area(i, 'pick', '선택', '한 줄에 하나: 문장(빈칸은 ___) | 정답 | 오답 | 오답 | 설명', 6, 'If it ___ tomorrow, I will stay home. | rains | will rain | rained | if 뒤에는 현재형을 써요.')}
+            ${area(i, 'pick', '선택', '한 줄에 하나: 문장(빈칸은 ___) | 정답 | 오답1 | 오답2 | 설명 | 오답1 설명 | 오답2 설명 (오답 설명을 비우면 앞의 설명이 나와요)', 6, 'If it ___ tomorrow, I will stay home. | rains | will rain | rained | if 뒤에는 현재형을 써요. | if 뒤에는 will을 쓰지 않아요. | 내일의 일이므로 과거형은 맞지 않아요.')}
             ${area(i, 'drill', '배열', '한 줄에 하나: 우리말 | 영어 문장 | 섞을 낱말(없어도 돼요)', 6, '비가 오면 나는 집에 있을 것이다. | If it rains, I will stay home. | rained')}
             ${area(i, 'write', '영작', '한 줄에 하나: 우리말 | 쓸 낱말 | 정답 | 다른 정답(여러 개 가능)', 5, '네가 바쁘면 내가 도와줄게. | if, busy, help | If you are busy, I will help you. | I will help you if you are busy.')}</section>`).join('')}
           <button type="button" class="btn-tap ge-sub" onclick="geAddPoint()">+ 문법 항목 추가</button>
@@ -14226,7 +14425,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.6';
+    const APP_BUILD = '2027-01-02.7';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
