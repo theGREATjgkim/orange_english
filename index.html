@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.18" />
+  <meta name="app-build" content="2027-01-02.19" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -1024,6 +1024,7 @@
     body:has(#app .gm-foot) #install-btn { display: none !important; }
     .gm-gap { white-space: normal; max-width: calc(100% - .5em); }
 </style>
+<style>.sd-line{display:flex;align-items:center;gap:7px;padding:14px 4px 5px;border:0!important}.sd-line.sd-first{padding-top:5px}.sd-line b{flex:none;padding:2px 10px;border-radius:999px;background:#FFE3CC;color:#A84300;font-size:11.5px;font-weight:800;line-height:1.5}.sd-line small{flex:none;color:#78675E;font-size:11px;font-weight:700}.sd-line i{flex:1;height:2px;border-radius:2px;background:#FFC79A}.sd-dash{height:0;margin:5px 6px;border:0!important;border-top:2px dashed #F0CDAE!important}</style>
 </head>
 <body>
   <div id="app" class="voca-shell"></div>
@@ -2263,10 +2264,7 @@ window.FB = (function () {
             passScore: Number(sset.passScore) > 0 ? Math.min(100, Math.max(10, Number(sset.passScore))) : 0,
             ...(sset.needAssign ? { needAssign: true } : {}),
             sentences: (sset.sentences || [])
-              .map(item => ({
-                sentence: String(item.sentence || '').trim(),
-                translation: String(item.translation || '').trim()
-              }))
+              .map(sentItem)
               .filter(x => x.sentence && x.translation)
           }))
           .filter(x => x.sentences.length > 0);
@@ -2992,11 +2990,11 @@ window.FB = (function () {
       state.activeSentenceSheetSetId = set.id;
       const sid = escapeHtml(set.id);
 
-      const csz = SENTENCE_CHUNK_SIZE;
-      const chunkCount = Math.max(1, Math.ceil(set.sentences.length / csz));
+      const chunks = sentenceChunks(set);
+      const chunkCount = chunks.length;
       const ck = (sentenceSheetChunk !== null && chunkCount > 1 && sentenceSheetChunk < chunkCount) ? sentenceSheetChunk : null;
-      const from = ck === null ? 0 : ck * csz;
-      const to = ck === null ? set.sentences.length : Math.min(set.sentences.length, from + csz);
+      const from = ck === null ? 0 : chunks[ck][0];
+      const to = ck === null ? set.sentences.length : chunks[ck][1];
       const view = set.sentences.slice(from, to);
       const countLabel = ck === null ? `${set.sentences.length}문장` : `${ck + 1}구간 · ${from + 1}~${to}번 (${view.length}문장)`;
 
@@ -3022,7 +3020,7 @@ window.FB = (function () {
         </div>
 
         <div class="flex-1 min-h-0 overflow-y-auto divide-y divide-[#F5DEC8]/70 pr-1">
-          ${view.map((item, i) => { const idx = from + i; return `
+          ${view.map((item, i) => { const idx = from + i; return `${sentDivider(set, chunks, idx, i === 0)}
             <div
               onclick="speakSetSentence('${sid}', ${idx})"
               class="py-1.5 px-1.5 hover:bg-[#FFF6EE]/80 rounded-lg cursor-pointer select-none">
@@ -3687,10 +3685,7 @@ window.FB = (function () {
       if (!v || typeof v !== 'object') return null;
       const id = String(v.id || '').trim();
       if (!id) return null;
-      const sentences = (Array.isArray(v.sentences) ? v.sentences : []).map(x => ({
-        sentence: String((x && x.sentence) || '').trim(),
-        translation: String((x && x.translation) || '').trim()
-      })).filter(x => x.sentence && x.translation);
+      const sentences = (Array.isArray(v.sentences) ? v.sentences : []).map(sentItem).filter(x => x.sentence && x.translation);
       if (sentences.length === 0) return null;
       return {
         id,
@@ -3889,7 +3884,7 @@ window.FB = (function () {
     function syncSignature() {
       return stableStr([
         state.students, state.wordSets.map(w => `${w.id}:${w.words.length}:${w.passScore}:${(w.levels || []).join('')}`),
-        state.sentenceSets.map(x => `${x.id}:${x.sentences.length}:${x.passScore || 0}:${(x.levels || []).join('')}`),
+        state.sentenceSets.map(x => `${x.id}:${x.sentences.length}:${sentenceChunks(x).map(c => c[0]).join('.')}:${x.passScore || 0}:${(x.levels || []).join('')}`),
         state.classAssignments, state.sentenceAssignments, state.grammarAssign || {}, GRAMMAR_SETS.map(x => x.id + ':' + (x.u || 0)), state.blankExclusions, state.results.length,
         setsReady()
       ]);
@@ -4041,10 +4036,7 @@ window.FB = (function () {
               title: String(sset.title || sset.id || '문장 목록').trim(),
               subtitle: String(sset.subtitle || '').replace('구글 시트 [문장목록] 연동', '').trim(),
               sentences: (sset.sentences || [])
-                .map(x => ({
-                  sentence: String(x.sentence || '').trim(),
-                  translation: String(x.translation || '').trim()
-                }))
+                .map(sentItem)
                 .filter(x => x.sentence && x.translation)
             }))
             .filter(x => x.sentences.length > 0);
@@ -6406,9 +6398,58 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     // --- SENTENCE PRACTICE MODES ---
     // ---------- 문장 연습 5문장 구간(Chunk) 진행 관리 ----------
     const SENTENCE_CHUNK_SIZE = 5;
+    // 문장의 br 표시: 1 = 여기서 새 대화·새 문단, 2 = 긴 묶음 안에서 구간만 나눔. 표시가 없는 세트는 5문장씩
+    function sentItem(x) {
+      const br = Number(x && x.br);
+      return { sentence: String((x && x.sentence) || '').trim(), translation: String((x && x.translation) || '').trim(), ...(br === 1 || br === 2 ? { br } : {}) };
+    }
+    // 구간 목록 [시작, 끝, 이어지는 구간인지]. 두 문장 이하는 이웃과 합치고, 10문장이 넘으면 나눔
+    function sentenceChunks(set) {
+      const s = (set && set.sentences) || [], n = s.length, out = [];
+      if (!s.some(x => x.br)) {
+        for (let i = 0; i < n; i += SENTENCE_CHUNK_SIZE) out.push([i, Math.min(n, i + SENTENCE_CHUNK_SIZE), false]);
+        return out.length ? out : [[0, n, false]];
+      }
+      const parts = [];
+      for (let i = 0; i < n;) {
+        let e = i + 1;
+        while (e < n && s[e].br !== 1) e++;
+        const cuts = [i];
+        for (let j = i + 1; j < e; j++) if (s[j].br === 2) cuts.push(j);
+        if (cuts.length === 1 && e - i > 10) {
+          const k = Math.ceil((e - i) / 8);
+          for (let j = 1; j < k; j++) cuts.push(i + Math.round((e - i) * j / k));
+        }
+        cuts.forEach((c, j) => parts.push([c, j + 1 < cuts.length ? cuts[j + 1] : e, j > 0]));
+        i = e;
+      }
+      let carry = null, joined = false;
+      parts.forEach((p, i) => {
+        if (carry) { p = [carry[0], p[1], carry[2]]; carry = null; out.push(p); joined = true; return; }
+        const len = p[1] - p[0], prev = out[out.length - 1], next = parts[i + 1];
+        if (len <= 2 && !p[2]) {
+          if (prev && joined && p[1] - prev[0] <= 6) { prev[1] = p[1]; return; }
+          if (next && next[1] - p[0] <= 10) { carry = p; return; }
+          if (prev && p[1] - prev[0] <= 10) { prev[1] = p[1]; return; }
+        }
+        joined = false;
+        out.push(p);
+      });
+      return out;
+    }
+    const chunkSentences = (set, i) => { const c = sentenceChunks(set)[i] || [0, 0]; return set.sentences.slice(c[0], c[1]); };
+    // 전체보기: 구간이 바뀌는 곳에는 이름표가 있는 선, 합친 구간 안에서 대화가 바뀌는 곳에는 점선
+    function sentDivider(set, chunks, idx, first) {
+      if (!set.sentences.some(x => x.br)) return '';
+      const c = chunks.findIndex(x => x[0] === idx);
+      if (c >= 0) return '<div class="sd-line' + (first ? ' sd-first' : '') + '"><b>' + (c + 1) + '구간</b>' + (chunks[c][2] ? '<small>이어서</small>' : '') + '<i></i></div>';
+      return set.sentences[idx].br === 1 && !first ? '<div class="sd-dash"></div>' : '';
+    }
+    // 입력칸: 빈 줄 = 새 대화·새 문단, - 한 줄 = 구간만 나눔
+    const sentencesToLines = (list) => list.map((x, i) => (i && x.br ? (x.br === 2 ? '-\n' : '\n') : '') + x.sentence + ' | ' + x.translation).join('\n');
 
     function getSentenceChunkCount(set) {
-      return Math.max(1, Math.ceil(((set && set.sentences) ? set.sentences.length : 0) / SENTENCE_CHUNK_SIZE));
+      return sentenceChunks(set).length;
     }
 
     function getSentenceProgKey(setId) {
@@ -6469,9 +6510,8 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
     }
 
     function getChunkRangeLabel(set, idx) {
-      const from = idx * SENTENCE_CHUNK_SIZE + 1;
-      const to = Math.min(set.sentences.length, (idx + 1) * SENTENCE_CHUNK_SIZE);
-      return `${from}~${to}번 문장`;
+      const c = sentenceChunks(set)[idx] || [0, 0];
+      return `${c[0] + 1}~${c[1]}번 문장`;
     }
 
     function startSentenceStage(setId, stageId, chunkIdx = null) {
@@ -6535,7 +6575,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       const prog = getSentenceProg(chosenSet.id);
       let ci = (chunkIdx === null || chunkIdx === undefined || chunkIdx === '') ? getNextChunkIndex(chosenSet, prog, 'learn', -1) : Number(chunkIdx);
       ci = Math.min(Math.max(0, ci), chunkCount - 1);
-      const items = chosenSet.sentences.slice(ci * SENTENCE_CHUNK_SIZE, (ci + 1) * SENTENCE_CHUNK_SIZE);
+      const items = chunkSentences(chosenSet, ci);
       state.session = {
         mode: 'sentence_learn',
         setId: chosenSet.id,
@@ -6692,7 +6732,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         const prog = getSentenceProg(chosenSet.id);
         ci = chunkIdx === null ? getNextChunkIndex(chosenSet, prog, chunkKey, -1) : Number(chunkIdx);
         ci = Math.min(Math.max(0, ci), chunkCount - 1);
-        list = chosenSet.sentences.slice(ci * SENTENCE_CHUNK_SIZE, (ci + 1) * SENTENCE_CHUNK_SIZE);
+        list = chunkSentences(chosenSet, ci);
       }
 
       clearTimers();
@@ -7124,7 +7164,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         ci = chunkIdx === null ? getNextChunkIndex(chosenSet, prog, chunkKey, -1) : Number(chunkIdx);
         ci = Math.min(Math.max(0, ci), chunkCount - 1);
         fullList = chosenSet.sentences;
-        list = fullList.slice(ci * SENTENCE_CHUNK_SIZE, (ci + 1) * SENTENCE_CHUNK_SIZE);
+        list = chunkSentences(chosenSet, ci);
       }
 
       clearTimers();
@@ -13447,21 +13487,29 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const cell = (r, i) => String(r[i] ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
       const filled = rows.filter(r => r.some(v => String(v).trim()));
       const list = filled.map(r => [cell(r, a), cell(r, b)]).filter(r => r[0] && r[1]);
+      const lines = rows.map(r => (r.some(v => String(v).trim()) ? (cell(r, a) && cell(r, b) ? cell(r, a) + ' | ' + cell(r, b) : null) : '')).filter(v => v !== null);
       const box = document.getElementById(targetId);
-      if (box) box.value = list.map(r => r.join(' | ')).join('\n');
+      if (box) box.value = lines.join('\n').trim();
       askBox(`${list.length}문장을 불러왔어요.${filled.length > list.length ? ` 빈 칸이 있는 ${filled.length - list.length}줄은 제외했어요.` : ''} 입력칸에서 확인한 뒤 저장해 주세요.`);
     }
 
     function parseSentenceLines(raw) {
       const out = [];
+      let br = 0, marked = false;
       String(raw || '').split('\n').forEach(line => {
         const trimmed = line.trim();
-        if (!trimmed) return;
+        if (!trimmed) { if (out.length) br = 1; return; }
+        if (/^[-–—]+$/.test(trimmed)) { if (out.length && !br) br = 2; return; }
         let parts = [];
         if (trimmed.includes('\t')) parts = trimmed.split('\t').map(p => p.trim());
         else if (trimmed.includes('|')) parts = trimmed.split('|').map(p => p.trim());
-        if (parts.length >= 2 && parts[0] && parts[1]) out.push({ sentence: parts[0], translation: parts[1] });
+        if (parts.length >= 2 && parts[0] && parts[1]) {
+          out.push({ sentence: parts[0], translation: parts[1], ...(br ? { br } : {}) });
+          if (br) marked = true;
+          br = 0;
+        }
       });
+      if (marked) out[0].br = 1;
       return out;
     }
 
@@ -13751,7 +13799,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const formId = editing ? editing.id : '';
       const formTitle = editing ? editing.title : '';
       const formPass = editing ? (Number(editing.passScore) || 0) : 0;
-      const formLines = editing ? editing.sentences.map(x => `${x.sentence} | ${x.translation}`).join('\n') : '';
+      const formLines = editing ? sentencesToLines(editing.sentences) : '';
       const quickId = usedSets('sentence').some(x => x.id === state.quickSentenceSetId) ? state.quickSentenceSetId : (usedSets('sentence')[0] || { id: '' }).id;
 
       return `
@@ -13788,7 +13836,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
                     </div>
                     ${open ? `
                       <div class="bg-white border-t border-[#F5DEC8] max-h-64 overflow-y-auto divide-y divide-[#FFF6EE]">
-                        ${ss.sentences.map((x, i) => `
+                        ${ss.sentences.map((x, i) => `${sentDivider(ss, sentenceChunks(ss), i, i === 0)}
                           <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
                             <div class="min-w-0"><div class="font-en font-extrabold text-[#2A221E] break-words">${escapeHtml(x.sentence)}</div><div class="text-[#78675E] break-words">${escapeHtml(x.translation)}</div></div>
                             <button type="button" onclick="deleteSentenceFromSet('${escapeHtml(ss.id)}', ${i})" class="btn-tap p-1.5 rounded-lg text-[#78675E] hover:text-rose-600 shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
@@ -13827,6 +13875,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-[#78675E] mb-1">문장 목록 (한 줄에 하나: 영어 문장 | 한글 해석)</label>
+                <p class="text-[11px] font-bold text-[#FF7014] mb-1.5">대화나 문단이 바뀌는 곳은 한 줄을 비워 주세요. 그 묶음대로 구간이 나뉘어요.</p>
                 <div class="flex gap-1.5 mb-1.5"><button type="button" onclick="downloadSentenceTemplate()" class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#F5DEC8] text-[11px] font-extrabold text-[#78675E]">양식 내려받기</button><label class="btn-tap flex-1 py-2 rounded-xl bg-white border border-[#FF8A3D] text-[11px] font-extrabold text-[#FF7014] text-center cursor-pointer">엑셀 올리기<input type="file" accept=".xlsx,.xls" class="hidden" onchange="uploadSentenceXlsx(this, 'ss-sentences')" /></label></div>
                 <textarea id="ss-sentences" rows="7"
                   placeholder="I like to read English books. | 나는 영어 책 읽는 것을 좋아한다.&#10;She helps her classmates. | 그녀는 반 친구들을 돕는다."
@@ -13861,7 +13910,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-[#2A221E]">문장 세트 기준 점수 관리</h3>
-              <p class="text-xs text-[#78675E] mt-0.5">배열·영작은 구간(5문장)마다 기준 점수 이상일 때만 구간이 완료됩니다. "기준 없음"은 한 번 풀면 완료입니다.</p>
+              <p class="text-xs text-[#78675E] mt-0.5">배열·영작은 구간마다 기준 점수 이상일 때만 구간이 완료됩니다. "기준 없음"은 한 번 풀면 완료입니다.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <select id="sp-bulk" class="px-2 py-1.5 rounded-xl bg-[#FFF6EE] border border-[#F5DEC8] text-xs font-mono font-extrabold">${passScoreOptions(80, true)}</select>
@@ -14154,6 +14203,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const exist = new Set(set.sentences.map(x => x.sentence.toLowerCase()));
       const fresh = parsed.filter(x => !exist.has(x.sentence.toLowerCase()));
       if (fresh.length === 0) { showToast('이미 모두 등록된 문장입니다.'); return; }
+      if (set.sentences.some(x => x.br)) { if (!fresh[0].br) fresh[0].br = 1; } else fresh.forEach(x => { delete x.br; });
       set.sentences = [...set.sentences, ...fresh];
       state.quickSentenceSetId = setId;
       saveData(STORAGE_KEYS.SENTENCE_SETS, state.sentenceSets);
@@ -14166,7 +14216,8 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
       const set = state.sentenceSets.find(x => x.id === setId);
       if (!set) return;
       if (set.sentences.length <= 1) { showToast('문장 세트에는 최소 1개의 문장이 필요합니다.'); return; }
-      set.sentences.splice(idx, 1);
+      const gone = set.sentences.splice(idx, 1)[0], after = set.sentences[idx];
+      if (gone.br && after && after.br !== 1) after.br = gone.br;
       saveData(STORAGE_KEYS.SENTENCE_SETS, state.sentenceSets);
       await pushManagedSet('sentence', set.id, set);
       render();
@@ -14594,7 +14645,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.18';
+    const APP_BUILD = '2027-01-02.19';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -14866,7 +14917,7 @@ const unTok = (x) => String(x.sentence || '').trim().split(/\s+/).filter(Boolean
 const unFit = (x) => { const n = unTok(x); return n.length >= 4 && n.length <= 12 && String(x.translation || '').trim() && !/:$/.test(n[0]); };
 function unPool(p, nos) {
   const words = unStep(p, nos, '단어').flatMap(({ no, x }) => ((state.wordSets.find(s => s.id === x.id) || {}).words || []).map(w => ({ ...w, _u: no, _d: x.id })));
-  const sents = ['대화문', '본문'].flatMap(step => unStep(p, nos, step).map(({ no, x }) => { const list = (state.sentenceSets.find(s => s.id === x.id) || {}).sentences || []; return { u: no, d: x.id, n: step, full: list, list: list.filter(unFit) }; }));
+  const sents = ['대화문', '본문'].flatMap(step => unStep(p, nos, step).map(({ no, x }) => { const list = (state.sentenceSets.find(s => s.id === x.id) || {}).sentences || []; return { u: no, d: x.id, n: step, full: list, list: list.filter((x, i) => unFit(x) && list.findIndex(y => y.sentence === x.sentence) === i) }; }));
   const gram = unStep(p, nos, '문법').flatMap(({ no, x }) => { const set = GRAMMAR_SETS.find(s => s.id === x.id); return set ? set.points.map((pt, i) => ({ u: no, d: x.id, n: pt.name, k: String(gmKey(set, i)), pt })) : []; });
   const sn = sents.reduce((n, s) => n + s.list.length, 0), gn = (st) => gram.reduce((n, g) => n + g.pt[GM_STAGES[st].data].length, 0), wn = words.length, dn = words.filter(w => w.definition).length;
   return { words, sents, gram, max: { w: wn, s: sn, g: Infinity, ek: wn, ke: wn, sp: wn, bl: words.filter(w => w.example).length, dc: dn, ds: dn, sb: sn, so: sn, gp: gn(0), go: gn(1), gw: gn(2) } };
@@ -15741,7 +15792,7 @@ async function join() {
       });
     }
     const clean = t => t.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, '');
-    const list = (set.sentences || []).filter(x => x.sentence && x.translation);
+    const list = (set.sentences || []).filter((x, i, a) => x.sentence && x.translation && a.findIndex(y => y.sentence === x.sentence) === i);
     const pool = [...new Set(list.flatMap(x => x.sentence.split(/\s+/).map(clean)).filter(w => w.length > 2))];
     return mix(list).slice(0, plan.length).map((x, j) => {
       const tokens = x.sentence.trim().split(/\s+/), long = tokens.map(clean).filter(w => w.length > 2);
