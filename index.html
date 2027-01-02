@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.21" />
+  <meta name="app-build" content="2027-01-02.22" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -622,13 +622,13 @@
     .pg-st b { font-size: min(1.0625rem, 22px); font-weight: 800; }
     .pg-st small { font-size: min(0.8125rem, 17px); font-weight: 700; color: #6B5A50; }
     .pg-st .is-done { background: #EAF4DD; border-color: #A9CF7C; } .pg-st .is-done small { color: #35600E; }
-    .pg-st .is-now { background: #FF8A3D; border-color: #FF8A3D; } .pg-st .is-now small { color: #2A221E; }
+    .pg-st .is-now { background: #FF8A3D; border-color: #FF8A3D; } .pg-st .is-now small { color: #2A221E; } .pg-st small span { display: inline-block; white-space: pre; } .pg-st small i { font-style: normal; }
     .pg-st .is-none { border-style: dashed; background: #FCF9F6; } .pg-st .is-none b, .pg-st .is-none small { color: #7D6C60; }
     @container (max-width: 560px) {
       .th-pick div { flex: 1 1 100%; } .th-pick button { flex: 1; min-width: 0; padding: 0 4px; height: 50px; font-size: min(1.0625rem, 20px); }
       .th-les .th-prog { padding: 14px 12px; }
       .pg-book { flex: 1 1 auto; } .pg-st > i { width: 6px; }
-      .pg-st button { padding: 7px 1px; } .pg-st b { font-size: min(0.9375rem, 17px); } .pg-st small { font-size: min(0.75rem, 13px); }
+      .pg-st button { padding: 7px 1px; } .pg-st b { font-size: min(0.9375rem, 17px); } .pg-st small { font-size: min(0.75rem, 13px); } .pg-st small span { display: block; } .pg-st small i { display: none; }
     }
     .td-top { container-type: inline-size; color: #2A221E; word-break: keep-all; background: #FFEFE0; }
     .td-top.is-les { background: #FF8A3D; }
@@ -4540,13 +4540,13 @@ window.FB = (function () {
       const steps = PROG_STEPS.map((s, i) => {
         const x = row[s], now = x && x.on && p.no === p.now && s === p.last;
         const cls = !x ? 'is-none' : now ? 'is-now' : x.on ? 'is-done' : '';
-        return `${i ? `<i class="${x && x.on && (row[PROG_STEPS[i - 1]] || {}).on ? 'is-on' : ''}"></i>` : ''}<button type="button" class="btn-tap ${cls}" ${x ? `aria-pressed="${x.on}"` : 'disabled'} onclick="progPress('${s}')"><b>${x && x.on && !now ? '✓ ' : ''}${s}</b><small>${!x ? '세트 없음' : now ? '지금 하는 중' : x.on ? '할당됨' : '누르면 할당'}</small></button>`;
+        return `${i ? `<i class="${x && x.on && (row[PROG_STEPS[i - 1]] || {}).on ? 'is-on' : ''}"></i>` : ''}<button type="button" class="btn-tap ${cls}" ${x ? `aria-pressed="${x.on}"` : 'disabled'} onclick="progPress('${s}')"><b>${x && x.on ? '✓ ' : ''}${s}</b><small>${!x ? '세트 없음' : now ? '<span>공개됨<i> · </i></span><span>현재 진도</span>' : x.on ? '공개됨' : '눌러서 공개'}</small></button>`;
       }).join('');
-      return `<div class="pg-h">${homeHeadHtml(icon, '진도', p.now === undefined ? '누르면 그 세트가 이 반에 바로 할당돼요' : `지금 ${p.now}과 ${p.last}까지 할당했어요`)}
+      return `<div class="pg-h">${homeHeadHtml(icon, '진도', p.now === undefined ? '누르면 그 세트가 이 반 학생에게 바로 공개돼요' : `지금 ${p.now}과 ${p.last}까지 공개했어요`)}
         ${p.list.length > 1 ? `<select class="pg-book" aria-label="교과서" onchange="progBook(this.value)">${p.list.map(b => `<option value="${escapeHtml(b.name)}" ${b === p.book ? 'selected' : ''}>${label(b)}</option>`).join('')}</select>` : `<span class="pg-book">${label(p.book)}</span>`}
         <div class="pg-les">${arrow(at - 1, '이전 과', 'm15 5-7 7 7 7')}<b aria-live="polite">${p.no}과</b>${arrow(at + 1, '다음 과', 'm9 5 7 7-7 7')}</div></div>
         <div class="pg-st" role="group" aria-label="${p.no}과 진도">${steps}</div>
-        <p class="th-info">앞 단계 세트는 복습할 수 있게 그대로 남아요. 할당된 단계를 다시 누르면 할당이 풀려요.</p>`;
+        <p class="th-info">공개한 세트는 학생 화면에 계속 보여요. 다시 누르면 학생 화면에서 숨겨져요.</p>`;
     }
     function progBook(name) { _progBook[progInfo().key] = name; paintHome(); }
     function progLesson(no) { const p = progInfo(); _progLesson[p.key + p.book.name] = no; paintHome(); }
@@ -4574,7 +4574,7 @@ window.FB = (function () {
         }
       } catch (e) { ok = false; }
       _progBusy = false;
-      showToast(!ok ? '저장하지 못했습니다. 연결을 확인해 주세요.' : `${p.grade} ${p.cls}반: ${p.no}과 ${step} ${on ? '할당했어요.' : '할당을 풀었어요.'}`);
+      showToast(!ok ? '저장하지 못했습니다. 연결을 확인해 주세요.' : `${p.grade} ${p.cls}반: ${p.no}과 ${step} ${on ? '공개했어요.' : '숨겼어요.'}`);
       if (document.getElementById('t-home')) paintHome();
     }
 
@@ -14665,7 +14665,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.21';
+    const APP_BUILD = '2027-01-02.22';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -14995,7 +14995,7 @@ function unCompose(exams) {
   listed = setKey();
   const p = progInfo(unOf()), has = (no) => PROG_STEPS.some(s => (p.book.lessons[no][s] || {}).on);
   const open = p.book ? p.nos.filter(has) : [];
-  if (!open.length) { $('#body').innerHTML = '<div class="ex-sec"><h3>1. 시험 범위</h3><div id="clsbox"></div><p>이 반에 할당된 교과서 세트가 없어요. 첫 화면의 진도 카드에서 먼저 할당해 주세요.</p></div><div id="saved"></div><div id="pv"></div><input id="m" type="hidden" value="20">'; movePick(); return; }
+  if (!open.length) { $('#body').innerHTML = '<div class="ex-sec"><h3>1. 시험 범위</h3><div id="clsbox"></div><p>이 반에 공개된 교과서 세트가 없어요. 첫 화면의 진도 카드에서 먼저 공개해 주세요.</p></div><div id="saved"></div><div id="pv"></div><input id="m" type="hidden" value="20">'; movePick(); return; }
   if (!unForm || unForm.K !== K) unForm = { K, nos: [open.includes(p.now) ? p.now : open[0]], min: 20, name: '골고루' };
   unForm.nos = unForm.nos.filter(n => open.includes(n)); if (!unForm.nos.length) unForm.nos = [open[0]];
   let pool = unPool(p, unForm.nos);
