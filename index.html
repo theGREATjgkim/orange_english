@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.8" />
+  <meta name="app-build" content="2027-01-02.9" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -333,38 +333,6 @@
     /* 영영 도전 */
     .wcard { container-type: inline-size; padding: 9px 12px 10px; }
     .wc-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; margin-bottom: 7px; }
-    .wc-main { display: grid; gap: 7px; }
-    /* 휴대폰: 달성도와 슬라이드·전체보기·오답 단추를 한 줄에 */
-    @container (max-width: 539.9px) { .wc-info { column-gap: 5px; } .wc-info p { letter-spacing: -.02em; } #app .wc-info p { font-size: min(0.75rem, 4.5cqw) !important; } #app .wc-info button { font-size: min(0.6875rem, 4.15cqw) !important; } .wc-info > div { gap: 3px; } .wc-info button { padding-left: 6px; padding-right: 6px; white-space: nowrap; } }
-    @container (max-width: 539.9px) { .wc-main .ws-ring { width: 42px; height: 42px; } .wc-main .ws-ring > span { width: 32px; height: 32px; font-size: min(0.75rem, 14px); } .wc-main .ws-line { margin-top: 19px; } .wc-main .ws-btn { gap: 2px; } }
-    .chal { display: flex; align-items: center; gap: 8px; padding: 3px 3px 3px 10px; border-radius: 13px; background: #EDF5E0; color: #3F6B14; }
-    .chal > b { flex: none; font-size: min(0.75rem, 15px); font-weight: 800; white-space: nowrap; }
-    .chal-in { flex: 1; min-width: 0; display: flex; gap: 5px; }
-    .chal-btn { flex: 1; min-width: 0; min-height: 33px; padding: 2px 6px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 10px; border: 1px solid #C6DDA6; background: #FFFFFF; color: #2A221E; font-size: min(0.8125rem, 16px); font-weight: 800; line-height: 1.2; white-space: nowrap; }
-    .chal-btn svg { flex: none; width: 15px; height: 18px; }
-    .chal-btn em { font-style: normal; color: #3F6B14; }
-    .chal-btn .cm-r { fill: #CFC6BE; } .chal-btn .cm-c { fill: #DDD6CF; }
-    .chal-btn.is-on .cm-r, .chal-btn.is-done .cm-r { fill: #E8640F; } .chal-btn.is-on .cm-c, .chal-btn.is-done .cm-c { fill: #FFC44D; }
-    .chal-btn.is-done { background: #FFF1C9; border-color: #F0B93A; color: #6B4300; }
-    /* 태블릿·PC: 도전 상자를 동그라미 오른쪽에, 같은 높이로 크게 */
-    @container (min-width: 540px) {
-      .wc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-      .wc-name { flex: 0 1 auto; min-width: 0; justify-content: flex-start; }
-      .wc-info { flex: 1 0 auto; flex-wrap: nowrap; justify-content: flex-end; }
-      .wc-main { grid-template-columns: minmax(0, 1fr) minmax(260px, 47%); gap: 14px; align-items: stretch; }
-      .wc-main:not(:has(.chal)) { grid-template-columns: minmax(0, 1fr); }
-      .chal { flex-direction: column; align-items: stretch; gap: 5px; padding: 7px 8px 8px; border-radius: 16px; }
-      .chal > b { padding-left: 4px; line-height: 1.3; }
-      .chal-in { gap: 6px; }
-      .chal-btn { flex: 1 1 auto; min-height: 50px; padding: 3px 5px; border-radius: 12px; font-size: min(0.875rem, 15px); }
-      .chal-btn svg { width: 18px; height: 22px; }
-    }
-    @container (min-width: 640px) {
-      .wc-main { grid-template-columns: minmax(0, 1fr) minmax(280px, 42%); gap: 18px; }
-      .chal-in { gap: 8px; }
-      .chal-btn { gap: 8px; font-size: min(0.9375rem, 17px); }
-      .chal-btn svg { width: 22px; height: 27px; }
-    }
     .dict-play { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
     .dict-play button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; padding: 0 18px; border-radius: 16px; border: 2px solid #FF8A3D; background: #FFE8D4; color: #8A3A06; font-size: min(1rem, 20px); font-weight: 800; white-space: nowrap; }
     .dict-play button.is-slow { padding: 0 14px; border: 1px solid #F5DEC8; background: #FFFFFF; color: #5F4A3E; }
@@ -416,9 +384,8 @@
     div:has(> form[onsubmit^="handleStudentLoginSubmit"]) { column-gap: min(2rem, 28px) !important; }
     @media (max-width: 380px) { .app-logo { font-size: min(1.25rem, 4.5vw) !important; } }
     @media (max-width: 639px) {
-      .dash-logo { font-size: min(1.05rem, 4.5vw) !important; }
+      .dash-logo { font-size: min(1.25rem, 5.2vw) !important; }
       header:has(.dash-btns) { padding-left: 18px !important; padding-right: 18px !important; }
-      .dash-btns button { font-size: min(0.75rem, 14px) !important; padding: 8px 9px !important; line-height: 1.4 !important; white-space: nowrap; }
     }
     /* 글자 크기 창: Tailwind가 늦거나 멈춰도 모양이 유지되도록 직접 지정. 조절 버튼은 글자 크기와 상관없이 같은 크기 */
     #modal-card .fsz-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -952,14 +919,65 @@
     }
   
     /* 단어 단계: 진행 링 + 짧은 연결선 */
-    .ws-btn { flex: none; width: 52px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.84375rem; white-space: nowrap; font-weight: 800; color: #2A221E; }
-    .ws-ring { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: conic-gradient(#FF7014 var(--p), #F3E6DA 0); }
-    .ws-ring > span { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; }
-    .ws-line { flex: 1; height: 4px; margin: 24px 7px 0; border-radius: 2px; background: #F3E6DA; }
-    .ws-line.is-done { background: #6FB52C; }
-    .ws-ring.is-done { background: #6FB52C; }
-    .ws-ring.is-done > span { background: #EFF8DF; color: #44780F; }
-
+    /* ===== 단어 세트 화면 (기본 / 심화) ===== */
+    .wset { --t14: clamp(14px, 0.875rem, 21px); --t15: clamp(14px, 0.9375rem, 22px); --t17: clamp(15px, 1.0625rem, 25px); color: #2B1F18; word-break: keep-all; overflow-wrap: anywhere; }
+    .wset [hidden] { display: none !important; }
+    .wset button { min-height: 44px; }
+    .ws-page { padding: 6px 16px 0; background: #FFF6EC; color: #2B1F18; }
+    .ws-page > * + * { margin-top: 16px; }
+    @media (min-width: 768px) { .ws-page { padding-left: 28px; padding-right: 28px; } }
+    .ws-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; padding: 4px 4px 0; font-size: clamp(14px, 0.875rem, 21px); }
+    .ws-title h2 { margin: 0; font-size: clamp(19px, 1.375rem, 32px); font-weight: 800; letter-spacing: -.5px; white-space: nowrap; }
+    .ws-title h2 span { color: #75604F; font-size: .73em; font-weight: 500; }
+    .ws-title > div { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .ws-title button { min-height: 44px; color: #75604F; font-weight: 500; white-space: nowrap; }
+    .ws-title .ws-note { padding: 0 16px; border-radius: 22px; background: #FFE993; color: #4D3D00; font-weight: 700; }
+    .ws-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; padding: 4px; border-radius: 16px; background: #F7E5D3; }
+    .ws-tabs button { border-radius: 12px; color: #75543A; font-size: clamp(15px, 1rem, 24px); font-weight: 700; }
+    .ws-tabs button[aria-pressed="true"] { background: #FFFFFF; color: #B54700; }
+    .ws-tabs button[data-tab="adv"][aria-pressed="true"] { color: #3D6B12; }
+    .ws-box { container-type: inline-size; padding: 4px 16px; border-radius: 20px; background: #FFFFFF; }
+    .ws-box > section + section { border-top: 1px solid #F3E6D9; }
+    .ws-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 32px; align-items: center; gap: 0 4px; }
+    .ws-open { grid-column: 1; min-width: 0; min-height: 74px !important; padding: 8px 0; display: flex; align-items: center; gap: 14px; text-align: left; }
+    .ws-pie { position: relative; flex: none; width: clamp(46px, 2.875rem, 66px); aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(14px, 0.875rem, 19px); font-weight: 700; }
+    .ws-pie svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ws-name { flex: 1; min-width: 0; }
+    .ws-name b { display: block; font-size: var(--t17); font-weight: 700; letter-spacing: -.3px; line-height: 1.35; }
+    .ws-name small { display: block; margin-top: 1px; color: #75604F; font-size: var(--t14); font-weight: 400; line-height: 1.45; }
+    .ws-go { grid-column: 2; padding: 0 12px; border-radius: 22px; background: #E6F1D9; color: #2F560C; font-size: var(--t14); font-weight: 700; white-space: nowrap; }
+    .ws-chev { grid-column: 3; grid-row: 1; margin-right: -6px; display: grid; place-items: center; color: #9C8674; }
+    .ws-chev svg { width: 20px; height: 20px; }
+    .is-open > .ws-row .ws-chev svg { transform: rotate(180deg); }
+    /* 칸이 좁거나 글자가 크면 심화 도전하기를 제목 아래 줄로 */
+    @container (max-width: 19.5rem) { .ws-go { grid-column: 1 / -1; grid-row: 2; justify-self: start; margin: -4px 0 12px calc(clamp(46px, 2.875rem, 66px) + 14px); } }
+    .ws-body { padding-bottom: 14px; }
+    .ws-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .ws-steps button { min-height: 66px; padding: 6px 2px; border-radius: 14px; background: #FFF1E3; color: #6B3A17; line-height: 1.4; }
+    .ws-steps b { display: block; font-size: var(--t15); font-weight: 700; } .ws-steps span { display: block; font-size: var(--t14); }
+    .ws-steps .is-next { background: #C94F00; color: #FFFFFF; } .ws-steps .is-done { background: #F0F6E8; color: #3D6B12; }
+    .ws-links { display: flex; flex-wrap: wrap; column-gap: 20px; padding: 4px 0 0; color: #75604F; font-size: var(--t14); font-weight: 500; }
+    .ws-links .is-wrong { color: #B3173F; font-weight: 700; } .ws-links .is-reset { margin-left: auto; }
+    .ws-adv { padding: 12px 0 14px; scroll-margin: 90px; }
+    .ws-adv header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .ws-adv h3 { min-width: 0; margin: 0; font-size: var(--t17); font-weight: 700; letter-spacing: -.3px; line-height: 1.35; }
+    .ws-adv header span { flex: none; color: #75604F; font-size: var(--t14); }
+    .ws-duo { display: flex; gap: 8px; }
+    .ws-duo button { flex: 1; min-width: 0; min-height: 56px; padding: 7px 14px; border-radius: 14px; background: #F0F6E8; color: #2F560C; text-align: left; }
+    .ws-duo button > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 6px; } .ws-duo b { font-size: var(--t15); font-weight: 700; } .ws-duo em { font-size: var(--t14); font-style: normal; font-weight: 500; }
+    .ws-duo i { display: block; height: 5px; margin-top: 6px; border-radius: 3px; background: linear-gradient(#5A9E22, #5A9E22) 0 / var(--p) 100% no-repeat #D5E5C3; }
+    .ws-empty { padding: 24px 4px; text-align: center; }
+    .ws-all { min-height: 44px; padding: 0 16px; color: #B3173F; font-size: clamp(14px, 0.875rem, 21px); font-weight: 500; }
+    /* 선생님이 보는 학생 화면: 탭과 펼치기만 눌림 */
+    .wset[data-k="ro"] .ws-tabs button, .wset[data-k="ro"] .ws-open, .wset[data-k="ro"] .ws-chev { pointer-events: auto; }
+    /* 학습 화면 윗줄 */
+    .dash-btns button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: #2B1F18; }
+    .dash-btns svg { width: 22px; height: 22px; }
+    #modal-card .set-h { margin: 18px 0 8px; color: #2A221E; font-size: clamp(14px, 0.9375rem, 20px); font-weight: 800; }
+    #modal-card .set-h:first-child { margin-top: 0; }
+    #modal-card .set-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    #modal-card .set-duo button { min-height: 48px; padding: 4px 6px; border-radius: 13px; border: 1px solid #F5DEC8; background: #FFFFFF; color: #78675E; font-size: clamp(14px, 0.9375rem, 20px); font-weight: 800; }
+    #modal-card .set-duo button[aria-pressed="true"] { border-color: #FF8A3D; background: #FFE8D4; color: #A84300; }
     .kb-slots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; caret-color: transparent; }
     .kb-slots .spell-slot { border-color: #E3C7AE; color: #2A221E; }
     .kb-slots .spell-slot.on { border-color: #FF7014; }
@@ -1774,15 +1792,11 @@ window.FB = (function () {
       i = Math.max(0, Math.min(FONT_SCALE_STEPS.length - 1, i));
       try { localStorage.setItem(FONT_SCALE_KEY, String(i)); } catch (e) {}
       applyFontScale(i);
-      openFontSizeModal();
+      if (document.getElementById('set-all')) openSettingsModal(); else openFontSizeModal();
     }
-    function openFontSizeModal() {
+    function fontSizeHtml() {
       const cur = getFontScaleIdx();
-      openModal({
-        title: '글자 크기',
-        cancelText: '',
-        confirmText: '닫기',
-        bodyHtml: `
+      return `
           <div class="fsz-row">
             <button type="button" aria-label="글자 작게" onclick="setFontScaleIdx(${cur - 1})" ${cur === 0 ? 'disabled' : ''} class="btn-tap fsz-step">가-</button>
             <div class="fsz-now">${FONT_SCALE_STEPS[cur].label}<small>${cur + 1} / ${FONT_SCALE_STEPS.length}</small></div>
@@ -1790,8 +1804,32 @@ window.FB = (function () {
           </div>
           <div class="fsz-list">
             ${FONT_SCALE_STEPS.map((st, i) => `<button type="button" onclick="setFontScaleIdx(${i})" aria-pressed="${i === cur}" class="btn-tap ${i === cur ? 'on' : ''}">${st.label}</button>`).join('')}
-          </div>
+          </div>`;
+    }
+    function openFontSizeModal() {
+      openModal({
+        title: '글자 크기',
+        cancelText: '',
+        confirmText: '닫기',
+        bodyHtml: `${fontSizeHtml()}
           <div class="fsz-view"><b class="font-en">orange ENGLISH</b><span>이 크기로 표시됩니다.</span></div>`
+      });
+    }
+    // 학습 화면의 설정: 글자 크기 + 발음
+    function openSettingsModal() {
+      const pick = (on, label, code) => `<button type="button" aria-pressed="${on}" onclick="${on ? '' : `${code}; openSettingsModal();`}" class="btn-tap">${label}</button>`;
+      const us = state.ttsAccent === 'en-US', slow = state.ttsRate !== 1.0;
+      openModal({
+        title: '설정',
+        cancelText: '',
+        confirmText: '닫기',
+        bodyHtml: `<div id="set-all">
+          <h4 class="set-h">글자 크기</h4>${fontSizeHtml()}
+          <h4 class="set-h">발음</h4>
+          <div class="set-duo">${pick(us, '미국식 US', 'toggleAccent()')}${pick(!us, '영국식 UK', 'toggleAccent()')}</div>
+          <h4 class="set-h">발음 속도</h4>
+          <div class="set-duo">${pick(!slow, '보통 1.0x', 'toggleSpeechSpeed()')}${pick(slow, '느리게 0.8x', 'toggleSpeechSpeed()')}</div>
+        </div>`
       });
     }
     applyFontScale(getFontScaleIdx());
@@ -4634,18 +4672,6 @@ function selectTeacherTab(id) {
       return shuffleArray([target.word, ...picks]);
     }
     const DEF_CORRECT_MS = 1400; // 맞혔을 때 우리말 뜻을 읽을 시간
-    // 단어 카드의 '도전' 줄: 메달 + 진행 (시작 전 회색, 하는 중 금색, 마치면 버튼 전체가 금색)
-    function challengeRow(set, p) {
-      const item = (kind, name, stages) => {
-        const total = getWordChunkCount(set, stages[0]) * stages.length;
-        const n = stages.reduce((sum, st) => sum + countWordChunksDone(p, set, st), 0);
-        const done = n >= total;
-        return `<button type="button" onclick="openDefModal('${escapeHtml(set.id)}', '${kind}')" aria-label="${name} 도전 ${done ? '완료' : `${total}구간 중 ${n}구간 완료`}" class="btn-tap chal-btn ${done ? 'is-done' : (n ? 'is-on' : '')}">
-          <svg viewBox="0 0 18 22" aria-hidden="true"><path class="cm-r" d="M4 12L2.500 21 6.500 19 9 21.500 9 13ZM14 12L15.500 21 11.500 19 9 21.500 9 13Z"/><circle class="cm-c" cx="9" cy="8" r="7.500"/><path d="M9 3.800L10.300 6.500 13.200 6.900 11.100 8.900 11.600 11.800 9 10.400 6.400 11.800 6.900 8.900 4.800 6.900 7.700 6.500Z" fill="#fff"/></svg>
-          <span>${name}${done ? ' ✓' : (n ? ` <em>${n}/${total}</em>` : '')}</span></button>`;
-      };
-      return `<div class="chal"><b>도전</b><div class="chal-in">${hasDefStage(set) ? item('def', '영영', DEF_STAGES) : ''}${item('dict', '받아쓰기', DICT_STAGES)}</div></div>`;
-    }
     function openDefModal(setId, kind = 'def') {
       const dict = kind === 'dict';
       const stages = dict ? DICT_STAGES : DEF_STAGES;
@@ -4858,22 +4884,97 @@ function selectTeacherTab(id) {
       return ['memorize', 'recall', 'spell', 'test'].every(st => countWordChunksDone(p, set, st) >= getWordChunkCount(set, st));
     }
 
-    function renderWordStageButtons(set, p) {
-      const stages = ['memorize', 'recall', 'spell', 'test'];
-      return stages.map((stage, i) => {
-        const total = getWordChunkCount(set, stage);
-        const n = countWordChunksDone(p, set, stage);
-        const done = n >= total;
-        const name = stage === 'test' ? (done ? '재도전' : '퀴즈') : WORD_STAGES[stage].short;
-        const prevDone = i > 0 && countWordChunksDone(p, set, stages[i - 1]) >= getWordChunkCount(set, stages[i - 1]);
-        const link = i > 0 ? `<div class="ws-line ${prevDone ? 'is-done' : ''}"></div>` : '';
-        const inner = done ? '✓' : (n > 0 ? `${n}/${total}` : (stage === 'test' ? '★' : i + 1));
-        const pct = done ? 100 : Math.round(n / total * 100);
-        return `${link}<button type="button" onclick="openWordChunkModal('${escapeHtml(set.id)}', '${stage}')" class="btn-tap ws-btn">
-          <span class="ws-ring ${done ? 'is-done' : ''}" style="--p:${pct}%"><span>${inner}</span></span>
-          <span>${name}</span>
-        </button>`;
-      }).join('');
+    // ---------- 단어 세트 화면: 기본 / 심화 탭 ----------
+    // 보던 탭과 펼친 세트는 화면에서만 기억 (me: 학생 화면, ro: 선생님이 보는 학생 화면)
+    // open: undefined = 진행 중인 첫 세트를 자동으로 펼침, null = 모두 접음
+    const wsView = {};
+    function wsSort(list) {
+      if (state.setSort && state.setSort.key === 'title') return sortSetsByPref(list);
+      return (list || []).map((set, i) => ({ set, i })).sort((a, b) => setTimeRank(a.set, a.i) - setTimeRank(b.set, b.i) || a.i - b.i).map(x => x.set);
+    }
+    function wsSortLabel() {
+      const s = state.setSort || {};
+      return s.key === 'title' ? `제목순 ${s.dir === 'desc' ? '↓' : '↑'}` : '시간순';
+    }
+    function wsNextSort() {
+      const s = state.setSort || {};
+      state.setSort = s.key !== 'title' ? { key: 'title', dir: 'asc' } : s.dir === 'desc' ? { key: 'time', dir: 'asc' } : { key: 'title', dir: 'desc' };
+      saveData(STORAGE_KEYS.SET_SORT, state.setSort);
+      render();
+    }
+    function wordSetsHtml(sets, wrongWords, ro) {
+      const k = ro ? 'ro' : 'me', who = getStudentKey(state.currentUser);
+      if (!wsView[k] || wsView[k].who !== who) wsView[k] = { who, tab: 'basic', open: undefined };
+      const v = wsView[k], act = code => ro ? 'tabindex="-1"' : `onclick="${code}"`;
+      const rows = sets.map(set => {
+        const p = getWordProg(set.id);
+        const steps = ['memorize', 'recall', 'spell', 'test'].map(st => ({ st, n: countWordChunksDone(p, set, st), total: getWordChunkCount(set, st) }));
+        const adv = [['def', '영영', hasDefStage(set) ? DEF_STAGES : []], ['dict', '받아쓰기', DICT_STAGES]].filter(x => x[2].length)
+          .map(([kind, name, stages]) => ({ kind, name, n: stages.reduce((a, st) => a + countWordChunksDone(p, set, st), 0), total: stages.reduce((a, st) => a + getWordChunkCount(set, st), 0) }));
+        return { set, id: escapeHtml(set.id), pct: getWordSetPct(set, p), steps, adv, next: steps.findIndex(x => x.n < x.total), begun: steps.some(x => x.n > 0), advLeft: adv.some(x => x.n < x.total) };
+      });
+      const first = rows.find(r => r.begun && r.next >= 0) || rows[0];
+      const open = v.open === undefined || (v.open && !rows.some(r => r.set.id === v.open)) ? first.set.id : v.open;
+      const basic = r => {
+        const on = r.set.id === open, done = r.next < 0;
+        const wrong = wrongWords.filter(n => n.setId === r.set.id).length;
+        return `<section data-id="${r.id}" class="${on ? 'is-open' : ''}">
+          <div class="ws-row">
+            <button type="button" class="ws-open" aria-expanded="${on}" onclick="wsToggle(this)">
+              <span class="ws-pie"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#F6EBE0" stroke-width="5"/><circle cx="26" cy="26" r="23" fill="none" stroke="${done ? '#6DB52C' : '#FF7A1F'}" stroke-width="5" stroke-dasharray="${(144.5 * r.pct / 100).toFixed(1)} 200"/></svg><span style="position:relative" aria-label="달성률 ${r.pct}%">${r.pct}</span></span>
+              <span class="ws-name"><b>${escapeHtml(r.set.title)}</b><small>${r.set.words.length}단어 · ${done ? '완료' : r.begun ? `다음 ${WORD_STAGES[r.steps[r.next].st].short}` : '시작 전'}</small></span>
+            </button>
+            ${done && r.advLeft ? `<button type="button" class="ws-go" ${act('wsInvite(this)')}>심화 도전하기</button>` : ''}
+            <button type="button" class="ws-chev" tabindex="-1" aria-hidden="true" onclick="wsToggle(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="ws-body" ${on ? '' : 'hidden'}>
+            <div class="ws-steps">${r.steps.map((x, i) => `<button type="button" class="${x.n >= x.total ? 'is-done' : i === r.next ? 'is-next' : ''}" ${act(`openWordChunkModal('${r.id}', '${x.st}')`)}><b>${WORD_STAGES[x.st].short}</b><span>${x.n >= x.total ? '완료' : `${x.n}/${x.total}`}</span></button>`).join('')}</div>
+            <div class="ws-links">
+              <button type="button" ${act(`openSlides('${r.id}')`)}>슬라이드</button>
+              <button type="button" ${act(`openFullWordListModal('${r.id}')`)}>전체보기</button>
+              ${wrong ? `<button type="button" class="is-wrong" ${act(`startWordReview('${r.id}')`)}>오답 ${wrong}</button>` : ''}
+              ${ro ? '' : `<button type="button" class="is-reset" onclick="confirmResetWordSet('${r.id}')">초기화</button>`}
+            </div>
+          </div>
+        </section>`;
+      };
+      const deep = r => `<section data-id="${r.id}" class="ws-adv">
+          <header><h3>${escapeHtml(r.set.title)}</h3><span>${r.set.words.length}단어</span></header>
+          <div class="ws-duo">${r.adv.map(x => `<button type="button" aria-label="${x.name} ${x.total}구간 중 ${x.n}구간 완료" ${act(`openDefModal('${r.id}', '${x.kind}')`)}><span><b>${x.name}</b><em>${x.n}/${x.total}</em></span><i style="--p:${Math.round(100 * x.n / x.total)}%"></i></button>`).join('')}</div>
+        </section>`;
+      const tab = (id, name) => `<button type="button" data-tab="${id}" aria-pressed="${v.tab === id}" onclick="wsTab(this, '${id}')">${name}</button>`;
+      return `<div class="wset" data-k="${k}" data-open="${escapeHtml(open || '')}" onclick="wsPin(this)">
+        <div class="ws-tabs">${tab('basic', '기본')}${tab('adv', '심화')}</div>
+        <div class="ws-box" data-pane="basic" ${v.tab === 'basic' ? '' : 'hidden'}>${rows.map(basic).join('')}</div>
+        <div class="ws-box" data-pane="adv" ${v.tab === 'adv' ? '' : 'hidden'}>${rows.map(deep).join('')}</div>
+      </div>`;
+    }
+    // 무엇이든 누르면 지금 펼쳐진 세트를 기억 (학습을 마치고 돌아와도 그 세트가 펼쳐져 있게)
+    function wsPin(box) {
+      const v = wsView[box.dataset.k];
+      if (v && v.open === undefined) v.open = box.dataset.open || null;
+    }
+    function wsToggle(el) {
+      const sec = el.closest('section'), box = el.closest('.wset'), on = !sec.classList.contains('is-open');
+      sec.parentNode.querySelectorAll('section').forEach(x => {
+        const show = on && x === sec;
+        x.classList.toggle('is-open', show);
+        x.querySelector('.ws-open').setAttribute('aria-expanded', show);
+        x.querySelector('.ws-body').hidden = !show;
+      });
+      wsView[box.dataset.k].open = on ? sec.dataset.id : null;
+    }
+    function wsTab(el, id) {
+      const box = el.closest('.wset');
+      wsView[box.dataset.k].tab = id;
+      box.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === id));
+      box.querySelectorAll('[data-pane]').forEach(x => { x.hidden = x.dataset.pane !== id; });
+    }
+    function wsInvite(el) {
+      const box = el.closest('.wset'), id = el.closest('section').dataset.id;
+      wsTab(el, 'adv');
+      const to = [...box.querySelectorAll('[data-pane="adv"] > section')].find(x => x.dataset.id === id);
+      if (to) to.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     async function saveStudyResult({ set, stageLabel, score, correctCount, totalCount, durationSec, wrongWords, nextStage, passed = true, retried = false }) {
@@ -8354,12 +8455,11 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
         state.sentenceProgress = rp.sentence;
         const user = state.currentUser;
         const myResults = getStudentResults(stu);
-        const avgScore = myResults.length ? scoreAvg(myResults.filter(r => !isDefStage(r.stage))) : 0;
         const sentLogs = myResults.filter(r => String(r.stage || '').includes('문장'));
         const avgSentenceScore = sentLogs.length ? scoreAvg(sentLogs) : 0;
-        const wSets = sortSetsByPref(getAssignedSetsForStudent(user));
+        const wSets = wsSort(getAssignedSetsForStudent(user));
         const sSets = sortSetsByPref(getSentenceSetsForStudent(user));
-        const R = buildStudentSetCardRenderers([], [], { readonly: true });
+        const R = buildStudentSetCardRenderers([], { readonly: true });
         const statBox = (done, total, pct, avg, guide) => `
           <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
             <div class="stat-row flex items-center justify-between gap-2">
@@ -8387,19 +8487,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
           const gSets = grammarSetsFor(user.grade, user.classNum);
           body = `${statBox(gSets.filter(x => grammarPct(x) === 100).length, gSets.length, grammarAvgPct(gSets), grammarAvgScore(myResults), GRAMMAR_GUIDE)}${grammarListHtml(gSets, true)}`;
         } else if (tab === 'words') {
-          const isDone = (set) => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`]);
-          const active = wSets.filter(x => !isDone(x));
-          const done = wSets.filter(x => isDone(x));
-          const pct = wSets.length ? Math.round(wSets.reduce((sum, set) => sum + getWordSetPct(set, getWordProg(set.id)), 0) / wSets.length) : 0;
-          body = `
-            ${statBox(done.length, wSets.length, pct, avgScore, '퀴즈는 점수(기본 100점)를 달성하면 완료됩니다.')}
-            <div class="space-y-3">
-              <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]"><span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${wSets.length}개 세트</span></h2>
-              ${wSets.length === 0
-                ? `<div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>`
-                : `<div class="card-grid grid grid-cols-1 gap-3">${active.map(R.renderWordSetCard).join('')}</div>`}
-            </div>
-            ${R.renderDoneSection('단어', done.map(R.renderWordSetCard))}`;
+          body = `<div class="ws-page" style="padding:0;background:none">
+            <div class="ws-title"><h2>단어 세트 <span>${wSets.length}</span></h2></div>
+            ${wSets.length ? wordSetsHtml(wSets, [], true) : '<div class="ws-box ws-empty text-sm font-extrabold">이 학급에 할당된 단어 세트가 없습니다.</div>'}
+          </div>`;
         } else {
           const doneS = sSets.filter(x => isSentenceSetFullyDone(x, getSentenceProg(x.id)));
           const activeS = sSets.filter(x => !isSentenceSetFullyDone(x, getSentenceProg(x.id)));
@@ -9449,6 +9540,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       const verifiedStudent = state.students[idx];
       state.currentUser = verifiedStudent;
       state.studioTab = 'words';
+      delete wsView.me;
       state.bottomTabVisible = true;
       state.lastScrollY = 0;
       const setsForStu = getSentenceSetsForStudent(verifiedStudent);
@@ -9598,53 +9690,10 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
       swipeSource = '';
     }
 
-    // 학생 화면의 세트 카드(단어/문장)와 '학습 완료 세트' 구역을 만드는 함수 모음.
+    // 학생 화면의 문장 세트 카드와 '학습 완료 세트' 구역을 만드는 함수 모음.
     // 학생 대시보드와 관리 콘솔의 '학생 화면 보기'가 같은 카드를 쓰도록 공용으로 분리함.
-    function buildStudentSetCardRenderers(wrongWordList, wrongSentList, opts) {
+    function buildStudentSetCardRenderers(wrongSentList, opts) {
       const readonly = Boolean(opts && opts.readonly);
-      const renderWordSetCard = (set) => {
-                      const p = getWordProg(set.id);
-                      const reqScore = Number(set.passScore) > 0 ? Number(set.passScore) : 100;
-                      const isCompleted = isWordSetAllDone(set, p);
-                      const pct = getWordSetPct(set, p);
-
-                      return `
-                        <div class="wcard bg-white rounded-[18px] border border-[#F5DEC8] shadow-card transition-opacity ${isCompleted ? 'opacity-70' : ''}">
-                          <div class="wc-top">
-                          <div class="wc-name flex items-center justify-between gap-2">
-                            <h3 class="flex-1 min-w-0 truncate text-[15px] sm:text-base font-extrabold text-[#2A221E] leading-snug">${escapeHtml(set.title)}</h3>
-                            ${isCompleted ? `
-                              <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">학습완료</span>
-                            ` : (p.bestScore !== null ? `
-                              <span class="shrink-0 px-2 py-0.5 rounded-lg bg-[#FFE8D4] text-[#FF7014] font-mono text-[11px] font-extrabold">최고 ${p.bestScore}점</span>
-                            ` : '')}
-${readonly ? '' : `<button type="button" onclick="confirmResetWordSet('${escapeHtml(set.id)}')" title="이 세트 학습 현황 초기화" aria-label="이 세트 학습 현황 초기화" class="btn-tap shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[#A8978C] hover:text-rose-600 hover:bg-rose-50"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`}
-                          </div>
-
-                          <div class="wc-info flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-                            <p class="whitespace-nowrap text-[11px] font-bold text-[#78675E]"><span class="font-mono">${set.words.length}</span>단어${reqScore !== 100 ? ` · 기준 ${reqScore}점` : ''} · 달성 ${pct}%</p>
-                            <div class="flex items-center gap-1 shrink-0 ml-auto">
-                              <button type="button" onclick="openSlides('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg bg-[#FFE8D4] border border-[#F7C9A0] text-[10px] font-extrabold text-[#C2540A]">슬라이드</button>
-                              <button
-                                type="button"
-                                onclick="openFullWordListModal('${escapeHtml(set.id)}')"
-                                class="btn-tap px-2 py-1 rounded-lg bg-[#FFF6EE] hover:bg-[#FFE8D4] border border-[#F5DEC8] text-[10px] font-extrabold text-[#FF7014] flex items-center gap-1">
-                                <span>전체보기</span>
-                              </button>
-${readonly ? '' : `<button type="button" onclick="startWordReview('${escapeHtml(set.id)}')" class="btn-tap px-2 py-1 rounded-lg border text-[10px] font-extrabold ${wrongWordList.some(n => n.setId === set.id) ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-[#FFF6EE] border-[#F5DEC8] text-[#A8978C]'}">오답 <span class="font-mono">${wrongWordList.filter(n => n.setId === set.id).length}</span></button>`}
-                            </div>
-                          </div>
-
-                          </div>
-                          <div class="wc-main">
-                            <div class="flex items-start px-1">
-                              ${renderWordStageButtons(set, p)}
-                            </div>
-                            ${challengeRow(set, p)}
-                          </div>
-                        </div>
-                      `;
-      };
       const renderSentenceSetCard = (ss) => {
                   const spFull = getSentenceProg(ss.id);
                   const isSentenceSetCompleted = isSentenceSetFullyDone(ss, spFull);
@@ -9705,7 +9754,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           </div>
           <div class="card-grid grid grid-cols-1 gap-3 opacity-60">${cards.join('')}</div>
         </div>`;
-      return { renderWordSetCard, renderSentenceSetCard, renderDoneSection };
+      return { renderSentenceSetCard, renderDoneSection };
     }
 
     // ======================= 문법 =======================
@@ -11977,10 +12026,6 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const myResults = state.results.filter(
         r => r.grade === user.grade && String(r.classNum) === String(user.classNum) && String(r.number) === String(user.number)
       );
-      const avgScore = myResults.length > 0
-        ? scoreAvg(myResults.filter(r => !isDefStage(r.stage)))
-        : 0;
-
       const assignedSets = getAssignedSetsForStudent(user);
       const sSets = getSentenceSetsForStudent(user);
       const wrongWordList = listWrongWords();
@@ -11988,10 +12033,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
 
       // 완료된 세트는 목록 맨 아래로 (나머지는 기존 순서 유지)
       // 선택한 정렬(제목순/시간순)로 정렬. 완료 세트는 아래 별도 구역에서 같은 기준으로 표시
-      const orderedWordSets = sortSetsByPref(assignedSets);
       const orderedSentenceSets = sortSetsByPref(sSets);
 
-      const completedWordSetCount = assignedSets.filter(set => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`])).length;
       const completedSetCount = sSets.filter(ss => isSentenceSetFullyDone(ss, getSentenceProg(ss.id))).length;
 
       const mySentenceLogs = myResults.filter(r => String(r.stage || '').includes('문장'));
@@ -12000,21 +12043,18 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
         : 0;
 
       // 학습 완료 세트는 오답 노트 아래에 흐리게 따로 모아서 보여 줌
-      const isWordSetDone = (set) => isWordSetAllDone(set, state.progress[`${user.grade}_${user.classNum}_${user.number}_${set.id}`]);
-      const activeWordSets = orderedWordSets.filter(x => !isWordSetDone(x));
-      const doneWordSets = orderedWordSets.filter(x => isWordSetDone(x));
       const activeSentenceSets = orderedSentenceSets.filter(x => !isSentenceSetFullyDone(x, getSentenceProg(x.id)));
       const doneSentenceSets = orderedSentenceSets.filter(x => isSentenceSetFullyDone(x, getSentenceProg(x.id)));
-      const { renderWordSetCard, renderSentenceSetCard, renderDoneSection } = buildStudentSetCardRenderers(wrongWordList, wrongSentList, null);
+      const { renderSentenceSetCard, renderDoneSection } = buildStudentSetCardRenderers(wrongSentList, null);
 
       return `
-        <header class="sticky top-0 z-40 bg-[#FFF6EE] px-5 md:px-7 py-3.5 border-b border-[#F5DEC8] sm:rounded-t-[28px] flex items-center justify-between gap-3">
+        <header class="sticky top-0 z-40 bg-[#FFF6EC] px-5 md:px-7 pt-3 pb-2 sm:rounded-t-[28px] flex items-center justify-between gap-3">
           <div class="min-w-0">
             <h1 class="dash-logo font-en text-[1.05rem] sm:text-2xl font-extrabold tracking-tight text-[#FF7014] leading-none whitespace-nowrap">
               orange ENGLISH
             </h1>
-            <p class="text-xs font-bold text-[#78675E] mt-1.5 truncate">
-              <span class="text-[#2A221E] font-extrabold">${escapeHtml(user.name)}</span> · ${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반 ${escapeHtml(user.number)}번
+            <p class="text-[#75604F] mt-1.5 truncate" style="font-size:clamp(14px,.875rem,21px);line-height:1.35">
+              ${escapeHtml(user.name)} · ${escapeHtml(user.grade)} ${escapeHtml(user.classNum)}반 ${escapeHtml(user.number)}번
             </p>
           </div>
 
@@ -12022,37 +12062,15 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
             ${[['words', '단어', 'book-open'], ['sentences', '문장', 'align-left'], ['grammar', '문법', 'puzzle']].map(([k, t, icon]) => `<button type="button" role="tab" aria-selected="${state.studioTab === k}" onclick="state.studioTab = '${k}'; state.bottomTabVisible = true; render();" class="btn-tap"><i data-lucide="${icon}"></i>${t}</button>`).join('')}
           </div>
 
-          <div class="dash-btns flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onclick="openFontSizeModal()"
-              title="글자 크기 조절"
-              aria-label="글자 크기 조절"
-              class="btn-tap px-2.5 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-extrabold text-[#FF7014]">
-              가<span class="text-[10px]">±</span>
+          <div class="dash-btns flex items-center shrink-0 -mr-2.5">
+            <button type="button" onclick="openSettingsModal()" title="설정" aria-label="설정: 글자 크기, 발음" class="btn-tap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
             </button>
-            <button
-              type="button"
-              onclick="toggleAccent()"
-              title="발음 억양 전환"
-              class="btn-tap px-2.5 py-2 rounded-xl bg-white border border-[#F5DEC8] text-xs font-extrabold text-[#2A221E]">
-              ${state.ttsAccent === 'en-US' ? 'US' : 'UK'}
+            <button type="button" onclick="refreshApp()" title="새로고침" aria-label="새로고침" class="js-refresh-btn btn-tap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>
             </button>
-            <button
-              type="button"
-              onclick="refreshApp()"
-              title="새로고침"
-              aria-label="새로고침"
-              class="js-refresh-btn btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-[#78675E] flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
-            </button>
-            <button
-              type="button"
-              onclick="returnToHome()"
-              title="초기화면"
-              aria-label="초기화면"
-              class="btn-tap p-2 rounded-xl bg-white border border-[#F5DEC8] hover:border-[#FF8A3D] text-[#2A221E] flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+            <button type="button" onclick="returnToHome()" title="초기화면" aria-label="초기화면" class="btn-tap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
             </button>
           </div>
         </header>
@@ -12061,63 +12079,24 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           id="learning-studio-scroll"
                     ontouchstart="handleStudioTouchStart(event, 'body')"
           ontouchend="handleStudioTouchEnd(event)"
-          class="flex-1 overflow-y-auto pb-24 animate-pop">
+          class="flex-1 overflow-y-auto pb-24 animate-pop${state.studioTab === 'words' ? ' bg-[#FFF6EC]' : ''}">
 
 
           ${state.studioTab === 'grammar' ? renderGrammarTab(myResults) : state.studioTab === 'words' ? `
-            <div class="px-5 md:px-7 pt-4 space-y-4 dash-col">
-              <div class="bg-gradient-to-br from-[#FF9A45] to-[#F47721] rounded-[22px] p-4 sm:p-5 border border-[#F47721] shadow-warm space-y-3 text-white">
-                <div class="stat-row flex items-center justify-between gap-2">
-                  <h2 class="text-[1.2rem] sm:text-[1.35rem] font-extrabold leading-tight whitespace-nowrap">학습현황</h2>
-                  <div class="flex items-center gap-1.5 text-right">
-                    <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">완료</div>
-                      <div class="font-mono text-sm font-extrabold text-[#2A221E]">${completedWordSetCount}<span class="text-[10px] font-bold text-[#78675E]">/${assignedSets.length}</span></div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">달성도</div>
-                      <div class="font-mono text-sm font-extrabold text-[#FF7014]">${assignedSets.length ? Math.round(assignedSets.reduce((sum, set) => { return sum + getWordSetPct(set, getWordProg(set.id)); }, 0) / assignedSets.length) : 0}%</div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-white px-2.5 py-1.5 min-w-[66px]">
-                      <div class="text-[10px] font-bold text-[#78675E]">평균</div>
-                      <div class="font-mono text-sm font-extrabold text-[#2A221E]">${avgScore}점</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-3 rounded-xl bg-white border border-white px-3 py-2">
-                  <p class="text-[11px] sm:text-xs text-[#4A3F38] leading-relaxed"><span class="font-extrabold text-[#FF7014]">학습 안내</span><br/>퀴즈는 점수(기본 100점)를 달성하면 완료됩니다.</p>
-                  <button type="button" onclick="toggleSpeechSpeed()" title="발음 속도 조절" class="btn-tap shrink-0 px-3 py-2 rounded-lg bg-[#FFE8D4] hover:bg-[#FFDCC0] text-[#FF7014] text-xs font-extrabold">${state.ttsRate}x</button>
+            <div class="ws-page">
+              <div class="ws-title">
+                <h2>단어 세트 <span>${assignedSets.length}</span></h2>
+                <div>
+                  ${assignedSets.length > 1 ? `<button type="button" onclick="wsNextSort()" aria-label="정렬: ${wsSortLabel()}. 누르면 다음 정렬로 바뀝니다.">${wsSortLabel()}</button>` : ''}
+                  <button type="button" onclick="goToWrongNote()" class="ws-note">오답 노트</button>
                 </div>
               </div>
-
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <h2 class="text-sm sm:text-base font-extrabold text-[#2A221E]">
-                    <span class="px-1.5 py-0.5 rounded-md bg-[#FF8A3D] text-white">단어</span> 세트 <span class="ml-1 text-xs font-bold text-[#78675E]">${assignedSets.length}개 세트</span>
-                  </h2>
-                  <div class="flex items-center gap-2">
-                    <button type="button" onclick="goToWrongNote()" class="btn-tap whitespace-nowrap px-3 py-1.5 rounded-full bg-[#FFEA9A] border border-[#E3C558] text-[10px] font-extrabold text-[#4A3A00]">오답 노트</button>
-                    
-                  </div>
-                </div>
-                ${assignedSets.length > 1 ? renderSetSortBar(true) : ''}
-
-                ${assignedSets.length === 0 ? `
-                  <div class="bg-white rounded-[22px] p-8 border border-[#F5DEC8] text-center space-y-2">
-                    ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>
-                    <p class="text-xs text-[#78675E]">선생님 화면 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>`}
-                  </div>
-                ` : `
-                  <div class="card-grid grid grid-cols-1 gap-3">
-                    ${activeWordSets.map(renderWordSetCard).join('')}
-                  </div>
-                `}
-              </div>
-
+              ${assignedSets.length === 0 ? `<div class="ws-box ws-empty">
+                  ${!setsReady() ? setsWaitHtml() : `<div class="text-sm font-extrabold text-[#2A221E]">이 학급에 할당된 단어 세트가 없습니다.</div>
+                  <p class="text-xs text-[#78675E]">선생님 화면 [학급별 세트 할당]에서 세트를 배정해 주세요.</p>`}
+                </div>` : wordSetsHtml(wsSort(assignedSets), wrongWordList)}
               ${renderWrongNotebook('words', wrongWordList)}
-
-              ${renderDoneSection('단어', doneWordSets.map(renderWordSetCard))}
-              ${assignedSets.length > 0 ? `<div class="text-center pt-1"><button type="button" onclick="confirmResetAllWordProgress()" class="btn-tap px-2.5 py-1.5 rounded-lg bg-white border border-[#F5DEC8] text-[10px] font-extrabold text-rose-600">전체 초기화</button></div>` : ''}
+              ${assignedSets.length > 0 ? `<div class="text-center"><button type="button" onclick="confirmResetAllWordProgress()" class="ws-all">전체 초기화</button></div>` : ''}
             </div>
           ` : `
             <div class="px-5 md:px-7 pt-4 dash-col space-y-4">
@@ -14437,7 +14416,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.8';
+    const APP_BUILD = '2027-01-02.9';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
