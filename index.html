@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-01.19" />
+  <meta name="app-build" content="2027-01-02.1" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -9668,52 +9668,85 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     // ======================= 문법 =======================
     // pick: [문장, 정답, 오답, 오답, 이유] · drill: [우리말, 문장, 섞는 조각] · write: [우리말, 쓸 낱말, 정답, 다른 정답...]
     var GRAMMAR_BASE = [{
+      // YBM 영어 2(박준언) 1과: 교과서 본문·Language Use·Think & Write·Review Lounge, 지도서 문법 설명, 출판사 문법 활동지의 문장을 바탕으로 만듦
       id: 'gram-2-1', title: '2학년 1과 문법', grade: '2학년', points: [
-        { name: '최상급', form: 'the + 형용사-est / the most + 형용사', tip: '셋 이상 중에서 ‘가장 ~한’이라고 말할 때 써요.',
+        { k: '21a', name: '최상급', form: 'the + 형용사/부사-est · the most + 긴 형용사', tip: '셋 이상 중에서 ‘가장 ~한(하게)’이라고 말할 때 써요.',
           pick: [
-            ['Mina is ___ student in our class.', 'the tallest', 'taller', 'the most tall', 'tall처럼 짧은 말은 뒤에 -est를 붙이고, 앞에 the를 써요.'],
-            ['This is ___ movie of the year.', 'the most interesting', 'the interestingest', 'more interesting', 'interesting처럼 긴 말은 -est를 붙이지 않고 앞에 the most를 써요.'],
-            ['Today is ___ day of the week.', 'the hottest', 'the hotest', 'hotter', 'hot은 마지막 글자 t를 한 번 더 쓰고 -est를 붙여요.'],
-            ['He is ___ singer in Korea.', 'the best', 'the goodest', 'better', 'good의 최상급은 모양이 완전히 바뀌어 best가 돼요.'],
-            ['It was ___ day of my life.', 'the happiest', 'the happyest', 'happier', 'happy처럼 y로 끝나면 y를 i로 바꾸고 -est를 붙여요.'],
-            ['This is the longest river ___ the world.', 'in', 'than', 'as', '‘~에서 가장’이라고 할 때 장소 앞에는 in을 써요. than은 둘을 비교할 때 써요.']
+            ["They are ___ animals in the woods.", "the happiest", "the happyest", "happiest", "happy처럼 ‘자음+y’로 끝나면 y를 i로 바꾸고 -est를 붙여요. 앞에는 the를 써요."],
+            ["Owl believes he is ___ animal in the woods.", "the smartest", "the most smart", "smarter than", "smart처럼 짧은 말은 뒤에 -est를 붙이고, 앞에 the를 써요."],
+            ["Pooh loves all kinds of food, but he likes honey ___.", "the best", "the goodest", "better than", "‘~을 가장 좋아하다’는 like ~ the best예요. good과 well의 최상급은 best로 모양이 완전히 바뀌어요."],
+            ["August is ___ month of the year.", "the hottest", "the hotest", "hotter", "hot은 마지막 글자 t를 한 번 더 쓰고 -est를 붙여요."],
+            ["Dragon is ___ character in this game.", "the most powerful", "the powerfulest", "more powerful", "powerful처럼 긴 말은 -est를 붙이지 않고 앞에 the most를 써요."],
+            ["I like Harry Potter. He's ___ boy!", "the bravest", "bravest", "braver", "최상급 뒤에 명사(boy)가 오면 앞에 the를 꼭 써요. brave처럼 e로 끝나는 말에는 -st만 붙여요."],
+            ["Flash is always slow and calm. He is ___ character in the movie.", "the most relaxed", "the relaxedest", "more relaxed", "relaxed는 -est를 붙이지 않고 앞에 the most를 써요."],
+            ["Tom runs ___ in our school.", "the fastest", "the most fast", "the faster", "‘가장 빨리’처럼 동사를 꾸미는 말도 최상급으로 써요. fast는 뒤에 -est를 붙여요."],
+            ["Bag A is $12, B is $30, C is $55, and D is $70. D is ___ bag of all.", "the most expensive", "the cheapest", "the expensivest", "D가 가장 비싼 가방이에요. expensive는 긴 말이라 앞에 the most를 써요."],
+            ["Bag A is 200g, B is 1.2kg, C is 1kg, and D is 450g. ___ is the heaviest bag of all.", "B", "C", "A", "the heaviest는 ‘가장 무거운’이에요. 1.2kg인 B가 가장 무거워요."],
+            ["___", "This is the easiest problem on the test.", "This is the most easiest problem on the test.", "This is easiest problem on the test.", "-est를 붙인 말 앞에는 most를 또 쓰지 않고, 명사 앞 최상급에는 the를 써요."],
+            ["___", "He is the best singer in the band.", "He is the most good singer in the band.", "He is the better singer than the band.", "good의 최상급은 most good이 아니라 best예요."]
           ],
           drill: [
-            ['이것은 공원에서 가장 오래된 나무이다.', 'This is the oldest tree in the park.', 'older'],
-            ['이것은 공원에서 가장 큰 나무이다.', 'This is the biggest tree in the park.', 'bigger'],
-            ['이것은 공원에서 가장 아름다운 나무이다.', 'This is the most beautiful tree in the park.', 'more'],
-            ['수지는 우리 반에서 가장 빠른 학생이다.', 'Suji is the fastest student in our class.', 'faster'],
-            ['수지는 우리 반에서 가장 친절한 학생이다.', 'Suji is the kindest student in our class.', 'kinder'],
-            ['수지는 우리 반에서 가장 유명한 학생이다.', 'Suji is the most famous student in our class.', 'more']
+            ["그들은 숲에서 가장 행복한 동물들이다.", "They are the happiest animals in the woods.", "happier, most"],
+            ["Owl은 자신이 숲에서 가장 똑똑한 동물이라고 믿는다.", "Owl believes he is the smartest animal in the woods.", "smarter, than"],
+            ["Pooh는 꿀을 가장 좋아한다.", "Pooh likes honey the best.", "better, than"],
+            ["8월은 1년 중 가장 더운 달이다.", "August is the hottest month of the year.", "hotter, than"],
+            ["Tom은 우리 학교에서 가장 빨리 달린다.", "Tom runs the fastest in our school.", "faster, most"],
+            ["Giant는 모두 중에서 가장 큰 캐릭터이다.", "Giant is the biggest character of all.", "bigger, most"],
+            ["Eagle은 이 게임에서 가장 빠른 캐릭터이다.", "Eagle is the fastest character in this game.", "faster, than"],
+            ["나는 세계에서 가장 유명한 개이다.", "I'm the most famous dog in the world.", "more, than"],
+            ["SpongeBob은 그 만화에서 가장 쾌활한 캐릭터이다.", "SpongeBob is the most cheerful character in the cartoon.", "more, than"],
+            ["A는 모두 중에서 가장 싼 가방이다.", "A is the cheapest bag of all.", "cheaper, most"],
+            ["한국에서 가장 인기 있는 가수는 누구니?", "Who is the most popular singer in Korea?", "more, than"],
+            ["그것은 이번 시즌의 가장 신나는 경기였다.", "That was the most exciting match of the season.", "more, than"]
           ],
           write: [
-            ['수학은 나에게 가장 어려운 과목이다.', 'math, difficult, subject, for', 'Math is the most difficult subject for me.', 'For me, math is the most difficult subject.'],
-            ['이것은 우리 집에서 가장 작은 방이다.', 'this, small, room, our house', 'This is the smallest room in our house.', 'This is the smallest room of our house.'],
-            ['그는 우리 팀에서 가장 강한 선수이다.', 'strong, player, our team', 'He is the strongest player on our team.', 'He is the strongest player in our team.', 'He is the strongest player of our team.'],
-            ['오늘은 내 인생에서 가장 행복한 날이다.', 'today, happy, day, my life', 'Today is the happiest day of my life.', 'Today is the happiest day in my life.']
+            ["King은 모두 중에서 가장 똑똑한 캐릭터이다.", "King, smart, character, of all", "King is the smartest character of all."],
+            ["Dragon은 이 게임에서 가장 강한 캐릭터이다.", "Dragon, powerful, character, this game", "Dragon is the most powerful character in this game.", "Dragon is the most powerful character of this game."],
+            ["D는 모두 중에서 가장 비싼 가방이다.", "D, expensive, bag, of all", "D is the most expensive bag of all."],
+            ["겨울은 1년 중 가장 추운 계절이다.", "winter, cold, season, the year", "Winter is the coldest season of the year.", "Winter is the coldest season in the year."],
+            ["서울은 한국에서 가장 분주한 도시이다.", "Seoul, busy, city, Korea", "Seoul is the busiest city in Korea.", "Seoul is the busiest city of Korea."],
+            ["건강은 모든 것 중에서 가장 중요한 것이다.", "health, important, thing, of all", "Health is the most important thing of all."],
+            ["그녀는 십 대들 사이에서 가장 인기 있는 가수이다.", "popular, singer, among teenagers", "She is the most popular singer among teenagers."],
+            ["그는 우리 학교에서 가장 친절한 선생님이다.", "kind, teacher, our school", "He is the kindest teacher in our school.", "He is the kindest teacher at our school.", "He is the kindest teacher of our school."]
           ] },
-        { name: 'to부정사 (~할)', form: '명사 + to + 동사원형', tip: 'to부정사가 뒤에서 앞의 명사를 꾸며 ‘~할, ~하는’이라는 뜻이 돼요.',
+        { k: '21b', name: 'to부정사 (~할)', form: '명사 + to + 동사원형', tip: '「to + 동사원형」이 뒤에서 앞의 말을 꾸며 ‘~할, ~하는’이라는 뜻이 돼요.',
           pick: [
-            ['I have a lot of homework ___.', 'to do', 'do', 'did', 'homework를 꾸미려면 뒤에 to + 동사원형이 와야 해요.'],
-            ['Do you have anything ___?', 'to eat', 'eat', 'ate', 'anything, something 같은 말도 to부정사가 뒤에서 꾸며요.'],
-            ['It is time ___ to bed.', 'to go', 'go', 'went', '‘~할 시간’은 time + to + 동사원형으로 써요.'],
-            ['He has many books ___.', 'to read', 'to reads', 'reads', 'to 뒤에는 주어가 he여도 항상 동사원형이 와요.'],
-            ['I want something ___.', 'cold to drink', 'to drink cold', 'drink cold', 'something + 형용사 + to부정사 순서로 써요.'],
-            ['She needs a friend ___.', 'to talk with', 'to talk', 'talk with', '‘친구와 함께(with) 말하는’ 것이므로 with까지 써야 해요.']
+            ["He is always thinking of creative ways ___ honey.", "to get", "get", "to gets", "ways(방법들)를 꾸미려면 뒤에 to + 동사원형이 와야 해요."],
+            ["Luckily, there was a rope ___.", "to help", "help", "to helped", "a rope를 꾸며 ‘도움이 될 밧줄’이 돼요. to 뒤에는 항상 동사원형을 써요."],
+            ["He has many friends to play ___.", "with", "to", "about", "‘친구들과 함께(with) 노는’ 것이므로 with까지 써야 해요."],
+            ["He also has real friends ___ him.", "to help", "help", "to helps", "real friends를 꾸미려면 to + 동사원형이 필요해요. 주어가 he여도 to 뒤는 동사원형이에요."],
+            ["I didn't have a chance ___ to Jina.", "to talk", "talk", "talked", "‘이야기할 기회’는 a chance + to + 동사원형으로 써요."],
+            ["It's time ___ the work.", "to finish", "finish", "finished", "‘~할 시간’은 time + to + 동사원형으로 써요."],
+            ["Kongji is very busy. She has a lot of work ___.", "to do", "does", "to does", "work를 꾸며 ‘해야 할 일’이 돼요."],
+            ["There is no chair to sit ___.", "on", "with", "about", "‘의자 위에(on) 앉는’ 것이므로 on까지 써야 해요."],
+            ["Don't be afraid. There's nothing to worry ___.", "about", "on", "in", "‘~에 대해 걱정하다’는 worry about이므로 about까지 써야 해요."],
+            ["The children are hungry. They need something ___.", "to eat", "to wear", "to read", "배가 고프니까 ‘먹을 것(something to eat)’이 필요해요."],
+            ["___", "She has no shoes to wear.", "She has no shoes to wears.", "She has no to wear shoes.", "to 뒤에는 동사원형을 쓰고, to부정사는 꾸미는 말의 뒤에 와요."],
+            ["___", "She doesn't have a pen to write with.", "She doesn't have a pen to write for.", "She doesn't have a pen to writing with.", "‘펜을 가지고(with) 쓰는’ 것이므로 with를 쓰고, to 뒤에는 동사원형이 와요."]
           ],
           drill: [
-            ['나는 읽을 책이 필요하다.', 'I need a book to read.', 'reading'],
-            ['나는 마실 것이 필요하다.', 'I need something to drink.', 'drinking'],
-            ['나는 쉴 시간이 필요하다.', 'I need time to rest.', 'resting'],
-            ['그는 해야 할 일이 많다.', 'He has a lot of work to do.', 'does'],
-            ['그는 돌봐야 할 개가 있다.', 'He has a dog to take care of.', 'takes'],
-            ['그는 방문할 친구가 있다.', 'He has a friend to visit.', 'visits']
+            ["그는 항상 꿀을 얻을 창의적인 방법들을 생각하고 있다.", "He is always thinking of creative ways to get honey.", "gets, got"],
+            ["다행히도 도움이 될 밧줄이 하나 있었다.", "Luckily, there was a rope to help.", "helps, helped"],
+            ["그녀는 읽을 새 책을 발견했다.", "She found a new book to read.", "reads, reading"],
+            ["나는 Jina에게 이야기할 기회가 없었다.", "I didn't have a chance to talk to Jina.", "talks, talked"],
+            ["나는 나를 도와줄 누군가가 필요하다.", "I need someone to help me.", "helps, helping"],
+            ["그는 함께 놀 친구들이 많다.", "He has many friends to play with.", "plays, about"],
+            ["그것은 그녀에게 구멍을 막을 진흙을 좀 준다.", "It gives her some mud to fill the hole.", "fills, filling"],
+            ["일출을 볼 좋은 장소가 있다.", "There is a good place to see the sunrise.", "sees, seeing"],
+            ["그녀는 나를 도와줄 시간이 없다.", "She doesn't have time to help me.", "helps, helping"],
+            ["방콕은 살기에 흥미로운 도시이다.", "Bangkok is an interesting city to live in.", "lives, with"],
+            ["우리는 나눠 먹을 간식을 좀 만들었다.", "We made some snacks to share.", "shares, sharing"],
+            ["그는 그의 자전거를 세워 둘 장소를 찾았다.", "He found a place to park his bike.", "parks, parking"]
           ],
           write: [
-            ['우리는 먹을 음식이 필요하다.', 'need, food, eat', 'We need food to eat.', 'We need some food to eat.'],
-            ['나는 너에게 말할 것이 있다.', 'have, something, tell', 'I have something to tell you.', 'I have something to tell to you.'],
-            ['집에 갈 시간이다.', 'it, time, go home', 'It is time to go home.'],
-            ['그녀는 입을 재킷을 샀다.', 'buy, a jacket, wear', 'She bought a jacket to wear.']
+            ["나는 마실 물을 원한다.", "want, some water, drink", "I want some water to drink.", "I want water to drink."],
+            ["콩쥐는 해야 할 일이 많다.", "Kongji, have, a lot of work, do", "Kongji has a lot of work to do."],
+            ["그는 그를 도와줄 진정한 친구들이 있다.", "have, real friends, help", "He has real friends to help him."],
+            ["아침을 먹을 시간이다.", "it, time, have breakfast", "It's time to have breakfast."],
+            ["그는 끝내야 할 보고서가 있다.", "have, a report, finish", "He has a report to finish."],
+            ["그들은 살 집이 있다.", "have, a house, live in", "They have a house to live in."],
+            ["나는 너에게 보여 줄 사진이 있다.", "have, a picture, show", "I have a picture to show you.", "I have a picture to show to you."],
+            ["민호는 안에서 잘 텐트를 가져올 것이다.", "Minho, will, bring, a tent, sleep in", "Minho will bring a tent to sleep in."]
           ] }
       ]
     }];
@@ -9830,7 +9863,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       const set = GRAMMAR_SETS.find(x => x.id === setId);
       if (!set || !set.points[pt] || !GM_STAGES[st]) return;
       const n = set.points[pt][GM_STAGES[st].data].length;
-      state.session = { mode: 'grammar', setId, set, pt, st, queue: Array.from({ length: n }, (_, i) => i), at: 0, total: n, wrong: [], startedAt: Date.now(), done: false };
+      state.session = { mode: 'grammar', setId, set, pt, st, queue: shuffleArray(Array.from({ length: n }, (_, i) => i)), at: 0, total: n, wrong: [], startedAt: Date.now(), done: false };
       gmFresh();
       state.screen = 'grammar';
       render();
@@ -9969,7 +10002,8 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       }
       let body = '';
       if (s.st === 0) {
-        body = `<p class="gm-ask">빈칸에 알맞은 말을 고르세요</p><p class="gm-en">${escapeHtml(q[0]).replace('___', `<span class="gm-gap">${s.res ? escapeHtml(q[1]) : '&nbsp;'}</span>`)}</p>
+        const whole = q[0].trim() === '___'; // 빈칸뿐이면 문장 전체를 견주어 고르는 문제
+        body = `<p class="gm-ask">${whole ? '어법에 맞는 문장을 고르세요' : '빈칸에 알맞은 말을 고르세요'}</p><p class="gm-en"${whole ? ' hidden' : ''}>${escapeHtml(q[0]).replace('___', `<span class="gm-gap">${s.res ? escapeHtml(q[1]) : '&nbsp;'}</span>`)}</p>
           <div class="gm-opts">${s.order.filter(k => q[k + 1]).map(k => `<button type="button" onclick="gmPick(${k})" class="btn-tap ${s.res ? (k === 0 ? 'ok' : k === s.pick ? 'no' : '') : ''}">${escapeHtml(q[k + 1])}</button>`).join('')}</div>`;
       } else if (s.st === 1) {
         const t = gmTiles(q);
@@ -10104,7 +10138,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
     }
     function geSeeHtml(x) {
       const li = { pick: q => `${escapeHtml(q[0])} <span>정답 ${escapeHtml(q[1])} · 오답 ${escapeHtml(q[2])}, ${escapeHtml(q[3])}</span>`, drill: q => `${escapeHtml(q[1])} <span>${escapeHtml(q[0])}</span>`, write: q => `${q.slice(2).map(escapeHtml).join(' / ')} <span>${escapeHtml(q[0])}</span>` };
-      return `<div class="ge-see">${x.points.map(p => `<h5>${escapeHtml(p.name)}</h5><p>${escapeHtml([p.form, p.tip].filter(Boolean).join(' · '))}</p>${GM_STAGES.map(s => `<h6>${s.label} ${p[s.data].length}${s.unit}</h6><ol>${p[s.data].map(q => `<li>${li[s.data](q)}</li>`).join('')}</ol>`).join('')}`).join('')}</div>`;
+      return `<div class="ge-see">${x.points.map(p => `<h5>${escapeHtml(p.name)}</h5><p>${escapeHtml([p.form, p.tip].filter(Boolean).join(' · '))}</p>${GM_STAGES.map(s => `<h6>${s.label} ${p[s.data].length}${s.unit}</h6><ol>${p[s.data].map(q => `<li>${li[s.data](q).replace(/^___/, '(문장 고르기)')}</li>`).join('')}</ol>`).join('')}`).join('')}</div>`;
     }
     function renderGrammarManageView() {
       const d = geDraft(), gone = GRAMMAR_BASE.filter(x => _gramOwn[x.id] === 'deleted');
@@ -12639,7 +12673,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-01.19';
+    const APP_BUILD = '2027-01-02.1';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
