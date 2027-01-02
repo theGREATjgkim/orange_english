@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.16" />
+  <meta name="app-build" content="2027-01-02.18" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -2588,10 +2588,10 @@ window.FB = (function () {
       if (!remote || typeof remote !== 'object') {
         const hasLocal = Object.keys(pickProgressEntries(state.progress, prefix)).length +
           Object.keys(pickProgressEntries(state.sentenceProgress, prefix)).length > 0;
-        if (hasLocal) pushMyProgress(); // 기존 기기 기록을 서버로 최초 이전
+        if (hasLocal) pushMyProgress({ keepalive: true }); // 기존 기기 기록을 서버로 최초 이전
         return;
       }
-      let needsPush = false;
+      let needsPush = false, waiting = false;
       _applyingRemoteProgress = true;
       try {
         needsPush = mergeRemoteProgressIntoLocal(remote);
@@ -2602,10 +2602,10 @@ window.FB = (function () {
       try {
         if (localStorage.getItem(progressPendingKey(u))) {
           if (remote.rev && remote.rev === localStorage.getItem(progressRevKey(u)) && !needsPush) localStorage.removeItem(progressPendingKey(u));
-          else needsPush = true;
+          else needsPush = waiting = true;
         }
       } catch (e) {}
-      if (needsPush) pushMyProgress();
+      if (needsPush) pushMyProgress({ keepalive: waiting }); // 지난번에 못 보낸 기록은 기다리지 않고 바로 보냄
     }
 
     // 화면을 다시 그리지 않고 서버의 진행 현황만 가볍게 가져와 기기 간 차이를 맞춘다
@@ -9362,7 +9362,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
               </div></div>
             <div class="md:col-span-5 mb-5 md:mb-0 space-y-2.5">
               <div class="home-say"><div class="say-in">
-                <svg viewBox="0 0 104 112" aria-hidden="true"><defs><radialGradient id="sayG" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#FFB866"/><stop offset="1" stop-color="#FF8A2E"/></radialGradient></defs><ellipse cx="52" cy="107" rx="28" ry="4" fill="#F3DCC6"/><path d="M52 26Q51 18 55 12" fill="none" stroke="#6B8F3A" stroke-width="4" stroke-linecap="round"/><path d="M55 20C58 5 75 0 91 5 86 20 71 28 55 20Z" fill="#86B84B"/><path d="M58 19Q72 14 86 8" fill="none" stroke="#CFE6AE" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="65" r="40" fill="url(#sayG)"/><path d="M25 50Q30 38 41 34" fill="none" stroke="#FFDDB0" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="62" r="4.6" fill="#3A1C08"/><circle cx="66" cy="62" r="4.6" fill="#3A1C08"/><circle cx="39.6" cy="60.4" r="1.5" fill="#fff"/><circle cx="67.6" cy="60.4" r="1.5" fill="#fff"/><path d="M42 74Q52 85 62 74" fill="none" stroke="#3A1C08" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="73" rx="6" ry="4.4" fill="#FF6F3C" opacity=".65"/><ellipse cx="76" cy="73" rx="6" ry="4.4" fill="#FF6F3C" opacity=".65"/></svg>
+                <svg viewBox="0 0 104 112" aria-hidden="true"><defs><radialGradient id="sayG" cx=".35" cy=".26" r=".9"><stop offset="0" stop-color="#FFC078"/><stop offset="1" stop-color="#FF8A2E"/></radialGradient></defs><ellipse cx="52" cy="107" rx="24" ry="4" fill="#F3DCC6"/><path d="M19 72Q9 76 9 86M84 62Q95 56 95 43" fill="none" stroke="#F57F22" stroke-width="6.5" stroke-linecap="round"/><circle cx="95" cy="41" r="5" fill="#FF9A45"/><ellipse cx="41" cy="102" rx="8" ry="4.6" fill="#E8701A"/><ellipse cx="63" cy="102" rx="8" ry="4.6" fill="#E8701A"/><path d="M52 27Q51 19 54 13" fill="none" stroke="#6B8F3A" stroke-width="4" stroke-linecap="round"/><path d="M54 20C57 5 74 0 90 5 85 20 70 28 54 20Z" fill="#86B84B"/><path d="M58 19Q72 14 85 8" fill="none" stroke="#CFE6AE" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="63" r="37" fill="url(#sayG)"/><path d="M24 50Q29 38 39 34" fill="none" stroke="#FFE3BF" stroke-width="4.6" stroke-linecap="round"/><ellipse cx="38" cy="60" rx="9" ry="10.5" fill="#3A1C08"/><circle cx="41" cy="55.5" r="3.8" fill="#fff"/><circle cx="35" cy="64.5" r="1.9" fill="#fff"/><ellipse cx="66" cy="60" rx="9" ry="10.5" fill="#3A1C08"/><circle cx="69" cy="55.5" r="3.8" fill="#fff"/><circle cx="63" cy="64.5" r="1.9" fill="#fff"/><ellipse cx="26" cy="75" rx="6" ry="4.4" fill="#FF6F4A" opacity=".6"/><ellipse cx="78" cy="75" rx="6" ry="4.4" fill="#FF6F4A" opacity=".6"/><path d="M44 74H60Q59 85 52 85T44 74Z" fill="#8A2B12" stroke="#3A1C08" stroke-width="2.2" stroke-linejoin="round"/><path d="M47.5 82Q52 78 56.5 82 55 85 52 85T47.5 82Z" fill="#FF8E80"/></svg>
                 <p>학년과 반, 이름을 선택하고 <b>오늘의 영어 학습을 시작해 보세요.</b></p>
               </div></div>
 
@@ -11641,7 +11641,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
         wrongWords: s.wrong.length ? s.wrong.map(i => gmRight(s.st, list[i])).join(' / ') : '없음', passed: true, synced: false
       });
       saveData(STORAGE_KEYS.RESULTS, state.results);
-      flushPendingResults();
+      fbScheduleFlush(true); // 세트를 다 끝내려면 오래 걸리므로 단계마다 바로 저장
     }
     function renderGrammarPlay() {
       if (state.session && state.session.learn) return renderGmLearn();
@@ -11924,6 +11924,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
       touchProgress(p);
       state.progress[key] = p;
       saveData(STORAGE_KEYS.PROGRESS, state.progress);
+      fbScheduleFlush(true);
     }
     let glX = null;
     function glTouch(e) { const t = e.touches[0]; glX = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }
@@ -14593,7 +14594,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.16';
+    const APP_BUILD = '2027-01-02.18';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
