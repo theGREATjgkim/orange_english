@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link id="dynamic-manifest" rel="manifest" href="manifest.webmanifest" />
   <title>orange ENGLISH</title>
-  <meta name="app-build" content="2027-01-02.13" />
+  <meta name="app-build" content="2027-01-02.14" />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" />
@@ -560,6 +560,7 @@
     .th-main, .th-sub { min-height: 45px; padding: 4px 6px; border-radius: 13px; font-size: min(0.9375rem, 18px); font-weight: 800; }
     .th-main { background: #2A221E; color: #FFFFFF; }
     .th-sub { background: #FFF6EE; color: #B54708; }
+    .th-main.is-unit { background: #FF8A3D; color: #2A221E; }
     .th-links { margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .th-links button { min-height: 44px; padding: 5px 4px; border-radius: 12px; background: #FFF6EE; font-size: min(0.875rem, 17px); font-weight: 800; }
     .th-links .is-key { background: #FFE8D4; color: #8A3606; }
@@ -4384,6 +4385,7 @@ window.FB = (function () {
     // ---------- 선생님 화면의 첫 화면(대시보드): 위는 수업, 아래는 설정 ----------
     var _homeLast = {};   // 학급별 지난 시험·대결 (첫 화면으로 돌아올 때 새로 확인)
     const HOME_ICONS = {
+      unit: '<path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v4H9zM8 13l3 3 5-6"/>',
       prog: '<path d="M5 21V4h12l-2.5 4L17 12H5"/>',
       status: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
       slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 8 4 2-4 2zM12 16v4M8 20h8"/>',
@@ -4514,8 +4516,8 @@ window.FB = (function () {
       const now = kind === 'word' || Array.isArray(raw) ? defaultSetsFor(kind, grade).map(x => x.id) : sentenceEffectiveIds(grade, cls);
       return [...now];
     }
-    function progInfo() {
-      const { grade, cls } = homeClass(), key = getClassKey(grade, cls), books = new Map();
+    function progInfo(at) {
+      const { grade, cls } = at || homeClass(), key = getClassKey(grade, cls), books = new Map();
       ['word', 'sentence', 'grammar'].forEach(kind => {
         const ids = progIds(kind, grade, cls);
         teacherSets(kind).forEach(set => {
@@ -4597,7 +4599,7 @@ window.FB = (function () {
             <article class="th-c th-prog">${homeProgHtml()}</article>
             <article class="th-c is-big" id="th-status">${homeStatusHtml()}</article>
             <article class="th-c">${homeHeadHtml('slides', '슬라이드', '화면에 띄워 함께 봐요')}<p class="th-info">배정된 세트<br><b>단어 ${getAssignedSetsForStudent(who).length} · 문장 ${getSentenceSetsForStudent(who).length}</b></p><div class="th-act">${homeBtn('단어 슬라이드', 'slideW', 'th-main')}${homeBtn('문장 슬라이드', 'slideS', 'th-sub')}</div></article>
-            <article class="th-c">${homeHeadHtml('exam', '단어시험', '시작부터 채점까지')}<p class="th-info" id="th-last-exam">${homeLastHtml('exam')}</p>${family ? '' : `<div class="th-act">${homeBtn('시험 준비', 'exam', 'th-main')}${homeBtn('지난 결과', 'examR', 'th-sub')}</div>`}</article>
+            <article class="th-c">${homeHeadHtml('exam', '시험', '시작부터 채점까지')}<p class="th-info" id="th-last-exam">${homeLastHtml('exam')}</p>${family ? '' : `<div class="th-act">${homeBtn('단어시험', 'exam', 'th-main')}${homeBtn('단원평가', 'unit', 'th-main is-unit')}</div>`}</article>
             <article class="th-c">${homeHeadHtml('battle', '퀴즈 대결', '반 전체가 함께 겨뤄요')}<p class="th-info" id="th-last-battle">${homeLastHtml('battle')}</p><div class="th-act">${homeBtn('대결 준비', 'battle', 'th-main')}${homeBtn('지난 결과', 'battleR', 'th-sub')}</div></article>
           </div></section>
         <section class="th-z th-set"><div class="th-zh"><h2>설정</h2><span>세트와 학생, 기록을 관리해요</span></div>
@@ -4643,6 +4645,7 @@ window.FB = (function () {
         return open('slides');
       }
       if (menu === 'exam' || menu === 'examR') { __exam.open(grade, cls, menu === 'examR'); return open('exam'); }
+      if (menu === 'unit') { __exam.open(grade, cls, false, true); return open('unit'); }
       if (menu === 'battle' || menu === 'battleR') {
         const b = state.battle || (state.battle = { grade: '', cls: '', set: '', n: 20, sec: 5, kind: 'word' });
         if (b.grade !== grade || String(b.cls) !== cls) Object.assign(b, { grade, cls, set: '' });
@@ -4668,11 +4671,11 @@ window.FB = (function () {
     }
 
     // 콘솔 메뉴: 첫 화면 / 수업 / 설정
-    const LESSON_TABS = ['status', 'slides', 'exam', 'battle'];
+    const LESSON_TABS = ['status', 'slides', 'exam', 'unit', 'battle'];
     function renderTeacherNav(tabs) {
       const lesson = LESSON_TABS.includes(state.teacherTab);
       const info = {
-        status: ['실시간 현황', '지금 공부하는 모습을 지켜봐요'], slides: ['슬라이드', '화면에 띄워 함께 봐요'], exam: ['단어시험', '시작부터 채점까지'], battle: ['퀴즈 대결', '반 전체가 함께 겨뤄요'],
+        status: ['실시간 현황', '지금 공부하는 모습을 지켜봐요'], slides: ['슬라이드', '화면에 띄워 함께 봐요'], exam: ['단어시험', '시작부터 채점까지'], unit: ['단원평가', '단어·문장·문법을 섞어서 내요'], battle: ['퀴즈 대결', '반 전체가 함께 겨뤄요'],
         words: ['단어 관리', '단어 세트를 만들고 반에 할당해요'], sentences: ['문장 관리', '본문과 대화문 세트를 관리해요'], grammar: ['문법 관리', '문법 세트를 만들고 반에 할당해요'], students: ['학생 관리', '비밀번호와 명단을 관리해요'], results: ['결과 리포트', '학생이 남긴 학습 기록이에요'], admin: ['배정·계정', '선생님의 담당 학급과 계정을 관리해요']
       };
       const ids = (lesson ? LESSON_TABS : ['words', 'sentences', 'grammar', 'students', 'results', 'admin']).filter(id => tabs.some(t => t.id === id));
@@ -9296,7 +9299,7 @@ ${memoDef && cur.definition ? `<p class="font-en text-sm md:text-base font-semib
             <div class="mb-6 mt-6 text-lg sm:text-xl font-bold text-[#78675E] max-w-full">${promoRotator('', 'center', 'one')}</div>
             <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-7 text-[#2A221E]" style="word-break:keep-all"><span class="text-[#FF7014]">${escapeHtml(u.name)} 학생,</span><br>${cheerMessage()}</h1>
             <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-4">
-            ${homeTile('pencil-line', '단어시험', 'g-dark', '__exam.student()')}
+            ${homeTile('pencil-line', '시험', 'g-dark', '__exam.student()')}
             ${homeTile('swords', '퀴즈 대결', 'g-light', '__battle.mine()')}
             ${homeStudyButtons()}
             </div>
@@ -12905,6 +12908,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
         { id: 'status', label: '실시간 현황', icon: 'activity' },
         { id: 'slides', label: '슬라이드', icon: 'gallery-horizontal' },
         { id: 'exam', label: '단어시험', icon: 'pencil-line' },
+        { id: 'unit', label: '단원평가', icon: 'clipboard-check' },
         { id: 'battle', label: '퀴즈 대결', icon: 'swords' },
         { id: 'words', label: '단어 관리', icon: 'book-open' },
         { id: 'sentences', label: '문장 관리', icon: 'align-left' },
@@ -12948,7 +12952,7 @@ ${readonly ? '' : `<button type="button" onclick="openSentenceReviewModal('${esc
           ${state.teacherTab === 'home' ? renderTeacherHome() : renderTeacherNav(tabs)}
 
           <div class="td space-y-4">
-            ${state.teacherTab === 'exam' ? '<div id="exam-tab"></div>' : ''}
+            ${state.teacherTab === 'exam' || state.teacherTab === 'unit' ? '<div id="exam-tab"></div>' : ''}
 ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
             ${state.teacherTab === 'words' ? renderTeacherWordsTab() : ''}
             ${state.teacherTab === 'slides' ? renderTeacherSlidesTab() : ''}
@@ -14589,7 +14593,7 @@ ${state.teacherTab === 'students' ? renderTeacherStudentsTab() : ''}
     })();
 
     // ===== 새로고침 / 앱 업데이트 확인 / 당겨서 새로고침 =====
-    const APP_BUILD = '2027-01-02.13';
+    const APP_BUILD = '2027-01-02.14';
     var _appRefreshing = false; var _appRefreshStartedAt = 0;   // 첫 화면 그리기 전에도 참조되므로 var 사용(호이스팅)
     var _lastUpdateCheckAt = 0;
     const RELOAD_SAFE_SCREENS = ['login', 'welcome', 'dashboard', 'complete'];
@@ -14804,7 +14808,7 @@ const askBox = window.askBox = (msg, cancel) => new Promise(done => {
   d.onclose = () => { d.remove(); done(!!d.returnValue); };
   document.body.append(d); d.showModal();
 });
-let F, box, panel, root, unsub, timer, run = 0;
+let F, box, panel, root, unsub, timer, run = 0, head = '시험';
 const sidNow = () => String(F?.authS.currentUser?.email || '').split('@')[0].split('-v')[0];
 const isT = () => !!F?.authT.currentUser;
 
@@ -14812,7 +14816,7 @@ function close() { run++; clearInterval(timer); unsub && unsub(); unsub = null; 
 function show(html) {
   if (root === panel) { panel.innerHTML = html; return; }
   box.style.display = 'flex'; document.body.style.overflow = 'hidden';
-  box.innerHTML = `<div class="ex-m"><header><div><b>단어시험</b><small>orange ENGLISH</small></div><button id="x" type="button" aria-label="닫기">✕</button></header><main>${html}</main></div>`;
+  box.innerHTML = `<div class="ex-m"><header><div><b>${head}</b><small>orange ENGLISH</small></div><button id="x" type="button" aria-label="닫기">✕</button></header><main>${html}</main></div>`;
   $('#x').onclick = close;
 }
 // 거부된 저장·읽기 → 비밀번호가 재설정된 계정인지 바로 확인
@@ -14846,6 +14850,189 @@ function make(words, counts) {
   return mix(out);
 }
 
+// ---------- 단원평가: 고른 과의 단어·문장·문법을 섞어 냄. 시험 진행·제출·채점은 단어시험과 같은 문서를 씀 ----------
+// 문제마다 어느 과의 무엇인지(g: grp 번호)를 붙여 두고, 채점할 때 영역별로 맞은 수를 셈
+let U = false;   // 지금 탭이 단원평가인지
+const ALL = { ...TYPES, sb: '문장 빈칸', so: '문장 배열', gp: '문법 선택', go: '문법 배열', gw: '문법 영작' };
+const AREA = { w: ['단어', '는'], s: ['문장', '은'], g: ['문법', '은'] };
+const UN_T = { w: { ek: '영→한 고르기', ke: '한→영 고르기', sp: '철자 쓰기', bl: '예문 빈칸', dc: '영영 보고 고르기', ds: '영영 보고 쓰기' }, s: { sb: '빈칸', so: '배열' }, g: { gp: '선택', go: '배열', gw: '영작' } };
+const UN_KEYS = Object.keys(ALL), UN_MIN = 10, UN_MAX = 50;
+const UN_SET = { '골고루': [4, 3, 3, 2, 2, 2, 3, 3, 4, 2, 2], '단어 중심': [6, 5, 4, 3, 2, 2, 2, 2, 2, 1, 1], '문장 중심': [3, 2, 2, 1, 1, 1, 7, 7, 3, 2, 1], '문법 중심': [2, 2, 2, 0, 1, 1, 3, 3, 8, 4, 4] };
+const UN_SKIP = new Set('the and are was were you your for not but his her him she its our they them that this with have has had from will can did does who what when where how why very too'.split(' '));
+const unOf = () => { const [g, c] = K.match(/\d+/g); return { grade: g + '학년', cls: c }; };
+const unStep = (p, nos, s) => nos.map(no => ({ no, x: (p.book.lessons[no] || {})[s] })).filter(v => v.x && v.x.on);
+const unTok = (x) => String(x.sentence || '').trim().split(/\s+/).filter(Boolean);
+const unFit = (x) => { const n = unTok(x); return n.length >= 4 && n.length <= 12 && String(x.translation || '').trim() && !/:$/.test(n[0]); };
+function unPool(p, nos) {
+  const words = unStep(p, nos, '단어').flatMap(({ no, x }) => ((state.wordSets.find(s => s.id === x.id) || {}).words || []).map(w => ({ ...w, _u: no, _d: x.id })));
+  const sents = ['대화문', '본문'].flatMap(step => unStep(p, nos, step).map(({ no, x }) => { const list = (state.sentenceSets.find(s => s.id === x.id) || {}).sentences || []; return { u: no, d: x.id, n: step, full: list, list: list.filter(unFit) }; }));
+  const gram = unStep(p, nos, '문법').flatMap(({ no, x }) => { const set = GRAMMAR_SETS.find(s => s.id === x.id); return set ? set.points.map((pt, i) => ({ u: no, d: x.id, n: pt.name, k: String(gmKey(set, i)), pt })) : []; });
+  const sn = sents.reduce((n, s) => n + s.list.length, 0), gn = (st) => gram.reduce((n, g) => n + g.pt[GM_STAGES[st].data].length, 0), wn = words.length, dn = words.filter(w => w.definition).length;
+  return { words, sents, gram, max: { w: wn, s: sn, g: Infinity, ek: wn, ke: wn, sp: wn, bl: words.filter(w => w.example).length, dc: dn, ds: dn, sb: sn, so: sn, gp: gn(0), go: gn(1), gw: gn(2) } };
+}
+// 같은 단어·문장은 한 번만 내므로 영역 합계도 넘지 않게 함
+const unRoom = (c, max, t) => { const a = Object.keys(UN_T).find(k => t in UN_T[k]); return c[t] < max[t] && Object.keys(UN_T[a]).reduce((n, k) => n + (c[k] || 0), 0) < max[a]; };
+// 묶음으로 고른 문항 수를 실제로 낼 수 있는 만큼으로 맞추고, 모자란 만큼 다른 유형에 더함
+function unPlan(name, max) {
+  const c = {}; let rest = 0;
+  UN_KEYS.forEach((t, i) => { const want = UN_SET[name][i]; c[t] = 0; while (c[t] < want && unRoom(c, max, t)) c[t]++; rest += want - c[t]; });
+  for (let moved = true; rest > 0 && moved;) { moved = false; UN_KEYS.forEach(t => { if (rest > 0 && unRoom(c, max, t) && UN_SET[name][UN_KEYS.indexOf(t)]) { c[t]++; rest--; moved = true; } }); }
+  return c;
+}
+function unMake(pool, counts) {
+  const grp = [], at = {}, used = new Set(), out = { w: [], s: [], g: [] };
+  const tag = (a, u, d, n, k) => { const id = d + '|' + k; if (at[id] === undefined) { at[id] = grp.length; grp.push({ a, u, d, n, k }); } return at[id]; };
+  make(pool.words, Object.fromEntries(Object.keys(TYPES).map(t => [t, counts[t] || 0]))).forEach(x => {
+    const w = pool.words.find(v => v.word === x.w), [n, k] = x.q.t === 'dc' || x.q.t === 'ds' ? ['영영풀이', 'def'] : x.q.t === 'sp' || x.q.t === 'bl' ? ['쓰기', 'spell'] : ['뜻', 'recall'];
+    out.w.push({ ...x, g: tag('w', w._u, w._d, n, k) });
+  });
+  // 여러 과·여러 문법에서 번갈아 한 문제씩 고름. 같은 문장은 한 번만 냄
+  const deal = (lists, n, build) => {
+    const qs = mix(lists).map(([src, items]) => [src, mix(items)]); let got = 0;
+    for (let any = true; got < n && any;) { any = false; for (const [src, items] of qs) { if (got >= n) break; while (items.length) { any = true; if (build(src, items.pop())) { got++; break; } } } }
+  };
+  ['so', 'sb'].forEach(t => deal(pool.sents.map(s => [s, s.list]), counts[t] || 0, (s, x) => {
+    const tok = unTok(x), id = gmNorm(x.sentence); if (used.has(id)) return false;
+    const q = { t, p: x.translation }, last = tok.length - 1; let ok;
+    if (t === 'so') { const tl = tok.map((w, i) => i === last ? w.replace(/[.?!]+$/, '') : w).filter(Boolean); ok = tl.join(' '); q.tl = mix(tl); }
+    else {
+      const known = getProperKnownWords(s.full), can = tok.map((_, i) => i).filter(i => /^[^A-Za-z0-9]*[A-Za-z]{3,}[^A-Za-z0-9]*$/.test(tok[i]) && !isProperNounToken(tok, i, known));
+      const good = can.filter(i => { const w = tok[i].replace(/[^A-Za-z]/g, ''); return w.length > 3 && !UN_SKIP.has(w.toLowerCase()); }), i = mix(good.length ? good : can)[0];
+      if (i === undefined) return false;
+      ok = tok[i].replace(/[^A-Za-z]/g, '');
+      q.p = tok.map((w, j) => j === i ? w.replace(/[A-Za-z]+/, '_____') : w).join(' '); q.h = `${x.translation} (첫 글자: ${ok[0]})`; q.m = ok.replace(/[a-z]/gi, '_');
+    }
+    used.add(id); out.s.push({ q, ok: [ok], w: ok, g: tag('s', s.u, s.d, s.n, 'set') }); return true;
+  }));
+  [['gw', 2], ['go', 1], ['gp', 0]].forEach(([t, st]) => deal(pool.gram.map(g => [g, g.pt[GM_STAGES[st].data]]), counts[t] || 0, (g, x) => {
+    const right = gmRight(st, x), id = gmNorm(right); if (used.has(id)) return false;
+    const q = { t }; let ok = [x[1]];
+    if (st === 0) { q.p = x[0].trim() === '___' ? '어법에 맞는 문장을 고르세요.' : x[0].replace('___', '_____'); q.o = mix([...new Set(x.slice(1, 4).filter(Boolean))]); }
+    if (st === 1) { const n = gmExtra(x).length; q.p = x[0]; q.tl = mix(gmTiles(x)); if (n) q.h = `안 쓰는 낱말이 ${n}개 있어요.`; }
+    if (st === 2) { q.p = x[0]; q.h = '쓸 낱말: ' + x[1]; ok = x.slice(2).filter(Boolean); }
+    used.add(id); out.g.push({ q, ok, w: ok[0], g: tag('g', g.u, g.d, g.n, g.k) }); return true;
+  }));
+  return { grp, list: [...mix(out.w), ...mix(out.s), ...mix(out.g)] };
+}
+const unTitle = (p, nos) => { const run = nos.length > 1 && nos.every((n, i) => !i || n === nos[i - 1] + 1); return `${p.book.name} ${run ? nos[0] + '~' + nos[nos.length - 1] : nos.join('·')}과 단원평가`; };
+
+let unForm = null;   // 만들던 시험: { K, nos, c, min, name }
+function unCompose(exams) {
+  listed = setKey();
+  const p = progInfo(unOf()), has = (no) => PROG_STEPS.some(s => (p.book.lessons[no][s] || {}).on);
+  const open = p.book ? p.nos.filter(has) : [], pick = panel.querySelector('.ex-pick');
+  if (!open.length) { $('#body').innerHTML = '<div class="ex-sec"><h3>1. 시험 범위</h3><div id="clsbox"></div><p>이 반에 할당된 교과서 세트가 없어요. 첫 화면의 진도 카드에서 먼저 할당해 주세요.</p></div><div id="saved"></div><div id="pv"></div><input id="m" type="hidden" value="20">'; if (pick) $('#clsbox').append(pick); return; }
+  if (!unForm || unForm.K !== K) unForm = { K, nos: [open.includes(p.now) ? p.now : open[0]], min: 20, name: '골고루' };
+  unForm.nos = unForm.nos.filter(n => open.includes(n)); if (!unForm.nos.length) unForm.nos = [open[0]];
+  let pool = unPool(p, unForm.nos);
+  const fit = () => { pool = unPool(p, unForm.nos); if (unForm.name) unForm.c = unPlan(unForm.name, pool.max); else { const was = unForm.c; unForm.c = {}; UN_KEYS.forEach(t => { unForm.c[t] = 0; while (unForm.c[t] < was[t] && unRoom(unForm.c, pool.max, t)) unForm.c[t]++; }); } };
+  fit();
+  $('#body').innerHTML = `<div class="ex-sec"><h3>1. 시험 범위 <small>할당된 과만 고를 수 있어요. 여러 과를 함께 골라도 돼요</small></h3><div id="clsbox"></div><div class="un-r" id="un-l"></div></div><div id="saved"></div>
+    <div class="ex-sec"><h3>2. 문제 구성 <small>한 번에 고르거나 하나씩 조절하세요</small></h3><div class="un-r" id="un-p"></div><div class="un-3" id="un-a"></div></div>
+    <div class="un-f"><span>총 <b id="un-n"></b>문제</span><label>시험 시간 <input id="m" type="number" min="1" max="100" value="${unForm.min}"> 분</label><button type="button" id="mk">문제 미리보기</button><p id="un-w" role="status"></p></div><div id="pv"></div>`;
+  if (pick) $('#clsbox').append(pick);
+  const total = () => UN_KEYS.reduce((n, t) => n + unForm.c[t], 0);
+  const draw = () => {
+    $('#un-l').innerHTML = p.nos.map(n => `<button type="button" class="un-c" aria-pressed="${unForm.nos.includes(n)}" data-l="${n}" ${open.includes(n) ? '' : 'disabled'}>${n}과</button>`).join('');
+    $('#un-p').innerHTML = Object.keys(UN_SET).map(n => `<button type="button" class="un-c" aria-pressed="${unForm.name === n}" data-p="${n}">${n}${n === '골고루' ? ' 30문제' : ''}</button>`).join('');
+    $('#un-a').innerHTML = Object.entries(UN_T).map(([a, ts]) => {
+      const n = Object.keys(ts).reduce((s, t) => s + unForm.c[t], 0), none = Object.keys(ts).every(t => !pool.max[t]);
+      return `<div class="un-a is-${a}"><h4><span>${AREA[a][0]}</span><span>${none ? '할당된 세트 없음' : n + '문제'}</span></h4>${Object.entries(ts).map(([t, label]) => `<div class="un-l"><span>${label}</span><span><button type="button" data-d="${t}" aria-label="${AREA[a][0]} ${label} 줄이기" ${unForm.c[t] ? '' : 'disabled'}>−</button><b>${unForm.c[t]}</b><button type="button" data-u="${t}" aria-label="${AREA[a][0]} ${label} 늘리기" ${unRoom(unForm.c, pool.max, t) ? '' : 'disabled'}>+</button></span></div>`).join('')}</div>`;
+    }).join('');
+    const n = total(); $('#un-n').textContent = n;
+    $('#un-w').textContent = n < UN_MIN || n > UN_MAX ? `${UN_MIN}~${UN_MAX}문제로 맞춰 주세요.` : '';
+    all('[data-l]').forEach(b => b.onclick = () => { const v = +b.dataset.l, has = unForm.nos.includes(v); if (has && unForm.nos.length === 1) return; unForm.nos = (has ? unForm.nos.filter(x => x !== v) : [...unForm.nos, v]).sort((x, y) => x - y); fit(); draw(); });
+    all('[data-p]').forEach(b => b.onclick = () => { unForm.name = b.dataset.p; fit(); draw(); });
+    const step = (t, d, attr) => { unForm.c[t] += d; unForm.name = ''; draw(); const b = $(`[data-${attr}="${t}"]`); if (b && !b.disabled) b.focus({ preventScroll: true }); };
+    all('[data-d]').forEach(b => b.onclick = () => step(b.dataset.d, -1, 'd')); all('[data-u]').forEach(b => b.onclick = () => step(b.dataset.u, 1, 'u'));
+  };
+  draw();
+  $('#m').onchange = (e) => { unForm.min = Math.min(100, Math.max(1, Math.round(+e.target.value) || 20)); e.target.value = unForm.min; };
+  $('#mk').onclick = () => {
+    const want = total(); if (want < UN_MIN || want > UN_MAX) return askBox(`총 문제 수를 ${UN_MIN}~${UN_MAX}으로 맞춰 주세요.`);
+    const r = unMake(pool, unForm.c);
+    preview(exams, { id: 'unit:' + p.book.name + ':' + unForm.nos.join(), title: unTitle(p, unForm.nos), grp: r.grp }, r.list, want);
+    $('#pv').scrollIntoView({ behavior: 'smooth' });
+  };
+}
+
+// 영역별 맞은 수와 부족한 부분
+const unPct = (ok, tot) => tot ? Math.round(ok / tot * 100) : 0;
+const unName = (g) => g.a === 's' ? `${g.u}과 ${g.n}` : `${g.u}과 ${AREA[g.a][0]} · ${g.n}`;
+const unTotals = (e) => e.grp.map((_, i) => e.q.filter(q => q.g === i).length);
+const unParts = (e, c) => { const t = unTotals(e); return e.grp.map((g, i) => ({ ...g, ok: c[i] || 0, tot: t[i] })).filter(g => g.tot); };
+const unArea = (parts, a) => parts.filter(g => g.a === a).reduce((s, g) => [s[0] + g.ok, s[1] + g.tot], [0, 0]);
+const unWeak = (parts) => parts.filter(g => unPct(g.ok, g.tot) < 70).sort((x, y) => (y.tot - y.ok) - (x.tot - x.ok) || x.ok / x.tot - y.ok / y.tot);
+const unBar = (a, p) => `<div class="un-b is-${a}"><i style="width:${p}%"></i></div>`;
+const unTip = (g) => g.a === 'g' ? '문법 설명을 다시 보고 선택부터 풀어 보세요.' : g.a === 's' ? '빈칸과 배열을 다시 연습해 보세요.' : g.k === 'def' ? '심화의 영영 고르기부터 다시 해 보세요.' : g.k === 'spell' ? '쓰기 학습을 다시 해 보세요.' : '선택 학습으로 뜻을 다시 익혀 보세요.';
+const unMine = (g) => { const u = state.currentUser; return Boolean(u) && (g.a === 'w' ? getAssignedSetsForStudent(u) : g.a === 's' ? getSentenceSetsForStudent(u) : grammarSetsFor(u.grade, u.classNum)).some(s => s.id === g.d); };
+function unGuide(s, title, student) {
+  const parts = s.unit, p = unPct(s.score, s.total), weak = unWeak(parts).slice(0, 5), areas = Object.keys(AREA).map(a => [a, ...unArea(parts, a)]).filter(x => x[2]);
+  return `<div class="un-g"><div class="un-box"><div class="un-o" style="--p:${p}%"><b>${p}<small>점</small></b></div><p class="un-t">${esc(title)}<br>${s.score}/${s.total} 정답</p>
+    ${areas.map(([a, ok, tot]) => `<div class="un-p"><p><span>${AREA[a][0]}</span><span>${ok}/${tot}</span></p>${unBar(a, unPct(ok, tot))}</div>`).join('')}${wrongBox(s)}</div>
+    <div class="un-box"><h3>${student ? '나에게 필요한 학습' : '더 필요한 학습'}</h3>
+    ${weak.map(g => `<div class="un-w is-${g.a}"><h4>${esc(unName(g))} ${g.a === 'w' ? '연습이' : '학습이'} 더 필요해요</h4><p>${g.tot}문제 중 ${g.ok}문제를 맞혔어요. ${unTip(g)}</p>${!student ? '' : unMine(g) ? `<div><button type="button" class="m" data-go1="${parts.indexOf(g)}">학습하러 가기</button><button type="button" class="r" data-re1="${parts.indexOf(g)}">처음부터 다시 공부하기</button></div>` : '<p>지금은 할당되지 않은 세트예요. 선생님께 여쭤보세요.</p>'}</div>`).join('') || '<div class="un-w is-s"><h4>✓ 부족한 부분이 없어요</h4><p>모든 부분을 골고루 잘했어요. 이대로 이어 가요!</p></div>'}
+    ${!weak.length ? '' : areas.filter(([, ok, tot]) => ok === tot).map(([a, , tot]) => `<div class="un-w is-${a}"><h4>✓ ${AREA[a].join('')} 아주 잘했어요</h4><p>${tot}문제를 모두 맞혔어요. 이대로 이어 가요!</p></div>`).join('')}</div></div>`;
+}
+// 학생: 결과 안내. 학습하러 가기·다시 공부하기(그 세트만 초기화)
+function unResult(s, title) {
+  close(); root = box; head = '단원평가 결과'; run++;
+  show(unGuide(s, title, true) + '<button id="back" class="ex-b ex-w">내 점수 모두 보기</button>');
+  box.firstChild.classList.add('ex-wide');
+  $('#back').onclick = student;
+  const leave = (g) => { close(); state.session = null; state.screen = 'dashboard'; state.studioTab = { w: 'words', s: 'sentences', g: 'grammar' }[g.a]; render(); window.scrollTo(0, 0); };
+  all('[data-go1]').forEach(b => b.onclick = () => {
+    const g = s.unit[b.dataset.go1]; leave(g);
+    if (g.a === 'w') openWordChunkModal(g.d, g.k === 'def' ? 'defpick' : g.k);
+    else if (g.a === 's') openSentenceChunkModal(g.d, 'blank');
+    else { const set = GRAMMAR_SETS.find(x => x.id === g.d), i = set ? set.points.findIndex((_, j) => String(gmKey(set, j)) === String(g.k)) : -1; if (i >= 0) set.points[i].learn ? startGmLearn(set.id, i) : startGrammar(set.id, i, 0); }
+  });
+  all('[data-re1]').forEach(b => b.onclick = () => { const g = s.unit[b.dataset.re1]; leave(g); ({ w: confirmResetWordSet, s: confirmResetSentenceSet, g: confirmResetGrammar })[g.a](g.d); });
+}
+
+// 선생님: 반 결과와 학생별 안내
+function unRecords(exams) {
+  const done = exams.filter(e => e.rows), people = roster();
+  if (!done.length) return void ($('#body').innerHTML = '<div class="ex-sec">채점한 단원평가가 생기면 결과가 표시됩니다.</div>');
+  $('#body').innerHTML = `<div class="ex-sec"><select id="view" class="ex-b ex-w" aria-label="단원평가 고르기">${done.map((e, i) => `<option value="${i}">${day(e.at)} ${esc(e.title)}</option>`).join('')}</select></div><div id="un-d"></div>`;
+  const draw = (e) => {
+    const tot = unTotals(e), rows = e.rows, sum = e.grp.map((_, i) => rows.reduce((n, r) => n + ((r.c || [])[i] || 0), 0));
+    const cls = e.grp.map((g, i) => ({ ...g, ok: sum[i], tot: tot[i] * rows.length })).filter(g => g.tot), hard = cls.filter(g => unPct(g.ok, g.tot) < 70).sort((x, y) => x.ok / x.tot - y.ok / y.tot).slice(0, 6);
+    const ids = [...people.map(p => p.sid), ...rows.map(r => r.sid).filter(i => !people.some(p => p.sid === i))];
+    const line = ids.map(sid => { const p = people.find(x => x.sid === sid), r = rows.find(x => x.sid === sid); return { sid, n: p ? p.n : num(sid.split('-n')[1]), name: p ? p.name : '', r, parts: r ? unParts(e, r.c || []) : [] }; });
+    const has = Object.keys(AREA).filter(a => e.grp.some(g => g.a === a));
+    const cell = (parts, a) => { const [ok, t] = unArea(parts, a); return t ? unPct(ok, t) : null; };
+    $('#un-d').innerHTML = `<div class="ex-sec"><h3>${esc(e.title)} <small>${klabel(K)} · ${day(e.at)}</small></h3><div class="un-k"><div><small>반 평균</small><b>${avg(rows) ?? '-'}${rows.length ? '점' : ''}</b><small>${people.length}명 중 ${rows.length}명 응시</small></div>${has.map(a => { const v = cell(cls, a) ?? 0; return `<div class="is-${a}"><small>${AREA[a][0]} 정답률</small><b>${v}%</b>${unBar(a, v)}</div>`; }).join('')}</div></div>
+      <div class="ex-sec"><h3>우리 반이 어려워한 곳</h3><div class="un-r">${hard.map(g => `<em class="un-e">${esc(unName(g))} ${unPct(g.ok, g.tot)}%</em>`).join('') || '<em class="un-e ok">정답률이 70%보다 낮은 곳이 없어요</em>'}</div></div>
+      <div class="ex-sec"><h3>학생별 결과 <small>이름을 누르면 그 학생의 안내를 볼 수 있어요</small></h3><div class="un-list">${line.map((x, i) => `<div class="un-row"><button type="button" data-s="${i}" aria-expanded="false" ${x.r ? '' : 'disabled'}><b>${x.n}번 ${esc(x.name)}</b><strong>${x.r ? unPct(x.r.score, x.r.total) + '점' : '미응시'}</strong><span class="un-v">${x.r ? has.map(a => { const v = cell(x.parts, a); return `<i class="${v < 70 ? 'lo' : ''}">${AREA[a][0]} ${v}%</i>`; }).join('') : ''}</span><span class="un-m">${x.r ? unWeak(x.parts).slice(0, 3).map(g => `<em class="un-e">${esc(unName(g))}</em>`).join('') || '<em class="un-e ok">모두 잘했어요</em>' : ''}</span></button><div class="un-open" hidden></div></div>`).join('')}</div></div>
+      <div class="ex-sec"><button id="csv" class="ex-b">엑셀용 저장</button> <button id="gr" class="ex-b">다시 채점</button> <button id="del" class="ex-b">시험 결과 삭제</button></div>`;
+    all('[data-s]').forEach(b => b.onclick = async () => {
+      const x = line[b.dataset.s], o = b.nextElementSibling, on = o.hidden;
+      o.hidden = !on; b.setAttribute('aria-expanded', on);
+      if (!on || o.innerHTML) return;
+      const base = { score: x.r.score, total: x.r.total, unit: x.parts };
+      o.innerHTML = unGuide(base, e.title, false);
+      try { const s = (await F.M.getDoc(F.M.doc(F.dbT, 'exams', e.id, 'scores', x.sid))).data(); if (s && o.isConnected) o.innerHTML = unGuide({ ...base, wrong: s.wrong }, e.title, false); } catch (err) { /* 오답은 못 읽어도 안내는 그대로 */ }
+    });
+    $('#csv').onclick = () => csv(`${klabel(K)}_${e.title}`, [['번호', '이름', '맞은 수', '점수', ...has.map(a => AREA[a][0] + '(%)'), '더 필요한 학습'], ...line.map(x => [x.n, x.name, x.r ? `${x.r.score}/${x.r.total}` : '미응시', x.r ? unPct(x.r.score, x.r.total) : '-', ...has.map(a => x.r ? cell(x.parts, a) : '-'), unWeak(x.parts).map(unName).join(', ')])]);
+    const act = (id, msg, fn) => $(id).onclick = async () => { if (!await askBox(msg, true)) return; try { await fn(e); teacher(); } catch (x) { fail(x); } };
+    act('#gr', '다시 채점할까요?', grade); act('#del', '이 시험 결과를 삭제할까요? 다시 출제할 수 있습니다.', remove);
+  };
+  $('#view').onchange = (ev) => draw(done[ev.target.value]);
+  draw(done[0]);
+}
+// 배열 문제: 낱말을 눌러 문장 만들기 (답은 띄어 쓴 한 줄로 저장)
+function unTiles(el, q, get, set) {
+  let on = []; const [line, bank] = el.children;
+  String(get() || '').split(' ').filter(Boolean).forEach(w => { const k = q.tl.findIndex((t, i) => t === w && !on.includes(i)); if (k >= 0) on.push(k); });
+  const btn = (k, off) => `<button type="button" data-k="${k}" ${off ? 'disabled' : ''}>${esc(q.tl[k])}</button>`;
+  const draw = () => {
+    line.innerHTML = on.map(k => btn(k)).join('') || '<span>아래 낱말을 차례로 누르세요</span>'; bank.innerHTML = q.tl.map((_, k) => btn(k, on.includes(k))).join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => { const k = +b.dataset.k; on = on.includes(k) ? on.filter(x => x !== k) : [...on, k]; set(on.map(x => q.tl[x]).join(' ')); draw(); });
+  };
+  draw();
+}
+
 let tab = '출제', K = 'g1-c1', tok = 0;
 const day = (t) => new Date(t).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
 const avg = (r) => r && r.length ? Math.round(r.reduce((s, x) => s + x.score / x.total * 100, 0) / r.length) : null;
@@ -14867,7 +15054,7 @@ async function teacher() {
   const grades = [...new Set(classes.map(k => k.match(/\d+/g)[0]))];
   const bans = classes.filter(k => k.startsWith(`g${G}-`)).map(k => k.match(/\d+/g)[1]);
   const opts = (list, on, unit) => list.map(v => `<option value="${v}" ${v === on ? 'selected' : ''}>${v}${unit}</option>`).join('');
-  panel.innerHTML = `<div class="ex-head"><div><b>단어시험</b><small>세트별로 출제하고 결과를 확인해요</small></div><span class="ex-pick"><select id="gr1" aria-label="학년 선택">${opts(grades, G, '학년')}</select><select id="cl1" aria-label="반 선택">${opts(bans, C, '반')}</select></span></div>
+  panel.innerHTML = `<div class="ex-head"><div><b>${U ? '단원평가' : '단어시험'}</b><small>출제하고 결과를 확인해요</small></div><span class="ex-pick"><select id="gr1" aria-label="학년 선택">${opts(grades, G, '학년')}</select><select id="cl1" aria-label="반 선택">${opts(bans, C, '반')}</select></span></div>
     <div class="ex-sub">${['출제', '결과 조회'].map(t => `<button class="${t === tab ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div><div id="body"><div class="ex-sec">불러오는 중</div></div>`;
   const keepClass = () => { const [g, c] = K.match(/\d+/g); setLessonClass('exam', g + '학년', c); };
   $('#gr1').onchange = (e) => { K = classes.find(k => k.startsWith(`g${e.target.value}-`)); keepClass(); teacher(); };
@@ -14878,18 +15065,22 @@ async function teacher() {
     if (me !== tok) return;
     const exams = Object.entries(list).map(([id, e]) => ({ id, ...e })).sort((a, b) => b.at - a.at);
     F.M.updateDoc(F.M.doc(F.dbT, 'live', K), { history: exams.filter(e => e.rows).map(e => ({ id: e.id, title: e.title, at: e.at })) }).catch(() => {});
-    if (tab !== '출제') return records(exams);
+    const mine = exams.filter(e => Boolean(e.unit) === U);
+    if (tab !== '출제') return (U ? unRecords : records)(mine);
     const L = (await F.M.getDoc(liveRef())).data();
     if (me !== tok) return;
     const now = L && !L.void && exams.find(e => e.id === L.id && !e.rows);
-    if (now) progress(now, L); else { compose(exams); savedBox(exams, classes, me); }
+    if (now && Boolean(now.unit) !== U) {
+      $('#body').innerHTML = `<div class="ex-sec"><h3>지금 ${now.unit ? '단원평가' : '단어시험'}가 진행 중이에요</h3><p>한 반에서는 시험을 하나씩만 볼 수 있어요. 진행 중인 시험을 채점한 뒤 새로 내 주세요.</p><button id="sw" class="ex-b ex-p">${now.unit ? '단원평가' : '단어시험'}로 가기</button></div>`.replace('단어시험가', '단어시험이').replace('단어시험로', '단어시험으로');
+      $('#sw').onclick = () => { const [g, c] = K.match(/\d+/g); state.homeGrade = g + '학년'; state.homeCls = c; homeGo(now.unit ? 'unit' : 'exam'); };
+    } else if (now) progress(now, L); else { (U ? unCompose : compose)(exams); savedBox(exams, classes, me); }
   } catch (e) { fail(e); }
 }
 
 // 출제 목록: 고른 학급에 할당된 단어 세트만 (할당이 없으면 학생 화면과 같이 학년 기본 세트)
 let listed = '';
 const assigned = () => { const [g, c] = K.match(/\d+/g); return getAssignedSetsForStudent({ grade: g + '학년', classNum: c }); };
-const setKey = () => assigned().map(s => s.id).sort().join();
+const setKey = () => U ? ['word', 'sentence', 'grammar'].map(k => { const { grade, cls } = unOf(); return progIds(k, grade, cls).slice().sort().join(); }).join('|') : assigned().map(s => s.id).sort().join();
 function compose(exams) {
   const sets = assigned().slice().sort((a, b) => a.title.localeCompare(b.title, 'ko', { numeric: true }));
   listed = setKey();
@@ -14923,13 +15114,13 @@ function compose(exams) {
 
 function preview(exams, set, list, want) {
     const draw = () => {
-      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${TYPES[x.q.t]}] ${esc(x.q.p)}${x.q.h ? ` (${esc(x.q.h)})` : ''} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
+      $('#pv').innerHTML = `<div class="ex-sec"><p>${list.length}문항${list.length < want ? ` (요청 ${want}문항)` : ''}</p>` + list.map((x, i) => `<p>${i + 1}. [${ALL[x.q.t]}] ${esc(x.q.p)}${x.q.h ? ` (${esc(x.q.h)})` : ''} → <b>${esc(x.ok.join(', '))}</b> <button class="ex-b" data-del="${i}">빼기</button></p>`).join('') + '</div><button id="save" class="ex-b ex-w">문제 저장</button><button id="go" class="ex-b ex-p ex-w">시험 시작</button>';
       all('[data-del]').forEach(b => b.onclick = () => { list.splice(+b.dataset.del, 1); draw(); });
       $('#save').onclick = async () => {
         if (!list.length) return askBox('저장할 문제가 없어요.');
         const at = Date.now();
         try {
-          await F.M.setDoc(indexRef(), { saved: { ['s' + at]: { set: set.id, title: set.title, at, min: +$('#m').value || 10, list } } }, { merge: true });
+          await F.M.setDoc(indexRef(), { saved: { ['s' + at]: { set: set.id, title: set.title, at, min: +$('#m').value || 10, list, ...(set.grp ? { unit: true, grp: set.grp } : {}) } } }, { merge: true });
           await askBox('문제를 저장했어요. 위의 저장한 문제에서 불러올 수 있어요.'); teacher();
         } catch (e) { fail(e); }
       };
@@ -14942,8 +15133,8 @@ function preview(exams, set, list, want) {
           const past = (await M.getDoc(liveRef())).data()?.battle?.past;
           const w = M.writeBatch(dbT);
           w.set(M.doc(dbT, 'exams', id), { classKey: K, key: list.map(x => ({ ok: x.ok })) });
-          w.set(M.doc(dbT, 'live', K), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false, ...(past?.length ? { battle: { past, state: 'end', at: 0 } } : {}) });
-          w.set(indexRef(), { list: { [id]: { set: set.id, title: set.title, at, q: list.map(x => ({ p: x.q.p, t: x.q.t, w: x.w })) } } }, { merge: true });
+          w.set(M.doc(dbT, 'live', K), { id, q: list.map(x => x.q), min: +$('#m').value || 10, start: M.serverTimestamp(), end: false, ...(set.grp ? { unit: true } : {}), ...(past?.length ? { battle: { past, state: 'end', at: 0 } } : {}) });
+          w.set(indexRef(), { list: { [id]: { set: set.id, title: set.title, at, q: list.map(x => ({ p: x.q.p, t: x.q.t, w: x.w, ...(set.grp ? { g: x.g } : {}) })), ...(set.grp ? { unit: true, grp: set.grp } : {}) } } }, { merge: true });
           await w.commit(); teacher();
         } catch (e) { fail(e); }
       };
@@ -14953,13 +15144,13 @@ function preview(exams, set, list, want) {
 
 async function savedBox(exams, classes, me) {
   const docs = await Promise.all(classes.map(k => F.M.getDoc(F.M.doc(F.dbT, 'exams', k + '_index')).then(d => [k, d.data()?.saved || {}]).catch(() => [k, {}])));
-  const rows = docs.flatMap(([k, v]) => Object.entries(v).map(([id, e]) => ({ k, id, ...e }))).sort((a, b) => b.at - a.at);
+  const rows = docs.flatMap(([k, v]) => Object.entries(v).map(([id, e]) => ({ k, id, ...e }))).filter(e => Boolean(e.unit) === U).sort((a, b) => b.at - a.at);
   if (me !== tok || !$('#saved') || !rows.length) return;
   $('#saved').innerHTML = `<div class="ex-sec"><h3>저장한 문제</h3><select id="sv" class="ex-b ex-w">${rows.map((e, i) => `<option value="${i}">${day(e.at)} ${esc(e.title)} (${e.list.length}문항, ${klabel(e.k)} 저장)</option>`).join('')}</select><button id="load" class="ex-b ex-p">불러오기</button> <button id="drop" class="ex-b">삭제</button></div>`;
   $('#load').onclick = () => {
     const e = rows[$('#sv').value];
     $('#m').value = e.min;
-    preview(exams, { id: e.set, title: e.title }, e.list.slice(), e.list.length);
+    preview(exams, { id: e.set, title: e.title, ...(e.unit ? { grp: e.grp } : {}) }, e.list.slice(), e.list.length);
     $('#pv').scrollIntoView({ behavior: 'smooth' });
   };
   $('#drop').onclick = async () => {
@@ -14974,14 +15165,15 @@ async function grade(ex) {
   const { M, dbT } = F, keys = (await M.getDoc(M.doc(dbT, 'exams', ex.id))).data().key;
   const miss = keys.map(() => 0), out = [], w = M.writeBatch(dbT);
   (await M.getDocs(M.collection(dbT, 'exams', ex.id, 'answers'))).forEach(d => {
-    const a = d.data().a, wrong = []; let score = 0;
+    const a = d.data().a, wrong = [], c = (ex.grp || []).map(() => 0); let score = 0;
     keys.forEach((x, i) => {
       const key = v => norm(v).replace(/[^\p{L}\p{N}]/gu, '');
-          if (x.ok.some(v => key(v) === key(a[i]))) return score++;
+          const t = ex.q?.[i]?.t, g = ex.q?.[i]?.g, long = t === 'so' || t === 'go' || t === 'gw';
+          if (x.ok.some(v => t === 'gp' ? v === a[i] : long ? Boolean(a[i]) && gmNorm(v) === gmNorm(a[i]) : key(v) === key(a[i]))) { if (ex.unit) c[g]++; return score++; }
       miss[i]++; wrong.push({ n: i + 1, p: ex.q?.[i]?.p || '', my: a[i] || '', ok: x.ok.join(', ') });
     });
-    out.push({ sid: d.id, score, total: keys.length });
-    w.set(M.doc(dbT, 'exams', ex.id, 'scores', d.id), { score, total: keys.length, wrong });
+    out.push({ sid: d.id, score, total: keys.length, ...(ex.unit ? { c } : {}) });
+    w.set(M.doc(dbT, 'exams', ex.id, 'scores', d.id), { score, total: keys.length, wrong, ...(ex.unit ? { unit: unParts(ex, c), title: ex.title } : {}) });
   });
   if ((await M.getDoc(liveRef())).data()?.id === ex.id) w.update(liveRef(), { end: true, open: true });
   w.set(indexRef(), { list: { [ex.id]: { rows: out, miss } } }, { merge: true });
@@ -15056,8 +15248,8 @@ const wrongBox = (s) => !s?.wrong ? '' : !s.wrong.length ? '<p class="ex-none">�
 const DONE = '<div class="ex-done-card"><div class="ex-heart" aria-hidden="true">💓</div><h2>답안 제출 완료!</h2><p>수고했어요. 🍊</p><div class="ex-wait">점수 공개 대기 중<span><i>.</i><i>.</i><i>.</i></span></div><small>두근두근, 조금만 기다려 주세요</small></div>';
 
 async function student() {
-      if (state.previewMode) return askBox('체험 중에는 단어시험에 참여할 수 없어요.');
-  close(); root = box;
+      if (state.previewMode) return askBox('체험 중에는 시험에 참여할 수 없어요.');
+  close(); root = box; head = '시험';
   const { M, dbS } = F, sid = sidNow(), k = sid.split('-n')[0], me = ++run;
   show('<p>불러오는 중</p>');
   let seq = 0;
@@ -15075,13 +15267,14 @@ async function student() {
         const tone = p === null ? 'none' : p >= 80 ? 'good' : p >= 60 ? 'mid' : 'low';
         return `<article class="ex-rc ${tone}"><div class="ex-rc-top"><div class="ex-rc-ring" style="--p:${p || 0}%"><div>${p === null ? '–' : `<b>${p}</b><span>점</span>`}</div></div>
           <div class="ex-rc-info"><h3>${esc(h.title)}</h3><time>${new Date(h.at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}</time>
-          <p>${h.s ? `<span>정답 <b>${h.s.score}</b></span><span>오답 <b>${h.s.total - h.s.score}</b></span><span>전체 <b>${h.s.total}</b></span>` : '<span>미응시</span>'}</p></div></div>${wrongBox(h.s)}</article>`;
+          <p>${h.s ? `<span>정답 <b>${h.s.score}</b></span><span>오답 <b>${h.s.total - h.s.score}</b></span><span>전체 <b>${h.s.total}</b></span>` : '<span>미응시</span>'}</p></div></div>${wrongBox(h.s)}${h.s?.unit ? `<button type="button" class="ex-un" data-un="${list.indexOf(h)}">나에게 필요한 학습 보기</button>` : ''}</article>`;
       }).join('');
       // 시험이 한 번뿐이면 같은 점수를 두 번 보여 주지 않고, 두 번부터 요약을 표시
       const sum = done.length < 2 ? '' : `<div class="ex-sum">${[['평균', mean + '점'], ['최고', Math.max(...done.map(h => Math.round(h.s.score / h.s.total * 100))) + '점'], ['응시', done.length + '회']].map(([t, v]) => `<div><small>${t}</small><b>${v}</b></div>`).join('')}</div>`;
       show(`<div class="ex-score">${sum}
         ${cards || '<div class="ex-empty"><span>📝</span><b>아직 공개된 점수가 없어요</b><small>첫 시험에 도전해 보세요!</small></div>'}
-        <div class="ex-foot"><button id="join" class="ex-b ex-p ex-w">단어시험 참여</button><p id="now" class="ex-now" role="status"></p></div></div>`);
+        <div class="ex-foot"><button id="join" class="ex-b ex-p ex-w">시험 참여</button><p id="now" class="ex-now" role="status"></p></div></div>`);
+      all('[data-un]').forEach(b => b.onclick = () => { const h = list[b.dataset.un]; unResult(h.s, h.title); });
       const check = () => {
         if (!$('#now')) return;
         const on = !!(L.id && L.start && !L.end && !L.open && !L.void && Date.now() < L.start.toMillis() + L.min * 60000 && !localStorage.getItem('exsent_' + L.id + sid));
@@ -15098,20 +15291,21 @@ async function student() {
 }
 
 async function join() {
-      if (state.previewMode) return askBox('체험 중에는 단어시험에 참여할 수 없어요.');
+      if (state.previewMode) return askBox('체험 중에는 시험에 참여할 수 없어요.');
   close(); root = box;
   const { M, dbS } = F, sid = sidNow(), k = sid.split('-n')[0], me = ++run;
-  show('<h2>단어시험 대기 중</h2><p>선생님이 시작하면 문제가 자동으로 열립니다.</p>');
+  head = '시험'; show('<h2>시험 대기 중</h2><p>선생님이 시작하면 문제가 자동으로 열립니다.</p>');
   let cur = '', offset = 0, ended = false;
   unsub = M.onSnapshot(M.doc(dbS, 'live', k), { includeMetadataChanges: true }, async snap => {
     const L = snap.data();
     if (!L || snap.metadata.fromCache || me !== run) return;
     try {
-      const base = ['exams', L.id];
+      const base = ['exams', L.id]; head = L.unit ? '단원평가' : '단어시험';
       if (L.open) {
         const s = (await M.getDoc(M.doc(dbS, ...base, 'scores', sid))).data();
         if (s && me === run) {
           clearInterval(timer);
+          if (s.unit) return unResult(s, s.title || '단원평가');
           const p = Math.round(s.score / s.total * 100);
           show(`<div class="ex-res"><h2>${p === 100 ? 'Perfect! 만점이에요' : p >= 80 ? 'Great job! 아주 잘했어요' : p >= 60 ? 'Good! 잘하고 있어요' : 'Keep going! 다시 도전해요'}</h2>
             <div class="ex-ring" style="--p:${p}%"><div><b>${p}</b>점</div></div>
@@ -15136,10 +15330,11 @@ async function join() {
       try { a = JSON.parse(localStorage.getItem(draft)) || a; } catch (e) {}
       const N = L.q.length;
       show(`<div class="ex-top"><b id="p"></b><b id="t"></b></div><div class="ex-view"><div id="tr">` + L.q.map((q, i) =>
-        `<section class="ex-q-${q.t}"><small>${TYPES[q.t]}</small><h2>${esc(q.p)}</h2>` + (q.h ? `<p class="ex-h">${esc(q.h)}</p>` : '') +
+        `<section class="ex-q-${q.t === 'sb' ? 'bl' : q.t}${/^(so|g.)$/.test(q.t) ? ' ex-long' : ''}"><small>${ALL[q.t]}</small><h2>${esc(q.p)}</h2>` + (q.h ? `<p class="${q.t === 'go' || q.t === 'gw' ? 'ex-hh' : 'ex-h'}">${esc(q.h)}</p>` : '') +
+        (q.tl ? `<div class="ex-ar" data-ar="${i}"><div class="ex-line" aria-label="만든 문장"></div><div class="ex-bank"></div></div>` : '') +
         (q.o ? q.o.map(o => `<label class="ex-o"><input type="radio" name="q${i}" data-i="${i}" value="${esc(o)}" ${a[i] === o ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')
-             : q.m ? renderTypedSlots(q.m.replace(/_/g, 'x'), a[i], '', 'ex-sp' + i, '', '').replace('<input ', `<input data-i="${i}" `)
-          : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="영어 철자 입력">`)+ '</section>').join('') +
+             : q.tl ? '' : q.m ? renderTypedSlots(q.m.replace(/_/g, 'x'), a[i], '', 'ex-sp' + i, '', '').replace('<input ', `<input data-i="${i}" `)
+          : `<input data-i="${i}" value="${esc(a[i])}" class="ex-t" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.t === 'gw' ? '영어 문장을 쓰세요' : '영어 철자 입력'}">`)+ '</section>').join('') +
         `<section><h2>답안 확인</h2><p id="left"></p><div class="ex-g">${L.q.map((q, i) => `<button class="ex-b" data-go="${i}">${i + 1}</button>`).join('')}</div><button id="send" class="ex-b ex-p ex-w">답안 제출</button></section></div></div>
         <div class="ex-nav"><button id="pr" class="ex-b">이전</button><button id="nx" class="ex-b ex-p">다음</button></div>`);
       let at = 0, sx = 0;
@@ -15187,6 +15382,7 @@ async function join() {
       $('.ex-view').ontouchend = (e) => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 60) go(at + (d < 0 ? 1 : -1)); };
       go(0);
       all('[data-i]').forEach(e => e.oninput = () => { if (e.closest('.kb-slots')) paintTypedSlots(e); a[e.dataset.i] = e.value; localStorage.setItem(draft, JSON.stringify(a)); });
+      all('[data-ar]').forEach(e => { const i = +e.dataset.ar; unTiles(e, L.q[i], () => a[i], v => { a[i] = v; localStorage.setItem(draft, JSON.stringify(a)); }); });
       let busy = false;
       const submit = async () => {
         if (busy) return; busy = true;
@@ -15292,6 +15488,27 @@ async function join() {
 @keyframes exThump{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.18)}28%{transform:scale(1.05)}}@keyframes exDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
 @media (max-height:500px){.ex-done-card{padding:10px 16px}.ex-done-card .ex-heart{font-size:36px}.ex-done-card h2{margin:4px 0 0;font-size:18px}.ex-wait{margin:8px 0 4px;padding:5px 14px}}
 @media (prefers-reduced-motion:reduce){.ex-done-card .ex-heart,.ex-wait i{animation:none}}
+.ex-m.ex-wide{max-width:1000px}
+.un-g,.un-3,.un-k,.un-row,.un-box,.un-f{color:#2A221E;word-break:keep-all;overflow-wrap:anywhere}
+.is-w{--c:#B54708;--b:#FFF3E6}.is-s{--c:#3D6B12;--b:#F0F7E6}.is-g{--c:#6D3FA8;--b:#F6F0FC}
+.ex-tab h3 small{margin-left:4px;font-size:min(.8125rem,17px);font-weight:600;color:#6B5A50}
+.un-r{display:flex;flex-wrap:wrap;gap:7px;align-items:center}#clsbox+.un-r{margin-top:10px}#un-p{margin-bottom:12px}
+.un-c{min-height:44px;min-width:52px;padding:4px 14px;border-radius:12px;background:#FFF6EE;font-size:min(.9rem,18px);font-weight:800;color:#2A221E}.un-c[aria-pressed=true]{background:#FF8A3D}.un-c:disabled{background:#fff;color:#8C7B70;box-shadow:inset 0 0 0 1.5px #EFE3D8}
+.un-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:start}.un-a{border-radius:16px;padding:12px;background:var(--b)}.un-a h4{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:min(1rem,20px);font-weight:800;color:var(--c)}
+.un-l{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:50px;border-top:1px solid rgba(0,0,0,.07);font-size:min(.9rem,18px);font-weight:700}.un-l>span:last-child{flex:none;display:flex;align-items:center;gap:3px}.un-l button{width:42px;height:42px;border-radius:11px;background:#fff;font-size:1.15rem;line-height:1;font-weight:800;color:var(--c)}.un-l button:disabled{opacity:.35}.un-l b{min-width:28px;text-align:center;font-size:min(1rem,20px)}
+.un-f{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0;padding:14px 18px;border-radius:20px;background:#2A221E;color:#fff;font-weight:700;font-size:min(.9375rem,18px)}.un-f b{font-size:min(1.25rem,25px);font-weight:800}.un-f input{width:64px;min-height:42px;border-radius:11px;background:#fff;color:#2A221E;text-align:center;font-size:min(1.0625rem,21px);font-weight:800}.un-f button{margin-left:auto;min-height:48px;padding:0 22px;border-radius:13px;background:#FF8A3D;color:#2A221E;font-weight:800;font-size:min(1rem,20px)}.un-f p{flex:1 1 100%;margin:0!important;color:#FFC999}.un-f p:empty{display:none}
+.un-b{height:10px;border-radius:9px;background:#F0E2D5;overflow:hidden}.un-b i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.un-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.un-k>div{background:var(--b,#FFF6EE);border-radius:16px;padding:12px}.un-k small{font-size:min(.8125rem,17px);font-weight:700;color:#4A3F38}.un-k b{display:block;margin:2px 0 6px;font-size:min(1.5rem,30px);font-weight:800;color:var(--c,#B54708)}
+.un-e{font-style:normal;padding:5px 11px;border-radius:99px;background:#FFF1F2;color:#9F1239;font-size:min(.8125rem,17px);font-weight:700}.un-e.ok{background:#EAF4DD;color:#2F560C}
+.un-row{border-top:1px solid #F5E6D8}.un-row>button{width:100%;display:grid;grid-template-columns:8em 4.5em 18em minmax(0,1fr);gap:4px 10px;align-items:center;min-height:52px;padding:7px 4px;text-align:left;font-size:min(.9rem,18px)}.un-row>button:disabled{color:#7D6C60}.un-row strong{font-weight:800}.un-v{display:flex;flex-wrap:wrap;gap:2px 12px}.un-v i{font-style:normal;font-weight:600}.un-v .lo{color:#BE123C;font-weight:800}.un-m{display:flex;flex-wrap:wrap;gap:4px}.un-v:empty,.un-m:empty{display:none}.un-open{padding:4px 0 14px}.un-open .un-box{background:#FFFCF9}
+.un-g{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:14px;align-items:start;width:100%}.un-box{min-width:0;padding:18px;border:1px solid #F5DEC8;border-radius:22px;background:#fff}.un-box h3{margin:0 0 10px!important;font-size:min(1.125rem,23px)!important;font-weight:800}
+.un-o{width:136px;height:136px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 78%,transparent 80%),conic-gradient(#FF7A1F var(--p),#FFE8D4 0)}.un-o b{font-size:40px;font-weight:800;color:#C2540A}.un-o small{font-size:16px}.un-t{margin:0!important;text-align:center;font-weight:700;font-size:min(.9375rem,19px)}
+.un-p{display:grid;gap:4px;margin-top:12px}.un-p p{display:flex;justify-content:space-between;margin:0!important;font-size:min(.9375rem,19px);font-weight:800}
+.un-w{margin-top:10px;padding:14px;border-radius:18px;background:var(--b)}.un-w h4{margin:0;font-size:min(1rem,20px);font-weight:800;color:var(--c)}.un-w p{margin:4px 0 0!important;font-size:min(.9rem,18px);font-weight:600;line-height:1.5}.un-w div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.un-w button{flex:1 1 150px;min-height:46px;padding:4px 10px;border-radius:13px;font-size:min(.9rem,18px);font-weight:800}.un-w .m{background:#2A221E;color:#fff}.un-w .r{background:#fff;color:#8A3606}
+.ex-ar{text-align:center}.ex-line,.ex-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ex-line{min-height:64px;align-content:center;padding:9px;margin:6px 0 14px;border:2px dashed #EAC9AC;border-radius:16px;background:#fff}.ex-line span{align-self:center;font-size:14px;font-weight:600;color:#7D6C60}.ex-ar button{min-height:44px;padding:6px 14px;border-radius:12px;background:#fff;border:2px solid #F0D9C4;font-size:17px;font-weight:700;color:#2A221E}.ex-line button{background:#FFEBD9;border-color:#FF8A3D}.ex-bank button:disabled{opacity:.25}
+.ex-hh{margin:-6px 0 14px;font-size:15px;font-weight:600;line-height:1.5;color:#6B5A50;word-break:keep-all}.ex-long h2{font-size:20px;line-height:1.45;word-break:keep-all}.ex-long .ex-t{font-size:18px;text-align:left}
+.ex-un{display:block;width:calc(100% - 36px);margin:0 18px 16px;min-height:46px;border-radius:13px;background:#2A221E;color:#fff;font-size:15px;font-weight:800}
+@media(max-width:760px){.un-g{grid-template-columns:minmax(0,1fr)}.un-k{grid-template-columns:repeat(2,minmax(0,1fr))}.un-f button{margin:0;width:100%}.un-row>button{grid-template-columns:minmax(0,1fr) auto}.un-v,.un-m{grid-column:1/-1}}
 #clsbox .ex-pick{display:flex;gap:8px;width:100%}#clsbox select{flex:1;min-width:0;background:#fff;color:#2A221E;border:2px solid #F5DEC8;border-radius:12px;padding:9px 12px;font-weight:800;font-size:.875rem}.ex-none{margin-top:12px;font-weight:800;color:#15803D}
 </style>`);
   box = document.createElement('div'); box.className = 'ex-bg'; box.style.display = 'none';
@@ -15299,10 +15516,10 @@ async function join() {
   window.__exam = {
   student,
   // 선생님 첫 화면에서 학급을 정해 열기
-  open: (g, c, results) => {
+  open: (g, c, results, unit = false) => {
     const k = num(g) ? `g${num(g)}-c${num(c)}` : K, t = results ? '결과 조회' : '출제';
-    if (k === K && t === tab && (t !== '출제' || listed === setKey())) return;   // 같은 반이고 할당도 그대로면 만들던 문제를 그대로 둠
-    K = k; tab = t;
+    if (k === K && unit === U && t === tab && (t !== '출제' || listed === setKey())) return;   // 같은 반이고 할당도 그대로면 만들던 문제를 그대로 둠
+    K = k; tab = t; U = unit;
     if (panel) { if (root === panel) close(); panel.innerHTML = ''; }
   },
   // 마지막으로 채점한 시험 (문서 1개 읽기)
@@ -15315,7 +15532,7 @@ async function join() {
   // 시험 알림: 로그인한 학생의 홈·학습 화면에 표시
   const bell = document.createElement('button');
   bell.type = 'button'; bell.className = 'ex-bell ex-beat'; bell.hidden = true;
-  bell.innerHTML = '<span>지금 단어시험이 진행 중이에요</span><b>참여하기</b>';
+  bell.innerHTML = '<span>지금 시험이 진행 중이에요</span><b>참여하기</b>';
   bell.onclick = () => { bell.hidden = true; join(); };
   document.body.append(bell);
   const vv = window.visualViewport;
@@ -15338,6 +15555,8 @@ async function join() {
       && L.id && L.start && !L.end && !L.open && !L.void
       && Date.now() < L.start.toMillis() + (L.min + 10) * 60000 && !localStorage.getItem('exsent_' + L.id + sid));
     if (bell.hidden) return;
+    const say = L.unit ? '지금 단원평가가 진행 중이에요' : '지금 단어시험이 진행 중이에요';
+    if (bell.firstChild.textContent !== say) bell.firstChild.textContent = say;
     const h = [...document.querySelectorAll('header')].find(e => !e.closest('.ex-bg') && e.offsetParent);
     bell.style.top = `calc(${Math.max(0, h ? h.getBoundingClientRect().bottom : 0)}px + ${h ? '8px' : 'env(safe-area-inset-top) + 60px'})`;
   }, 1000);
